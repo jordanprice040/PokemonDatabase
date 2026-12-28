@@ -8,12 +8,14 @@ RULES = [   # field, value, pattern
     ("printing", "golden", r"\bgold(en)?\b(?!.*silver)|ゴールド|金色"),
     ("border", "green", r"green (version|ver)|(?<!裏)緑版|緑バージョン"), ("border", "red", r"red (version|ver)|赤版|赤バージョン"),
     ("border", "white", r"white border|白枠|白フチ"), ("border", "none", r"no border|borderless|枠なし|フチなし"),
+    ("printing", "clean edges", r"un-?perforated|non-?perforated|clean[- ]edge"), ("printing", "perforated edges", r"(?<!un)(?<!un-)(?<!non)(?<!non-)(?<!non )perforated"),
+    ("printing", "brand トップサン", r"(?:brand|logo).{0,12}トップサン"), ("printing", "brand トップ", r"(?:brand|logo).{0,12}トップ(?!サン)"),
     ("finish", "cracked ice", r"cracked[- ]ice"), ("finish", "prism square", r"prism square|square prism"),
     ("marks", "ride logo", r"ride (promo|logo)|pcg-?p"), ("language", "English", r"\benglish\b|英語版"), ("language", "Japanese", r"japanese|日本語版"),
 ]
 CHAR = {"Charizard": r"charizard|リザードン", "Pikachu": r"pikachu|ピカチュウ", "Gengar": r"gengar|ゲンガー", "Munchlax": r"munchlax|ゴンベ",
         "Celebi": r"celebi|セレビィ", "Lugia": r"lugia|ルギア", "Mewtwo": r"mewtwo|ミュウツー"}
-FAMILY = {"topsun": r"top ?sun|トップサン", "carddass": r"carddass|カードダス", "pokepark": r"pok[eé] ?park|ポケパーク|pcg-?p", "jbase": r"base set|旧裏|第1弾",
+FAMILY = {"sealgum": r"seal ?gum|シールガム", "burgerking": r"burger ?king|poke ?trivia", "merlin": r"\bmerlin\b", "topsun": r"top ?sun|トップサン", "carddass": r"carddass|カードダス", "pokepark": r"pok[eé] ?park|ポケパーク|pcg-?p", "jbase": r"base set|旧裏|第1弾",
           "meiji": r"meiji|明治", "transit": r"suica|スイカ|stamp rally|スタンプラリー"}
 TRAITS = {"miscut": r"mis-?cut|裁断ミス|断裁ずれ|裁断ずれ"}
 

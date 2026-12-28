@@ -8,6 +8,10 @@ PP, PPX = B + "PokePark_Premium_Files", "https://retrododo.com/every-pokepark-po
 MJ7, MJ8, MJF = B + "Pok%C3%A9mon_Meiji_Get_Cards", B + "1998_Meiji_set", "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
 CGC = "https://www.cgccards.com/news/article/11258/no-rarity-charizard/"
 SUI, JR = "https://bulbanews.bulbagarden.net/wiki/Pok%C3%A9mon_train_pass_released_in_Japan", "https://soranews24.com/2025/08/01/tokyo-train-stations-giving-out-awesome-giant-pokemon-cards-but-youll-want-to-hurry/"
+YT, TBG = "https://yurutoreca.com/collection/pokemon-topsun", B + "Pok%C3%A9mon_Topsun_Blue_&_Green"
+PSA = "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+BK, SG1, SG2 = B + "Burger_King_trading_cards", "https://www.pokemonstickerpedia.com/topsunsealgum2", "https://www.pokemonstickerpedia.com/toppusealgum1"
+CD3 = B + "Pok%C3%A9mon_Carddass_Part_3_%26_4"
 rows = []
 
 
@@ -22,21 +26,24 @@ def add(id, title, family, layout, src, faces=("front",), reported=(), notes="",
 ts = dict(product="Topsun gum cards", year=1997, copyright_year=1995, language="Japanese", maker="Topsun")
 FB = ("front", "back")
 tn = "©1995 on the card is a copyright date, not the release year. Fronts of blue- and green-back copies are the same."
-for ch, n in (("Charizard", "6"), ("Gengar", "94")):
+for ch, n in (("Charizard", "6"), ("Gengar", "94"), ("Pikachu", "25")):
     c = ch.lower()
     add(f"topsun-{c}-blue", f"Topsun {ch} #{n}, blue back", "topsun", "topsun", TS, FB, notes=tn, character=ch, card_number=n, back="blue", artwork=f"topsun {c}", **ts)
     add(f"topsun-{c}-green", f"Topsun {ch} #{n}, green back", "topsun", "topsun", TS, FB, notes=tn, character=ch, card_number=n, back="green", artwork=f"topsun {c}", **ts)
-add("topsun-charizard-nonum", "Topsun Charizard, no number, blue back", "topsun", "topsun", TS, FB, notes=tn, character="Charizard",
-    card_number="none printed", back="blue", artwork="topsun charizard", printing="no-number error", **ts)
+for ch in ("Charizard", "Pikachu"):      # the linked list has 50 cards with a missing number. Gengar is not one of them.
+    c = ch.lower()
+    add(f"topsun-{c}-nonum", f"Topsun {ch}, no number, blue back", "topsun", "topsun", TS, FB, character=ch, card_number="none printed", back="blue", artwork=f"topsun {c}",
+        printing="no-number error", over={"card_number": YT, "printing": YT, "back": YT}, **ts, notes=tn + " Sources disagree on which version was printed first, so no print order is recorded.")
 
 cd = dict(product="Bandai Carddass", language="Japanese", maker="Bandai")
-for ch, n in (("Charizard", "6"), ("Pikachu", "21")):
+for ch, n, dex in (("Charizard", "6", "6"), ("Pikachu", "21", "25")):
     for col in ("green", "red"):
-        add(f"carddass96-{ch.lower()}-{col}", f"Carddass Part 1 {ch}, set no. {n}, {col} version", "carddass", "carddass", CD, character=ch,
-            set_name="Part 1", year=1996, card_number=n, border=col, printing=f"{col} version", artwork=f"sugimori {ch.lower()}", over={"year": CDX}, **cd,
-            notes="Set number is the checklist index, not the Pokédex number.")
-add("carddass97-charizard", "Carddass Part 3 & 4 Charizard (1997 art)", "carddass", "carddass", CDX, character="Charizard", set_name="Part 3 & 4", year=1997,
-    artwork="shiozaki charizard", **cd, notes="Different artwork by Masaya Shiozaki. Number and border not recorded on the page.")
+        add(f"carddass96-{ch.lower()}-{col}", f"Carddass Part 1 {ch}, {col} version", "carddass", "carddass", CD, character=ch,
+            set_name="Part 1", year=1996, border=col, printing=f"{col} version", artwork=f"sugimori {ch.lower()}", over={"year": CDX}, **cd,
+            notes=f"Checklist index {n}, Pokédex #{dex}. No source read so far says which number is printed on the card, so none is recorded.")
+add("carddass97-charizard", "Carddass Part 3 Charizard (1997 art)", "carddass", "carddass", CDX, character="Charizard", set_name="Part 3", year=1997,
+    artwork="shiozaki charizard", over={"set_name": CD3}, **cd,
+    notes="Checklist index 6, Flamethrower. One page credits the art to Masaya Shiozaki, another says no definitive source names the artist. Printed number and border not recorded.")
 
 pk = dict(product="PokéPark", year=2005, language="Japanese")
 for ch, fn, pn in (("Pikachu", "004/009", "043/PCG-P"), ("Munchlax", "008/009", "040/PCG-P"), ("Celebi", "001/009", "044/PCG-P")):
@@ -65,6 +72,18 @@ for fin in ("cracked ice", "prism square"):
         add(f"meiji98-prism-{fin.split()[0]}-{bd}", f"1998 Meiji prism card, {fin}, {'white border' if bd == 'white' else 'no border'}", "meiji", "meiji", MJF,
             reported=("finish", "border"), set_name="1998 movie set", year=1998, finish=fin, border=bd, artwork="meiji98 prism sample",
             over={"set_name": MJ8, "year": MJ8}, **mj, notes="Foil patterns and borders come from collectors comparing copies, not from Meiji. Character left unknown.")
+
+# Confirmed by a second source, but with no reference image yet, so photos cannot be matched to these.
+NI = " No verified image, so photos cannot be matched to it."
+for edge in ("perforated", "clean"):
+    add(f"burgerking-pikachu-{edge}", f"Burger King PokéTrivia Pikachu #25, {edge} edges", "burgerking", None, BK, (), character="Pikachu", product="Burger King PokéTrivia cards", year=1999, language="English",
+        card_number="25", printing=f"{edge} edges", over={"card_number": PSA, "character": PSA}, notes=("Came as a 9-card sheet to tear apart." if edge == "perforated" else "Cut at the factory and packed singly with a toy.") + " Canadian and German versions also exist." + NI)
+for fin, pn in (("prism", "Prism"), ("cracked ice", "Prism Cracked Ice")):
+    add(f"merlin1-pikachu-s1-{fin.split()[0]}", f"Merlin series 1 Pikachu S1, {fin} foil", "merlin", None, PSA, (), character="Pikachu", product="Merlin stickers series 1", year=1999, card_number="S1", finish=fin, maker="Merlin",
+        notes=f"PSA lists this as {pn}. Collectors also report snowflake and pixel foils, which no second source confirms." + NI)
+for brand, src, tail in (("トップサン", SG1, "88 stickers, no holos or blue borders."), ("トップ", SG2, "Adds 88 blue-bordered stickers and 20 holos.")):
+    add(f"sealgum-{'topsun' if brand == 'トップサン' else 'top'}", f"Seal gum stickers, brand reads {brand}", "sealgum", None, src, (), product="Seal gum stickers", language="Japanese", maker="Top Seika", printing=f"brand {brand}",
+        notes=f"{tail} The brand changed in 1998. Entry covers the set, not one sticker." + NI)
 
 # Transit: too little is documented to match on, and there is no reference image.
 add("suica-pokemon-2006", "JR East Pokémon-design Suica (announced 2006)", "transit", None, SUI, (), product="Suica IC card", year=2006, language="Japanese", maker="JR East",

@@ -252,8 +252,8 @@
   }
  },
  {
-  "id": "topsun-charizard-nonum",
-  "title": "Topsun Charizard, no number, blue back",
+  "id": "topsun-pikachu-blue",
+  "title": "Topsun Pikachu #25, blue back",
   "family": "topsun",
   "layout": "topsun",
   "facts": {
@@ -263,12 +263,12 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
    },
    "character": {
-    "value": "Charizard",
+    "value": "Pikachu",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
    },
    "card_number": {
-    "value": "none printed",
+    "value": "25",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
    },
@@ -278,12 +278,7 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
    },
    "artwork": {
-    "value": "topsun charizard",
-    "status": "documented",
-    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
-   },
-   "printing": {
-    "value": "no-number error",
+    "value": "topsun pikachu",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
    },
@@ -315,13 +310,212 @@
   },
   "notes": "©1995 on the card is a copyright date, not the release year. Fronts of blue- and green-back copies are the same.",
   "images": {
+   "front": "data/refs/topsun-pikachu-blue_front.png",
+   "back": "data/refs/topsun-pikachu-blue_back.png"
+  }
+ },
+ {
+  "id": "topsun-pikachu-green",
+  "title": "Topsun Pikachu #25, green back",
+  "family": "topsun",
+  "layout": "topsun",
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "character": {
+    "value": "Pikachu",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "card_number": {
+    "value": "25",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "back": {
+    "value": "green",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "artwork": {
+    "value": "topsun pikachu",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "product": {
+    "value": "Topsun gum cards",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "year": {
+    "value": "1997",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "copyright_year": {
+    "value": "1995",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "language": {
+    "value": "Japanese",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "maker": {
+    "value": "Topsun",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   }
+  },
+  "notes": "©1995 on the card is a copyright date, not the release year. Fronts of blue- and green-back copies are the same.",
+  "images": {
+   "front": "data/refs/topsun-pikachu-green_front.png",
+   "back": "data/refs/topsun-pikachu-green_back.png"
+  }
+ },
+ {
+  "id": "topsun-charizard-nonum",
+  "title": "Topsun Charizard, no number, blue back",
+  "family": "topsun",
+  "layout": "topsun",
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "character": {
+    "value": "Charizard",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "card_number": {
+    "value": "none printed",
+    "status": "documented",
+    "source": "https://yurutoreca.com/collection/pokemon-topsun"
+   },
+   "back": {
+    "value": "blue",
+    "status": "documented",
+    "source": "https://yurutoreca.com/collection/pokemon-topsun"
+   },
+   "artwork": {
+    "value": "topsun charizard",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "printing": {
+    "value": "no-number error",
+    "status": "documented",
+    "source": "https://yurutoreca.com/collection/pokemon-topsun"
+   },
+   "product": {
+    "value": "Topsun gum cards",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "year": {
+    "value": "1997",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "copyright_year": {
+    "value": "1995",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "language": {
+    "value": "Japanese",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "maker": {
+    "value": "Topsun",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   }
+  },
+  "notes": "©1995 on the card is a copyright date, not the release year. Fronts of blue- and green-back copies are the same. Sources disagree on which version was printed first, so no print order is recorded.",
+  "images": {
    "front": "data/refs/topsun-charizard-nonum_front.png",
    "back": "data/refs/topsun-charizard-nonum_back.png"
   }
  },
  {
+  "id": "topsun-pikachu-nonum",
+  "title": "Topsun Pikachu, no number, blue back",
+  "family": "topsun",
+  "layout": "topsun",
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "character": {
+    "value": "Pikachu",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "card_number": {
+    "value": "none printed",
+    "status": "documented",
+    "source": "https://yurutoreca.com/collection/pokemon-topsun"
+   },
+   "back": {
+    "value": "blue",
+    "status": "documented",
+    "source": "https://yurutoreca.com/collection/pokemon-topsun"
+   },
+   "artwork": {
+    "value": "topsun pikachu",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "printing": {
+    "value": "no-number error",
+    "status": "documented",
+    "source": "https://yurutoreca.com/collection/pokemon-topsun"
+   },
+   "product": {
+    "value": "Topsun gum cards",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "year": {
+    "value": "1997",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "copyright_year": {
+    "value": "1995",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "language": {
+    "value": "Japanese",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   },
+   "maker": {
+    "value": "Topsun",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_cards"
+   }
+  },
+  "notes": "©1995 on the card is a copyright date, not the release year. Fronts of blue- and green-back copies are the same. Sources disagree on which version was printed first, so no print order is recorded.",
+  "images": {
+   "front": "data/refs/topsun-pikachu-nonum_front.png",
+   "back": "data/refs/topsun-pikachu-nonum_back.png"
+  }
+ },
+ {
   "id": "carddass96-charizard-green",
-  "title": "Carddass Part 1 Charizard, set no. 6, green version",
+  "title": "Carddass Part 1 Charizard, green version",
   "family": "carddass",
   "layout": "carddass",
   "facts": {
@@ -344,11 +538,6 @@
     "value": "1996",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
-   },
-   "card_number": {
-    "value": "6",
-    "status": "documented",
-    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    },
    "border": {
     "value": "green",
@@ -381,14 +570,14 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    }
   },
-  "notes": "Set number is the checklist index, not the Pokédex number.",
+  "notes": "Checklist index 6, Pokédex #6. No source read so far says which number is printed on the card, so none is recorded.",
   "images": {
    "front": "data/refs/carddass96-charizard-green_front.png"
   }
  },
  {
   "id": "carddass96-charizard-red",
-  "title": "Carddass Part 1 Charizard, set no. 6, red version",
+  "title": "Carddass Part 1 Charizard, red version",
   "family": "carddass",
   "layout": "carddass",
   "facts": {
@@ -411,11 +600,6 @@
     "value": "1996",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
-   },
-   "card_number": {
-    "value": "6",
-    "status": "documented",
-    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    },
    "border": {
     "value": "red",
@@ -448,14 +632,14 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    }
   },
-  "notes": "Set number is the checklist index, not the Pokédex number.",
+  "notes": "Checklist index 6, Pokédex #6. No source read so far says which number is printed on the card, so none is recorded.",
   "images": {
    "front": "data/refs/carddass96-charizard-red_front.png"
   }
  },
  {
   "id": "carddass96-pikachu-green",
-  "title": "Carddass Part 1 Pikachu, set no. 21, green version",
+  "title": "Carddass Part 1 Pikachu, green version",
   "family": "carddass",
   "layout": "carddass",
   "facts": {
@@ -478,11 +662,6 @@
     "value": "1996",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
-   },
-   "card_number": {
-    "value": "21",
-    "status": "documented",
-    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    },
    "border": {
     "value": "green",
@@ -515,14 +694,14 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    }
   },
-  "notes": "Set number is the checklist index, not the Pokédex number.",
+  "notes": "Checklist index 21, Pokédex #25. No source read so far says which number is printed on the card, so none is recorded.",
   "images": {
    "front": "data/refs/carddass96-pikachu-green_front.png"
   }
  },
  {
   "id": "carddass96-pikachu-red",
-  "title": "Carddass Part 1 Pikachu, set no. 21, red version",
+  "title": "Carddass Part 1 Pikachu, red version",
   "family": "carddass",
   "layout": "carddass",
   "facts": {
@@ -545,11 +724,6 @@
     "value": "1996",
     "status": "documented",
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
-   },
-   "card_number": {
-    "value": "21",
-    "status": "documented",
-    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    },
    "border": {
     "value": "red",
@@ -582,14 +756,14 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
    }
   },
-  "notes": "Set number is the checklist index, not the Pokédex number.",
+  "notes": "Checklist index 21, Pokédex #25. No source read so far says which number is printed on the card, so none is recorded.",
   "images": {
    "front": "data/refs/carddass96-pikachu-red_front.png"
   }
  },
  {
   "id": "carddass97-charizard",
-  "title": "Carddass Part 3 & 4 Charizard (1997 art)",
+  "title": "Carddass Part 3 Charizard (1997 art)",
   "family": "carddass",
   "layout": "carddass",
   "facts": {
@@ -604,9 +778,9 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
    },
    "set_name": {
-    "value": "Part 3 & 4",
+    "value": "Part 3",
     "status": "documented",
-    "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_3_%26_4"
    },
    "year": {
     "value": "1997",
@@ -634,7 +808,7 @@
     "source": "https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Carddass_Trading_Cards"
    }
   },
-  "notes": "Different artwork by Masaya Shiozaki. Number and border not recorded on the page.",
+  "notes": "Checklist index 6, Flamethrower. One page credits the art to Masaya Shiozaki, another says no definitive source names the artist. Printed number and border not recorded.",
   "images": {
    "front": "data/refs/carddass97-charizard_front.png"
   }
@@ -1577,6 +1751,256 @@
   "images": {
    "front": "data/refs/meiji98-prism-prism-none_front.png"
   }
+ },
+ {
+  "id": "burgerking-pikachu-perforated",
+  "title": "Burger King PokéTrivia Pikachu #25, perforated edges",
+  "family": "burgerking",
+  "layout": null,
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "character": {
+    "value": "Pikachu",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "product": {
+    "value": "Burger King PokéTrivia cards",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "year": {
+    "value": "1999",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "language": {
+    "value": "English",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "card_number": {
+    "value": "25",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "printing": {
+    "value": "perforated edges",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   }
+  },
+  "notes": "Came as a 9-card sheet to tear apart. Canadian and German versions also exist. No verified image, so photos cannot be matched to it.",
+  "images": {}
+ },
+ {
+  "id": "burgerking-pikachu-clean",
+  "title": "Burger King PokéTrivia Pikachu #25, clean edges",
+  "family": "burgerking",
+  "layout": null,
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "character": {
+    "value": "Pikachu",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "product": {
+    "value": "Burger King PokéTrivia cards",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "year": {
+    "value": "1999",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "language": {
+    "value": "English",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   },
+   "card_number": {
+    "value": "25",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "printing": {
+    "value": "clean edges",
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+   }
+  },
+  "notes": "Cut at the factory and packed singly with a toy. Canadian and German versions also exist. No verified image, so photos cannot be matched to it.",
+  "images": {}
+ },
+ {
+  "id": "merlin1-pikachu-s1-prism",
+  "title": "Merlin series 1 Pikachu S1, prism foil",
+  "family": "merlin",
+  "layout": null,
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "character": {
+    "value": "Pikachu",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "product": {
+    "value": "Merlin stickers series 1",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "year": {
+    "value": "1999",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "card_number": {
+    "value": "S1",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "finish": {
+    "value": "prism",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "maker": {
+    "value": "Merlin",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   }
+  },
+  "notes": "PSA lists this as Prism. Collectors also report snowflake and pixel foils, which no second source confirms. No verified image, so photos cannot be matched to it.",
+  "images": {}
+ },
+ {
+  "id": "merlin1-pikachu-s1-cracked",
+  "title": "Merlin series 1 Pikachu S1, cracked ice foil",
+  "family": "merlin",
+  "layout": null,
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "character": {
+    "value": "Pikachu",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "product": {
+    "value": "Merlin stickers series 1",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "year": {
+    "value": "1999",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "card_number": {
+    "value": "S1",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "finish": {
+    "value": "cracked ice",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   },
+   "maker": {
+    "value": "Merlin",
+    "status": "documented",
+    "source": "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"
+   }
+  },
+  "notes": "PSA lists this as Prism Cracked Ice. Collectors also report snowflake and pixel foils, which no second source confirms. No verified image, so photos cannot be matched to it.",
+  "images": {}
+ },
+ {
+  "id": "sealgum-topsun",
+  "title": "Seal gum stickers, brand reads トップサン",
+  "family": "sealgum",
+  "layout": null,
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/topsunsealgum2"
+   },
+   "product": {
+    "value": "Seal gum stickers",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/topsunsealgum2"
+   },
+   "language": {
+    "value": "Japanese",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/topsunsealgum2"
+   },
+   "maker": {
+    "value": "Top Seika",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/topsunsealgum2"
+   },
+   "printing": {
+    "value": "brand トップサン",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/topsunsealgum2"
+   }
+  },
+  "notes": "88 stickers, no holos or blue borders. The brand changed in 1998. Entry covers the set, not one sticker. No verified image, so photos cannot be matched to it.",
+  "images": {}
+ },
+ {
+  "id": "sealgum-top",
+  "title": "Seal gum stickers, brand reads トップ",
+  "family": "sealgum",
+  "layout": null,
+  "facts": {
+   "franchise": {
+    "value": "Pokémon",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/toppusealgum1"
+   },
+   "product": {
+    "value": "Seal gum stickers",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/toppusealgum1"
+   },
+   "language": {
+    "value": "Japanese",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/toppusealgum1"
+   },
+   "maker": {
+    "value": "Top Seika",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/toppusealgum1"
+   },
+   "printing": {
+    "value": "brand トップ",
+    "status": "documented",
+    "source": "https://www.pokemonstickerpedia.com/toppusealgum1"
+   }
+  },
+  "notes": "Adds 88 blue-bordered stickers and 20 holos. The brand changed in 1998. Entry covers the set, not one sticker. No verified image, so photos cannot be matched to it.",
+  "images": {}
  },
  {
   "id": "suica-pokemon-2006",

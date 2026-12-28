@@ -8,7 +8,7 @@ If one lookalike is still standing, the answer is INSUFFICIENT and names the pho
 from __future__ import annotations
 from pathlib import Path
 from . import claims as C, vision as V
-from .layouts import LABEL, REGION_FIELD
+from .layouts import LABEL, PATTERN_BACK, REGION_FIELD
 from .schema import Collectible, Listing
 
 EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
@@ -31,13 +31,15 @@ class Engine:
 
     # ---- what each photo shows -------------------------------------------------
     def look(self, data: bytes) -> dict:
-        p = V.Photo(data); regs = {}
-        for key, ref in self.refs.items():
+        p = V.Photo(data); regs = {}; plain = {k: r for k, r in self.refs.items() if k[1] == "front" or self.items[k[0]].layout not in PATTERN_BACK}
+        for key, ref in plain.items():
             r = V.register(p, ref)
             if r: regs[key] = r
+        if not regs and (back := self._pattern_back(p)): return back
         if not regs:            # foil and heavy blur hide points, so try once more with looser matching
             p = V.Photo(data, features=6000)
-            regs = {key: r for key, ref in self.refs.items() if (r := V.register(p, ref, ratio=.85))}
+            regs = {key: r for key, ref in plain.items() if (r := V.register(p, ref, ratio=.85))}
+            if not regs and (back := self._pattern_back(p)): return back
         if not regs: return dict(photo=p, face=None, regs={})
         best = max(regs, key=lambda k: regs[k].inliers); face = best[1]
         # only references that explain the picture about as well as the best one share its artwork
@@ -52,9 +54,18 @@ class Engine:
             regs[k] = V.Registration(regs[k].inliers if k in regs else V.MIN_ART_INLIERS, flat.M, flat.flat, flat.seen, flat.zoom)
         out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, shift=None)
         if face == "front":
-            out["number"] = V.read_number(regs[best[0]], c.layout) if blur < 3 else None
+            out["number"] = V.read_number(regs[best[0]], c.layout, p) if blur < 3 else None
             out["shift"] = V.cut_shift(p, regs[best[0]])
         return out
+
+    def _pattern_back(self, p):
+        """A back that is the same text pattern on every card of the family. It gives the ink colour and nothing about the character."""
+        for lay in sorted(PATTERN_BACK):
+            ids = [k for k, c in self.items.items() if c.layout == lay and (k, "back") in self.refs]
+            hit = next((h for k in ids[:1] if (h := V.text_pattern(p, self.refs[k, "back"]))), None)
+            if hit:
+                ink, info = V.ink_colour(p, hit[1]); reg = V.Registration(0, None, None, None, 0.)
+                return dict(photo=p, face="back", regs={k: reg for k in ids}, best=ids[0], blur=0., layout=lay, number=None, shift=None, ink=ink, ink_info=info)
 
     def _pair(self, view, a: Collectible, b: Collectible) -> dict:
         """field -> 'a' | 'b' | 'neither' | 'unclear' | 'not_visible' for one photo. Each pair is measured once, so both sides agree."""
@@ -66,6 +77,12 @@ class Engine:
     def _measure(self, view, a, b):
         face = view["face"]
         if (a.id, face) not in self.refs or (b.id, face) not in self.refs or a.id not in view["regs"]: return {}
+        if "ink" in view:
+            x, y = a.get("back"), b.get("back")
+            if x == y: return {}         # _judge holds the ink against each item on its own
+            out = "a" if view["ink"] == x else "b" if view["ink"] == y else view["ink"]
+            if out in ("a", "b"): view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set()).add("back")
+            return {"back": "neither" if out not in ("a", "b", "unclear") else out}
         foil = bool(a.get("finish") or b.get("finish"))
         res = V.compare(view["regs"][a.id], self.refs[a.id, face], self.refs[b.id, face], a.layout, face, view["blur"], skip=("art",) if foil else ())
         got: dict[str, set] = {}; firm = view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set())
@@ -117,14 +134,19 @@ class Engine:
                 contra.append(dict(field="card_number", text=f"The text gives number {said['number']}; this item is {c.get('card_number')}.", source="text"))
             return self._row(c, LOOKALIKE if contra else INSUFFICIENT, 0, [], contra, {"photo": why})
         if any(v["face"] == "front" for v in seen): sig.append(dict(field="artwork", text=f"Artwork lines up with the reference ({strength} matching points).", source="photo"))
-        else: sig.append(dict(field="back", text=f"Back lines up with the reference ({strength} matching points).", source="photo"))
+        else: sig.append(dict(field="back", text="The back has the text pattern this set shares. It does not say which character is on the front." if all("ink" in v for v in seen)
+                              else f"Back lines up with the reference ({strength} matching points).", source="photo"))
         by_text, neither, flags, once = False, set(), [], set()
+        for ink in sorted({v["ink"] for v in seen if "ink" in v} - {"unclear", c.get("back")}):
+            contra.append(dict(field="back", text="The photo shows a back colour that matches none of the known versions." if ink == "neither" else f"The photo shows a {ink} back. This item has {self._val(c, 'back')}.", source="photo"))
         pics = self._distinct([v for v in seen if v["face"] == "front"], c.id)
         for s in self.items.values():
             if s.id == c.id or s.family != c.family or not any(s.id in v["regs"] for v in seen): continue
+            if fronts and not any(s.id in v["regs"] for v in fronts): continue       # a shared back does not make another character a rival
             votes: dict[str, set] = {}
             for v in seen:
-                for f, x in self._pair(v, c, s).items(): votes.setdefault(f, set()).add(x)
+                for f, x in self._pair(v, c, s).items():
+                    if c.get(f) != s.get(f) or x == "neither" and c.get(f): votes.setdefault(f, set()).add(x)      # a difference between two pictures of the same printed fact is wear or light
             wins = [f for f, x in votes.items() if "a" in x and "b" not in x]; loses = [f for f, x in votes.items() if "b" in x and "a" not in x]
             sure = {f for v in seen for f in v.get("firm", {}).get(frozenset((c.id, s.id)), ()) if self._pair(v, c, s).get(f) in ("a", "b")}
             close = [f for f in loses if f not in sure]; loses = [f for f in loses if f in sure]
@@ -183,7 +205,7 @@ class Engine:
             res = V.check_regions(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"])
             for r, x in res.items(): seen.setdefault(r, []).append(x["state"])
             seen.setdefault("border", []).append("ok" if V.border_seen(v["regs"][c.id], c.layout) else "hidden")
-            if v["number"] and v["number"][1] > .5 and v["number"][0] != own:
+            if v["number"] and v["number"][1] > .5 and v["number"][0] != own and c.get("card_number"):       # with no number on file there is nothing to disagree with
                 n = v["number"][0]; x = res.get("card_number", {})
                 if own and n == own.split("/")[0]: continue           # half a number is not a different number
                 if own and x.get("r", 1) < .97: contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
@@ -216,7 +238,8 @@ class Engine:
     @staticmethod
     def _val(c, f):
         if f == "card_number" and c.get(f) == "none printed": return "no printed number"
-        return {"back": "a {} back", "border": "a {} border", "card_number": "number {}"}.get(f, "{}").format(c.get(f) or "a version not recorded in the catalogue")
+        if not c.get(f): return f"a {name(f)} the catalogue has no record of"
+        return {"back": "a {} back", "border": "a {} border", "card_number": "number {}"}.get(f, "{}").format(c.get(f))
 
     @staticmethod
     def _row(c, verdict, strength, sig, contra, need, flags=()):

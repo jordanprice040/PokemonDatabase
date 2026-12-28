@@ -16,14 +16,16 @@ from .layouts import RIM, boxes, regions
 
 W, H = 590, 860
 MIN_ART_INLIERS = 12
+PATTERN_POINTS, PATTERN_SHARE = 120, .65       # the best wrong picture out of 518 scored 235 points and a .56 share, and none passed both
+INK = {"blue": (185, 260), "green": (90, 170)}  # hue in degrees, with a gap left between the two
 _sift = cv2.SIFT_create(nfeatures=2500, contrastThreshold=.02)
 _ocr = None
 
 
-def decode(data: bytes) -> np.ndarray:
+def decode(data: bytes, limit=1400) -> np.ndarray:
     try: im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
     except Exception as e: raise ValueError("One of the photos could not be opened. Save it as JPEG or PNG and try again.") from e
-    im.thumbnail((1400, 1400))
+    im.thumbnail((limit, limit))
     return np.asarray(im)[..., ::-1].copy()
 
 
@@ -33,6 +35,7 @@ class Ref:
     kp: np.ndarray
     des: np.ndarray
     in_art: np.ndarray
+    shape: np.ndarray       # size and angle of each point
 
 
 def make_ref(path, layout, face) -> Ref:
@@ -40,14 +43,18 @@ def make_ref(path, layout, face) -> Ref:
     k, d = _sift.detectAndCompute(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), None)
     pts = np.float32([x.pt for x in k])
     l, t, r, b = boxes(regions(layout, face)["art" if face == "front" else "back"], W, H)[0]
-    return Ref(img, pts, d, (pts[:, 0] > l) & (pts[:, 0] < r) & (pts[:, 1] > t) & (pts[:, 1] < b))
+    return Ref(img, pts, d, (pts[:, 0] > l) & (pts[:, 0] < r) & (pts[:, 1] > t) & (pts[:, 1] < b), _shape(k))
+
+
+def _shape(k): return np.float32([(x.size, x.angle) for x in k]).reshape(-1, 2)
 
 
 class Photo:
     def __init__(self, data: bytes, features=2500):
-        self.img = decode(data); sift = _sift if features == 2500 else cv2.SIFT_create(nfeatures=features, contrastThreshold=.012)
+        self.full = decode(data, 4200); h, w = self.full.shape[:2]; s = min(1., 1400 / max(h, w))      # full size is kept for reading tiny print
+        self.img = cv2.resize(self.full, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) if s < 1 else self.full; sift = _sift if features == 2500 else cv2.SIFT_create(nfeatures=features, contrastThreshold=.012)
         k, d = sift.detectAndCompute(cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY), None)
-        self.kp, self.des = np.float32([x.pt for x in k]).reshape(-1, 2), d
+        self.kp, self.des = np.float32([x.pt for x in k]).reshape(-1, 2), d; self.shape = _shape(k)
 
 
 @dataclass
@@ -89,6 +96,40 @@ def _flatten(p, M, n, area):
     flat = cv2.warpPerspective(p.img, M, (W, H), flags=cv2.INTER_LINEAR).astype(np.float32)
     seen = cv2.warpPerspective(np.full((h, w), 255, np.uint8), M, (W, H), flags=cv2.INTER_NEAREST) > 0
     return Registration(n, M, flat, cv2.erode(seen.astype(np.uint8), np.ones((5, 5))) > 0, float(np.sqrt(area / (W * H))))
+
+
+def text_pattern(p: Photo, ref: Ref) -> tuple[int, np.ndarray] | None:
+    """Is this the repeated-text back? Every letter occurs many times, so look for many points that agree on one size and angle, not on one position."""
+    if p.des is None or len(p.kp) < 60: return None
+    m = [x for x in cv2.BFMatcher().match(p.des, ref.des) if x.distance < 260]
+    if len(m) < 60: return None
+    q, r = [x.queryIdx for x in m], [x.trainIdx for x in m]
+    ds = np.log2(p.shape[q, 0] / ref.shape[r, 0]); da = (p.shape[q, 1] - ref.shape[r, 1]) % 360
+    H_ = np.zeros((32, 36)); i = np.floor((ds + 4) * 4).astype(int); j = (da // 10).astype(int) % 36; ok = (i >= 0) & (i < 32)
+    np.add.at(H_, (i[ok], j[ok]), 1)
+    S = sum(np.roll(np.roll(H_, a, 0), b, 1) for a in (0, 1) for b in (0, 1)); a, b = np.unravel_index(S.argmax(), S.shape); n = int(S.max())
+    if n < PATTERN_POINTS or n < PATTERN_SHARE * len(m): return None
+    keep = np.isin(i, (a, a - 1)) & np.isin(j, (b, (b - 1) % 36))
+    return n, p.kp[np.array(q)[keep]]
+
+
+def ink_colour(p: Photo, pts: np.ndarray) -> tuple[str, dict]:
+    """Blue or green print on white card. Each patch of ink is divided by the paper beside it, which takes out the colour of the light."""
+    mask = np.zeros(p.img.shape[:2], np.uint8); cv2.fillConvexPoly(mask, cv2.convexHull(pts.astype(np.int32)), 1)
+    im = p.img.astype(np.float32); step = max(24, int(np.sqrt(mask.sum()) / 10)); hues = []
+    for y in range(0, im.shape[0] - step + 1, step):
+        for x in range(0, im.shape[1] - step + 1, step):
+            if mask[y:y + step, x:x + step].mean() < .95: continue
+            t = im[y:y + step, x:x + step].reshape(-1, 3); g = t.mean(1); paper = np.median(t[g >= np.percentile(g, 70)], 0); ink = np.median(t[g <= np.percentile(g, 10)], 0)
+            if paper.min() < 25: continue                                  # too dark to have a colour
+            c = np.clip(ink / paper, 0, 1)
+            if c.max() - c.min() < (.3 if paper.max() > 252 else .12): continue      # washed-out paper needs strong ink
+            hues.append(float(cv2.cvtColor(c[None, None].astype(np.float32), cv2.COLOR_BGR2HSV)[0, 0, 0]))
+    if len(hues) < 8: return "unclear", dict(patches=len(hues))
+    h = np.array(hues); share = {k: float(((h >= a) & (h < b)).mean()) for k, (a, b) in INK.items()}; best = max(share, key=share.get)
+    info = dict(patches=len(h), hue=round(float(np.median(h))), share=round(share[best], 2))
+    if share[best] >= .75: return best, info
+    return ("neither" if sum(share.values()) < .25 else "unclear"), info
 
 
 def refine(p: Photo, reg: Registration, ref: Ref) -> Registration:
@@ -239,16 +280,19 @@ def read_text(img: np.ndarray) -> list[tuple[str, float]]:
     return [(x[1], float(x[2])) for x in r or []]
 
 
-def read_number(reg: Registration, layout: str) -> tuple[str, float] | None:
+def read_number(reg: Registration, layout: str, p: Photo) -> tuple[str, float] | None:
     spec = regions(layout, "front").get("card_number")
     if not spec: return None
     l, t, r, b = boxes(spec, W, H)[0]
     if reg.seen[t:b, l:r].mean() < .9 or reg.zoom < .35: return None
-    pad = 12; c = reg.flat[max(0, t - pad):b + pad, max(0, l - pad):r + pad].clip(0, 255).astype(np.uint8)
-    c = cv2.copyMakeBorder(cv2.resize(c, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC), 40, 40, 40, 40, cv2.BORDER_REPLICATE)
-    for text, conf in read_text(c):
-        n = norm_number(text)
-        if n: return n, conf
+    pad = 12; x0, y0 = max(0, l - pad), max(0, t - pad); small = b - t < 60; k = p.img.shape[1] / p.full.shape[1]
+    for z in ((4, 3) if small else (2,)):         # tiny digits are cut from the full-size photo
+        M = np.float32([[z, 0, -z * x0], [0, z, -z * y0], [0, 0, 1]]) @ reg.M @ np.diag([k, k, 1.])
+        c = cv2.warpPerspective(p.full, M, (int((r + pad - x0) * z), int((b + pad - y0) * z)), flags=cv2.INTER_CUBIC if k > .5 else cv2.INTER_AREA)
+        c = cv2.copyMakeBorder(c, 40, 40, 40, 40, cv2.BORDER_REPLICATE)
+        for text, conf in read_text(c):
+            n = norm_number(text)
+            if n: return n, conf
     return None
 
 

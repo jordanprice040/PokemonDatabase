@@ -63,6 +63,7 @@ def foil(im, kind, rs):
 
 
 KANA = {"Charizard": "リザードン", "Pikachu": "ピカチュウ", "Gengar": "ゲンガー", "Munchlax": "ゴンベ", "Celebi": "セレビィ", "Lugia": "ルギア", "Mewtwo": "ミュウツー"}
+DIGITS = {"topsun": 23}       # real Topsun numbers are tiny
 
 
 def spec_of(item):
@@ -91,7 +92,7 @@ def front(sp, foil_seed=1, extend=0):
     eng = sp["language"] == "English"; nm = sp["character"] or "Movie scene"
     x, y, *_ = box("name"); d.text((x, y), nm if eng else KANA.get(nm, "ポケモン"), font=font(34), fill=(20, 20, 20))
     if "card_number" in lay and sp["number"] and "none" not in sp["number"]:
-        x, y, *_ = box("card_number"); d.text((x + 4, y + 8), ("No." if fam == "topsun" else "") + sp["number"].zfill(3), font=font(27), fill=(20, 20, 20))
+        x, y, *_ = box("card_number"); d.text((x + 4, y + 8), sp["number"].zfill(3), font=font(DIGITS.get(fam, 27)), fill=(20, 20, 20))
     if "text" in lay:
         r = random.Random(seed(sp["artwork"] + sp["language"])); x, y, x2, y2 = box("text")
         for i in range(6):
@@ -108,7 +109,12 @@ def front(sp, foil_seed=1, extend=0):
     return im
 
 
-def back(sp):
+def back(sp, cut_seed=1):
+    if sp["family"] == "topsun":       # tilted text all over, cut from the sheet at a different place on every copy
+        r = random.Random(cut_seed); S = 1500; sheet = Image.new("RGB", (S, S), (238, 239, 240)); d = ImageDraw.Draw(sheet); y = -r.randint(0, 120); i = 0
+        while y < S:
+            d.text((-r.randint(0, 200) - 40 * i % 170, y), ("トップサン・" if i % 3 == 2 else "ポケモンカード・") * 14, font=font(33), fill=COL[sp["back"]], stroke_width=1, stroke_fill=COL[sp["back"]]); y += 50; i += 1
+        a = (S - W) // 2; return sheet.rotate(27, Image.BICUBIC).crop((a, (S - H) // 2, a + W, (S - H) // 2 + H))
     c = COL[sp["back"]]; im = Image.new("RGB", (W, H), c); d = ImageDraw.Draw(im); r = random.Random(seed("back" + (sp["character"] or "")))
     d.rectangle((60, 90, W - 60, 420), fill=(245, 245, 240)); im.paste(art("back" + (sp["character"] or ""), 200, 260), (80, 120))
     for i in range(7): d.text((300, 120 + i * 38), "".join(r.choice("アイウエオカキクケコ0123456789") for _ in range(9)), font=font(24), fill=(20, 20, 20))
@@ -158,7 +164,7 @@ def render_refs():
 def render_view(cat, v):
     """v: {item, face, spec?: overrides, miscut?: [dx,dy], photo?: photo() options}"""
     sp = spec_of(cat[v["item"]]) | v.get("spec", {}); ph = dict(v.get("photo", {})); sd = ph.pop("seed", seed(json.dumps(v, sort_keys=True)) % 9999)
-    im = back(sp) if v["face"] == "back" else front(sp, foil_seed=sd + 7)
+    im = back(sp, cut_seed=sd + 7) if v["face"] == "back" else front(sp, foil_seed=sd + 7)
     if v.get("miscut"): im = miscut(im, *v["miscut"])
     return photo(im, sd, **ph)
 
