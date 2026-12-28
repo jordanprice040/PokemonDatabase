@@ -35,11 +35,15 @@ def run_case(c):
 
 def score(rows):
     n = len(rows); known = [r for r in rows if r["truth"]]; none = [r for r in rows if not r["truth"]]; pairs = [(r, l) for r in rows for l in r["lookalikes"]]
+    def told(r, ans): return bool(ans(r)) or (ans is mine and r["verdict"] == "lookalike")
+    mine = lambda r: r["got"]
     def side(ans, lk):
         given = [r for r in rows if ans(r)]
         return dict(answered=len(given), right=sum(ans(r) == r["truth"] for r in given), found=sum(ans(r) == r["truth"] for r in known), of_known=len(known),
-                    held_back=sum(ans(r) is None for r in none), of_none=len(none), lookalikes_rejected=sum(not lk(r, l) for r, l in pairs), lookalike_pairs=len(pairs))
-    m = side(lambda r: r["got"], lambda r, l: l in r["claimed"]); ex = [r for r in rows if r["verdict"] == "exact"]
+                    held_back=sum(ans(r) is None for r in none), of_none=len(none), lookalikes_accepted=sum(lk(r, l) for r, l in pairs), lookalike_pairs=len(pairs),
+                    # staying silent is not the same as telling two versions apart, so the two are counted separately
+                    lookalikes_rejected=sum(not lk(r, l) for r, l in pairs if told(r, ans)), pairs_where_it_answered=sum(told(r, ans) for r, _ in pairs))
+    m = side(mine, lambda r, l: l in r["claimed"]); ex = [r for r in rows if r["verdict"] == "exact"]
     m |= dict(exact_claims=len(ex), exact_right=sum(r["got"] == r["truth"] for r in ex), verdict_as_expected=sum(r["ok"] for r in rows), seconds=round(sum(r["seconds"] for r in rows) / n, 1))
     return dict(cases=n, matcher=m, baseline=side(lambda r: r["baseline"], lambda r, l: r["baseline"] == l), baseline_strict=side(lambda r: r["baseline_strict"], lambda r, l: r["baseline_strict"] == l))
 

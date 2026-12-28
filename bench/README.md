@@ -13,6 +13,7 @@ A case:
 
 - `kind: identify` asks "what is this?". `truth` is a catalogue id, or null when the photos cannot settle it or the item is not in the catalogue.
 - `kind: listing` asks "is this listing the one I want?". It adds `target` (catalogue id), optional `want: ["miscut"]`, and `text` is the seller's title.
+- What the tool promises, so expectations are fair: `exact` needs clear photos of every named part of the front (border, name, number, logo, symbol area), and the back when versions differ only there. If a version is told apart only by something *missing* (no number, no rarity symbol), one front photo gives at most `probable`; two different front photos can give `exact`. Entries whose deciding fact comes from collector reports, or with no number recorded, give at most `probable`. Photos of two different cards give `insufficient`.
 - `expect` lists the acceptable verdicts: `exact`, `probable`, `insufficient`, `lookalike`, and for listings also `unrelated`.
 - `lookalikes` lists the wrong versions that must not be offered as exact or probable.
 

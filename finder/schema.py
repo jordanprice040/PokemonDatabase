@@ -4,8 +4,9 @@ Rule for every identity field: absent means unknown. Nothing downstream may trea
 unknown as a match or as a contradiction.
 """
 from __future__ import annotations
-import json
+import json, math
 from dataclasses import dataclass, field, asdict
+from datetime import date
 from pathlib import Path
 
 FIELDS = ["character", "franchise", "product", "set_name", "year", "copyright_year", "language",
@@ -70,6 +71,13 @@ class Listing:
     def __post_init__(self):
         if self.status not in SALE_STATUS:
             raise ValueError(f"bad listing status {self.status!r}")
+        for k in ("price", "shipping"):
+            v = getattr(self, k)
+            if v is not None and not (math.isfinite(v) and v >= 0): raise ValueError(f"The {k} must be zero or more.")
+        if self.sale_date:
+            try: d = date.fromisoformat(self.sale_date)
+            except ValueError: raise ValueError("The sale date must look like 2026-01-31.") from None
+            if d > date.today(): raise ValueError("The sale date is in the future.")
         if self.price is not None and not self.currency:
             raise ValueError("a price needs a currency")
         # "Sold" needs a date and something to back it, otherwise it is only a claim.

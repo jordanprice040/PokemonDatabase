@@ -72,7 +72,7 @@ def test_not_a_card(svc):
 
 
 def test_rejection_is_local_until_asked(svc):
-    a, b = [shot("jbase-charizard-norarity", seed=3)], [shot("jbase-charizard-norarity", seed=4)]; i = "jbase-charizard-norarity"
+    i = "jbase-charizard-norarity"; a, b = ([shot(i, seed=s), shot(i, seed=s + 1, tilt=6, persp=.04)] for s in (3, 5))
     first = svc.search(a, ""); assert first["outcome"]["id"] == i
     c = svc.corrections.reject(i, "card_number", first["photo_ids"], "number is blurry")
     again = svc.search(a, ""); assert again["outcome"]["id"] is None and by_id(again)[i]["rejected"]["note"] == "number is blurry"

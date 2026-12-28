@@ -9,6 +9,9 @@ import io, re
 from dataclasses import dataclass
 import cv2, numpy as np
 from PIL import Image, ImageOps
+try:        # iPhones save HEIC by default
+    from pillow_heif import register_heif_opener; register_heif_opener()
+except ImportError: pass
 from .layouts import RIM, boxes, regions
 
 W, H = 590, 860
@@ -18,7 +21,8 @@ _ocr = None
 
 
 def decode(data: bytes) -> np.ndarray:
-    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+    try: im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+    except Exception as e: raise ValueError("One of the photos could not be opened. Save it as JPEG or PNG and try again.") from e
     im.thumbnail((1400, 1400))
     return np.asarray(im)[..., ::-1].copy()
 
@@ -266,3 +270,50 @@ def norm_number(s: str | None) -> str | None:
     if not m: return None
     tail = m[2]
     return str(int(m[1])) + ("" if not tail else "/PCGP" if "CG" in tail else f"/{int(tail)}")
+
+
+def check_regions(reg: Registration, ref: Ref, layout: str, blur: float, skip=("art", "border")) -> dict[str, dict]:
+    """Does each named patch show what this one reference says it should? Works without any catalogued sibling.
+
+    state: ok | hidden (cropped, washed out) | faint (too blurred to judge) | differs (expected print missing or changed) | extra (print where there should be none)
+    """
+    A = cv2.GaussianBlur(ref.img, (0, 0), max(blur, .4)).astype(np.float32); use = reg.seen & (reg.flat.max(2) < 250); out = {}
+    if use.sum() < 4000: return {n: dict(state="hidden") for n in regions(layout, "front") if n not in skip}
+    L = _light(reg.flat, A, use)(A).mean(2); Q = np.where(reg.seen, reg.flat.mean(2), L); noise = float(np.median(np.abs(Q - L)[use]))
+    for name, spec in regions(layout, "front").items():
+        if name in skip: continue
+        l, t, r, b = boxes(spec, W, H)[0]; ok = reg.seen[t:b, l:r]
+        if ok.mean() < .97: out[name] = dict(state="hidden"); continue
+        a = L[t:b, l:r]; a0 = np.median(a); ink = np.abs(a - a0) > 14; best = None
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                q = Q[t + dy:b + dy, l + dx:r + dx]
+                if q.shape != a.shape: continue
+                e = np.abs(q - a).mean()
+                if best is None or e < best[0]: best = (e, q)
+        q = best[1]; near = cv2.dilate(ink.astype(np.uint8), np.ones((5, 5))) > 0
+        d = q - a; lift = float(np.median(d[~near])) if (~near).sum() > 50 else 0.
+        blob = float(np.abs(cv2.blur(np.where(near, 0, d - lift), (7, 7))).max())
+        r_ = 1.
+        if (np.abs(ref.img[t:b, l:r].astype(np.float32).mean(2) - np.median(ref.img[t:b, l:r].mean(2))) > 40).sum() > 60:      # print is expected here
+            if ink.sum() < 40 or np.abs(a - a0)[ink].mean() < 12 + 2 * noise: out[name] = dict(state="faint"); continue
+            x, y = (a - a0)[near], (q - np.median(q[~near]) if (~near).sum() > 50 else q - np.median(q))[near]
+            r_ = float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)); gain = float((x * y).sum() / (x * x).sum())
+        else: gain = 1.
+        state = "differs" if r_ < .8 or gain < .5 else "extra" if blob > 22 + 2 * noise else "hidden" if abs(lift) > 14 else "ok"
+        out[name] = dict(state=state, r=round(r_, 3), blank=not ink.any())
+    return out
+
+
+def border_seen(reg: Registration, layout: str) -> bool: return bool(reg.seen[_px(regions(layout, "front")["border"])].mean() >= .45)
+
+
+def is_blank(ref: Ref, layout: str, region: str) -> bool:
+    l, t, r, b = boxes(regions(layout, "front")[region], W, H)[0]; g = ref.img[t:b, l:r].astype(np.float32).mean(2)
+    return bool((np.abs(g - np.median(g)) > 40).sum() <= 60)
+
+
+def outline(p: Photo, reg: Registration) -> np.ndarray:
+    """The card's four corners as fractions of the photo."""
+    q = cv2.perspectiveTransform(np.float32([[[0, 0], [W, 0], [W, H], [0, H]]]), np.linalg.inv(reg.M))[0]
+    return q / np.float32([p.img.shape[1], p.img.shape[0]])

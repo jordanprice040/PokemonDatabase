@@ -7,7 +7,7 @@ def case(tags, why, photos, truth, expect, look=(), text="", kind="identify", **
 T = "topsun-charizard-"; TL = [T + "blue", T + "green", T + "nonum"]; w = lambda l, x: [i for i in l if i != x]
 case(["back"], "Front and back both clear", [P(T+"blue", seed=1), P(T+"blue", "back", seed=2)], T+"blue", ["exact"], w(TL, T+"blue"), "topsun charizard")
 case(["incomplete", "back"], "Front only, but blue and green backs share this front", [P(T+"green", seed=3)], None, ["insufficient"], [T+"nonum"], "topsun charizard")
-case(["error"], "No printed number", [P(T+"nonum", seed=4), P(T+"nonum", "back", seed=5)], T+"nonum", ["exact"], w(TL, T+"nonum"), "topsun charizard no number")
+case(["error"], "No printed number, shown in one front photo only", [P(T+"nonum", seed=4), P(T+"nonum", "back", seed=5)], T+"nonum", ["probable"], w(TL, T+"nonum"), "topsun charizard no number")
 case(["blurry", "border"], "Blurred red version", [P("carddass96-pikachu-red", seed=6, blur=2.6)], "carddass96-pikachu-red", ["exact"], ["carddass96-pikachu-green"], "carddass pikachu")
 case(["warm light", "border"], "Green version under warm indoor light", [P("carddass96-charizard-green", seed=7, warm=.22, light=.5)], "carddass96-charizard-green", ["exact"], ["carddass96-charizard-red", "carddass97-charizard"], "carddass charizard")
 case(["different art"], "Forest card, not the ride promo", [P("pokepark-forest-pikachu", seed=8, tilt=25)], "pokepark-forest-pikachu", ["exact"], ["pokepark-promo-pikachu"], "pokepark pikachu 2005")

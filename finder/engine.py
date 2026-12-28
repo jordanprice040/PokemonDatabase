@@ -1,6 +1,8 @@
 """Decides what a photo can and cannot prove.
 
-A candidate is EXACT only when the photo itself rules out every lookalike in the catalogue.
+A candidate is EXACT only when the photos rule out every lookalike in the catalogue by a clear margin, and every
+named part of the card is visible and agrees with the reference. A part that is merely absent (no rarity symbol)
+must be seen absent in two photos, because a glare spot or a finger can hide it in one.
 If one lookalike is still standing, the answer is INSUFFICIENT and names the photo that would settle it.
 """
 from __future__ import annotations
@@ -10,6 +12,7 @@ from .layouts import LABEL, REGION_FIELD
 from .schema import Collectible, Listing
 
 EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
+FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the other) to be more than a close call
 ORDER = {EXACT: 0, PROBABLE: 1, INSUFFICIENT: 2, LOOKALIKE: 3, UNRELATED: 4}
 ASK = {"back": "a photo of the back", "border": "a photo showing all four edges", "card_number": "a sharp close-up of the card number",
        "printing": "a sharp close-up of the lower right corner", "marks": "a sharp close-up of the lower left corner",
@@ -66,12 +69,14 @@ class Engine:
         if (a.id, face) not in self.refs or (b.id, face) not in self.refs or a.id not in view["regs"]: return {}
         foil = bool(a.get("finish") or b.get("finish"))
         res = V.compare(view["regs"][a.id], self.refs[a.id, face], self.refs[b.id, face], a.layout, face, view["blur"], skip=("art",) if foil else ())
-        got: dict[str, set] = {}
+        got: dict[str, set] = {}; firm = view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set())
         for r, v in res.items():
-            if r in REGION_FIELD: got.setdefault(REGION_FIELD[r], set()).add(v["vote"])
+            if r not in REGION_FIELD: continue
+            got.setdefault(REGION_FIELD[r], set()).add(v["vote"])
+            if v["vote"] in "ab" and not FIRM < v["t"] < 1 - FIRM: firm.add(REGION_FIELD[r])
         out = {f: "unclear" if {"a", "b"} <= x else next(k for k in ("a", "b", "neither", "unclear", "not_visible") if k in x) for f, x in got.items()}
         if face == "front" and a.get("finish") and b.get("finish") and a.get("finish") != b.get("finish"):
-            k = view["foil"][0]; out["finish"] = "a" if k == a.get("finish") else "b" if k == b.get("finish") else "unclear"
+            k = view["foil"][0]; firm.add("finish"); out["finish"] = "a" if k == a.get("finish") else "b" if k == b.get("finish") else "unclear"
         if face == "front" and view["number"]:       # OCR is a second opinion on the number
             n, conf = view["number"]; na, nb = V.norm_number(a.get("card_number")), V.norm_number(b.get("card_number"))
             if na != nb and conf > .6 and n in (na, nb):
@@ -114,13 +119,16 @@ class Engine:
             return self._row(c, LOOKALIKE if contra else INSUFFICIENT, 0, [], contra, {"photo": why})
         if any(v["face"] == "front" for v in seen): sig.append(dict(field="artwork", text=f"Artwork lines up with the reference ({strength} matching points).", source="photo"))
         else: sig.append(dict(field="back", text=f"Back lines up with the reference ({strength} matching points).", source="photo"))
-        by_text, neither = False, set()
+        by_text, neither, flags, once = False, set(), [], set()
+        pics = self._distinct([v for v in seen if v["face"] == "front"], c.id)
         for s in self.items.values():
             if s.id == c.id or s.family != c.family or not any(s.id in v["regs"] for v in seen): continue
             votes: dict[str, set] = {}
             for v in seen:
                 for f, x in self._pair(v, c, s).items(): votes.setdefault(f, set()).add(x)
             wins = [f for f, x in votes.items() if "a" in x and "b" not in x]; loses = [f for f, x in votes.items() if "b" in x and "a" not in x]
+            sure = {f for v in seen for f in v.get("firm", {}).get(frozenset((c.id, s.id)), ()) if self._pair(v, c, s).get(f) in ("a", "b")}
+            close = [f for f in loses if f not in sure]; loses = [f for f in loses if f in sure]
             neither |= {f for f, x in votes.items() if x == {"neither"}}
             for f in {"border", "back"} & neither - {k["field"] for k in contra}:       # nothing can hide a whole border or back
                 contra.append(dict(field=f, text=f"The photo shows a {f} colour that matches none of the known versions.", source="photo"))
@@ -130,7 +138,12 @@ class Engine:
             for f in wins:
                 if not any(k["field"] == f for k in sig): sig.append(dict(field=f, text=f"{name(f).capitalize()} matches: {self._val(c, f)}.", source="photo", rules_out=[s.id]))
                 else: next(k for k in sig if k["field"] == f).setdefault("rules_out", []).append(s.id)
-            if loses or wins: continue
+            if loses: continue
+            if wins:
+                if not set(wins) & sure: flags.append(f"Close call: the {name(wins[0])} only just looks more like this version than {s.title}.")
+                elif len(pics) < 2 and all(self._absent(c, f) for f in wins if f in sure): once.add(next(f for f in wins if f in sure))
+                continue
+            if close: need[s.id] = dict(item=s.title, fields=close, ask=ASK.get(close[0], "another photo")); continue
             diff = [f for f in ASK if (c.get(f) or s.get(f)) and self._differs(f, c.get(f), s.get(f))] or ["artwork"]
             hint = [f for f in diff if f in said["fields"] and c.get(f) == said["fields"][f] and s.get(f)]
             if hint:
@@ -138,14 +151,12 @@ class Engine:
             else:
                 knowable = [f for f in diff if f in votes] or [f for f in diff if f == "back"] or diff
                 need[s.id] = dict(item=s.title, fields=knowable, ask=ASK.get(knowable[0], "another photo"))
-        flags = []
+        for f in once: flags.append(f"Only one photo shows the {name(f)} is missing, and glare or a finger can hide it. Add a second photo from another angle.")
         for f, v in said["fields"].items():
             if c.get(f) and self._differs(f, c.get(f), v):
                 if any(k["field"] == f and k["source"] == "photo" for k in sig): flags.append(f"The text says {name(f)} is {v}, but the photo shows {c.get(f)}.")
                 else: contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
-        num = next((v["number"] for v in seen if v.get("number")), None); own = V.norm_number(c.get("card_number"))
-        if num and num[1] > .7 and own and num[0] != own and not any(k["field"] == "card_number" for k in contra + sig) and "/" in num[0] + own:
-            flags.append(f"The number was read as {num[0]}, but this item should be {own}.")
+        if not contra: self._check_front(c, pics, contra, flags)
         for v in seen:
             if v["face"] == "front":
                 odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if c.get("finish") else ())
@@ -154,13 +165,46 @@ class Engine:
         soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
         if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
         if not c.get("card_number") and not c.get("printing") and not soft: flags.append("The catalogue entry is incomplete, with no number or printing recorded.")
-        front = any(v["face"] == "front" for v in seen)
+        front = bool(pics); other = [v for v in used if v not in seen and (c.id, v["face"]) in self.refs]
+        if other and not contra: need["mixed"] = dict(item="", fields=["artwork"], ask="photos of one card at a time")
         if contra: verdict = LOOKALIKE
         elif need or not front: verdict = INSUFFICIENT
         elif flags or by_text: verdict = PROBABLE
         else: verdict = EXACT
         if not front and not contra: need.setdefault("front", dict(item="", fields=["artwork"], ask="a photo of the front"))
         return self._row(c, verdict, strength, sig, contra, need, flags)
+
+    def _check_front(self, c, pics, contra, flags):
+        """Hold every named part of the front against this item's own reference, whether or not a lookalike is on file."""
+        seen: dict[str, list] = {}; own = V.norm_number(c.get("card_number"))
+        for v in pics:
+            res = V.check_regions(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"])
+            for r, x in res.items(): seen.setdefault(r, []).append(x["state"])
+            seen.setdefault("border", []).append("ok" if V.border_seen(v["regs"][c.id], c.layout) else "hidden")
+            if v["number"] and v["number"][1] > .5 and v["number"][0] != own:
+                n = v["number"][0]; x = res.get("card_number", {})
+                if own and n == own.split("/")[0]: continue           # half a number is not a different number
+                if own and x.get("r", 1) < .97: contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
+                flags.append(f"The number was read as {n}, but this item has {self._val(c, 'card_number')}.")
+        for r, x in seen.items():
+            if "extra" in x: flags.append(f"There is print or a mark in the {LABEL[r]} that this version should not have.")
+            elif "differs" in x: flags.append(f"The {LABEL[r]} does not look like the reference.")
+            elif "ok" not in x: flags.append(f"The {LABEL[r]} is {'too blurred to check' if 'faint' in x else 'not visible, or missing from the card'}.")
+
+    @staticmethod
+    def _distinct(fronts, cid):
+        """The same picture uploaded twice is one piece of evidence."""
+        out, at = [], []
+        for v in fronts:
+            q = V.outline(v["photo"], v["regs"][cid])
+            if all(abs(q - o).max() > .01 for o in at): out.append(v); at.append(q)
+        return out
+
+    def _absent(self, c, field):
+        """True if this item is told apart by something that is not there."""
+        if (c.id, "front") not in self.refs or field in ("back", "border", "finish"): return False
+        r = [k for k, f in REGION_FIELD.items() if f == field and k in V.regions(c.layout, "front")]
+        return bool(r) and all(V.is_blank(self.refs[c.id, "front"], c.layout, k) for k in r)
 
     @staticmethod
     def _differs(f, a, b):
@@ -180,6 +224,8 @@ class Engine:
     @staticmethod
     def _outcome(cands, images, used):
         top = cands[0]["verdict"] if cands else None
+        if top not in (EXACT, PROBABLE) and any("mixed" in c["unresolved"] for c in cands):
+            return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in cands if "mixed" in c["unresolved"]], text="These photos show more than one card. Search one card at a time.")
         if top in (EXACT, PROBABLE): return dict(verdict=top, id=cands[0]["id"], text=cands[0]["title"])
         open_ = [c for c in cands if c["verdict"] == INSUFFICIENT]
         if open_:

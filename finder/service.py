@@ -6,6 +6,7 @@ from pathlib import Path
 from .corrections import Corrections, fingerprint
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .schema import Listing, load_catalog
+from .vision import decode
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_IMAGES, MAX_BYTES = 6, 15_000_000
@@ -35,7 +36,9 @@ class Service:
     # ---- listings the person has saved -------------------------------------------------
     def _rows(self): return json.loads(self.book.read_text(encoding="utf-8")) if self.book.exists() else []
 
-    def _write(self, rows): self.dir.mkdir(parents=True, exist_ok=True); self.book.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    def _write(self, rows):
+        self.dir.mkdir(parents=True, exist_ok=True); tmp = self.book.with_suffix(".tmp")
+        tmp.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(self.book)
 
     def add_listing(self, d: dict, images: list[bytes]) -> dict:
         url = (d.get("url") or "").strip()
@@ -45,6 +48,7 @@ class Service:
                     shipping=num("shipping"), condition=d.get("condition") or None, seller=d.get("seller") or None, status=d.get("status") or "unknown", sale_date=d.get("sale_date") or None,
                     observed_at=date.today().isoformat(), evidence=(d.get("evidence") or "")[:300])
         if not l.title: raise ValueError("Add the listing title.")
+        for b in images: decode(b)          # refuse an unreadable photo before anything is saved
         (self.dir / "photos").mkdir(parents=True, exist_ok=True)
         for i, b in enumerate(images):
             p = self.dir / "photos" / f"{l.id}-{i}.img"; p.write_bytes(b); l.images.append(p.name)
@@ -59,7 +63,16 @@ class Service:
 
     def compare(self, target: str, want=()) -> list[dict]:
         if target not in self.engine.items: raise ValueError("Unknown item.")
-        return [self.judge(target, Listing(**r), [(self.dir / "photos" / n).read_bytes() for n in r["images"]], want) for r in self._rows()]
+        return [self._judge_saved(target, r, want) for r in self._rows()]
+
+    def _judge_saved(self, target, r, want):
+        """One damaged listing must not take the others down with it."""
+        l = Listing(**r)
+        try: return self.judge(target, l, [(self.dir / "photos" / n).read_bytes() for n in r["images"]], want)
+        except (ValueError, OSError):
+            row = self.engine.check_listing(target, l, [], want); row["flags"].append("A saved photo could not be opened, so nothing was checked. Remove this listing and add it again.")
+            row["verdict"] = INSUFFICIENT; row.update(rejected=None, reminders=[])
+            return dict(listing=l.__dict__, group="unverified", match=row, counts_as_comp=False, photo_ids=[])
 
     def judge(self, target, listing, images, want=()):
         row = self.engine.check_listing(target, listing, images, want); self.corrections.apply([row], fingerprint(images))

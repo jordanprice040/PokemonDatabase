@@ -64,7 +64,7 @@
   "tags": [
    "error"
   ],
-  "why": "No printed number",
+  "why": "No printed number, shown in one front photo only",
   "photos": [
    {
     "item": "topsun-charizard-nonum",
@@ -84,7 +84,7 @@
   "text": "topsun charizard no number",
   "truth": "topsun-charizard-nonum",
   "expect": [
-   "exact"
+   "probable"
   ],
   "lookalikes": [
    "topsun-charizard-blue",

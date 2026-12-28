@@ -1,6 +1,6 @@
 """What the collector rejected, and why.
 
-A rejection counts only for the photos it was made on. Elsewhere it shows up as a reminder and changes nothing.
+A rejection counts only for the photos it was made on. Add a photo and the item is judged afresh. Elsewhere it shows up as a reminder and changes nothing.
 If the collector chooses "always check this", later matches to that item must show that detail in a photo before
 they can be called exact. A correction can therefore ask for more proof, but never rule an item out by itself.
 """
@@ -45,7 +45,7 @@ class Corrections:
         for c in cands:
             c["rejected"], c["reminders"] = None, []
             for r in (r for r in rows if r["item"] == c["id"]):
-                if photos and set(photos) & set(r["photos"]): c["rejected"] = r; continue
+                if photos and set(photos) <= set(r["photos"]): c["rejected"] = r; continue       # new photos are new evidence
                 c["reminders"].append(r)
                 shown = any(s["field"] == r["reason"] and s["source"] == "photo" for s in c["signals"])
                 if r["always_check"] and c["verdict"] == EXACT and not shown:
