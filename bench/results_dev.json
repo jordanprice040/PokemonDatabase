@@ -15,7 +15,7 @@
    "exact_claims": 4,
    "exact_right": 4,
    "verdict_as_expected": 18,
-   "seconds": 4.5
+   "seconds": 3.4
   },
   "baseline": {
    "answered": 18,
@@ -66,10 +66,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard #6, blue back",
-   "seconds": 4.9,
+   "seconds": 4.8,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
-   "baseline_seconds": 2.9
+   "baseline_seconds": 2.3
   },
   {
    "id": "dev-02",
@@ -92,10 +92,10 @@
    "ok": true,
    "flags": [],
    "note": "Could be 2 different items. Add a photo of the back to settle it.",
-   "seconds": 6.3,
+   "seconds": 3.2,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.5
+   "baseline_seconds": 0.7
   },
   {
    "id": "dev-03",
@@ -122,7 +122,7 @@
     "Only one photo shows that the card number is missing, and glare or a finger can hide it. Add a second photo from another angle."
    ],
    "note": "Topsun Charizard, no number, blue back",
-   "seconds": 7.5,
+   "seconds": 4.8,
    "baseline": "topsun-charizard-nonum",
    "baseline_strict": "topsun-charizard-nonum",
    "baseline_seconds": 2.3
@@ -153,7 +153,7 @@
    "seconds": 2.2,
    "baseline": "carddass96-pikachu-green",
    "baseline_strict": null,
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.4
   },
   {
    "id": "dev-05",
@@ -179,10 +179,10 @@
    "ok": true,
    "flags": [],
    "note": "Carddass Part 1 Charizard, green version",
-   "seconds": 4.8,
+   "seconds": 2.1,
    "baseline": "carddass96-charizard-green",
    "baseline_strict": null,
-   "baseline_seconds": 0.5
+   "baseline_seconds": 0.2
   },
   {
    "id": "dev-06",
@@ -206,10 +206,10 @@
    "ok": true,
    "flags": [],
    "note": "PokéPark's Pikachu 004/009, Forest file",
-   "seconds": 2.4,
+   "seconds": 2.7,
    "baseline": "pokepark-forest-pikachu",
    "baseline_strict": "pokepark-forest-pikachu",
-   "baseline_seconds": 1.1
+   "baseline_seconds": 0.9
   },
   {
    "id": "dev-07",
@@ -237,7 +237,7 @@
     "Something in the upper centre is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "PokéPark's Munchlax 040/PCG-P, ride promo",
-   "seconds": 3.7,
+   "seconds": 2.4,
    "baseline": "pokepark-promo-munchlax",
    "baseline_strict": "pokepark-promo-munchlax",
    "baseline_seconds": 0.7
@@ -267,10 +267,10 @@
     "The text says printing is no rarity symbol, but the photo shows rarity symbol."
    ],
    "note": "Japanese Base Charizard, with rarity symbol",
-   "seconds": 3.6,
+   "seconds": 3.1,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": "jbase-charizard-norarity",
-   "baseline_seconds": 0.8
+   "baseline_seconds": 0.4
   },
   {
    "id": "dev-09",
@@ -296,10 +296,10 @@
     "The rarity-symbol area is not visible, or missing from the card."
    ],
    "note": "Could be 2 different items. Add a sharp close-up of the lower right corner to settle it.",
-   "seconds": 4.3,
+   "seconds": 2.3,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": null,
-   "baseline_seconds": 0.6
+   "baseline_seconds": 0.4
   },
   {
    "id": "dev-10",
@@ -325,10 +325,10 @@
     "The reference for border comes from collector reports, not a published checklist."
    ],
    "note": "Could be 2 different items. Add your own check of the foil pattern, which this app can't judge yet to settle it.",
-   "seconds": 6.1,
-   "baseline": "meiji97-mewtwo",
+   "seconds": 4.7,
+   "baseline": "merlin1-199",
    "baseline_strict": null,
-   "baseline_seconds": 0.4
+   "baseline_seconds": 0.3
   },
   {
    "id": "dev-11",
@@ -355,10 +355,10 @@
     "The reference for border comes from collector reports, not a published checklist."
    ],
    "note": "Could be 2 different items. Add your own check of the foil pattern, which this app can't judge yet to settle it.",
-   "seconds": 5.3,
-   "baseline": "meiji97-mewtwo",
+   "seconds": 4.5,
+   "baseline": "merlin1-199",
    "baseline_strict": null,
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.5
   },
   {
    "id": "dev-12",
@@ -385,10 +385,10 @@
     "The catalogue entry is incomplete, with no number or printing recorded."
    ],
    "note": "Lugia, English reprint of the Blue file art",
-   "seconds": 4.1,
+   "seconds": 3.4,
    "baseline": "pokepark-blue-lugia",
    "baseline_strict": null,
-   "baseline_seconds": 1.0
+   "baseline_seconds": 0.6
   },
   {
    "id": "dev-13",
@@ -417,10 +417,10 @@
     "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "PokéPark's Celebi 001/009, Forest file",
-   "seconds": 3.1,
+   "seconds": 1.8,
    "baseline": "pokepark-forest-celebi",
    "baseline_strict": "pokepark-forest-celebi",
-   "baseline_seconds": 1.1
+   "baseline_seconds": 0.6
   },
   {
    "id": "dev-14",
@@ -444,10 +444,10 @@
    "ok": true,
    "flags": [],
    "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
-   "seconds": 7.9,
+   "seconds": 4.9,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.8
+   "baseline_seconds": 1.6
   },
   {
    "id": "dev-15",
@@ -472,7 +472,7 @@
     "Something in the middle left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": null,
-   "seconds": 5.0,
+   "seconds": 4.3,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": null,
    "baseline_seconds": 1.7
@@ -500,10 +500,10 @@
     "The title says miscut, but the photo shows a normal cut."
    ],
    "note": null,
-   "seconds": 3.8,
+   "seconds": 3.3,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": null,
-   "baseline_seconds": 2.2
+   "baseline_seconds": 1.4
   },
   {
    "id": "dev-17",
@@ -526,10 +526,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 5.2,
+   "seconds": 5.5,
    "baseline": "topsun-charizard-green",
    "baseline_strict": "topsun-charizard-green",
-   "baseline_seconds": 2.3
+   "baseline_seconds": 0.8
   },
   {
    "id": "dev-18",
@@ -549,7 +549,7 @@
    "ok": true,
    "flags": [],
    "note": "Could be 2 different items. A clear photo is needed.",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": null,
    "baseline_seconds": 0.2

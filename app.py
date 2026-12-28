@@ -20,6 +20,7 @@ class H(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         if p == "/": return self._out((ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
         if p == "/api/catalog": return self._out(S.catalog())
+        if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())
         if p == "/api/corrections": return self._out(S.corrections.all())
         for pre, folder, kind in (("/data/refs/", ROOT / "data/refs", "image/png"), ("/photos/", S.dir / "photos", "application/octet-stream")):
@@ -41,6 +42,7 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/search": return S.search(unpack(d.get("images")), d.get("text", ""))
         if p == "/api/listings": return S.add_listing(d, unpack(d.get("images")))
         if p == "/api/listings/remove": S.remove_listing(d["id"]); return {}
+        if p == "/api/item": return S.item(d["id"])
         if p == "/api/compare": return S.compare(d["target"], d.get("want", ()))
         if p == "/api/reject": return S.corrections.reject(d["item"], d["reason"], d["photos"], d.get("note", ""), d.get("verdict", ""))
         if p == "/api/always-check": return S.corrections.set_always_check(d["id"], d["on"])

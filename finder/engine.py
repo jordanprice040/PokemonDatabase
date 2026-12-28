@@ -8,11 +8,16 @@ If one lookalike is still standing, the answer is INSUFFICIENT and names the pho
 from __future__ import annotations
 from pathlib import Path
 from . import claims as C, vision as V
+from .names import characters
 from .layouts import LABEL, PATTERN_BACK, REGION_FIELD
 from .schema import Collectible, Listing
+import re
 
 EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
 FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the other) to be more than a close call
+SHOWN = 40       # unpictured entries listed at once for a text search
+FEW = {"the", "and", "with", "for", "card", "cards", "sticker", "stickers", "pokemon", "pokémon", "japanese", "vintage", "rare", "version", "from", "set"}
+WORD = re.compile(r"[a-z0-9é'♀♂]+|[ぁ-んァ-ヶー一-龠]{2,}")
 ORDER = {EXACT: 0, PROBABLE: 1, INSUFFICIENT: 2, LOOKALIKE: 3, UNRELATED: 4}
 ASK = {"back": "a photo of the back", "border": "a photo showing all four edges", "card_number": "a sharp close-up of the card number",
        "printing": "a sharp close-up of the lower right corner", "marks": "a sharp close-up of the lower left corner",
@@ -26,6 +31,9 @@ def name(field): return {"card_number": "card number", "printing": "printing", "
 class Engine:
     def __init__(self, catalog: list[Collectible], root: Path):
         self.items = {c.id: c for c in catalog}; self.refs = {}
+        self.pictured = [c for c in catalog if c.images]; self.unpictured = [c for c in catalog if not c.images]
+        self.who = {c.id: set(characters(c.get("character") or c.get("artwork") or "")) for c in catalog}
+        self.words = {c.id: set(WORD.findall(" ".join([c.title, *(f.value for f in c.facts.values())]).lower())) for c in self.unpictured}
         for c in catalog:
             for face, p in c.images.items(): self.refs[c.id, face] = V.make_ref(root / p, c.layout, face)
 
@@ -105,18 +113,56 @@ class Engine:
         views = [self.look(d) for d in images]; said = C.parse(text); used = [v for v in views if v["face"]]
         fronts = [v for v in used if v["face"] == "front"]
         cands = []
-        for c in self.items.values():
+        for c in self.pictured:
             r = self._judge(c, used, fronts, said, bool(images))
             if r: cands.append(r)
-        cands.sort(key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"]))
+        near = self._neighbours(cands, fronts) if fronts else []
+        cands.sort(key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"])); more = part = 0
+        if not fronts and not any("ink" not in v for v in used):
+            rows, more, part = self._by_text(text, said, bool(images)); cands = [r for r in cands if r["verdict"] != LOOKALIKE] + rows + [r for r in cands if r["verdict"] == LOOKALIKE]
         shifts = [v["shift"] for v in fronts if v["shift"]]
-        return dict(candidates=cands, outcome=self._outcome(cands, images, used), copy=self._copy(shifts), said=said,
+        return dict(candidates=cands, outcome=self._outcome(cands, images, used, more, part), more=more, part=part, unpictured=near, copy=self._copy(shifts), said=said,
                     photos=[dict(face=v["face"], blur=v.get("blur"), number_read=(v.get("number") or [None])[0]) for v in views])
+
+    def _neighbours(self, cands, fronts):
+        """Entries with no picture that a photo match can't rule out. An exact claim must not hide them."""
+        near = []
+        for r in cands:
+            if r["verdict"] not in (EXACT, PROBABLE): continue
+            c = self.items[r["id"]]; read = not any(LABEL["card_number"] in f or "number was read" in f for f in r["flags"]) and "card_number" in V.regions(c.layout, "front")
+            for s in self.unpictured:
+                if s.family != c.family or not self.who[s.id] & self.who[c.id]: continue
+                if s.get("artwork") and c.get("artwork") and s.get("artwork") != c.get("artwork"): continue
+                if read and s.get("card_number") and c.get("card_number") and self._differs("card_number", s.get("card_number"), c.get("card_number")): continue
+                if any(s.get(f) and c.get(f) and s.get(f) != c.get(f) for f in ("border", "back") if any(k["field"] == f and k["source"] == "photo" for k in r["signals"])): continue
+                near.append(dict(id=s.id, title=s.title, beside=c.id))
+            mine = [n for n in near if n["beside"] == c.id]
+            if mine:
+                r["flags"].append(f"{mine[0]['title']} is also on file without a picture" + (f", and so are {len(mine) - 1} more like it" if len(mine) > 1 else "") + ", so this photo can't rule that out.")
+                r["verdict"] = PROBABLE
+        return near
+
+    def _by_text(self, text, said, had_photo):
+        """Entries without a picture, ranked by how many of the typed words they contain."""
+        words = set(WORD.findall((text or "").lower())) - FEW; n = V.norm_number(said["number"]); hits = []
+        if not words: return [], 0, 0
+        for i, c in enumerate(self.unpictured):
+            if said["family"] and c.family != said["family"] and c.family not in C.ALSO.get(said["family"], ()): continue
+            if said["character"] and said["character"] not in self.who[c.id]: continue
+            own = V.norm_number(c.get("card_number"))
+            if n and own and n != own and n.split("/")[0] != own or n and not own and c.get("card_number"): continue
+            if any(c.get(f) and self._differs(f, c.get(f), v) for f, v in said["fields"].items() if f in ("back", "border", "language", "printing")): continue
+            common = words & self.words[c.id]
+            if not said["character"] and not said["family"] and len(common) * 2 <= len(words): continue
+            hits.append((3 * len(common) + 3 * bool(n and own) + (len(self.who[c.id]) == 1), i, c, len(common) == len(words)))
+        full = [h for h in hits if h[3]]; part = len(hits) - len(full) if full else 0; hits = sorted(full or hits, key=lambda h: (-h[0], h[1]))
+        why = {"photo": "There is no verified reference image for this item yet."}
+        return [self._row(c, INSUFFICIENT, s, [], [], dict(why)) for s, _, c, _ in hits[:SHOWN]], max(0, len(hits) - SHOWN), part
 
     def _judge(self, c, used, fronts, said, had_photo):
         sig, contra, need = [], [], {}
         seen = [v for v in used if c.id in v["regs"]]; strength = sum(v["regs"][c.id].inliers for v in seen)
-        same_char = said["character"] and said["character"] == c.get("character"); same_fam = said["family"] == c.family if said["family"] else None
+        same_char = said["character"] and said["character"] == c.get("character"); same_fam = c.family in {said["family"], *C.ALSO.get(said["family"], ())} if said["family"] else None
         if fronts and not any(c.id in v["regs"] for v in fronts):
             # the front matches somebody else's artwork
             o = self.items[fronts[0]["best"]]
@@ -126,7 +172,6 @@ class Engine:
         if not seen:
             if not (same_char or (same_fam and not said["character"])) or same_fam is False: return None
             why = "No clear photo was matched to a reference image." if had_photo else "No photo was given, only text."
-            if not c.images: why = "There is no verified reference image for this item yet."
             for f, v in said["fields"].items():
                 if c.get(f) and self._differs(f, c.get(f), v): contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
             n = V.norm_number(said["number"])
@@ -140,7 +185,7 @@ class Engine:
         for ink in sorted({v["ink"] for v in seen if "ink" in v} - {"unclear", c.get("back")}):
             contra.append(dict(field="back", text="The photo shows a back colour that matches none of the known versions." if ink == "neither" else f"The photo shows a {ink} back. This item has {self._val(c, 'back')}.", source="photo"))
         pics = self._distinct([v for v in seen if v["face"] == "front"], c.id)
-        for s in self.items.values():
+        for s in self.pictured:
             if s.id == c.id or s.family != c.family or not any(s.id in v["regs"] for v in seen): continue
             if fronts and not any(s.id in v["regs"] for v in fronts): continue       # a shared back does not make another character a rival
             votes: dict[str, set] = {}
@@ -247,7 +292,7 @@ class Engine:
                     unresolved=need, ask=next((n["ask"] for n in need.values() if isinstance(n, dict)), None), item=c.to_dict())
 
     @staticmethod
-    def _outcome(cands, images, used):
+    def _outcome(cands, images, used, more=0, part=0):
         top = cands[0]["verdict"] if cands else None
         if top not in (EXACT, PROBABLE) and any("mixed" in c["unresolved"] for c in cands):
             return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in cands if "mixed" in c["unresolved"]], text="These photos show more than one card. Search one card at a time.")
@@ -255,7 +300,7 @@ class Engine:
         open_ = [c for c in cands if c["verdict"] == INSUFFICIENT]
         if open_:
             ask = next((c["ask"] for c in open_ if c["ask"]), None)
-            return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in open_], text=f"Could be {len(open_)} different item{'s' if len(open_) > 1 else ''}. " + (f"Add {ask} to settle it." if ask else "A clear photo is needed."))
+            return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in open_], text=f"Could be {len(open_) + more} different item{'s' if len(open_) + more > 1 else ''}. " + (f"Add {ask} to settle it." if ask else "A clear photo is needed.") + (f" {part} other{'s' if part > 1 else ''} fit only part of what you typed." if part else ""))
         if cands: return dict(verdict=LOOKALIKE, id=None, text="Close, but every known version is contradicted. This may be a version that is not in the catalogue.")
         return dict(verdict=INSUFFICIENT, id=None, options=[], text="Nothing in the catalogue matches." if used or not images else "The photo could not be matched to any reference.")
 
@@ -271,6 +316,8 @@ class Engine:
     def check_listing(self, target_id: str, listing: Listing, images: list[bytes], want_traits=()) -> dict:
         res = self.identify(images, listing.title); row = next((r for r in res["candidates"] if r["id"] == target_id), None)
         t = self.items[target_id]
+        if row is None and not t.images and not res["outcome"].get("id") and (not res["said"]["character"] or not self.who[t.id] or res["said"]["character"] in self.who[t.id]):
+            row = self._row(t, INSUFFICIENT, 0, [], [], {"photo": "There is no verified reference image for this item yet."}, ["There is no picture of this item on file, so a photo can't confirm it."])
         if row is None:
             row = self._row(t, UNRELATED, 0, [], [], {}); shown = res["outcome"].get("id")
             row["flags"].append(f"The photo looks like {self.items[shown].title}." if shown else "Nothing in this listing matches the item you want.")

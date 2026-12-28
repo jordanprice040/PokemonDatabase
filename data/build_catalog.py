@@ -70,8 +70,8 @@ add("meiji97-mewtwo-gold", "Meiji Get Card Golden Mewtwo #153", "meiji", "meiji"
 for fin in ("cracked ice", "prism square"):
     for bd in ("white", "none"):
         add(f"meiji98-prism-{fin.split()[0]}-{bd}", f"1998 Meiji prism card, {fin}, {'white border' if bd == 'white' else 'no border'}", "meiji", "meiji", MJF,
-            reported=("finish", "border"), set_name="1998 movie set", year=1998, finish=fin, border=bd, artwork="meiji98 prism sample",
-            over={"set_name": MJ8, "year": MJ8}, **mj, notes="Foil patterns and borders come from collectors comparing copies, not from Meiji. Character left unknown.")
+            reported=("border",), set_name="1998 movie set", year=1998, finish=fin, border=bd, artwork="meiji98 prism sample",
+            over={"set_name": MJ8, "year": MJ8, "finish": B + "Pok%C3%A9mon_Meiji_Movie"}, **mj, notes="Both foils are published. The border difference comes from collectors comparing copies. Character left unknown.")
 
 # Confirmed by a second source, but with no reference image yet, so photos cannot be matched to these.
 NI = " No verified image, so photos cannot be matched to it."

@@ -7,13 +7,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent)); sys.path.insert
 import render as R
 from finder import baseline as B, vision as V
 from finder.engine import Engine
-from finder.schema import Listing, load_catalog
+from finder.schema import Listing, load_all
 CLAIM = ("exact", "probable"); ENG = None
 
 
 def start():
     global ENG
-    cv2.setNumThreads(1); ENG = Engine(load_catalog(R.ROOT / "data/catalog.json"), R.ROOT)
+    cv2.setNumThreads(1); ENG = Engine(load_all(R.ROOT / "data"), R.ROOT)
 
 
 def run_case(c):

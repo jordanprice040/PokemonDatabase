@@ -574,15 +574,15 @@ S1: Crobat, Pichu, Cleffa, Igglybuff, Politoed, Espeon, Umbreon, Slowking, Misdr
 
 @ toppsadv | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Advanced_Trading_Cards | Topps Advanced
 = product Topps Pokémon trading cards; set_name Topps Advanced; year 2003; maker Topps
-? The set has 90 cards. The list was read up to 63.
+? The set has 90 cards. The list was read up to 77.
 + finish no foil | finish foil
-1: Ash, Team Aqua, Professor Birch, Brock, Team Rocket, Team Magma, May, Max, Absol, Aggron, Altaria, Anorith, Armaldo, Aron, Azurill, Bagon, Banette, Beautifly, Blaziken, Cacnea, Cacturne, Camerupt, Carvanha, Castform, Combusken, Corphish, Cradily, Crawdaunt, Delcatty, Duskull, Dustox, Exploud, Feebas, Gardevoir, Glalie, Groudon, Grovyle, Grumpig, Hariyama, Illumise, Kecleon, Kirlia, Kyogre, Lairon, Latias, Latios, Lileep, Linoone, Lotad, Loudred, Ludicolo, Makuhita, Marshtomp, Masquerain, Medicham, Meditite, Minun, Mudkip, Nosepass, Numel, Nuzleaf, Pelipper, Plusle
+1: Ash, Team Aqua, Professor Birch, Brock, Team Rocket, Team Magma, May, Max, Absol, Aggron, Altaria, Anorith, Armaldo, Aron, Azurill, Bagon, Banette, Beautifly, Blaziken, Cacnea, Cacturne, Camerupt, Carvanha, Castform, Combusken, Corphish, Cradily, Crawdaunt, Delcatty, Duskull, Dustox, Exploud, Feebas, Gardevoir, Glalie, Groudon, Grovyle, Grumpig, Hariyama, Illumise, Kecleon, Kirlia, Kyogre, Lairon, Latias, Latios, Lileep, Linoone, Lotad, Loudred, Ludicolo, Makuhita, Marshtomp, Masquerain, Medicham, Meditite, Minun, Mudkip, Nosepass, Numel, Nuzleaf, Pelipper, Plusle, Poochyena, Ralts, Roselia, Sableye, Salamence, Sceptile, Sealeo, Seedot, Seviper, Sharpedo, Shiftry, Shroomish, Skitty, Slakoth
 
 @ toppsadvc | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Advanced_Challenge_Trading_Cards | Topps Advanced Challenge
 = product Topps Pokémon trading cards; set_name Topps Advanced Challenge; year 2004; maker Topps
-? The set has 90 cards. The list was read up to 61.
+? The set has 90 cards. The list was read up to 74.
 + finish no foil | finish foil
-1: Absol, Alakazam, Bagon, Baltoy, Barboach, Beautifly, Beldum, Blastoise, Blaziken, Breloom, Bulbasaur, Cascoon, Castform (Fire), Castform (Ice), Castform (Water), Charizard, Charmander, Chimecho, Clamperl, Claydol, Combusken, Corphish, Donphan, Dusclops, Dustox, Electrike, Electrode, Flygon, Girafarig, Golbat, Golduck, Gorebyss, Groudon, Grovyle, Gulpin, Huntail, Kyogre, Lombre, Lotad, Lunatone, Luvdisc, Manectric, Marshtomp, Mawile, Metagross, Metang, Mightyena, Milotic, Mudkip, Nincada, Ninjask, Oddish, Pikachu, Rayquaza, Regice, Regirock, Registeel, Relicanth, Salamence, Sceptile, Seviper
+1: Absol, Alakazam, Bagon, Baltoy, Barboach, Beautifly, Beldum, Blastoise, Blaziken, Breloom, Bulbasaur, Cascoon, Castform (Fire), Castform (Ice), Castform (Water), Charizard, Charmander, Chimecho, Clamperl, Claydol, Combusken, Corphish, Donphan, Dusclops, Dustox, Electrike, Electrode, Flygon, Girafarig, Golbat, Golduck, Gorebyss, Groudon, Grovyle, Gulpin, Huntail, Kyogre, Lombre, Lotad, Lunatone, Luvdisc, Manectric, Marshtomp, Mawile, Metagross, Metang, Mightyena, Milotic, Mudkip, Nincada, Ninjask, Oddish, Pikachu, Rayquaza, Regice, Regirock, Registeel, Relicanth, Salamence, Sceptile, Seviper, Shedinja, Shelgon, Shuppet, Silcoon, Slaking, Snorunt, Solrock, Spheal, Squirtle, Surskit, Swablu, Swalot, Swampert
 
 @ magicmsg | merlin | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Magic_Message_cards | Magic Message card
 = product Pokémon Magic Message cards; year 2006; maker Topps
@@ -724,8 +724,8 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 
 @ lam123 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Lamincards_Series_1,_2_%26_3 | Lamincard 2006
 = product Pokémon Lamincards; set_name Lamincards Series 1, 2 & 3; year 2006; maker Edibas
-? The list was read up to 144, in Pokédex order. The page covers 386 cards in three series.
-1-144=1-144
+? The page covers 386 cards in three series and calls series 1 cards 1 to 151. The list was read up to 175.
+1-157=1-157; 158-175=158-168,169-175
 
 @ lamsquare | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Square_Lamincards_Series_1 | Square Lamincard series 1
 = product Pokémon Lamincards; set_name Square Lamincards Series 1; maker Edibas
@@ -892,3 +892,172 @@ status reported
 571: Turtwig, Torterra, Chimchar, Infernape, Piplup, Empoleon, Starly, Staravia, Bidoof, Bibarel, Luxray, Rampardos, Shieldon, Bastiodon, Burmy, Wormadam, Combee, Vespiquen, Pachirisu, Buizel, Shellos, Gastrodon, Ambipom, Buneary, Lopunny, Mismagius, Purugly, Happiny, Gible, Riolu, Drapion, Croagunk, Toxicroak, Finneon, Lumineon, Snover, Abomasnow, Magnezone, Yanmega, Leafeon, Glaceon, Gliscor, Mamoswine, Froslass, Dialga, Palkia, Regigigas, Giratina, Giratina (Altered Forme), Shaymin, Shaymin (Sky Forme), Metapod, Butterfree, Pikachu, Raichu, Oddish, Meowth, Magnemite, Mareep, Flaaffy, Sudowoodo, Misdreavus, Wobbuffet, Teddiursa, Ursaring, Swinub, Piloswine, Stantler, Smeargle, Blissey, Azurill, Skitty, Delcatty, Swablu, Crawdaunt
 ~ finish holo
 646: Torterra, Infernape, Empoleon, Staravia, Shieldon, Bastiodon, Buneary, Croagunk, Finneon, Magnezone, Mamoswine, Palkia, Regigigas, Pikachu, Wobbuffet, Dialga, Giratina, Giratina (Origin Forme), Shaymin, Shaymin (Sky Forme)
+
+@ amadaadv4 | amada | https://www.pokemonstickerpedia.com/amada-adv-part-4 | Amada Advanced Generation part 4
+= product Amada Advanced Generation stickers; set_name Part 4; year 2004; language Japanese; maker Amada
+status reported
+? The page calls 354 "Amonita", the French name of Omanyte.
+286: Bulbasaur, Charmander, Squirtle, Caterpie, Metapod, Weedle, Pidgey, Pidgeotto, Rattata, Spearow, Ekans, Pikachu, Sandshrew, Nidoran♀, Nidoran♂, Clefairy, Vulpix, Jigglypuff, Zubat, Oddish, Gloom, Paras, Venonat, Diglett, Meowth, Psyduck, Mankey, Growlithe, Poliwag, Poliwrath, Abra, Machop, Machoke, Bellsprout, Tentacool, Geodude, Graveler, Ponyta, Slowpoke, Magnemite, Farfetch'd, Doduo, Seel, Grimer, Shellder, Gastly, Haunter, Drowzee, Krabby, Voltorb, Exeggcute, Cubone, Hitmonlee, Lickitung, Koffing, Rhyhorn, Tangela, Horsea, Goldeen, Staryu, Mr. Mime, Jynx, Magmar, Tauros, Magikarp, Ditto, Eevee, Vaporeon, Omanyte, Kabuto, Aerodactyl, Articuno, Zapdos, Dratini, Dragonair
+~ finish holo
+361: Pidgeotto, Clefairy, Vulpix, Jigglypuff, Meowth, Poliwhirl, Machoke, Slowpoke, Farfetch'd, Hitmonlee, Eevee, Vaporeon, Articuno, Zapdos, Dragonair, Bulbasaur, Charmander, Squirtle, Pikachu, Mew
+
+@ amadaadv6 | amada | https://www.pokemonstickerpedia.com/amada-adv-part-6 | Amada Advanced Generation part 6
+= product Amada Advanced Generation stickers; set_name Part 6; year 2004; language Japanese; maker Amada
+status reported
+493: Pikachu, Chikorita, Cyndaquil, Totodile, Sentret, Furret, Hoothoot, Ledyba, Spinarak, Chinchou, Pichu, Cleffa, Togepi, Mareep, Sudowoodo, Politoed, Hoppip, Aipom, Sunkern, Wooper, Espeon, Umbreon, Murkrow, Slowking, Misdreavus, Unown, Girafarig, Pineco, Dunsparce, Gligar, Steelix, Snubbull, Qwilfish, Scizor, Shuckle, Sneasel, Teddiursa, Swinub, Piloswine, Remoraid, Delibird, Mantine, Houndour, Houndoom, Porygon2, Stantler, Smeargle, Tyrogue, Hitmontop, Smoochum, Elekid, Magby, Miltank, Blissey, Raikou, Entei, Suicune, Larvitar, Treecko, Torchic, Mudkip, Ludicolo, Swellow, Plusle, Minun, Spoink, Grumpig, Seviper, Corphish, Castform, Chimecho, Clamperl, Huntail, Gorebyss, Relicanth
+~ finish holo
+568: Pikachu, Chikorita, Cyndaquil, Totodile, Pichu, Togepi, Politoed, Slowking, Plusle, Minun, Kyogre, Groudon, Deoxys (Attack), Deoxys (Defense), Munchlax, Raikou, Entei, Suicune, Rayquaza, Deoxys
+
+@ amadaadv8 | amada | https://www.pokemonstickerpedia.com/amada-adv-part-8 | Amada Advanced Generation part 8
+= product Amada Advanced Generation stickers; set_name Part 8; year 2005; language Japanese; maker Amada
+status reported
+? The page calls both 755 and 756 Latias, so 756 is not entered. It calls 687 "Reptincel", the French name of Charmeleon.
+685: Ivysaur, Venusaur, Charmeleon, Charizard, Wartortle, Blastoise, Pikachu, Raichu, Meowth, Psyduck, Growlithe, Geodude, Graveler, Hitmonlee, Horsea, Seadra, Lapras, Eevee, Aerodactyl, Articuno, Zapdos, Moltres, Mewtwo, Pichu, Sudowoodo, Hoppip, Misdreavus, Scizor, Treecko, Sceptile, Torchic, Mudkip, Linoone, Cascoon, Dustox, Ludicolo, Shiftry, Pelipper, Kirlia, Surskit, Shroomish, Breloom, Ninjask, Shedinja, Whismur, Exploud, Hariyama, Azurill, Skitty, Mawile, Aggron, Roselia, Gulpin, Swalot, Wailord, Camerupt, Spinda, Vibrava, Zangoose, Lunatone, Solrock, Whiscash, Claydol, Cradily, Glalie, Walrein, Luvdisc, Shelgon, Salamence, Metang, Latias
+757: Kyogre, Groudon, Munchlax
+~ finish holo
+760: Raichu, Meowth, Psyduck, Lapras, Pichu, Scizor, Ludicolo, Aggron, Roselia, Zangoose, Salamence, Metang, Kyogre, Groudon, Munchlax, Pikachu, Mewtwo, Celebi, Jirachi, Deoxys
+
+@ enskyadv9 | amada | https://www.pokemonstickerpedia.com/ensky-advanced-generation-part-9 | Ensky Advanced Generation part 9
+= product Ensky Advanced Generation stickers; set_name Part 9; year 2005; language Japanese; maker Ensky
+status reported
+? The page counts 95 stickers but lists 94. One holo is missing from its list.
+780: Bulbasaur, Charmander, Squirtle, Pikachu, Nidoking, Persian, Poliwag, Onix, Rhyhorn, Rhydon, Kangaskhan, Mr. Mime, Ditto, Eevee, Vaporeon, Jolteon, Flareon, Snorlax, Dratini, Aipom, Espeon, Umbreon, Wobbuffet, Forretress, Steelix, Sneasel, Skarmory, Houndoom, Phanpy, Donphan, Tyranitar, Lugia, Sceptile, Combusken, Marshtomp, Wurmple, Lotad, Swellow, Wingull, Gardevoir, Masquerain, Slakoth, Aron, Medicham, Electrike, Carvanha, Wailmer, Numel, Flygon, Cacturne, Altaria, Seviper, Barboach, Corphish, Baltoy, Anorith, Milotic, Kecleon, Banette, Duskull, Dusclops, Tropius, Absol, Wynaut, Spheal, Beldum, Regirock, Regice, Registeel, Deoxys, Munchlax, Lucario, Mime Jr., Weavile, Bonsly
+~ finish holo
+855: Pikachu, Nidoking, Eevee, Aipom, Steelix, Phanpy, Swellow, Tropius, Absol, Regirock, Regice, Registeel, Mime Jr., Weavile, Bonsly, Mew, Lugia, Sceptile, Deoxys
+
+@ enskydp4 | amada | https://www.pokemonstickerpedia.com/dp-ensky-seal-part-4 | Ensky DP part 4
+= product Ensky DP stickers; set_name Part 4; year 2007; language Japanese; maker Ensky
+status reported
+? The page calls 353 "Elecsprint", the French name of Manectric.
+286: Turtwig, Grotle, Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Staraptor, Rampardos, Shieldon, Burmy, Wormadam, Pachirisu, Gastrodon, Ambipom, Lopunny, Mismagius, Purugly, Skuntank, Bonsly, Chatot, Gabite, Munchlax, Riolu, Lucario, Drapion, Toxicroak, Mantyke, Weavile, Magnezone, Rhyperior, Togekiss, Mamoswine, Porygon-Z, Probopass, Dusknoir, Froslass, Rotom, Uxie, Mesprit, Azelf, Dialga, Palkia, Cresselia, Manaphy, Manaphy, Blastoise, Pidgey, Arbok, Pikachu, Wigglytuff, Diglett, Dugtrio, Farfetch'd, Koffing, Rhyhorn, Kangaskhan, Pichu, Togepi, Aipom, Slowking, Mantine, Houndoom, Seedot, Loudred, Manectric, Zangoose, Corphish, Milotic, Kecleon, Duskull, Salamence, Metagross
+~ finish mirror holo
+361: Grotle, Monferno, Prinplup, Rampardos, Pachirisu, Lopunny, Lucario, Drapion, Toxicroak, Rhyperior, Dusknoir, Dialga, Palkia, Cresselia, Manaphy
+~ finish sparkle holo
+376: Torterra, Infernape, Empoleon, Manaphy, Pikachu
+
+@ whf3 | amada | https://www.pokemonstickerpedia.com/worldhobbyfairpart3 | Amada World Hobby Fair sticker
+= product Amada World Hobby Fair stickers; year 2001; language Japanese; maker Amada
+status reported
+~ finish holo
+W61: Ivysaur, Charmeleon, Clefable, Oddish, Poliwag, Slowpoke, Furret, Noctowl, Ariados, Flaaffy, Jumpluff, Wobbuffet, Forretress, Gligar, Granbull, Teddiursa, Slugma, Swinub, Octillery, Phanpy
+~ finish transparent
+W81: Venusaur, Blastoise, Arcanine, Togetic, Politoed, Espeon, Umbreon, Mantine, Porygon2, Blissey
+~ finish holo
+W91: Raichu, Dragonite, Mewtwo, Meganium, Typhlosion, Feraligatr, Pichu, Raikou, Entei, Tyranitar
+
+@ amadadxwaza3 | amada | https://www.pokemonstickerpedia.com/adv-retsuden-strongest-seal-dx-waza-3 | Amada DX Waza 3
+= product Amada DX Waza stickers; set_name Part 3; year 2005; language Japanese; maker Amada
+status reported
+~ finish mirror holo
+131: Gulpin (Pain Split), Weavile (Pursuit), Quilava (Flame Wheel), Ralts (Disable), Crawdaunt (Crabhammer), Taillow (Sky Attack), Bonsly (Flail), Swablu (Mist), Smeargle with Pichu (Sketch), Munchlax (Tackle), Forretress (Explosion), Houndoom (Faint Attack), Clefairy (Minimize), Umbreon (Moonlight), Bulbasaur (Vine Whip), Natu (Teleport), Electrike (Thunder Wave), Dustox (Toxic), Hitmontop (Triple Kick), Numel (Amnesia), Combusken (Double Kick), Delibird (Present), Arbok (Glare), Seviper (Wrap), Scizor (False Swipe), Sableye (Foresight), Wynaut (Mirror Coat), Heracross (Megahorn), Mime Jr. (Mimic), Registeel (Lock-On)
+~ finish glitter holo
+161: Beautifly (Morning Sun), Pichu (Charm), Squirtle (Bubble), Weavile (Nasty Plot), Articuno (Gust), Clamperl (Clamp), Grovyle (Giga Drain), Rayquaza (Outrage), Regirock (Ancient Power), Tropius (Synthesis), Poliwag (Mind Reader), Castform (Hail form) (Powder Snow), Phanpy (Rollout), Deoxys (Speed) (Extreme Speed), Seel (Icicle Spear), Farfetch'd (Swords Dance), Phanpy (Take Down), Mudkip (Growl), Whiscash (Rest), Snorlax (Body Slam), Octillery (Bubble Beam), Mewtwo (Barrier), Meowth (Fury Swipes), Munchlax (Metronome)
+~ finish sparkle holo
+185: Aggron (Iron Tail), Lugia (Aeroblast), Swellow (Double Team), Mew (Psychic), Ho-Oh (Sacred Fire), Pikachu (Thunder Shock), Deoxys (Zap Cannon), Lucario (Aura Sphere), Regice (Blizzard), Entei (Stomp), Jirachi (Future Sight)
+
+@ enskydxwaza4 | amada | https://www.pokemonstickerpedia.com/adv-retsuden-strongest-seal-dx-waza4 | Ensky DX Waza 4
+= product Ensky DX Waza stickers; set_name Part 4; year 2005; language Japanese; maker Ensky
+status reported
+? The page calls 206 "Laggron", the French name of Swampert.
+~ finish mirror holo
+196: Steelix (Dig), Nidoking (Thrash), Umbreon (Confuse Ray), Bagon (Rage), Nosepass (Rock Slide), Aipom (Double Slap), Delcatty (Return), Wobbuffet (Counter), Aron (Harden), Seedot (Razor Wind), Swampert (Bide), Cradily (Constrict), Phanpy (Focus Energy), Nincada (Leech Life), Carvanha (Scary Face), Gengar (Shadow Ball), Shiftry (Growth), Exploud (Supersonic), Wurmple (Poison Sting), Lombre (Thief), Relicanth (Sleep Talk), Kirlia (Confusion), Cacnea (Dynamic Punch), Corphish (Guillotine), Poliwhirl (Belly Drum), Spinda (Dizzy Punch), Mime Jr. (Teeter Dance), Swalot (Sludge), Pineco (Spikes), Munchlax (Defense Curl)
+~ finish glitter holo
+226: Ivysaur (Sweet Scent), Bonsly (Fake Tears), Sealeo (Aurora Beam), Shroomish (Spore), Grimer (Haze), Sneasel (Icy Wind), Espeon (Psybeam), Grumpig (Psywave), Eevee (Sand Attack), Azurill (Slam), Jolteon (Shock Wave), Shuppet (Night Shade), Lapras (Surf), Castform (Sunny form) (Sunny Day), Vaporeon (Hydro Pump), Lucario (Aura Sphere), Bellossom (Petal Dance), Aerodactyl (Whirlwind), Flareon (Fire Spin), Unown (Hidden Power), Gloom (Acid), Medicham (Meditate), Salamence (Dragon Breath)
+~ finish sparkle holo
+249: Jumpluff (Cotton Spore), Donphan (Rock Smash), Jirachi (Swift), Celebi (Solar Beam), Moltres (Fire Blast), Rayquaza (Twister), Zapdos (Drill Peck), Mew (Light Screen), Weavile (Crush Claw), Blaziken (Fire Punch), Pikachu (Volt Tackle), Articuno (Ice Beam)
+
+@ amadadxwaza2 | amada | https://www.pokemonstickerpedia.com/adv-retsuden-strongest-seal-dx-waza-2 | Amada DX Waza 2
+= product Amada DX Waza stickers; set_name Part 2; year 2004; language Japanese; maker Amada
+status reported
+? The page calls 73 "Laggron" and 95 "Grolem", the French names of Swampert and Golem.
+~ finish mirror holo
+66: Skitty (Fake Tears), Skarmory (Air Cutter), Vulpix (Will-O-Wisp), Duskull (Grudge), Sharpedo (Crunch), Pikachu (Thunder), Ludicolo (Facade), Swampert (Brick Break), Torchic (Smelling Salts), Aipom (Tickle), Ninjask (Agility), Baltoy (Rapid Spin), Zigzagoon (Tail Whip), Glalie (Headbutt), Plusle (Spark), Walrein (Sheer Cold), Pelipper (Fly), Deoxys (Defense) (Iron Defense), Seviper (Poison Fang), Mr. Mime (Trick), Kadabra (Role Play), Hariyama (Fake Out), Meowth (Pay Day), Zangoose (Crush Claw), Poochyena (Covet), Absol (Magic Coat), Armaldo (Metal Claw), Luvdisc (Attract), Cacturne (Revenge), Golem (Rock Blast)
+~ finish glitter holo
+96: Roselia (Aromatherapy), Chimecho (Heal Bell), Vibrava (Screech), Huntail (Whirlpool), Torkoal (Smokescreen), Corphish (Endeavor), Lunatone (Cosmic Power), Togepi (Follow Me), Volbeat (Signal Beam), Deoxys (Recover), Tropius (Nature Power), Nuzleaf (Extrasensory), Milotic (Safeguard), Treecko (Absorb), Kyogre (Waterfall), Swellow (Wing Attack), Barboach (Mud Sport), Mudkip (Mud-Slap), Gardevoir (Imprison), Pidgeot (Feather Dance), Staryu (Camouflage), Marshtomp (Mud Shot), Surskit (Water Sport), Altaria (Refresh)
+~ finish sparkle holo
+120: Groudon (Rock Slide), Blaziken (Flamethrower), Deoxys (Psycho Boost), Metagross (Earthquake), Plusle (Shock Wave), Venusaur (Frenzy Plant), Blastoise (Hydro Cannon), Rayquaza (Hyper Beam), Jirachi (Doom Desire), Charizard (Blast Burn), Sceptile (Fury Cutter)
+
+@ enskydp5 | amada | https://www.pokemonstickerpedia.com/dp-ensky-seal-part-5 | Ensky DP part 5
+= product Ensky DP stickers; set_name Part 5; year 2007; language Japanese; maker Ensky
+status reported
+381: Turtwig, Chimchar, Piplup, Staravia, Bidoof, Kricketot, Shinx, Roserade, Cranidos, Wormadam, Combee, Buizel, Cherubi, Shellos, Gastrodon, Ambipom, Buneary, Glameow, Chingling, Stunky, Bronzor, Bronzong, Happiny, Spiritomb, Gible, Garchomp, Skorupi, Croagunk, Lumineon, Snover, Abomasnow, Lickilicky, Tangrowth, Electivire, Magmortar, Yanmega, Leafeon, Glaceon, Gliscor, Dialga, Palkia, Heatran, Darkrai, Pikachu, Nidoran♀, Arcanine, Magneton, Drowzee, Marowak, Lickitung, Tangela, Electabuzz, Magmar, Ditto, Eevee, Porygon, Omanyte, Dragonite, Bayleef, Ariados, Xatu, Ampharos, Sunflora, Gligar, Swinub, Corsola, Tyranitar, Grovyle, Ralts, Vigoroth, Nosepass, Skitty, Camerupt, Spoink, Claydol
+~ finish mirror holo
+456: Turtwig, Chimchar, Piplup, Roserade, Buizel, Ambipom, Bronzong, Spiritomb, Garchomp, Lumineon, Abomasnow, Electivire, Magmortar, Leafeon, Glaceon
+~ finish sparkle holo
+471: Dialga, Palkia, Heatran, Darkrai, Pikachu
+
+@ enskydp6 | amada | https://www.pokemonstickerpedia.com/dp-ensky-seal-part-6 | Ensky DP part 6
+= product Ensky DP stickers; set_name Part 6; year 2008; language Japanese; maker Ensky
+status reported
+476: Turtwig, Grotle, Chimchar, Monferno, Piplup, Prinplup, Bibarel, Kricketune, Luxio, Budew, Shieldon, Mothim, Pachirisu, Floatzel, Cherrim, Shellos, Ambipom, Drifloon, Drifblim, Lopunny, Honchkrow, Skuntank, Mime Jr., Chatot, Gabite, Munchlax, Lucario, Hippopotas, Hippowdon, Toxicroak, Carnivine, Magnezone, Togekiss, Gliscor, Dialga, Palkia, Regigigas, Giratina, Blastoise, Pikachu, Ninetales, Venomoth, Meowth, Growlithe, Dodrio, Onix, Weezing, Tauros, Gyarados, Lapras, Omastar, Aerodactyl, Pichu, Togetic, Politoed, Espeon, Umbreon, Scizor, Piloswine, Kingdra, Elekid, Magby, Miltank, Gardevoir, Breloom, Slaking, Nincada, Exploud, Meditite, Electrike, Armaldo, Dusclops, Snorunt, Relicanth, Metang
+~ finish mirror holo
+551: Grotle, Monferno, Prinplup, Pachirisu, Floatzel, Cherrim, Drifblim, Toxicroak, Carnivine, Togekiss, Gliscor, Dialga, Palkia, Meowth, Pichu
+~ finish sparkle holo
+566: Lucario, Magnezone, Regigigas, Giratina, Pikachu
+
+@ toppsstick99 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stickers_(Topps) | Topps sticker 1999
+= product Topps Pokémon stickers; year 1999; maker Topps
+? The page counts 276 stickers. It gives no names for 1 to 150 or 241 to 276, and its data for S8, S17 and S22 is incomplete, so those are not entered.
+155-157=10-12; 158-161=46-49; 162-164=147-149; 165-166=25-26; 167-168=81-82; 169-170=100-101; 171-172=56-57; 173-175=66-68; 176-177=106-107; 178-180=4-6; 181-182=58-59; 183-184=77-78; 185-187=92-94; 188-190=1-3; 191-193=69-71; 194-195=102-103; 196-197=27-28; 198-199=50-51; 200-201=111-112; 202=124; 203=144; 204-205=19-20; 206-207=52-53; 208-210=83-85; 211-212=23-24; 213-214=41-42; 215-216=109-110; 217-219=63-65; 220-221=96-97; 222-224=74-76; 225-228=138-141; 229-231=7-9; 232-233=54-55; 234-236=60-62
+~ finish glitter
+S1: Pikachu, Ivysaur, Charmeleon, Wartortle, Beedrill, Pikachu, Nidoqueen
+S9: Paras, Psyduck, Meowth, Poliwhirl, Slowpoke, Muk, Gengar, Exeggutor
+S18: Tangela, Scyther, Magikarp, Eevee
+S23: Mew, Poké Ball
+~ finish gold glitter
+S25: Mew, Ash, Brock, Misty, Ash and Pikachu, Pikachu, Gary Oak, Officer Jenny, Professor Oak, Nurse Joy, Jessie, James
+
+@ amada98waza | amada | https://www.pokemonstickerpedia.com/amada1998waza | Amada attack sticker 1998
+= product Amada attack stickers; year 1998; language Japanese; maker Amada
+status reported
+? The page gives no numbers and repeats some names without saying how those stickers differ, so each is entered once. The set has 194 stickers, 44 of them holo.
+list order
+1: Ditto (Transform), Zubat (Confuse Ray), Caterpie (String Shot), Jigglypuff (Sing), Hitmonchan (Counter), Metapod (Harden), Ekans (Bite), Shellder (Clamp), Paras (Spore), Koffing (Haze), Kadabra (Psybeam), Poliwrath (Submission), Eevee (Tail Whip), Raichu (Thunderbolt), Vulpix (Double-Edge), Bulbasaur (Growth), Geodude (Explosion), Beedrill (Twineedle), Grimer (Minimize), Seaking (Horn Attack), Weepinbell (Vine Whip), Ninetales (Quick Attack), Venomoth (Poison Powder), Rhyhorn (Take Down), Slowpoke (Amnesia), Kabuto (Leer), Butterfree (Confusion), Pinsir (Guillotine), Vileplume (Petal Dance), Nidorina (Scratch), Articuno (Blizzard), Arcanine (Roar), Magmar (Fire Punch), Poliwag (Substitute), Persian (Fury Swipes), Lickitung (Mimic), Bellsprout (Acid), Dratini (Ice Beam), Rattata (Super Fang), Staryu (Recover), Vaporeon (Acid Armor), Raticate (Hyper Fang), Beedrill (Pin Missile), Porygon (Sharpen), Mr. Mime (Barrier), Kakuna (Struggle), Pikachu (Surf), Jynx (Lovely Kiss), Squirtle (Bubble), Golbat (Screech), Seadra (Smokescreen), Charizard (Flamethrower), Psyduck (Disable), Jolteon (Thunder), Omanyte (Withdraw), Venonat (Leech Life), Machoke (Low Kick), Alakazam (Psywave), Voltorb (Self-Destruct), Kangaskhan (Fissure), Sandshrew (Sand Attack), Venusaur (Solar Beam), Flareon (Fire Blast), Chansey (Soft-Boiled), Slowbro (Seismic Toss), Rhydon (Horn Drill), Porygon (Conversion), Magneton (Thunder Wave), Weedle (Poison Sting), Hitmonlee (Jump Kick), Gastly (Night Shade), Meowth (Pay Day), Nidoqueen (Body Slam), Krabby (Vice Grip), Magikarp (Splash), Exeggutor (Stomp), Cubone (Bone Club), Tentacool (Wrap), Gengar (Mega Drain), Ivysaur (Leech Seed), Hypno (Meditate), Hitmonchan (Comet Punch), Graveler (Rock Throw), Kingler (Crabhammer), Weezing (Smog), Exeggcute (Egg Bomb), Muk (Sludge), Lapras (Mist), Kangaskhan (Dizzy Punch), Scyther (Cut), Clefable (Flash), Diglett (Dig), Tauros (Rage), Jynx (Double Slap), Abra (Double Team), Kabutops (Razor Wind), Electabuzz (Thunder Punch), Tangela (Constrict), Sandslash (Slash), Pidgeot (Agility), Mewtwo (Psychic), Dugtrio (Earthquake), Parasect (Stun Spore), Oddish (Absorb), Rapidash (Swift), Electrode (Sonic Boom), Goldeen (Waterfall), Magnemite (Supersonic), Pidgeotto (Wing Attack), Mr. Mime (Teleport), Muk (Poison Gas), Omastar (Spike Cannon), Starmie (Tri Attack), Ponyta (Growl), Gloom (Sleep Powder), Blastoise (Hydro Pump), Clefairy (Pound), Horsea (Bubble Beam), Charmander (Ember), Marowak (Bonemerang), Wigglytuff (Defense Curl), Golduck (Water Gun), Nidoking (Mega Kick), Poliwhirl (Metronome), Cloyster (Reflect), Wartortle (Skull Bash), Nidoran♂ (Double Kick), Mew (Telekinesis), Machamp (Strength), Mankey (Thrash), Golem (Rock Slide), Spearow (Mirror Move), Pidgey (Gust), Growlithe (Bide), Machop (Karate Chop), Nidorino (Focus Energy), Moltres (Sky Attack), Hypno (Hypnosis), Haunter (Lick), Onix (Bind), Seel (Headbutt), Nidoran♀ (Tackle), Dragonair (Slam), Exeggutor (Barrage), Doduo (Peck), Farfetch'd (Swords Dance), Jolteon (Thunder Shock), Tentacruel (Toxic), Fearow (Drill Peck), Snorlax (Rest), Dragonite (Hyper Beam), Victreebel (Razor Leaf), Electabuzz (Light Screen), Aerodactyl (Whirlwind), Arbok (Glare), Charmeleon (Fire Spin), Hitmonlee (Rolling Kick), Dodrio (Fury Attack), Primeape (Mega Punch), Drowzee (Dream Eater), Gyarados (Dragon Rage), Dewgong (Aurora Beam), Hitmonlee (High Jump Kick), Hitmonchan (Ice Punch), Pikachu (Fly)
+~ marks promo; finish holo
+999: Ditto (Togepi)
+
+@ amada01waza | amada | https://www.pokemonstickerpedia.com/amada2001 | Amada attack sticker 2001
+= product Amada attack stickers; year 2001; language Japanese; maker Amada
+status reported
+? The page gives no numbers and repeats some names without saying how those stickers differ, so each is entered once. The set has 130 stickers, 30 of them holo.
+list order
+1: Sentret (Iron Tail), Wooper (Rain Dance), Politoed (Swagger), Azumarill (Whirlpool), Octillery (Octazooka), Houndoom (Double Team), Shuckle (Withdraw), Hoppip (Synthesis), Granbull (Scary Face), Donphan (Earthquake), Sunkern (Absorb), Lanturn (Spark), Yanma (Sonic Boom), Kingdra (Twister), Natu (Teleport), Murkrow (Thief), Sunflora (Sunny Day), Magcargo (Body Slam), Gligar (Guillotine), Remoraid (Bubble Beam), Delibird (Present), Pineco (Spikes), Wobbuffet (Destiny Bond), Unown (Hidden Power), Togepi (Metronome), Misdreavus (Confuse Ray), Tyranitar (Strength), Sneasel (Beat Up), Lugia (Aeroblast), Entei (Fire Blast), Suicune (Mirror Coat), Furret (Dig), Miltank (Heal Bell), Cleffa (Sing), Steelix (Crunch), Bayleef (Giga Drain), Ledyba (Agility), Espeon (Psywave), Phanpy (Flail), Smeargle (Sketch), Togetic (Swift), Hoothoot (Fly), Blissey (Egg Bomb), Pichu (Thunder Shock), Slugma (Amnesia), Stantler (Leer), Feraligatr (Hydro Pump), Aipom (Baton Pass), Cyndaquil (Ember), Houndour (Roar), Qwilfish (Pin Missile), Xatu (Future Sight), Scizor (Metal Claw), Raikou (Reflect), Quilava (Flame Wheel), Quagsire (Surf), Typhlosion (Flamethrower), Ursaring (Thrash), Chinchou (Bubble), Tyrogue (Rock Smash), Flaaffy (Thunder), Ariados (Spider Web), Hitmontop (Rapid Spin), Slowking (Psychic), Marill (Tail Whip), Pupitar (Headbutt), Ho-Oh (Sacred Fire), Umbreon (Faint Attack), Smoochum (Sweet Kiss), Mareep (Growl), Teddiursa (Rest), Skarmory (Steel Wing), Chikorita (Razor Leaf), Magby (Fire Punch), Totodile (Water Gun), Sudowoodo (Mimic), Ledian (Comet Punch), Croconaw (Dynamic Punch), Scizor (Bullet Punch), Snubbull (Charm), Spinarak (String Shot), Larvitar (Rock Slide), Dunsparce (Pursuit), Ampharos (Thunder Punch), Corsola (Ancient Power), Igglybuff (Rollout), Noctowl (Hypnosis), Elekid (Thunderbolt), Forretress (Double-Edge), Meganium (Solar Beam), Mantine (Waterfall), Crobat (Wing Attack), Porygon2 (Zap Cannon), Girafarig (Confusion), Bellossom (Petal Dance), Swinub (Blizzard), Celebi (Perish Song), Piloswine (Fury Attack), Heracross (Megahorn), Skiploom (Leech Seed), Jumpluff (Cotton Spore)
+
+@ amada3 | amada | https://www.pokemonstickerpedia.com/amada3 | Amada Hyper Sticker Collection 3
+= product Amada Retsuden stickers; set_name Hyper Sticker Collection 3; year 2000; language Japanese; maker Amada
+status reported
+? The page gives no numbers and repeats some names without saying how those stickers differ, so each is entered once. The set has 222 stickers, 72 of them holo.
+list order
+1: Bulbasaur, Charmeleon, Blastoise, Weedle, Pidgeotto, Spearow, Pikachu, Nidoran♂, Nidorino, Vulpix, Zubat, Vileplume, Venomoth, Persian, Primeape, Poliwhirl, Alakazam, Bellsprout, Tentacruel, Ponyta, Magnemite, Dodrio, Muk, Haunter, Hypno, Electrode, Marowak, Koffing, Chansey, Seadra, Starmie, Electabuzz, Magikarp, Eevee, Porygon, Kabutops, Zapdos, Dragonite, Totodile, Spinarak, Marill, Snubbull, Elekid, Gloom, Mew, Sentret, Togepi, Hoppip, Donphan, Stantler, Chikorita, Ho-Oh, Ivysaur, Charizard, Caterpie, Kakuna, Pidgeot, Fearow, Raichu, Nidorina, Nidoking, Ninetales, Golbat, Paras, Diglett, Psyduck, Growlithe, Poliwrath, Machop, Weepinbell, Geodude, Rapidash, Magneton, Seel, Shellder, Gengar, Krabby, Exeggcute, Hitmonlee, Weezing, Tangela, Goldeen, Mr. Mime, Magmar, Gyarados, Vaporeon, Omanyte, Aerodactyl, Moltres, Mewtwo, Heracross, Blissey, Meowth, Hoothoot, Mareep, Quagsire, Slowking, Cyndaquil, Pichu, Venusaur, Squirtle, Metapod, Beedrill, Rattata, Ekans, Sandshrew, Nidoqueen, Clefairy, Jigglypuff, Oddish, Parasect, Dugtrio, Golduck, Arcanine, Abra, Machoke, Victreebel, Graveler, Slowpoke, Farfetch'd, Dewgong, Cloyster, Onix, Kingler, Exeggutor, Hitmonchan, Rhyhorn, Kangaskhan, Seaking, Scyther, Pinsir, Lapras, Jolteon, Omastar, Snorlax, Dratini, Slowbro, Dragonair, Ledyba, Bellossom, Lugia, Charmander, Wartortle, Butterfree, Pidgey, Raticate, Arbok, Sandslash, Clefable, Wigglytuff, Venonat, Mankey, Poliwag, Kadabra, Machamp, Tentacool, Golem, Doduo, Grimer, Gastly, Drowzee, Voltorb, Cubone, Lickitung, Rhydon, Horsea, Staryu, Jynx, Tauros, Ditto, Flareon, Kabuto, Articuno
+
+@ toppu98 | sealgum | https://www.pokemonstickerpedia.com/toppusealgum1 | Top seal gum 1998 sticker
+= product Seal gum stickers; year 1998; language Japanese; maker Top Seika; printing brand トップ
+status reported
+? The page gives no numbers and repeats some names without saying how those stickers differ, so each is entered once. The set has 196 stickers. 88 have blue borders and 20 are holo.
+list order
+1: Bulbasaur, Charmander, Squirtle, Caterpie, Weedle, Pidgey, Rattata, Fearow, Sandshrew, Clefable, Jigglypuff, Golbat, Venonat, Dugtrio, Psyduck, Primeape, Poliwag, Abra, Machop, Bellsprout, Tentacool, Graveler, Rapidash, Magnemite, Doduo, Dewgong, Horsea, Seaking, Magikarp, Omastar, Venusaur, Charizard, Blastoise, Pikachu, Nidorina, Nidorino, Gloom, Grimer, Cloyster, Gengar, Krabby, Electrode, Cubone, Lickitung, Rhyhorn, Tangela, Scyther, Magmar, Lapras, Vaporeon, Porygon, Aerodactyl, Zapdos, Dragonair, Mew, Ivysaur, Charmeleon, Wartortle, Metapod, Kakuna, Pidgeotto, Raticate, Sandslash, Vulpix, Wigglytuff, Paras, Venomoth, Meowth, Golduck, Growlithe, Poliwhirl, Kadabra, Machoke, Weepinbell, Tentacruel, Golem, Slowpoke, Magneton, Dodrio, Onix, Seadra, Staryu, Gyarados, Ekans, Raichu, Nidoqueen, Nidoking, Vileplume, Muk, Gastly, Drowzee, Kingler, Exeggcute, Marowak, Koffing, Rhydon, Kangaskhan, Jynx, Pinsir, Ditto, Jolteon, Kabuto, Snorlax, Moltres, Dragonite, Togepi, Butterfree, Beedrill, Pidgeot, Spearow, Clefairy, Ninetales, Zubat, Parasect, Diglett, Persian, Mankey, Arcanine, Poliwrath, Alakazam, Machamp, Victreebel, Geodude, Ponyta, Slowbro, Farfetch'd, Seel, Hitmonchan, Goldeen, Starmie, Omanyte, Arbok, Nidoran♀, Nidoran♂, Oddish, Shellder, Haunter, Hypno, Voltorb, Exeggutor, Hitmonlee, Weezing, Chansey, Mr. Mime, Electabuzz, Tauros, Eevee, Flareon, Kabutops, Articuno, Dratini, Mewtwo
+
+@ artboxalbum | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Artbox_stickers | Artbox sticker series 1, album bonus
+= product Artbox Pokémon stickers; year 1999; maker Artbox; marks came only with the Super Collection Album
+B01: Raichu
+
+@ tazospin | tazo | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos | Indonesian Tazos Spin
+= product Tazos Spin; maker Indofood Fritolay Makmur
+? Indonesia, no year given. The page marks nine Pokémon as unavailable, and those are not entered. Ash, Brock, Misty, Joy and Jenny also exist.
+1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7; 8=8; 9=9; 10=10; 12=12; 13=13; 15=15; 17=17; 18=18; 19=19; 20=20; 21=21; 22=22; 23=23; 24=24; 25=25; 26=26; 27=27; 28=28; 29=29; 30=30; 31=31; 32=32; 33=33; 34=34; 35=35; 36=36; 37=37; 38=38; 39=39; 40=40; 41=41; 42=42; 43=43; 44=44; 45=45; 46=46; 47=47; 48=48; 50=50; 51=51; 52=52; 53=53; 54=54; 55=55; 56=56; 57=57; 58=58; 59=59; 60=60; 61=61; 63=63; 64=64; 65=65; 66=66; 67=67; 68=68; 69=69; 70=70; 71=71; 72=72; 73=73; 74=74; 75=75; 76=76; 77=77; 78=78; 79=79; 80=80; 81=81; 82=82; 83=83; 84=84; 85=85; 86=86; 88=88; 90=90; 91=91; 92=92; 94=94; 95=95; 96=96; 97=97; 98=98; 99=99; 100=100; 101=101; 102=102; 103=103; 104=104; 105=105; 106=106; 107=107; 108=108; 109=109; 110=110; 111=111; 112=112; 113=113; 114=114; 115=115; 116=116; 117=117; 118=118; 119=119; 121=121; 122=122; 123=123; 124=124; 125=125; 126=126; 127=127; 128=128; 129=129; 130=130; 131=131; 132=132; 133=133; 134=134; 135=135; 136=136; 137=137; 138=138; 139=139; 140=140; 141=141; 142=142; 143=143; 144=144; 145=145; 146=146; 147=147; 148=148; 149=149; 150=150; 151=151
+
+@ tazosmash | tazo | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos | Indonesian Tazos Smash
+= product Tazos Smash; maker Indofood Fritolay Makmur
+? Indonesia, no year given. Ash, Brock and Misty also exist.
+1=1; 4=4; 5=5; 7=7; 26=26; 35=35; 39=39; 54=54; 61=61; 66=66; 67=67; 77=77; 79=79; 83=83; 92=92; 95=95; 106=106; 107=107; 108=108; 113=113; 114=114; 115=115; 122=122; 123=123; 124=124; 125=125; 126=126; 127=127; 128=128; 130=130; 131=131; 132=132; 133=133; 134=134; 135=135; 136=136; 137=137; 139=139; 140=140; 142=142; 143=143; 144=144; 145=145; 146=146; 149=149; 150=150; 151=151
+
+@ tazo3d | tazo | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos | Indonesian Tazos 3D
+= product Tazos 3D; maker Indofood Fritolay Makmur
+? Indonesia, no year given.
+list order
+1: Bulbasaur/Ivysaur/Venusaur, Charmander/Charmeleon/Charizard, Squirtle/Wartortle/Blastoise, Caterpie/Metapod/Butterfree, Weedle/Kakuna/Beedrill, Pidgey/Pidgeotto/Pidgeot, Rattata/Raticate, Spearow/Fearow, Ekans/Arbok, Pikachu/Raichu, Sandshrew/Sandslash, Nidoran♀/Nidorina/Nidoqueen, Nidoran♂/Nidorino/Nidoking, Clefairy/Clefable, Vulpix/Ninetales, Jigglypuff/Wigglytuff, Zubat/Golbat, Oddish/Gloom/Vileplume, Paras/Parasect, Venonat/Venomoth, Diglett/Dugtrio, Meowth/Persian, Psyduck/Golduck, Mankey/Primeape, Growlithe/Arcanine, Poliwag/Poliwhirl/Poliwrath, Abra/Kadabra/Alakazam, Machop/Machoke/Machamp, Bellsprout/Weepinbell/Victreebel, Tentacool/Tentacruel, Geodude/Graveler/Golem, Ponyta/Rapidash, Slowpoke/Slowbro, Magnemite/Magneton, Doduo/Dodrio, Seel/Dewgong, Grimer/Muk, Shellder/Cloyster, Gastly/Haunter/Gengar, Drowzee/Hypno, Krabby/Kingler, Voltorb/Electrode, Exeggcute/Exeggutor, Cubone/Marowak, Koffing/Weezing, Rhyhorn/Rhydon, Horsea/Seadra, Goldeen/Seaking, Staryu/Starmie, Magikarp/Gyarados, Eevee/Vaporeon, Eevee/Jolteon, Eevee/Flareon, Omanyte/Omastar, Kabuto/Kabutops, Dratini/Dragonair/Dragonite
+
+@ pentazo | tazo | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos | Indonesian Pentazo
+= product Pentazo; maker Indofood Fritolay Makmur
+? Indonesia, no year given. The list was read up to 186.
+152-186=152-184,185-186

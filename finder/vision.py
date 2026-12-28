@@ -298,10 +298,10 @@ def read_number(reg: Registration, layout: str, p: Photo) -> tuple[str, float] |
 
 def norm_number(s: str | None) -> str | None:
     """'No. 006' -> '6', '004/009' -> '4/9', '43/PCG-P' -> '43/PCGP'."""
-    m = re.search(r"(\d{1,3})\s*(?:/\s*(\d{1,3}|P?CG-?P))?", (s or "").upper())
+    m = re.search(r"(\d{1,3})\s*(?:/\s*(\d{1,3}|(?:P?CG|ADV|DP)-?P))?", (s or "").upper())
     if not m: return None
     tail = m[2]
-    return str(int(m[1])) + ("" if not tail else "/PCGP" if "CG" in tail else f"/{int(tail)}")
+    return str(int(m[1])) + ("" if not tail else "/PCGP" if "CG" in tail else f"/{int(tail)}" if tail.isdigit() else "/" + tail.replace("-", ""))
 
 
 def check_regions(reg: Registration, ref: Ref, layout: str, blur: float, skip=("art", "border")) -> dict[str, dict]:

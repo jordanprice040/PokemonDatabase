@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from .corrections import Corrections, fingerprint
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
-from .schema import Listing, load_catalog
+from .schema import Listing, load_all
 from .vision import decode
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,16 +20,31 @@ def unpack(urls) -> list[bytes]:
 
 class Service:
     def __init__(self, private: Path | None = None):
-        self.dir = private or ROOT / "private"; self.engine = Engine(load_catalog(ROOT / "data/catalog.json"), ROOT)
+        self.dir = private or ROOT / "private"; self.engine = Engine(load_all(ROOT / "data"), ROOT)
         self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"
 
-    def catalog(self): return [c.to_dict() for c in self.engine.items.values()]
+    def catalog(self) -> dict:
+        """Titles only, as short rows: id, title, set, has a picture. The full facts of one entry come from item()."""
+        sets, at, rows = [], {}, []
+        for c in self.engine.items.values():
+            f = next(iter(c.facts.values())); name = c.get("product") or c.title
+            if c.get("set_name") and c.get("set_name") not in name: name += ", " + c.get("set_name")
+            if c.get("year") and str(c.get("year")) not in name: name += f" ({c.get('year')})"
+            if name not in at: at[name] = len(sets); sets.append(dict(name=name, url=f.source, reported=f.status == "reported", notes=c.notes, count=0))
+            sets[at[name]]["count"] += 1; rows.append([c.id, c.title, at[name], int(bool(c.images))])
+        return dict(sets=sets, items=rows)
+
+    def unsure(self): return json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8"))
+
+    def item(self, iid: str) -> dict:
+        if iid not in self.engine.items: raise ValueError("Unknown item.")
+        return self.engine.items[iid].to_dict()
 
     def search(self, images: list[bytes], text: str) -> dict:
         r = self.engine.identify(images, text); fp = fingerprint(images); r["candidates"] = self.corrections.apply(r["candidates"], fp); r["photo_ids"] = fp
         live = [c for c in r["candidates"] if not c["rejected"]]
         if len(live) != len(r["candidates"]) or (r["outcome"]["verdict"] == EXACT and live and live[0]["verdict"] != EXACT):
-            r["outcome"] = self.engine._outcome(live, images, True)
+            r["outcome"] = self.engine._outcome(live, images, True, r["more"], r["part"])
             if len(live) != len(r["candidates"]) and r["outcome"]["verdict"] == "lookalike": r["outcome"]["text"] = "You rejected the match, and no other known version fits."
         return r
 

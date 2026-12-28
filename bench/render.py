@@ -17,11 +17,7 @@ COL = {"red": (196, 44, 48), "green": (46, 140, 76), "blue": (44, 82, 170), "whi
        "gold": (190, 150, 60), "grey": (120, 122, 128)}
 
 
-def font(px):
-    for p in ("/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf", "C:/Windows/Fonts/msgothic.ttc"):
-        if Path(p).exists():
-            return ImageFont.truetype(p, px)
-    return ImageFont.load_default(px)
+def font(px): return ImageFont.truetype(str(ROOT / "assets/ipag.ttf"), px)      # bundled, so cards come out the same on every computer
 
 
 def seed(s): return zlib.crc32(s.encode())

@@ -35,7 +35,7 @@ if __name__ == "__main__":
     (ROOT / "data/demo.json").write_text(json.dumps(demo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     refs = {p.name: small(p.read_bytes(), 300) for p in (ROOT / "data/refs").glob("*.png")}
     for e in ex: e["photos"] = [small(base64.b64decode(u.split(",")[1])) for u in e["photos"]]
-    js = json.dumps(demo | dict(refs=refs, catalog=s.catalog()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     h = (ROOT / "web/index.html").read_text(encoding="utf-8").replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
     (ROOT / "web/demo.html").write_text(h, encoding="utf-8")
     for e in ex: print(e["label"], "->", e["result"]["outcome"]["verdict"], e["result"]["outcome"]["text"], e["result"]["copy"]["cut"])

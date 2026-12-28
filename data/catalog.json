@@ -1547,8 +1547,8 @@
    },
    "finish": {
     "value": "cracked ice",
-    "status": "reported",
-    "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Movie"
    },
    "border": {
     "value": "white",
@@ -1576,7 +1576,7 @@
     "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
    }
   },
-  "notes": "Foil patterns and borders come from collectors comparing copies, not from Meiji. Character left unknown.",
+  "notes": "Both foils are published. The border difference comes from collectors comparing copies. Character left unknown.",
   "images": {
    "front": "data/refs/meiji98-prism-cracked-white_front.png"
   }
@@ -1604,8 +1604,8 @@
    },
    "finish": {
     "value": "cracked ice",
-    "status": "reported",
-    "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Movie"
    },
    "border": {
     "value": "none",
@@ -1633,7 +1633,7 @@
     "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
    }
   },
-  "notes": "Foil patterns and borders come from collectors comparing copies, not from Meiji. Character left unknown.",
+  "notes": "Both foils are published. The border difference comes from collectors comparing copies. Character left unknown.",
   "images": {
    "front": "data/refs/meiji98-prism-cracked-none_front.png"
   }
@@ -1661,8 +1661,8 @@
    },
    "finish": {
     "value": "prism square",
-    "status": "reported",
-    "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Movie"
    },
    "border": {
     "value": "white",
@@ -1690,7 +1690,7 @@
     "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
    }
   },
-  "notes": "Foil patterns and borders come from collectors comparing copies, not from Meiji. Character left unknown.",
+  "notes": "Both foils are published. The border difference comes from collectors comparing copies. Character left unknown.",
   "images": {
    "front": "data/refs/meiji98-prism-prism-white_front.png"
   }
@@ -1718,8 +1718,8 @@
    },
    "finish": {
     "value": "prism square",
-    "status": "reported",
-    "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
+    "status": "documented",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Movie"
    },
    "border": {
     "value": "none",
@@ -1747,7 +1747,7 @@
     "source": "https://www.elitefourum.com/t/1998-japanese-meiji-prism-differences/37104"
    }
   },
-  "notes": "Foil patterns and borders come from collectors comparing copies, not from Meiji. Character left unknown.",
+  "notes": "Both foils are published. The border difference comes from collectors comparing copies. Character left unknown.",
   "images": {
    "front": "data/refs/meiji98-prism-prism-none_front.png"
   }
