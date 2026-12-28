@@ -2,7 +2,7 @@
 
 Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
 
-**Status: prototype.** It has been tested on drawn stand-in cards only, not on photos of real cards. The catalogue facts are real and link to their sources; the pictures in `data/refs` are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources; the pictures in `data/refs` are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
 
 ## Run it (Windows)
 
@@ -38,6 +38,8 @@ Text can raise a doubt or support a guess. It can never make a match exact. A li
 The blind cases were written by a separate Claude agent that never saw the matcher. The matcher was changed between the rounds, so round 1 no longer counts as blind, and four of its cases now get a more cautious answer than its author expected. Six right out of six is too few to claim a precision: it is consistent with anything above about 61% (95% confidence).
 
 `python bench/run.py dev heldout heldout2` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests.
+
+A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. The backs failed: Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. They will need a check on ink colour instead. The drawn cards also put the number in a different corner from the real ones.
 
 Known failures: a missing logo is reported as "not visible, or missing" rather than as a contradiction; blurred foil photos often can't be lined up; the text reader can't read kana.
 
