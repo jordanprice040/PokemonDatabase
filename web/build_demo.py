@@ -1,0 +1,42 @@
+"""Runs the real matcher on the examples and saves the answers: data/demo.json for the app, web/demo.html as one shareable page."""
+import base64, io, json, sys, tempfile
+from pathlib import Path
+from PIL import Image
+ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT), str(ROOT / "bench")]
+import render as R
+from finder.schema import Listing
+from finder.service import Service
+D = {c["id"]: c for s in ("dev", "heldout") for c in json.loads((ROOT / f"bench/cases_{s}.json").read_text(encoding="utf-8"))}
+EX = [("dev-01", "Front and back both clear"), ("dev-02", "Front only: two versions share it"), ("dev-08", "Tiny rarity symbol, and a wrong note"), ("dev-04", "Blurred, red or green version?"),
+      ("held-09", "Border colour nobody has listed"), ("dev-13", "A stamp that isn't on the reference"), ("dev-12", "English reprint of Japanese art"), ("held-06", "Thumb over the number"), ("dev-10", "Foil pattern"), ("dev-15", "A miscut copy")]
+P = lambda i, f, s, **k: dict(item=i, face=f, photo=dict(seed=s, **k)); T = "topsun-charizard-"
+L = [("Topsun Charizard blue back 1997", [P(T + "blue", "front", 61), P(T + "blue", "back", 62)], dict(price=41000, shipping=800, status="sold", sale_date="2026-11-30", evidence="Sample sold page", condition="Light play", seller="sample-shop-a")),
+     ("トップサン リザードン 青裏", [P(T + "nonum", "front", 63), P(T + "nonum", "back", 64)], dict(price=150000, shipping=None, status="sold", sale_date="2026-12-02", evidence="Sample sold page", condition="Near mint", seller="sample-shop-b")),
+     ("Topsun Charizard #6", [P(T + "blue", "front", 65)], dict(price=38000, shipping=0, status="active", condition="Played", seller="sample-shop-c")),
+     ("Charizard Topsun BLUE BACK rare!!", [P(T + "green", "front", 66), P(T + "green", "back", 67)], dict(price=60000, shipping=1200, status="active", condition="Near mint", seller="sample-shop-d")),
+     ("Topsun Charizard blue back, clean", [P(T + "blue", "front", 68, warm=.15), P(T + "blue", "back", 69)], dict(price=52000, shipping=None, status="active", condition=None, seller="sample-shop-e")),
+     ("Topsun Charizard blueback", [P(T + "blue", "front", 70), P(T + "blue", "back", 71)], dict(price=45000, shipping=800, status="ended_by_seller", sale_date="2026-12-10", condition="Light play", seller="sample-shop-f")),
+     ("Topsun Charizard, sold for 90k", [P(T + "blue", "front", 72), P(T + "blue", "back", 73)], dict(price=90000, shipping=None, status="sold", condition=None, seller="sample-shop-g"))]
+
+
+def small(b, w=520):
+    im = Image.open(io.BytesIO(b)).convert("RGB"); im.thumbnail((w, 700)); o = io.BytesIO(); im.save(o, "JPEG", quality=80); return "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode()
+
+
+if __name__ == "__main__":
+    s = Service(Path(tempfile.mkdtemp())); cat = R.items(); ex = []
+    for cid, label in EX:
+        c = D[cid]; raw = [R.render_view(cat, v) for v in c["photos"]]; full = ["data:image/jpeg;base64," + base64.b64encode(b).decode() for b in raw]
+        r = s.search(raw, c["text"]); ex.append(dict(label=label, text=c["text"], photos=full, result=r))
+    rows = []
+    for i, (t, ph, k) in enumerate(L):
+        raw = [R.render_view(cat, v) for v in ph]; r = s.judge(T + "blue", Listing(id=f"s{i}", title=t, currency="JPY", observed_at="2026-12-28", is_fixture=True, marketplace="Sample market", **k), raw); r["listing"]["images"] = [small(raw[-1], 240)]; rows.append(r)
+    demo = dict(examples=ex, listings={T + "blue": rows})
+    (ROOT / "data/demo.json").write_text(json.dumps(demo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    refs = {p.name: small(p.read_bytes(), 300) for p in (ROOT / "data/refs").glob("*.png")}
+    for e in ex: e["photos"] = [small(base64.b64decode(u.split(",")[1])) for u in e["photos"]]
+    js = json.dumps(demo | dict(refs=refs, catalog=s.catalog()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    h = (ROOT / "web/index.html").read_text(encoding="utf-8").replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
+    (ROOT / "web/demo.html").write_text(h, encoding="utf-8")
+    for e in ex: print(e["label"], "->", e["result"]["outcome"]["verdict"], e["result"]["outcome"]["text"], e["result"]["copy"]["cut"])
+    for r in rows: print(r["listing"]["title"], r["group"], r["match"]["verdict"], r["counts_as_comp"])

@@ -122,6 +122,8 @@ class Engine:
                 for f, x in self._pair(v, c, s).items(): votes.setdefault(f, set()).add(x)
             wins = [f for f, x in votes.items() if "a" in x and "b" not in x]; loses = [f for f, x in votes.items() if "b" in x and "a" not in x]
             neither |= {f for f, x in votes.items() if x == {"neither"}}
+            for f in {"border", "back"} & neither - {k["field"] for k in contra}:       # nothing can hide a whole border or back
+                contra.append(dict(field=f, text=f"The photo shows a {f} colour that matches none of the known versions.", source="photo"))
             for f in loses:
                 if not any(k["field"] == f for k in contra):
                     contra.append(dict(field=f, text=f"The photo shows {self._val(s, f)}. This item has {self._val(c, f)}.", source="photo"))
@@ -148,7 +150,7 @@ class Engine:
             if v["face"] == "front":
                 odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if c.get("finish") else ())
                 if odd: flags.append("Something in the " + " and ".join(sorted(set(odd))) + " is not on the reference: possibly an unlisted stamp or version, or something covering the card.")
-        for f in neither: flags.append(f"The {name(f)} matches none of the known versions.")
+        for f in neither - {"border", "back"}: flags.append(f"The {name(f)} matches none of the known versions.")
         soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
         if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
         if not c.get("card_number") and not c.get("printing") and not soft: flags.append("The catalogue entry is incomplete, with no number or printing recorded.")
@@ -166,7 +168,9 @@ class Engine:
         return V.norm_number(a) != V.norm_number(b) if f == "card_number" else a != b
 
     @staticmethod
-    def _val(c, f): return {"back": "a {} back", "border": "a {} border", "card_number": "number {}"}.get(f, "{}").format(c.get(f) or "a version not recorded in the catalogue")
+    def _val(c, f):
+        if f == "card_number" and c.get(f) == "none printed": return "no printed number"
+        return {"back": "a {} back", "border": "a {} border", "card_number": "number {}"}.get(f, "{}").format(c.get(f) or "a version not recorded in the catalogue")
 
     @staticmethod
     def _row(c, verdict, strength, sig, contra, need, flags=()):

@@ -17,6 +17,7 @@ def start():
 
 
 def run_case(c):
+    if c["kind"] == "listing" and not set(c["expect"]) & set(CLAIM): c = c | {"truth": None}     # nothing should be accepted
     cat = R.items(); imgs = [R.render_view(cat, v) for v in c["photos"]]; t = time.time()
     if c["kind"] == "listing":
         r = ENG.check_listing(c["target"], Listing("x", c["text"]), imgs, c.get("want", ())); verdict, got = r["verdict"], c["target"] if r["verdict"] in CLAIM else None

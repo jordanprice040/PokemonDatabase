@@ -113,6 +113,7 @@ def hide_glare(reg: Registration, refs: list[Ref], blur: float):
 
 def _light(q, ref, use):
     """Fit the photo's light where `use` is true: per channel, ref*(a+bx+cy)+d. Returns a function that relights any reference."""
+    use = use & (q.max(2) < 250)        # a clipped channel says nothing about the light
     yy, xx = np.nonzero(use); k = max(1, len(yy) // 6000); yy, xx = yy[::k], xx[::k]
     gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); gx, gy = gx / W - .5, gy / H - .5
     cos = []
@@ -121,7 +122,7 @@ def _light(q, ref, use):
         for _ in range(4):       # down-weight pixels the model cannot explain
             co = np.linalg.lstsq(A * w[:, None], t * w, rcond=None)[0]; e = np.abs(A @ co - t); w = np.sqrt(1 / (1 + (e / 12) ** 2))
         cos.append(co)
-    return lambda im: np.stack([im[..., c] * (co[0] + co[1] * gx + co[2] * gy) + 40 * co[3] for c, co in enumerate(cos)], -1).astype(np.float32)
+    return lambda im: np.stack([im[..., c] * (co[0] + co[1] * gx + co[2] * gy) + 40 * co[3] for c, co in enumerate(cos)], -1).clip(0, 255).astype(np.float32)
 
 
 def blur_of(reg: Registration, ref: Ref) -> float:
@@ -149,7 +150,7 @@ def compare(reg: Registration, a: Ref, b: Ref, layout: str, face: str, blur: flo
     """
     A, B = (cv2.GaussianBlur(x.img, (0, 0), max(blur, .4)).astype(np.float32) for x in (a, b))
     diff = np.abs(A - B).max(2); same = (diff < 6) & reg.seen
-    lit = same.sum() > 4000
+    lit = (same & (reg.flat.max(2) < 250)).sum() > 4000
     LA, LB = A, B
     if lit:      # the light is fitted only where the two references agree, so it cannot hide the difference
         relight = _light(reg.flat, A, same); LA, LB = relight(A), relight(B)
@@ -170,17 +171,19 @@ def compare(reg: Registration, a: Ref, b: Ref, layout: str, face: str, blur: flo
                 M = np.float32([[1, 0, dx], [0, 1, dy]]); q = cv2.warpAffine(reg.flat, M, (W, H))[act]
                 da, db = q - LA[act], q - LB[act]; ea, eb = np.abs(da).mean(), np.abs(db).mean()
                 if best is None or min(ea, eb) < best[0]:
-                    v = LB[act] - LA[act]; best = (min(ea, eb), ea, eb, float((da * v).sum() / (v * v).sum()), np.abs(v).mean())
-        _, ea, eb, t, dn = best
+                    v = LB[act] - LA[act]; best = (min(ea, eb), ea, eb, float((da * v).sum() / (v * v).sum()), np.abs(v).mean(), np.abs((da if ea < eb else db).mean(0)).max())
+        _, ea, eb, t, dn, off = best
         vote = "a" if t < .33 and ea < .6 * dn else "b" if t > .67 and eb < .6 * dn else "neither" if min(ea, eb) > .75 * dn else "unclear"
-        out[name] = dict(vote=vote, t=round(t, 2))
+        # a border or back is a flat colour: being nearer to green than red does not make blue green
+        if name in ("border", "back") and lit and off > 40: vote = "neither"
+        out[name] = dict(vote=vote, t=round(t, 2), off=round(float(off)))
     return out
 
 
 def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> list[str]:
     """Patches of the front that the reference does not account for: an unlisted stamp, a thumb, damage."""
     A = cv2.GaussianBlur(ref.img, (0, 0), max(blur, .4)).astype(np.float32)
-    if reg.seen.sum() < 8000: return []
+    if (reg.seen & (reg.flat.max(2) < 250)).sum() < 4000: return []
     d = reg.flat - _light(reg.flat, A, reg.seen)(A); e = np.abs(d).max(2); e[~reg.seen] = 0
     e[(d.min(2) > 12) & (reg.flat.max(2) > 200)] = 0     # a white haze over everything is glare, not print
     for s in skip: e[_px(regions(layout, "front")[s])] = 0
