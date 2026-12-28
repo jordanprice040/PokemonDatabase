@@ -138,6 +138,9 @@ class Engine:
             for f in wins:
                 if not any(k["field"] == f for k in sig): sig.append(dict(field=f, text=f"{name(f).capitalize()} matches: {self._val(c, f)}.", source="photo", rules_out=[s.id]))
                 else: next(k for k in sig if k["field"] == f).setdefault("rules_out", []).append(s.id)
+            clear = {(f, x) for v in seen for f, x in self._pair(v, c, s).items() if f in v.get("firm", {}).get(frozenset((c.id, s.id)), ())}
+            if any((f, "a") in clear and (f, "b") in clear for f, _ in clear):       # one photo clearly shows this version, another clearly shows the other
+                need["mixed"] = dict(item=s.title, fields=["artwork"], ask="photos of one card at a time"); continue
             if loses: continue
             if wins:
                 if not set(wins) & sure: flags.append(f"Close call: the {name(wins[0])} only just looks more like this version than {s.title}.")
@@ -151,7 +154,7 @@ class Engine:
             else:
                 knowable = [f for f in diff if f in votes] or [f for f in diff if f == "back"] or diff
                 need[s.id] = dict(item=s.title, fields=knowable, ask=ASK.get(knowable[0], "another photo"))
-        for f in once: flags.append(f"Only one photo shows the {name(f)} is missing, and glare or a finger can hide it. Add a second photo from another angle.")
+        for f in once: flags.append(f"Only one photo shows that the {dict(printing='rarity symbol').get(f, name(f))} is missing, and glare or a finger can hide it. Add a second photo from another angle.")
         for f, v in said["fields"].items():
             if c.get(f) and self._differs(f, c.get(f), v):
                 if any(k["field"] == f and k["source"] == "photo" for k in sig): flags.append(f"The text says {name(f)} is {v}, but the photo shows {c.get(f)}.")

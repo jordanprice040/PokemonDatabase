@@ -47,6 +47,10 @@ def test_two_cards_in_one_search(svc):
     l = Listing("x", "lot", status="sold", sale_date="2026-01-01", evidence="sold page", price=5, currency="USD"); assert not svc.judge(FP, l, im)["counts_as_comp"]
 
 
+def test_two_versions_of_one_card_in_one_search(eng):
+    r = top(eng, [shot("carddass96-charizard-red"), shot("carddass96-charizard-green", seed=2)]); assert r["verdict"] == "insufficient" and "more than one card" in r["text"]
+
+
 # 7. files that are not pictures
 def test_unreadable_photo_is_refused_before_saving(svc):
     with pytest.raises(ValueError): svc.add_listing(dict(title="x"), [b"not a picture"])

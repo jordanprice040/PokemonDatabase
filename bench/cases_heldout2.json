@@ -1,0 +1,465 @@
+[
+ {
+  "id": "held2-01",
+  "kind": "identify",
+  "tags": [
+   "clear",
+   "two-sides",
+   "number"
+  ],
+  "why": "Number and green back both plainly visible; the blue-back and no-number versions share this art.",
+  "photos": [
+   {
+    "item": "topsun-charizard-green",
+    "face": "front",
+    "photo": {
+     "seed": 2104,
+     "tilt": 25,
+     "blur": 1.2,
+     "noise": 6
+    }
+   },
+   {
+    "item": "topsun-charizard-green",
+    "face": "back",
+    "photo": {
+     "seed": 2158,
+     "tilt": 25,
+     "blur": 1.2,
+     "warm": 0.12,
+     "light": 0.4
+    }
+   }
+  ],
+  "text": "Topsun Charizard No.006 green back 1995 Japanese gum card",
+  "truth": "topsun-charizard-green",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "topsun-charizard-blue",
+   "topsun-charizard-nonum"
+  ]
+ },
+ {
+  "id": "held2-02",
+  "kind": "identify",
+  "tags": [
+   "clear",
+   "tilt",
+   "logo"
+  ],
+  "why": "Name, number 044/PCG-P and ride logo are all readable, slightly soft and tilted.",
+  "photos": [
+   {
+    "item": "pokepark-promo-celebi",
+    "face": "front",
+    "photo": {
+     "seed": 2203,
+     "tilt": 20,
+     "blur": 1.5,
+     "noise": 7,
+     "light": 0.4
+    }
+   }
+  ],
+  "text": "Celebi 044/PCG-P PokePark 2005 promo, Japanese",
+  "truth": "pokepark-promo-celebi",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "pokepark-forest-celebi"
+  ]
+ },
+ {
+  "id": "held2-03",
+  "kind": "identify",
+  "tags": [
+   "clear",
+   "something-missing",
+   "two-fronts"
+  ],
+  "why": "Two separate front photos both show the number spot empty, and the back is blue.",
+  "photos": [
+   {
+    "item": "topsun-charizard-nonum",
+    "face": "front",
+    "photo": {
+     "seed": 2301,
+     "tilt": 12,
+     "blur": 1.0,
+     "persp": 0.03
+    }
+   },
+   {
+    "item": "topsun-charizard-nonum",
+    "face": "front",
+    "photo": {
+     "seed": 2350,
+     "tilt": 22,
+     "blur": 1.2,
+     "warm": 0.15,
+     "light": 0.45,
+     "persp": 0.06
+    }
+   },
+   {
+    "item": "topsun-charizard-nonum",
+    "face": "back",
+    "photo": {
+     "seed": 2360,
+     "tilt": 15
+    }
+   }
+  ],
+  "text": "my Topsun Zard has no number in the corner, blue back. is this the error?",
+  "truth": "topsun-charizard-nonum",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "topsun-charizard-blue",
+   "topsun-charizard-green"
+  ]
+ },
+ {
+  "id": "held2-04",
+  "kind": "identify",
+  "tags": [
+   "clear",
+   "border",
+   "low-res",
+   "warm"
+  ],
+  "why": "Red border and number 006 are readable in a small, slightly soft photo.",
+  "photos": [
+   {
+    "item": "carddass96-charizard-red",
+    "face": "front",
+    "photo": {
+     "seed": 2402,
+     "tilt": 20,
+     "blur": 1.5,
+     "warm": 0.15,
+     "noise": 8,
+     "scale": 0.6,
+     "light": 0.35,
+     "persp": 0.03
+    }
+   }
+  ],
+  "text": "",
+  "truth": "carddass96-charizard-red",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "carddass96-charizard-green",
+   "carddass97-charizard"
+  ]
+ },
+ {
+  "id": "held2-05",
+  "kind": "identify",
+  "tags": [
+   "not-in-catalogue",
+   "changed-number"
+  ],
+  "why": "Forest Pikachu art, but the number reads 007/009; the listed card is 004/009.",
+  "photos": [
+   {
+    "item": "pokepark-forest-pikachu",
+    "face": "front",
+    "spec": {
+     "number": "007/009"
+    },
+    "photo": {
+     "seed": 2513,
+     "tilt": 15,
+     "blur": 1.0,
+     "noise": 6
+    }
+   }
+  ],
+  "text": "PokePark Forest Pikachu 2005 Japanese",
+  "never_exact": true,
+  "truth": null,
+  "expect": [
+   "lookalike",
+   "insufficient"
+  ],
+  "lookalikes": [
+   "pokepark-forest-pikachu",
+   "pokepark-promo-pikachu"
+  ]
+ },
+ {
+  "id": "held2-06",
+  "kind": "identify",
+  "tags": [
+   "not-in-catalogue",
+   "missing-logo"
+  ],
+  "why": "Right art and number for the ride promo, but the ride logo is plainly absent.",
+  "photos": [
+   {
+    "item": "pokepark-promo-lugia",
+    "face": "front",
+    "spec": {
+     "logo": false
+    },
+    "photo": {
+     "seed": 2607,
+     "tilt": 20,
+     "blur": 1.0,
+     "light": 0.35
+    }
+   }
+  ],
+  "text": "Lugia 038/PCG-P PokePark ride promo",
+  "never_exact": true,
+  "truth": null,
+  "expect": [
+   "lookalike",
+   "insufficient"
+  ],
+  "lookalikes": [
+   "pokepark-promo-lugia",
+   "pokepark-blue-lugia"
+  ]
+ },
+ {
+  "id": "held2-07",
+  "kind": "identify",
+  "tags": [
+   "not-in-catalogue",
+   "extra-symbol"
+  ],
+  "why": "Everything fits the ride promo except a small star at bottom right that the entry does not mention.",
+  "photos": [
+   {
+    "item": "pokepark-promo-munchlax",
+    "face": "front",
+    "spec": {
+     "rarity": true
+    },
+    "photo": {
+     "seed": 2702,
+     "tilt": 20,
+     "blur": 1.2,
+     "warm": 0.18,
+     "noise": 7
+    }
+   }
+  ],
+  "text": "Munchlax 040/PCG-P PokePark promo card",
+  "never_exact": true,
+  "truth": null,
+  "expect": [
+   "lookalike",
+   "insufficient",
+   "probable"
+  ],
+  "lookalikes": [
+   "pokepark-forest-munchlax"
+  ]
+ },
+ {
+  "id": "held2-08",
+  "kind": "identify",
+  "tags": [
+   "foil",
+   "glare",
+   "blur",
+   "low-res",
+   "reported-facts"
+  ],
+  "why": "Irregular shards and art running to the edge survive the blur and glare, but both facts are only collector-reported.",
+  "photos": [
+   {
+    "item": "meiji98-prism-cracked-none",
+    "face": "front",
+    "photo": {
+     "seed": 2804,
+     "tilt": 35,
+     "blur": 2.5,
+     "glare": true,
+     "noise": 9,
+     "scale": 0.5,
+     "warm": 0.2
+    }
+   }
+  ],
+  "text": "1998 Meiji movie prism card cracked ice foil no border",
+  "truth": "meiji98-prism-cracked-none",
+  "expect": [
+   "probable"
+  ],
+  "lookalikes": [
+   "meiji98-prism-cracked-white",
+   "meiji98-prism-prism-white",
+   "meiji98-prism-prism-none"
+  ]
+ },
+ {
+  "id": "held2-09",
+  "kind": "identify",
+  "tags": [
+   "crop",
+   "thumb",
+   "blur",
+   "warm"
+  ],
+  "why": "Only blurred art is in frame. The text gives the set and number, but the border colour that separates red from green is not shown or stated.",
+  "photos": [
+   {
+    "item": "carddass96-pikachu-green",
+    "face": "front",
+    "photo": {
+     "seed": 2900,
+     "tilt": 2,
+     "persp": 0,
+     "crop": [
+      0.09,
+      0.15,
+      0.91,
+      0.85
+     ],
+     "cover": [
+      0.55,
+      0.55,
+      1.0,
+      0.92
+     ],
+     "blur": 3.5,
+     "warm": 0.25,
+     "noise": 10,
+     "scale": 0.4
+    }
+   }
+  ],
+  "text": "1996 Bandai Carddass Part 1 Pikachu No.21",
+  "truth": null,
+  "expect": [
+   "insufficient"
+  ],
+  "lookalikes": [
+   "carddass96-charizard-green",
+   "carddass96-charizard-red"
+  ]
+ },
+ {
+  "id": "held2-10",
+  "kind": "identify",
+  "tags": [
+   "two-cards",
+   "border"
+  ],
+  "why": "One search with photos of two different cards: same art and number, one red border and one green.",
+  "photos": [
+   {
+    "item": "carddass96-charizard-red",
+    "face": "front",
+    "photo": {
+     "seed": 3000,
+     "tilt": 15,
+     "blur": 1.0
+    }
+   },
+   {
+    "item": "carddass96-charizard-green",
+    "face": "front",
+    "photo": {
+     "seed": 3050,
+     "tilt": 25,
+     "blur": 1.5,
+     "light": 0.45
+    }
+   }
+  ],
+  "text": "Carddass Charizard 1996 which version is this",
+  "truth": null,
+  "expect": [
+   "insufficient"
+  ],
+  "lookalikes": []
+ },
+ {
+  "id": "held2-11",
+  "kind": "listing",
+  "tags": [
+   "listing",
+   "misleading-title",
+   "tiny-mark"
+  ],
+  "why": "The title says no rarity symbol, but the star is there at bottom right.",
+  "photos": [
+   {
+    "item": "jbase-charizard-rarity",
+    "face": "front",
+    "photo": {
+     "seed": 3100,
+     "tilt": 25,
+     "blur": 1.5,
+     "noise": 7,
+     "light": 0.35
+    }
+   }
+  ],
+  "text": "Japanese Base Set Charizard 1996 NO RARITY SYMBOL 1st print",
+  "target": "jbase-charizard-norarity",
+  "truth": "jbase-charizard-rarity",
+  "expect": [
+   "lookalike"
+  ],
+  "lookalikes": [
+   "jbase-charizard-norarity"
+  ]
+ },
+ {
+  "id": "held2-12",
+  "kind": "listing",
+  "tags": [
+   "listing",
+   "misleading-title",
+   "unlisted-back"
+  ],
+  "why": "The title says green back; the photo shows a red back that no listed version has.",
+  "photos": [
+   {
+    "item": "topsun-gengar-green",
+    "face": "front",
+    "photo": {
+     "seed": 3201,
+     "tilt": 20,
+     "blur": 1.2
+    }
+   },
+   {
+    "item": "topsun-gengar-green",
+    "face": "back",
+    "spec": {
+     "back": "red"
+    },
+    "photo": {
+     "seed": 3250,
+     "tilt": 30,
+     "blur": 1.5,
+     "light": 0.4
+    }
+   }
+  ],
+  "text": "Topsun Gengar No.094 GREEN BACK rare 1995 Japanese",
+  "target": "topsun-gengar-green",
+  "never_exact": true,
+  "truth": null,
+  "expect": [
+   "lookalike"
+  ],
+  "lookalikes": [
+   "topsun-gengar-green",
+   "topsun-gengar-blue"
+  ]
+ }
+]

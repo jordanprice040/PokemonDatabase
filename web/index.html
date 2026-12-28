@@ -28,7 +28,7 @@ main{padding-block:26px 60px}.two{display:grid;grid-template-columns:320px minma
 <nav role="tablist"><button role="tab" id="t-find" aria-selected="true">Identify a card</button><button role="tab" id="t-list" aria-selected="false">Compare listings</button><button role="tab" id="t-fix" aria-selected="false">My corrections</button></nav></div></header>
 <main class="band"><div class="in">
 <section id="find" class="two"><div>
- <div class="drop" id="drop"><p><b>Add photos of one card</b><br><small>Front, and back if you have it</small></p><button id="pick">Choose photos</button><input id="files" type="file" accept="image/*" multiple hidden><div class="thumbs" id="thumbs"></div></div>
+ <div class="drop" id="drop"><p><b>Add photos of one card</b><br><small>Front, and back if you have it</small></p><button id="pick">Choose photos</button><input id="files" type="file" accept="image/*,.heic,.heif" multiple hidden><div class="thumbs" id="thumbs"></div></div>
  <label>What you know about it (optional)<input id="text" placeholder="e.g. Topsun Charizard, green back"></label>
  <button class="main" id="go">Find the exact version</button> <button class="quiet" id="clear">Clear</button>
  <p id="demoNote" class="dim" hidden style="margin-top:12px">This web version shows worked examples only. To check your own photos, run the app on your computer, where they stay.</p>
@@ -66,7 +66,7 @@ function show(r){last=r;const o=r.outcome,c=r.candidates,top=c.find(x=>!x.reject
 async function find(){if(!photos.length&&!$('text').value.trim()){$('out').innerHTML='<p>Add a photo, or type what you know.</p>';return}
  $('out').innerHTML='<p>Comparing with the reference cards…</p>';try{show(live?await api('/api/search',{images:photos,text:$('text').value}):redo(demo.examples[exOn]))}catch(e){$('out').innerHTML=`<p class="err">${esc(e.message)}</p>`}}
 const redo=e=>{const r=structuredClone(e.result);r.src=e.photos;patch(r.candidates,r.photo_ids);const ok=r.candidates.filter(c=>!c.rejected);if(r.outcome.id&&r.candidates.some(c=>c.rejected&&c.id===r.outcome.id))r.outcome={verdict:'lookalike',id:null,text:'You rejected the match, and no other version fits.'};r.candidates.sort((a,b)=>!!a.rejected-!!b.rejected);return r}
-const patch=(cs,ids)=>cs.forEach(c=>{c.rejected=null;c.reminders=[];mem.filter(m=>m.item===c.id).forEach(m=>ids.some(i=>m.photos.includes(i))?c.rejected=m:c.reminders.push(m))})
+const patch=(cs,ids)=>cs.forEach(c=>{c.rejected=null;c.reminders=[];mem.filter(m=>m.item===c.id).forEach(m=>ids.every(i=>m.photos.includes(i))?c.rejected=m:c.reminders.push(m))})
 const thumbs=()=>$('thumbs').innerHTML=photos.map(p=>`<img src="${p}" alt="">`).join('')
 function pickEx(i){exOn=i;photos=demo.examples[i].photos;$('text').value=demo.examples[i].text;thumbs();document.querySelectorAll('.ex button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));find()}
 const money=(p,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:c==='JPY'?0:2}).format(p)
@@ -88,7 +88,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.chk){const on=b.getAttribute('aria-pressed')!=='true';live?await api('/api/always-check',{id:d.chk,on}):mem.find(m=>m.id===d.chk).always_check=on;fixes()}
  if(d.undo){if(live)await api('/api/undo',{id:d.undo});else mem=mem.filter(m=>m.id!==d.undo);fixes()}})
 $('go').onclick=find;$('clear').onclick=()=>{photos=[];$('text').value='';thumbs();$('out').innerHTML=''};$('pick').onclick=()=>$('files').click()
-const take=async f=>{photos=(await read([...f].filter(x=>x.type.startsWith('image/')))).slice(0,6);exOn=null;thumbs()};$('files').onchange=e=>take(e.target.files)
+const take=async f=>{photos=(await read([...f].filter(x=>x.type.startsWith('image/')||/\.hei[cf]$/i.test(x.name)))).slice(0,6);exOn=null;thumbs()};$('files').onchange=e=>take(e.target.files)
 for(const n of['dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('on',n==='dragover');if(n==='drop'&&live)take(e.dataTransfer.files)})
 $('target').onchange=$('want').onchange=groups
 $('l-add').onclick=async()=>{const g=i=>$('l-'+i).value.trim();$('l-err').textContent='';try{await api('/api/listings',{url:g('url'),title:g('title'),marketplace:g('market'),price:g('price'),currency:g('price')?g('cur'):null,shipping:g('ship'),condition:g('cond'),seller:g('seller'),status:g('status'),sale_date:g('date'),evidence:g('ev'),images:await read($('l-files').files)});for(const i of['url','title','price','ship','cond','seller','date','ev','files'])$('l-'+i).value='';groups()}catch(e){$('l-err').textContent=e.message}}

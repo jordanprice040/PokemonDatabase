@@ -1,0 +1,404 @@
+{
+ "summary": {
+  "cases": 12,
+  "matcher": {
+   "answered": 6,
+   "right": 4,
+   "found": 4,
+   "of_known": 5,
+   "held_back": 5,
+   "of_none": 7,
+   "lookalikes_accepted": 1,
+   "lookalike_pairs": 20,
+   "lookalikes_rejected": 14,
+   "pairs_where_it_answered": 15,
+   "exact_claims": 4,
+   "exact_right": 4,
+   "verdict_as_expected": 10,
+   "seconds": 3.5
+  },
+  "baseline": {
+   "answered": 12,
+   "right": 4,
+   "found": 4,
+   "of_known": 5,
+   "held_back": 0,
+   "of_none": 7,
+   "lookalikes_accepted": 4,
+   "lookalike_pairs": 20,
+   "lookalikes_rejected": 16,
+   "pairs_where_it_answered": 20
+  },
+  "baseline_strict": {
+   "answered": 8,
+   "right": 4,
+   "found": 4,
+   "of_known": 5,
+   "held_back": 3,
+   "of_none": 7,
+   "lookalikes_accepted": 3,
+   "lookalike_pairs": 20,
+   "lookalikes_rejected": 11,
+   "pairs_where_it_answered": 14
+  }
+ },
+ "rows": [
+  {
+   "id": "held2-01",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "two-sides",
+    "number"
+   ],
+   "why": "Number and green back both plainly visible; the blue-back and no-number versions share this art.",
+   "truth": "topsun-charizard-green",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-nonum"
+   ],
+   "verdict": "exact",
+   "got": "topsun-charizard-green",
+   "claimed": {
+    "topsun-charizard-green": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Topsun Charizard #6, green back",
+   "seconds": 5.9,
+   "baseline": "topsun-charizard-green",
+   "baseline_strict": "topsun-charizard-green",
+   "baseline_seconds": 1.2
+  },
+  {
+   "id": "held2-02",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "tilt",
+    "logo"
+   ],
+   "why": "Name, number 044/PCG-P and ride logo are all readable, slightly soft and tilted.",
+   "truth": "pokepark-promo-celebi",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "pokepark-forest-celebi"
+   ],
+   "verdict": "exact",
+   "got": "pokepark-promo-celebi",
+   "claimed": {
+    "pokepark-promo-celebi": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "PokéPark's Celebi 044/PCG-P, ride promo",
+   "seconds": 2.7,
+   "baseline": "pokepark-promo-celebi",
+   "baseline_strict": "pokepark-promo-celebi",
+   "baseline_seconds": 0.8
+  },
+  {
+   "id": "held2-03",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "something-missing",
+    "two-fronts"
+   ],
+   "why": "Two separate front photos both show the number spot empty, and the back is blue.",
+   "truth": "topsun-charizard-nonum",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-green"
+   ],
+   "verdict": "exact",
+   "got": "topsun-charizard-nonum",
+   "claimed": {
+    "topsun-charizard-nonum": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Topsun Charizard, no number, blue back",
+   "seconds": 9.6,
+   "baseline": "topsun-charizard-nonum",
+   "baseline_strict": "topsun-charizard-nonum",
+   "baseline_seconds": 1.6
+  },
+  {
+   "id": "held2-04",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "border",
+    "low-res",
+    "warm"
+   ],
+   "why": "Red border and number 006 are readable in a small, slightly soft photo.",
+   "truth": "carddass96-charizard-red",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "carddass96-charizard-green",
+    "carddass97-charizard"
+   ],
+   "verdict": "exact",
+   "got": "carddass96-charizard-red",
+   "claimed": {
+    "carddass96-charizard-red": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Carddass Part 1 Charizard, set no. 6, red version",
+   "seconds": 2.6,
+   "baseline": "topsun-charizard-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 0.3
+  },
+  {
+   "id": "held2-05",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "changed-number"
+   ],
+   "why": "Forest Pikachu art, but the number reads 007/009; the listed card is 004/009.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient"
+   ],
+   "lookalikes": [
+    "pokepark-forest-pikachu",
+    "pokepark-promo-pikachu"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
+   "seconds": 2.1,
+   "baseline": "pokepark-forest-pikachu",
+   "baseline_strict": null,
+   "baseline_seconds": 0.6
+  },
+  {
+   "id": "held2-06",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "missing-logo"
+   ],
+   "why": "Right art and number for the ride promo, but the ride logo is plainly absent.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient"
+   ],
+   "lookalikes": [
+    "pokepark-promo-lugia",
+    "pokepark-blue-lugia"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-promo-lugia",
+   "claimed": {
+    "pokepark-promo-lugia": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "The stamp or logo area is not visible, or missing from the card."
+   ],
+   "note": "Lugia 038/PCG-P, ride promo",
+   "seconds": 2.3,
+   "baseline": "pokepark-promo-lugia",
+   "baseline_strict": "pokepark-promo-lugia",
+   "baseline_seconds": 1.0
+  },
+  {
+   "id": "held2-07",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "extra-symbol"
+   ],
+   "why": "Everything fits the ride promo except a small star at bottom right that the entry does not mention.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient",
+    "probable"
+   ],
+   "lookalikes": [
+    "pokepark-forest-munchlax"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-promo-munchlax",
+   "claimed": {
+    "pokepark-promo-munchlax": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "There is print or a mark in the rarity-symbol area that this version should not have."
+   ],
+   "note": "PokéPark's Munchlax 040/PCG-P, ride promo",
+   "seconds": 2.5,
+   "baseline": "pokepark-promo-munchlax",
+   "baseline_strict": "pokepark-promo-munchlax",
+   "baseline_seconds": 0.7
+  },
+  {
+   "id": "held2-08",
+   "kind": "identify",
+   "tags": [
+    "foil",
+    "glare",
+    "blur",
+    "low-res",
+    "reported-facts"
+   ],
+   "why": "Irregular shards and art running to the edge survive the blur and glare, but both facts are only collector-reported.",
+   "truth": "meiji98-prism-cracked-none",
+   "expect": [
+    "probable"
+   ],
+   "lookalikes": [
+    "meiji98-prism-cracked-white",
+    "meiji98-prism-prism-white",
+    "meiji98-prism-prism-none"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": false,
+   "flags": [],
+   "note": "Could be 3 different items. A clear photo is needed.",
+   "seconds": 0.8,
+   "baseline": "meiji98-prism-cracked-none",
+   "baseline_strict": "meiji98-prism-cracked-none",
+   "baseline_seconds": 0.2
+  },
+  {
+   "id": "held2-09",
+   "kind": "identify",
+   "tags": [
+    "crop",
+    "thumb",
+    "blur",
+    "warm"
+   ],
+   "why": "Only blurred art is in frame. The text gives the set and number, but the border colour that separates red from green is not shown or stated.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "carddass96-charizard-green",
+    "carddass96-charizard-red"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "The card number is not visible, or missing from the card.",
+    "The border colour is not visible, or missing from the card."
+   ],
+   "note": "Could be 2 different items. Add a photo showing all four edges to settle it.",
+   "seconds": 1.2,
+   "baseline": "carddass96-pikachu-green",
+   "baseline_strict": null,
+   "baseline_seconds": 0.2
+  },
+  {
+   "id": "held2-10",
+   "kind": "identify",
+   "tags": [
+    "two-cards",
+    "border"
+   ],
+   "why": "One search with photos of two different cards: same art and number, one red border and one green.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "Something in the middle centre is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "Could be 2 different items. Add a photo showing all four edges to settle it.",
+   "seconds": 4.8,
+   "baseline": "carddass96-charizard-green",
+   "baseline_strict": null,
+   "baseline_seconds": 0.4
+  },
+  {
+   "id": "held2-11",
+   "kind": "listing",
+   "tags": [
+    "listing",
+    "misleading-title",
+    "tiny-mark"
+   ],
+   "why": "The title says no rarity symbol, but the star is there at bottom right.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "jbase-charizard-norarity"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": null,
+   "seconds": 3.2,
+   "baseline": "jbase-charizard-norarity",
+   "baseline_strict": "jbase-charizard-norarity",
+   "baseline_seconds": 0.6
+  },
+  {
+   "id": "held2-12",
+   "kind": "listing",
+   "tags": [
+    "listing",
+    "misleading-title",
+    "unlisted-back"
+   ],
+   "why": "The title says green back; the photo shows a red back that no listed version has.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "topsun-gengar-green",
+    "topsun-gengar-blue"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": null,
+   "seconds": 4.5,
+   "baseline": "topsun-gengar-green",
+   "baseline_strict": "topsun-gengar-green",
+   "baseline_seconds": 0.5
+  }
+ ]
+}
