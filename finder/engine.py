@@ -16,7 +16,7 @@ FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the 
 ORDER = {EXACT: 0, PROBABLE: 1, INSUFFICIENT: 2, LOOKALIKE: 3, UNRELATED: 4}
 ASK = {"back": "a photo of the back", "border": "a photo showing all four edges", "card_number": "a sharp close-up of the card number",
        "printing": "a sharp close-up of the lower right corner", "marks": "a sharp close-up of the lower left corner",
-       "finish": "a sharp, straight-on photo of the foil", "language": "a sharp photo of the text"}
+       "finish": "your own check of the foil pattern, which this app can't judge yet", "language": "a sharp photo of the text"}
 
 
 def name(field): return {"card_number": "card number", "printing": "printing", "marks": "stamp or logo", "finish": "foil pattern", "border": "border",
@@ -50,10 +50,9 @@ class Engine:
         V.hide_glare(flat, [self.refs[k, face] for k in kin], blur)
         for k in kin:       # versions of one card share a layout, so they share one alignment
             regs[k] = V.Registration(regs[k].inliers if k in regs else V.MIN_ART_INLIERS, flat.M, flat.flat, flat.seen, flat.zoom)
-        out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, foil=(None, 0.), shift=None)
+        out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, shift=None)
         if face == "front":
             out["number"] = V.read_number(regs[best[0]], c.layout) if blur < 3 else None
-            if c.get("finish") and blur < 3.5: out["foil"] = V.foil(regs[best[0]])
             out["shift"] = V.cut_shift(p, regs[best[0]])
         return out
 
@@ -76,7 +75,7 @@ class Engine:
             if v["vote"] in "ab" and not FIRM < v["t"] < 1 - FIRM: firm.add(REGION_FIELD[r])
         out = {f: "unclear" if {"a", "b"} <= x else next(k for k in ("a", "b", "neither", "unclear", "not_visible") if k in x) for f, x in got.items()}
         if face == "front" and a.get("finish") and b.get("finish") and a.get("finish") != b.get("finish"):
-            k = view["foil"][0]; firm.add("finish"); out["finish"] = "a" if k == a.get("finish") else "b" if k == b.get("finish") else "unclear"
+            out["finish"] = "unclear"       # a check tuned on drawn foil called real square-prism foil cracked ice, so none is used
         if face == "front" and view["number"]:       # OCR is a second opinion on the number
             n, conf = view["number"]; na, nb = V.norm_number(a.get("card_number")), V.norm_number(b.get("card_number"))
             if na != nb and conf > .6 and n in (na, nb):

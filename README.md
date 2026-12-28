@@ -39,7 +39,9 @@ The blind cases were written by a separate Claude agent that never saw the match
 
 `python bench/run.py dev heldout heldout2` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests.
 
-A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. The backs failed: Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. They will need a check on ink colour instead. The drawn cards also put the number in a different corner from the real ones.
+A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. The backs failed: Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. They will need a check on ink colour instead. On those three backs, ink colour did separate blue from green. The drawn cards also put the number in a different corner from the real ones.
+
+**Foil is switched off.** The foil check worked on drawn foil but called a real square-prism Carddass "cracked ice", so the app now says it can't judge foil and asks you to look. Two tuning cases that depended on it were changed to expect "not enough evidence". The first-run blind scores above are unchanged.
 
 Known failures: a missing logo is reported as "not visible, or missing" rather than as a contradiction; blurred foil photos often can't be lined up; the text reader can't read kana.
 

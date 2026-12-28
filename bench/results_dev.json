@@ -2,28 +2,28 @@
  "summary": {
   "cases": 18,
   "matcher": {
-   "answered": 12,
-   "right": 11,
-   "found": 11,
-   "of_known": 11,
-   "held_back": 6,
-   "of_none": 7,
+   "answered": 10,
+   "right": 9,
+   "found": 9,
+   "of_known": 9,
+   "held_back": 8,
+   "of_none": 9,
    "lookalikes_accepted": 0,
    "lookalike_pairs": 24,
-   "lookalikes_rejected": 23,
-   "pairs_where_it_answered": 23,
+   "lookalikes_rejected": 17,
+   "pairs_where_it_answered": 17,
    "exact_claims": 4,
    "exact_right": 4,
    "verdict_as_expected": 18,
-   "seconds": 3.5
+   "seconds": 3.9
   },
   "baseline": {
    "answered": 18,
    "right": 6,
    "found": 6,
-   "of_known": 11,
+   "of_known": 9,
    "held_back": 0,
-   "of_none": 7,
+   "of_none": 9,
    "lookalikes_accepted": 6,
    "lookalike_pairs": 24,
    "lookalikes_rejected": 18,
@@ -33,9 +33,9 @@
    "answered": 6,
    "right": 3,
    "found": 3,
-   "of_known": 11,
-   "held_back": 5,
-   "of_none": 7,
+   "of_known": 9,
+   "held_back": 7,
+   "of_none": 9,
    "lookalikes_accepted": 2,
    "lookalike_pairs": 24,
    "lookalikes_rejected": 5,
@@ -66,10 +66,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard #6, blue back",
-   "seconds": 5.6,
+   "seconds": 7.4,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.8
+   "baseline_seconds": 1.1
   },
   {
    "id": "dev-02",
@@ -92,7 +92,7 @@
    "ok": true,
    "flags": [],
    "note": "Could be 2 different items. Add a photo of the back to settle it.",
-   "seconds": 3.1,
+   "seconds": 5.5,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
    "baseline_seconds": 0.3
@@ -122,10 +122,10 @@
     "Only one photo shows that the card number is missing, and glare or a finger can hide it. Add a second photo from another angle."
    ],
    "note": "Topsun Charizard, no number, blue back",
-   "seconds": 4.9,
+   "seconds": 8.1,
    "baseline": "topsun-charizard-nonum",
    "baseline_strict": "topsun-charizard-nonum",
-   "baseline_seconds": 1.7
+   "baseline_seconds": 1.3
   },
   {
    "id": "dev-04",
@@ -150,7 +150,7 @@
    "ok": true,
    "flags": [],
    "note": "Carddass Part 1 Pikachu, set no. 21, red version",
-   "seconds": 2.2,
+   "seconds": 4.9,
    "baseline": "carddass96-pikachu-green",
    "baseline_strict": null,
    "baseline_seconds": 0.3
@@ -179,10 +179,10 @@
    "ok": true,
    "flags": [],
    "note": "Carddass Part 1 Charizard, set no. 6, green version",
-   "seconds": 2.1,
+   "seconds": 2.0,
    "baseline": "carddass96-charizard-green",
    "baseline_strict": null,
-   "baseline_seconds": 0.2
+   "baseline_seconds": 0.4
   },
   {
    "id": "dev-06",
@@ -206,10 +206,10 @@
    "ok": true,
    "flags": [],
    "note": "PokéPark's Pikachu 004/009, Forest file",
-   "seconds": 2.2,
+   "seconds": 2.1,
    "baseline": "pokepark-forest-pikachu",
    "baseline_strict": "pokepark-forest-pikachu",
-   "baseline_seconds": 1.5
+   "baseline_seconds": 1.1
   },
   {
    "id": "dev-07",
@@ -237,7 +237,7 @@
     "Something in the upper centre is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "PokéPark's Munchlax 040/PCG-P, ride promo",
-   "seconds": 2.9,
+   "seconds": 2.8,
    "baseline": "pokepark-promo-munchlax",
    "baseline_strict": "pokepark-promo-munchlax",
    "baseline_seconds": 0.8
@@ -267,10 +267,10 @@
     "The text says printing is no rarity symbol, but the photo shows rarity symbol."
    ],
    "note": "Japanese Base Charizard, with rarity symbol",
-   "seconds": 3.5,
+   "seconds": 2.5,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": "jbase-charizard-norarity",
-   "baseline_seconds": 0.8
+   "baseline_seconds": 1.0
   },
   {
    "id": "dev-09",
@@ -308,29 +308,27 @@
     "foil"
    ],
    "why": "Cracked-ice foil, white border",
-   "truth": "meiji98-prism-cracked-white",
+   "truth": null,
    "expect": [
-    "probable"
+    "insufficient"
    ],
    "lookalikes": [
     "meiji98-prism-prism-white",
     "meiji98-prism-cracked-none",
     "meiji98-prism-prism-none"
    ],
-   "verdict": "probable",
-   "got": "meiji98-prism-cracked-white",
-   "claimed": {
-    "meiji98-prism-cracked-white": "probable"
-   },
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
    "ok": true,
    "flags": [
-    "The reference for border, foil pattern comes from collector reports, not a published checklist."
+    "The reference for border comes from collector reports, not a published checklist."
    ],
-   "note": "1998 Meiji prism card, cracked ice, white border",
-   "seconds": 5.4,
+   "note": "Could be 2 different items. Add your own check of the foil pattern, which this app can't judge yet to settle it.",
+   "seconds": 5.2,
    "baseline": "meiji97-mewtwo",
    "baseline_strict": null,
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.2
   },
   {
    "id": "dev-11",
@@ -339,27 +337,25 @@
     "foil"
    ],
    "why": "Square-prism foil, no border",
-   "truth": "meiji98-prism-prism-none",
+   "truth": null,
    "expect": [
-    "probable"
+    "insufficient"
    ],
    "lookalikes": [
     "meiji98-prism-prism-white",
     "meiji98-prism-cracked-none",
     "meiji98-prism-cracked-white"
    ],
-   "verdict": "probable",
-   "got": "meiji98-prism-prism-none",
-   "claimed": {
-    "meiji98-prism-prism-none": "probable"
-   },
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
    "ok": true,
    "flags": [
     "The name line is not visible, or missing from the card.",
-    "The reference for border, foil pattern comes from collector reports, not a published checklist."
+    "The reference for border comes from collector reports, not a published checklist."
    ],
-   "note": "1998 Meiji prism card, prism square, no border",
-   "seconds": 4.3,
+   "note": "Could be 2 different items. Add your own check of the foil pattern, which this app can't judge yet to settle it.",
+   "seconds": 5.1,
    "baseline": "meiji97-mewtwo",
    "baseline_strict": null,
    "baseline_seconds": 0.2
@@ -389,10 +385,10 @@
     "The catalogue entry is incomplete, with no number or printing recorded."
    ],
    "note": "Lugia, English reprint of the Blue file art",
-   "seconds": 3.9,
+   "seconds": 3.3,
    "baseline": "pokepark-blue-lugia",
    "baseline_strict": null,
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.6
   },
   {
    "id": "dev-13",
@@ -421,10 +417,10 @@
     "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "PokéPark's Celebi 001/009, Forest file",
-   "seconds": 2.1,
+   "seconds": 2.0,
    "baseline": "pokepark-forest-celebi",
    "baseline_strict": "pokepark-forest-celebi",
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.5
   },
   {
    "id": "dev-14",
@@ -448,10 +444,10 @@
    "ok": true,
    "flags": [],
    "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
-   "seconds": 5.6,
+   "seconds": 5.0,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
-   "baseline_seconds": 0.9
+   "baseline_seconds": 1.3
   },
   {
    "id": "dev-15",
@@ -478,10 +474,10 @@
     "Something in the middle left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": null,
-   "seconds": 3.3,
+   "seconds": 3.5,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.0
+   "baseline_seconds": 1.1
   },
   {
    "id": "dev-16",
@@ -506,10 +502,10 @@
     "The title says miscut, but the photo shows a normal cut."
    ],
    "note": null,
-   "seconds": 4.0,
+   "seconds": 3.9,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.0
+   "baseline_seconds": 1.2
   },
   {
    "id": "dev-17",
@@ -532,7 +528,7 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 5.3,
+   "seconds": 4.7,
    "baseline": "topsun-charizard-green",
    "baseline_strict": "topsun-charizard-green",
    "baseline_seconds": 0.5
@@ -555,10 +551,10 @@
    "ok": true,
    "flags": [],
    "note": "Could be 2 different items. A clear photo is needed.",
-   "seconds": 0.3,
+   "seconds": 0.6,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": null,
-   "baseline_seconds": 0.1
+   "baseline_seconds": 0.2
   }
  ]
 }

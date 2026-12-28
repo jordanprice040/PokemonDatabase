@@ -8,7 +8,7 @@ from finder.schema import Listing
 from finder.service import Service
 D = {c["id"]: c for s in ("dev", "heldout", "heldout2") for c in json.loads((ROOT / f"bench/cases_{s}.json").read_text(encoding="utf-8"))}
 EX = [("dev-01", "Front and back both clear"), ("dev-02", "Front only: two versions share it"), ("dev-08", "Tiny rarity symbol, and a wrong note"), ("dev-04", "Blurred, red or green version?"),
-      ("held-09", "Border colour nobody has listed"), ("dev-13", "A stamp that isn't on the reference"), ("dev-12", "English reprint of Japanese art"), ("held-06", "Thumb over the number"), ("held2-03", "No number, shown in two front photos"), ("held2-10", "Two cards in one search"), ("dev-10", "Foil pattern"), ("dev-15", "A miscut copy")]
+      ("held-09", "Border colour nobody has listed"), ("dev-13", "A stamp that isn't on the reference"), ("dev-12", "English reprint of Japanese art"), ("held-06", "Thumb over the number"), ("held2-03", "No number, shown in two front photos"), ("held2-10", "Two cards in one search"), ("dev-10", "Foil pattern, which it can't judge yet"), ("dev-15", "A miscut copy")]
 P = lambda i, f, s, **k: dict(item=i, face=f, photo=dict(seed=s, **k)); T = "topsun-charizard-"
 L = [("Topsun Charizard blue back 1997", [P(T + "blue", "front", 61), P(T + "blue", "back", 62)], dict(price=41000, shipping=800, status="sold", sale_date="2026-11-30", evidence="Sample sold page", condition="Light play", seller="sample-shop-a")),
      ("トップサン リザードン 青裏", [P(T + "nonum", "front", 63), P(T + "nonum", "back", 64)], dict(price=150000, shipping=None, status="sold", sale_date="2026-12-02", evidence="Sample sold page", condition="Near mint", seller="sample-shop-b")),

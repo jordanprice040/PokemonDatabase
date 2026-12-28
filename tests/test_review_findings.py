@@ -72,3 +72,9 @@ def test_bad_numbers_and_dates(svc, bad):
 def test_added_photo_reopens_a_rejection(svc):
     a, b = shot(FP, seed=1), shot(FP, seed=2, tilt=5); svc.corrections.reject(FP, "other", svc.search([a], "")["photo_ids"])
     assert by_id(svc.search([a], ""))[FP]["rejected"]; r = by_id(svc.search([a, b], ""))[FP]; assert not r["rejected"] and r["reminders"]
+
+
+# found on real photos: the foil check read square prisms as cracked ice
+def test_foil_pattern_is_never_guessed(eng):
+    r = eng.identify([shot("meiji98-prism-cracked-white")], ""); assert r["outcome"]["verdict"] == "insufficient" and "foil" in r["outcome"]["text"]
+    v = {c["id"]: c["verdict"] for c in r["candidates"]}; assert v["meiji98-prism-prism-white"] == v["meiji98-prism-cracked-white"] == "insufficient" and v["meiji98-prism-prism-none"] == "lookalike"

@@ -201,18 +201,6 @@ def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) 
     return out
 
 
-def foil(reg: Registration) -> tuple[str | None, float]:
-    """Square prisms put most edges along the card's axes, cracked ice spreads them over all angles."""
-    l, t, r, b = int(.09 * W), int(.09 * H), int(.91 * W), int(.74 * H)
-    if reg.seen[t:b, l:r].mean() < .5: return None, 0.
-    g = cv2.GaussianBlur(cv2.cvtColor(reg.flat.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.2)[t:b, l:r]
-    gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1); m = np.hypot(gx, gy); m[~reg.seen[t:b, l:r]] = 0
-    keep = m > max(25., np.percentile(m, 60)); ang = np.degrees(np.arctan2(gy, gx)) % 90; on = np.minimum(ang, 90 - ang) < 8
-    if keep.mean() < .05: return None, 0.
-    f = float((on & keep).sum() / keep.sum())
-    return ("prism square" if f > .5 else "cracked ice" if f < .36 else None), round(f, 2)
-
-
 def cut_shift(p: Photo, reg: Registration) -> tuple[float | None, float | None] | None:
     """How far the print sits from where the blade should have cut, as fractions of the card. None if the edges are out of view."""
     g = .22; mx, my = int(g * W), int(g * H); T = np.float32([[1, 0, mx], [0, 1, my], [0, 0, 1]]); S = (W + 2 * mx, H + 2 * my)

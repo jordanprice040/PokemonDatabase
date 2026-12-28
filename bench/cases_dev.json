@@ -274,9 +274,9 @@
    }
   ],
   "text": "meiji 1998 prism",
-  "truth": "meiji98-prism-cracked-white",
+  "truth": null,
   "expect": [
-   "probable"
+   "insufficient"
   ],
   "lookalikes": [
    "meiji98-prism-prism-white",
@@ -301,9 +301,9 @@
    }
   ],
   "text": "meiji 1998 prism",
-  "truth": "meiji98-prism-prism-none",
+  "truth": null,
   "expect": [
-   "probable"
+   "insufficient"
   ],
   "lookalikes": [
    "meiji98-prism-prism-white",
