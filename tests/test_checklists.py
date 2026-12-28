@@ -1,0 +1,60 @@
+import json
+from test_finder import CAT, ROOT, claims, eng, shot, svc  # noqa: F401
+from finder import names
+from finder.checklists import load
+from finder.schema import Collectible, Fact, Listing, load_all
+from finder.engine import Engine, EXACT, PROBABLE, SHOWN
+import pytest
+LIST = load(ROOT / "data/checklists.txt")
+
+
+def test_checklists_are_sound():
+    assert len(LIST) > 12_000 and len({c.id for c in LIST}) == len(LIST)
+    assert not any(c.images for c in LIST)                                          # facts only, so never matched to a photo
+    assert all(f.source.startswith("https://") for c in LIST for f in c.facts.values())
+    assert not {f.status for c in LIST for f in c.facts.values()} - {"documented", "reported"}
+
+
+def test_a_bad_line_is_refused(tmp_path):
+    p = tmp_path / "x.txt"; p.write_text("@ x | topps | https://example.com | X\n1-3=1-2\n", encoding="utf-8")
+    with pytest.raises(ValueError): load(p)
+
+
+def test_unpictured_entries_are_never_exact_or_lookalike(svc):
+    r = svc.search([], "Topps Pikachu 25"); rows = [c for c in r["candidates"] if not svc.engine.items[c["id"]].images]
+    assert rows and {c["verdict"] for c in rows} == {"insufficient"}
+
+
+def test_long_text_results_are_capped_and_counted(svc):
+    r = svc.search([], "Amada Pikachu"); assert len([c for c in r["candidates"] if not svc.engine.items[c["id"]].images]) <= SHOWN
+    assert str(len(r["candidates"]) + r["more"]) in r["outcome"]["text"]
+
+
+def test_words_that_all_fit_come_first(svc):
+    top = svc.search([], "Amada attack Pikachu Surf")["candidates"][0]; assert svc.engine.items[top["id"]].title.endswith("Pikachu (Surf)")
+
+
+def test_unpictured_neighbour_stops_an_exact_claim(eng):
+    """Same card, same number, a version nobody has a picture of: the photo can't rule it out."""
+    base = eng.items["carddass96-pikachu-red"]; photo = [shot("carddass96-pikachu-red")]; alone = Engine([c for c in eng.items.values() if c.images], ROOT)
+    assert alone.identify(photo)["outcome"]["verdict"] == EXACT
+    src = "https://example.com"; twin = Collectible(id="twin", title="Twin", family=base.family, facts={k: Fact(v, "documented", src) for k, v in dict(character=base.get("character"), card_number=base.get("card_number")).items() if v})
+    r = Engine([*(c for c in eng.items.values() if c.images), twin], ROOT).identify(photo)
+    assert r["outcome"]["verdict"] == PROBABLE and [n["id"] for n in r["unpictured"]] == ["twin"]
+
+
+def test_listing_for_an_unpictured_item(eng):
+    t = next(c for c in LIST if c.id.startswith("amada98waza") and "Pikachu (Surf)" in c.title)
+    assert eng.check_listing(t.id, Listing(id="1", title=t.title), [])["verdict"] == "insufficient"
+    assert eng.check_listing(t.id, Listing(id="1", title="Amada attack sticker 1998 Mewtwo"), [])["verdict"] == "unrelated"
+
+
+def test_pages_for_catalogue_and_review(svc):
+    c = svc.catalog(); assert len(c["items"]) == len(svc.engine.items) and sum(s["count"] for s in c["sets"]) == len(c["items"])
+    u = svc.unsure(); assert u and all(set(r) >= {"group", "name", "known", "why", "settle", "url"} for r in u)
+    assert svc.item("tazo3d-1")["title"] and pytest.raises(ValueError, svc.item, "nope")
+
+
+def test_other_family_names_are_read():
+    for text, fam in [("Amada Pikachu", "amada"), ("Topps Pikachu", "topps"), ("Tazos Pikachu", "tazo"), ("Topsun Pikachu", "topsun")]: assert claims.parse(text)["family"] == fam
+    assert claims.parse("Topps Ho-Oh")["character"] == "Ho-Oh" and names.character("Raichu 26") == "Raichu"
