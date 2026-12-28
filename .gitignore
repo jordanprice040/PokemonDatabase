@@ -1,0 +1,6 @@
+# This repository is public. Card photos, saved listings and corrections stay on this computer.
+photos/
+private/
+__pycache__/
+.venv/
+.pytest_cache/

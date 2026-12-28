@@ -1,0 +1,91 @@
+"""Collectible, listing and evidence records.
+
+Rule for every identity field: absent means unknown. Nothing downstream may treat an
+unknown as a match or as a contradiction.
+"""
+from __future__ import annotations
+import json
+from dataclasses import dataclass, field, asdict
+from pathlib import Path
+
+FIELDS = ["character", "franchise", "product", "set_name", "year", "copyright_year", "language",
+          "card_number", "maker", "finish", "border", "back", "marks", "printing", "artwork", "size"]
+
+# How well a catalogue fact is sourced. Nothing in the starter catalogue has been checked in hand.
+SOURCE_STATUS = ["hand_checked", "documented", "reported"]
+SALE_STATUS = ["sold", "active", "ended_by_seller", "unknown"]
+
+
+@dataclass
+class Fact:
+    value: str
+    status: str            # one of SOURCE_STATUS
+    source: str            # URL, or "owner" for a card checked in hand
+
+    def __post_init__(self):
+        if self.status not in SOURCE_STATUS:
+            raise ValueError(f"bad source status {self.status!r}")
+
+
+@dataclass
+class Collectible:
+    id: str
+    title: str
+    family: str                                  # items that share a layout and get compared with each other
+    facts: dict[str, Fact] = field(default_factory=dict)
+    images: dict[str, str] = field(default_factory=dict)   # face -> image path
+    layout: str | None = None                    # named regions, see layouts.py
+    notes: str = ""
+
+    def get(self, name: str) -> str | None:
+        f = self.facts.get(name)
+        return f.value if f else None
+
+    def unknown_fields(self) -> list[str]:
+        return [f for f in FIELDS if f not in self.facts]
+
+    def to_dict(self):
+        return asdict(self) | {"unknown": self.unknown_fields()}
+
+
+@dataclass
+class Listing:
+    """A marketplace listing as a person saw it. The app never fetches the URL."""
+    id: str
+    title: str
+    url: str = ""
+    marketplace: str = ""
+    images: list[str] = field(default_factory=list)
+    price: float | None = None
+    currency: str | None = None
+    shipping: float | None = None                # None = not known, 0 = stated as free
+    condition: str | None = None
+    seller: str | None = None
+    status: str = "unknown"
+    sale_date: str | None = None                 # date sold or ended
+    observed_at: str | None = None
+    evidence: str = ""                           # what the status and price rest on
+    is_fixture: bool = False
+
+    def __post_init__(self):
+        if self.status not in SALE_STATUS:
+            raise ValueError(f"bad listing status {self.status!r}")
+        if self.price is not None and not self.currency:
+            raise ValueError("a price needs a currency")
+        # "Sold" needs a date and something to back it, otherwise it is only a claim.
+        if self.status == "sold" and not (self.sale_date and self.evidence):
+            self.status = "unknown"
+
+
+def load_catalog(path: str | Path) -> list[Collectible]:
+    rows = json.loads(Path(path).read_text(encoding="utf-8"))
+    out = []
+    for r in rows:
+        unknown = set(r["facts"]) - set(FIELDS)
+        if unknown:
+            raise ValueError(f"{r['id']}: unknown field names {unknown}")
+        r["facts"] = {k: Fact(**v) for k, v in r["facts"].items()}
+        out.append(Collectible(**r))
+    if len({c.id for c in out}) != len(out):
+        raise ValueError("duplicate catalogue ids")
+    return out

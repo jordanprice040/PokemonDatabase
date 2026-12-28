@@ -1,0 +1,211 @@
+"""Decides what a photo can and cannot prove.
+
+A candidate is EXACT only when the photo itself rules out every lookalike in the catalogue.
+If one lookalike is still standing, the answer is INSUFFICIENT and names the photo that would settle it.
+"""
+from __future__ import annotations
+from pathlib import Path
+from . import claims as C, vision as V
+from .layouts import LABEL, REGION_FIELD
+from .schema import Collectible, Listing
+
+EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
+ORDER = {EXACT: 0, PROBABLE: 1, INSUFFICIENT: 2, LOOKALIKE: 3, UNRELATED: 4}
+ASK = {"back": "a photo of the back", "border": "a photo showing all four edges", "card_number": "a sharp close-up of the card number",
+       "printing": "a sharp close-up of the lower right corner", "marks": "a sharp close-up of the lower left corner",
+       "finish": "a sharp, straight-on photo of the foil", "language": "a sharp photo of the text"}
+
+
+def name(field): return {"card_number": "card number", "printing": "printing", "marks": "stamp or logo", "finish": "foil pattern", "border": "border",
+                         "back": "back", "language": "language", "artwork": "artwork"}.get(field, field)
+
+
+class Engine:
+    def __init__(self, catalog: list[Collectible], root: Path):
+        self.items = {c.id: c for c in catalog}; self.refs = {}
+        for c in catalog:
+            for face, p in c.images.items(): self.refs[c.id, face] = V.make_ref(root / p, c.layout, face)
+
+    # ---- what each photo shows -------------------------------------------------
+    def look(self, data: bytes) -> dict:
+        p = V.Photo(data); regs = {}
+        for key, ref in self.refs.items():
+            r = V.register(p, ref)
+            if r: regs[key] = r
+        if not regs:            # foil and heavy blur hide points, so try once more with looser matching
+            p = V.Photo(data, features=6000)
+            regs = {key: r for key, ref in self.refs.items() if (r := V.register(p, ref, ratio=.85))}
+        if not regs: return dict(photo=p, face=None, regs={})
+        best = max(regs, key=lambda k: regs[k].inliers); face = best[1]
+        # only references that explain the picture about as well as the best one share its artwork
+        regs = {k[0]: r for k, r in regs.items() if k[1] == face and r.inliers >= .5 * regs[best].inliers}
+        c = self.items[best[0]]; ref = self.refs[best]; art = c.get("artwork") if face == "front" else None
+        flat = V.refine(p, regs[best[0]], ref); blur = V.blur_of(flat, ref)
+        # every catalogued version of this card must be considered, even one whose own points matched poorly
+        same = (lambda o: o.get("artwork") == art) if face == "front" else (lambda o: o.get("character") == c.get("character"))
+        kin = [k for k, o in self.items.items() if (k, face) in self.refs and o.family == c.family and (k == best[0] or same(o))]
+        V.hide_glare(flat, [self.refs[k, face] for k in kin], blur)
+        for k in kin:       # versions of one card share a layout, so they share one alignment
+            regs[k] = V.Registration(regs[k].inliers if k in regs else V.MIN_ART_INLIERS, flat.M, flat.flat, flat.seen, flat.zoom)
+        out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, foil=(None, 0.), shift=None)
+        if face == "front":
+            out["number"] = V.read_number(regs[best[0]], c.layout) if blur < 3 else None
+            if c.get("finish") and blur < 3.5: out["foil"] = V.foil(regs[best[0]])
+            out["shift"] = V.cut_shift(p, regs[best[0]])
+        return out
+
+    def _pair(self, view, a: Collectible, b: Collectible) -> dict:
+        """field -> 'a' | 'b' | 'neither' | 'unclear' | 'not_visible' for one photo. Each pair is measured once, so both sides agree."""
+        memo = view.setdefault("pairs", {})
+        if (b.id, a.id) in memo: return {f: {"a": "b", "b": "a"}.get(x, x) for f, x in memo[b.id, a.id].items()}
+        if (a.id, b.id) not in memo: memo[a.id, b.id] = self._measure(view, a, b)
+        return memo[a.id, b.id]
+
+    def _measure(self, view, a, b):
+        face = view["face"]
+        if (a.id, face) not in self.refs or (b.id, face) not in self.refs or a.id not in view["regs"]: return {}
+        foil = bool(a.get("finish") or b.get("finish"))
+        res = V.compare(view["regs"][a.id], self.refs[a.id, face], self.refs[b.id, face], a.layout, face, view["blur"], skip=("art",) if foil else ())
+        got: dict[str, set] = {}
+        for r, v in res.items():
+            if r in REGION_FIELD: got.setdefault(REGION_FIELD[r], set()).add(v["vote"])
+        out = {f: "unclear" if {"a", "b"} <= x else next(k for k in ("a", "b", "neither", "unclear", "not_visible") if k in x) for f, x in got.items()}
+        if face == "front" and a.get("finish") and b.get("finish") and a.get("finish") != b.get("finish"):
+            k = view["foil"][0]; out["finish"] = "a" if k == a.get("finish") else "b" if k == b.get("finish") else "unclear"
+        if face == "front" and view["number"]:       # OCR is a second opinion on the number
+            n, conf = view["number"]; na, nb = V.norm_number(a.get("card_number")), V.norm_number(b.get("card_number"))
+            if na != nb and conf > .6 and n in (na, nb):
+                o = "a" if n == na else "b"; p = out.get("card_number")
+                out["card_number"] = o if p in (None, o, "unclear", "not_visible") else "unclear"
+        return out
+
+    # ---- verdicts ----------------------------------------------------------------
+    def identify(self, images: list[bytes], text: str = "") -> dict:
+        views = [self.look(d) for d in images]; said = C.parse(text); used = [v for v in views if v["face"]]
+        fronts = [v for v in used if v["face"] == "front"]
+        cands = []
+        for c in self.items.values():
+            r = self._judge(c, used, fronts, said, bool(images))
+            if r: cands.append(r)
+        cands.sort(key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"]))
+        shifts = [v["shift"] for v in fronts if v["shift"]]
+        return dict(candidates=cands, outcome=self._outcome(cands, images, used), copy=self._copy(shifts), said=said,
+                    photos=[dict(face=v["face"], blur=v.get("blur"), number_read=(v.get("number") or [None])[0]) for v in views])
+
+    def _judge(self, c, used, fronts, said, had_photo):
+        sig, contra, need = [], [], {}
+        seen = [v for v in used if c.id in v["regs"]]; strength = sum(v["regs"][c.id].inliers for v in seen)
+        same_char = said["character"] and said["character"] == c.get("character"); same_fam = said["family"] == c.family if said["family"] else None
+        if fronts and not any(c.id in v["regs"] for v in fronts):
+            # the front matches somebody else's artwork
+            o = self.items[fronts[0]["best"]]
+            if o.family == c.family and o.get("character") == c.get("character") and o.get("character"):
+                return self._row(c, LOOKALIKE, 0, [], [dict(field="artwork", text=f"Same character, different artwork. The photo shows the art of {o.title}.", source="photo")], {})
+            return None
+        if not seen:
+            if not (same_char or (same_fam and not said["character"])) or same_fam is False: return None
+            why = "No clear photo was matched to a reference image." if had_photo else "No photo was given, only text."
+            if not c.images: why = "There is no verified reference image for this item yet."
+            for f, v in said["fields"].items():
+                if c.get(f) and self._differs(f, c.get(f), v): contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
+            n = V.norm_number(said["number"])
+            if n and V.norm_number(c.get("card_number")) and n != V.norm_number(c.get("card_number")):
+                contra.append(dict(field="card_number", text=f"The text gives number {said['number']}; this item is {c.get('card_number')}.", source="text"))
+            return self._row(c, LOOKALIKE if contra else INSUFFICIENT, 0, [], contra, {"photo": why})
+        if any(v["face"] == "front" for v in seen): sig.append(dict(field="artwork", text=f"Artwork lines up with the reference ({strength} matching points).", source="photo"))
+        else: sig.append(dict(field="back", text=f"Back lines up with the reference ({strength} matching points).", source="photo"))
+        by_text, neither = False, set()
+        for s in self.items.values():
+            if s.id == c.id or s.family != c.family or not any(s.id in v["regs"] for v in seen): continue
+            votes: dict[str, set] = {}
+            for v in seen:
+                for f, x in self._pair(v, c, s).items(): votes.setdefault(f, set()).add(x)
+            wins = [f for f, x in votes.items() if "a" in x and "b" not in x]; loses = [f for f, x in votes.items() if "b" in x and "a" not in x]
+            neither |= {f for f, x in votes.items() if x == {"neither"}}
+            for f in loses:
+                if not any(k["field"] == f for k in contra):
+                    contra.append(dict(field=f, text=f"The photo shows {self._val(s, f)}. This item has {self._val(c, f)}.", source="photo"))
+            for f in wins:
+                if not any(k["field"] == f for k in sig): sig.append(dict(field=f, text=f"{name(f).capitalize()} matches: {self._val(c, f)}.", source="photo", rules_out=[s.id]))
+                else: next(k for k in sig if k["field"] == f).setdefault("rules_out", []).append(s.id)
+            if loses or wins: continue
+            diff = [f for f in ASK if (c.get(f) or s.get(f)) and self._differs(f, c.get(f), s.get(f))] or ["artwork"]
+            hint = [f for f in diff if f in said["fields"] and c.get(f) == said["fields"][f] and s.get(f)]
+            if hint:
+                by_text = True; sig.append(dict(field=hint[0], text=f"The text says {name(hint[0])} is {c.get(hint[0])}. Not confirmed by a photo.", source="text"))
+            else:
+                knowable = [f for f in diff if f in votes] or [f for f in diff if f == "back"] or diff
+                need[s.id] = dict(item=s.title, fields=knowable, ask=ASK.get(knowable[0], "another photo"))
+        flags = []
+        for f, v in said["fields"].items():
+            if c.get(f) and self._differs(f, c.get(f), v):
+                if any(k["field"] == f and k["source"] == "photo" for k in sig): flags.append(f"The text says {name(f)} is {v}, but the photo shows {c.get(f)}.")
+                else: contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
+        num = next((v["number"] for v in seen if v.get("number")), None); own = V.norm_number(c.get("card_number"))
+        if num and num[1] > .7 and own and num[0] != own and not any(k["field"] == "card_number" for k in contra + sig) and "/" in num[0] + own:
+            flags.append(f"The number was read as {num[0]}, but this item should be {own}.")
+        for v in seen:
+            if v["face"] == "front":
+                odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if c.get("finish") else ())
+                if odd: flags.append("Something in the " + " and ".join(sorted(set(odd))) + " is not on the reference: possibly an unlisted stamp or version, or something covering the card.")
+        for f in neither: flags.append(f"The {name(f)} matches none of the known versions.")
+        soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
+        if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
+        if not c.get("card_number") and not c.get("printing") and not soft: flags.append("The catalogue entry is incomplete, with no number or printing recorded.")
+        front = any(v["face"] == "front" for v in seen)
+        if contra: verdict = LOOKALIKE
+        elif need or not front: verdict = INSUFFICIENT
+        elif flags or by_text: verdict = PROBABLE
+        else: verdict = EXACT
+        if not front and not contra: need.setdefault("front", dict(item="", fields=["artwork"], ask="a photo of the front"))
+        return self._row(c, verdict, strength, sig, contra, need, flags)
+
+    @staticmethod
+    def _differs(f, a, b):
+        if a is None or b is None: return a is not b
+        return V.norm_number(a) != V.norm_number(b) if f == "card_number" else a != b
+
+    @staticmethod
+    def _val(c, f): return {"back": "a {} back", "border": "a {} border", "card_number": "number {}"}.get(f, "{}").format(c.get(f) or "a version not recorded in the catalogue")
+
+    @staticmethod
+    def _row(c, verdict, strength, sig, contra, need, flags=()):
+        return dict(id=c.id, title=c.title, family=c.family, verdict=verdict, strength=strength, signals=sig, contradictions=contra, flags=list(flags),
+                    unresolved=need, ask=next((n["ask"] for n in need.values() if isinstance(n, dict)), None), item=c.to_dict())
+
+    @staticmethod
+    def _outcome(cands, images, used):
+        top = cands[0]["verdict"] if cands else None
+        if top in (EXACT, PROBABLE): return dict(verdict=top, id=cands[0]["id"], text=cands[0]["title"])
+        open_ = [c for c in cands if c["verdict"] == INSUFFICIENT]
+        if open_:
+            ask = next((c["ask"] for c in open_ if c["ask"]), None)
+            return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in open_], text=f"Could be {len(open_)} different item{'s' if len(open_) > 1 else ''}. " + (f"Add {ask} to settle it." if ask else "A clear photo is needed."))
+        if cands: return dict(verdict=LOOKALIKE, id=None, text="Close, but every known version is contradicted. This may be a version that is not in the catalogue.")
+        return dict(verdict=INSUFFICIENT, id=None, options=[], text="Nothing in the catalogue matches." if used or not images else "The photo could not be matched to any reference.")
+
+    @staticmethod
+    def _copy(shifts):
+        """Traits of this one copy, kept apart from which card it is."""
+        known = [[abs(x) for x in s if x is not None] for s in shifts]; m = max((max(k) for k in known if k), default=0)
+        full = any(len(k) == 2 for k in known)      # "normal" needs both directions measured, a miscut needs only one
+        cut = "miscut" if m > .055 else "not measurable" if not full else "off-centre" if m > .025 else "normal"
+        return dict(cut=cut, shift=max(shifts, key=lambda s: max(abs(x or 0) for x in s)) if shifts else None)
+
+    # ---- is this listing the one I want? --------------------------------------------
+    def check_listing(self, target_id: str, listing: Listing, images: list[bytes], want_traits=()) -> dict:
+        res = self.identify(images, listing.title); row = next((r for r in res["candidates"] if r["id"] == target_id), None)
+        t = self.items[target_id]
+        if row is None:
+            row = self._row(t, UNRELATED, 0, [], [], {}); shown = res["outcome"].get("id")
+            row["flags"].append(f"The photo looks like {self.items[shown].title}." if shown else "Nothing in this listing matches the item you want.")
+        for tr in want_traits:
+            cut = res["copy"]["cut"]
+            if tr != "miscut" or row["verdict"] in (LOOKALIKE, UNRELATED): continue
+            if cut == "miscut": row["signals"].append(dict(field="cut", text="The print is shifted past the border, so this copy is miscut.", source="photo"))
+            elif cut in ("normal", "off-centre"):
+                row["verdict"] = LOOKALIKE; row["contradictions"].append(dict(field="cut", text=f"You want a miscut. This copy's cut looks {cut}.", source="photo"))
+            else:
+                row["verdict"] = INSUFFICIENT; row["unresolved"]["cut"] = dict(item="", fields=["cut"], ask="a photo with all four edges in view"); row["ask"] = row["ask"] or "a photo with all four edges in view"
+        if "miscut" in res["said"]["traits"] and res["copy"]["cut"] == "normal": row["flags"].append("The title says miscut, but the photo shows a normal cut.")
+        return row | dict(copy=res["copy"], photos=res["photos"])

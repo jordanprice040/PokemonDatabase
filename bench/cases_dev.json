@@ -1,0 +1,540 @@
+[
+ {
+  "id": "dev-01",
+  "kind": "identify",
+  "tags": [
+   "back"
+  ],
+  "why": "Front and back both clear",
+  "photos": [
+   {
+    "item": "topsun-charizard-blue",
+    "face": "front",
+    "photo": {
+     "seed": 1
+    }
+   },
+   {
+    "item": "topsun-charizard-blue",
+    "face": "back",
+    "photo": {
+     "seed": 2
+    }
+   }
+  ],
+  "text": "topsun charizard",
+  "truth": "topsun-charizard-blue",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "topsun-charizard-green",
+   "topsun-charizard-nonum"
+  ]
+ },
+ {
+  "id": "dev-02",
+  "kind": "identify",
+  "tags": [
+   "incomplete",
+   "back"
+  ],
+  "why": "Front only, but blue and green backs share this front",
+  "photos": [
+   {
+    "item": "topsun-charizard-green",
+    "face": "front",
+    "photo": {
+     "seed": 3
+    }
+   }
+  ],
+  "text": "topsun charizard",
+  "truth": null,
+  "expect": [
+   "insufficient"
+  ],
+  "lookalikes": [
+   "topsun-charizard-nonum"
+  ]
+ },
+ {
+  "id": "dev-03",
+  "kind": "identify",
+  "tags": [
+   "error"
+  ],
+  "why": "No printed number",
+  "photos": [
+   {
+    "item": "topsun-charizard-nonum",
+    "face": "front",
+    "photo": {
+     "seed": 4
+    }
+   },
+   {
+    "item": "topsun-charizard-nonum",
+    "face": "back",
+    "photo": {
+     "seed": 5
+    }
+   }
+  ],
+  "text": "topsun charizard no number",
+  "truth": "topsun-charizard-nonum",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "topsun-charizard-blue",
+   "topsun-charizard-green"
+  ]
+ },
+ {
+  "id": "dev-04",
+  "kind": "identify",
+  "tags": [
+   "blurry",
+   "border"
+  ],
+  "why": "Blurred red version",
+  "photos": [
+   {
+    "item": "carddass96-pikachu-red",
+    "face": "front",
+    "photo": {
+     "seed": 6,
+     "blur": 2.6
+    }
+   }
+  ],
+  "text": "carddass pikachu",
+  "truth": "carddass96-pikachu-red",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "carddass96-pikachu-green"
+  ]
+ },
+ {
+  "id": "dev-05",
+  "kind": "identify",
+  "tags": [
+   "warm light",
+   "border"
+  ],
+  "why": "Green version under warm indoor light",
+  "photos": [
+   {
+    "item": "carddass96-charizard-green",
+    "face": "front",
+    "photo": {
+     "seed": 7,
+     "warm": 0.22,
+     "light": 0.5
+    }
+   }
+  ],
+  "text": "carddass charizard",
+  "truth": "carddass96-charizard-green",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "carddass96-charizard-red",
+   "carddass97-charizard"
+  ]
+ },
+ {
+  "id": "dev-06",
+  "kind": "identify",
+  "tags": [
+   "different art"
+  ],
+  "why": "Forest card, not the ride promo",
+  "photos": [
+   {
+    "item": "pokepark-forest-pikachu",
+    "face": "front",
+    "photo": {
+     "seed": 8,
+     "tilt": 25
+    }
+   }
+  ],
+  "text": "pokepark pikachu 2005",
+  "truth": "pokepark-forest-pikachu",
+  "expect": [
+   "exact"
+  ],
+  "lookalikes": [
+   "pokepark-promo-pikachu"
+  ]
+ },
+ {
+  "id": "dev-07",
+  "kind": "identify",
+  "tags": [
+   "glare"
+  ],
+  "why": "Ride promo with glare",
+  "photos": [
+   {
+    "item": "pokepark-promo-munchlax",
+    "face": "front",
+    "photo": {
+     "seed": 9,
+     "glare": true
+    }
+   }
+  ],
+  "text": "munchlax pokepark",
+  "truth": "pokepark-promo-munchlax",
+  "expect": [
+   "exact",
+   "probable"
+  ],
+  "lookalikes": [
+   "pokepark-forest-munchlax"
+  ]
+ },
+ {
+  "id": "dev-08",
+  "kind": "identify",
+  "tags": [
+   "small mark"
+  ],
+  "why": "Tiny rarity symbol is present",
+  "photos": [
+   {
+    "item": "jbase-charizard-rarity",
+    "face": "front",
+    "photo": {
+     "seed": 10,
+     "blur": 1.2
+    }
+   }
+  ],
+  "text": "japanese base set charizard no rarity?",
+  "truth": "jbase-charizard-rarity",
+  "expect": [
+   "exact",
+   "probable"
+  ],
+  "lookalikes": [
+   "jbase-charizard-norarity"
+  ]
+ },
+ {
+  "id": "dev-09",
+  "kind": "identify",
+  "tags": [
+   "cropped",
+   "small mark"
+  ],
+  "why": "Corner with the symbol is cropped off",
+  "photos": [
+   {
+    "item": "jbase-charizard-norarity",
+    "face": "front",
+    "photo": {
+     "seed": 11,
+     "crop": [
+      0,
+      0,
+      1,
+      0.72
+     ]
+    }
+   }
+  ],
+  "text": "japanese base set charizard",
+  "truth": null,
+  "expect": [
+   "insufficient"
+  ],
+  "lookalikes": []
+ },
+ {
+  "id": "dev-10",
+  "kind": "identify",
+  "tags": [
+   "foil"
+  ],
+  "why": "Cracked-ice foil, white border",
+  "photos": [
+   {
+    "item": "meiji98-prism-cracked-white",
+    "face": "front",
+    "photo": {
+     "seed": 12
+    }
+   }
+  ],
+  "text": "meiji 1998 prism",
+  "truth": "meiji98-prism-cracked-white",
+  "expect": [
+   "probable"
+  ],
+  "lookalikes": [
+   "meiji98-prism-prism-white",
+   "meiji98-prism-cracked-none",
+   "meiji98-prism-prism-none"
+  ]
+ },
+ {
+  "id": "dev-11",
+  "kind": "identify",
+  "tags": [
+   "foil"
+  ],
+  "why": "Square-prism foil, no border",
+  "photos": [
+   {
+    "item": "meiji98-prism-prism-none",
+    "face": "front",
+    "photo": {
+     "seed": 13
+    }
+   }
+  ],
+  "text": "meiji 1998 prism",
+  "truth": "meiji98-prism-prism-none",
+  "expect": [
+   "probable"
+  ],
+  "lookalikes": [
+   "meiji98-prism-prism-white",
+   "meiji98-prism-cracked-none",
+   "meiji98-prism-cracked-white"
+  ]
+ },
+ {
+  "id": "dev-12",
+  "kind": "identify",
+  "tags": [
+   "language"
+  ],
+  "why": "English reprint sold on the PokéPark art",
+  "photos": [
+   {
+    "item": "english-reprint-lugia",
+    "face": "front",
+    "photo": {
+     "seed": 14
+    }
+   }
+  ],
+  "text": "pokepark lugia",
+  "truth": "english-reprint-lugia",
+  "expect": [
+   "probable",
+   "exact"
+  ],
+  "lookalikes": [
+   "pokepark-blue-lugia"
+  ]
+ },
+ {
+  "id": "dev-13",
+  "kind": "identify",
+  "tags": [
+   "unlisted"
+  ],
+  "why": "A stamp the catalogue does not know",
+  "photos": [
+   {
+    "item": "pokepark-forest-celebi",
+    "face": "front",
+    "spec": {
+     "extra_stamp": "WIN"
+    },
+    "photo": {
+     "seed": 15
+    }
+   }
+  ],
+  "text": "pokepark celebi",
+  "truth": null,
+  "expect": [
+   "probable",
+   "lookalike",
+   "insufficient"
+  ],
+  "lookalikes": [
+   "pokepark-promo-celebi"
+  ],
+  "never_exact": true
+ },
+ {
+  "id": "dev-14",
+  "kind": "identify",
+  "tags": [
+   "unlisted"
+  ],
+  "why": "No-number front with a green back, which the catalogue does not list",
+  "photos": [
+   {
+    "item": "topsun-charizard-nonum",
+    "face": "front",
+    "photo": {
+     "seed": 16
+    }
+   },
+   {
+    "item": "topsun-charizard-green",
+    "face": "back",
+    "photo": {
+     "seed": 17
+    }
+   }
+  ],
+  "text": "topsun charizard",
+  "truth": null,
+  "expect": [
+   "lookalike"
+  ],
+  "lookalikes": [
+   "topsun-charizard-blue",
+   "topsun-charizard-green",
+   "topsun-charizard-nonum"
+  ]
+ },
+ {
+  "id": "dev-15",
+  "kind": "listing",
+  "tags": [
+   "miscut"
+  ],
+  "why": "Collector wants a miscut, copy is one",
+  "photos": [
+   {
+    "item": "topsun-gengar-blue",
+    "face": "front",
+    "miscut": [
+     60,
+     8
+    ],
+    "photo": {
+     "seed": 18
+    }
+   },
+   {
+    "item": "topsun-gengar-blue",
+    "face": "back",
+    "photo": {
+     "seed": 19
+    }
+   }
+  ],
+  "text": "Topsun Gengar miscut error",
+  "truth": "topsun-gengar-blue",
+  "expect": [
+   "exact",
+   "probable"
+  ],
+  "lookalikes": [],
+  "target": "topsun-gengar-blue",
+  "want": [
+   "miscut"
+  ]
+ },
+ {
+  "id": "dev-16",
+  "kind": "listing",
+  "tags": [
+   "miscut",
+   "title lies"
+  ],
+  "why": "Title says miscut, card is only cut normally",
+  "photos": [
+   {
+    "item": "topsun-gengar-blue",
+    "face": "front",
+    "photo": {
+     "seed": 20
+    }
+   },
+   {
+    "item": "topsun-gengar-blue",
+    "face": "back",
+    "photo": {
+     "seed": 21
+    }
+   }
+  ],
+  "text": "RARE Topsun Gengar MISCUT",
+  "truth": null,
+  "expect": [
+   "lookalike"
+  ],
+  "lookalikes": [
+   "topsun-gengar-blue"
+  ],
+  "target": "topsun-gengar-blue",
+  "want": [
+   "miscut"
+  ]
+ },
+ {
+  "id": "dev-17",
+  "kind": "listing",
+  "tags": [
+   "title lies",
+   "back"
+  ],
+  "why": "Title says green back, photo shows blue",
+  "photos": [
+   {
+    "item": "topsun-charizard-blue",
+    "face": "front",
+    "photo": {
+     "seed": 22
+    }
+   },
+   {
+    "item": "topsun-charizard-blue",
+    "face": "back",
+    "photo": {
+     "seed": 23
+    }
+   }
+  ],
+  "text": "1995 Topsun Charizard green back",
+  "truth": null,
+  "expect": [
+   "lookalike"
+  ],
+  "lookalikes": [
+   "topsun-charizard-green"
+  ],
+  "target": "topsun-charizard-green"
+ },
+ {
+  "id": "dev-18",
+  "kind": "identify",
+  "tags": [
+   "blurry"
+  ],
+  "why": "So blurred that nothing small survives",
+  "photos": [
+   {
+    "item": "jbase-charizard-rarity",
+    "face": "front",
+    "photo": {
+     "seed": 24,
+     "blur": 8,
+     "scale": 0.5
+    }
+   }
+  ],
+  "text": "japanese charizard base set",
+  "truth": null,
+  "expect": [
+   "insufficient"
+  ],
+  "lookalikes": []
+ }
+]
