@@ -68,7 +68,7 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard #6, green back",
-   "seconds": 5.3,
+   "seconds": 5.5,
    "baseline": "topsun-charizard-green",
    "baseline_strict": "topsun-charizard-green",
    "baseline_seconds": 1.5
@@ -97,10 +97,10 @@
    "ok": true,
    "flags": [],
    "note": "PokéPark's Celebi 044/PCG-P, ride promo",
-   "seconds": 2.6,
+   "seconds": 2.3,
    "baseline": "pokepark-promo-celebi",
    "baseline_strict": "pokepark-promo-celebi",
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.9
   },
   {
    "id": "held2-03",
@@ -127,10 +127,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard, no number, blue back",
-   "seconds": 9.1,
+   "seconds": 8.4,
    "baseline": "topsun-charizard-nonum",
    "baseline_strict": null,
-   "baseline_seconds": 2.6
+   "baseline_seconds": 2.1
   },
   {
    "id": "held2-04",
@@ -158,10 +158,10 @@
    "ok": true,
    "flags": [],
    "note": "Carddass Part 1 Charizard, red version",
-   "seconds": 2.0,
+   "seconds": 2.1,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.2
   },
   {
    "id": "held2-05",
@@ -186,10 +186,10 @@
    "ok": true,
    "flags": [],
    "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
-   "seconds": 2.2,
+   "seconds": 2.4,
    "baseline": "pokepark-forest-pikachu",
    "baseline_strict": null,
-   "baseline_seconds": 0.8
+   "baseline_seconds": 0.7
   },
   {
    "id": "held2-06",
@@ -218,10 +218,10 @@
     "The stamp or logo area is not visible, or missing from the card."
    ],
    "note": "Lugia 038/PCG-P, ride promo",
-   "seconds": 2.2,
+   "seconds": 2.4,
    "baseline": "pokepark-promo-lugia",
    "baseline_strict": "pokepark-promo-lugia",
-   "baseline_seconds": 0.7
+   "baseline_seconds": 1.0
   },
   {
    "id": "held2-07",
@@ -250,10 +250,10 @@
     "There is print or a mark in the rarity-symbol area that this version should not have."
    ],
    "note": "PokéPark's Munchlax 040/PCG-P, ride promo",
-   "seconds": 2.4,
+   "seconds": 2.7,
    "baseline": "pokepark-promo-munchlax",
    "baseline_strict": "pokepark-promo-munchlax",
-   "baseline_seconds": 0.8
+   "baseline_seconds": 0.6
   },
   {
    "id": "held2-08",
@@ -281,10 +281,10 @@
    "ok": false,
    "flags": [],
    "note": "Could be 434 different items. A clear photo is needed.",
-   "seconds": 1.0,
+   "seconds": 1.1,
    "baseline": "meiji98-prism-cracked-none",
    "baseline_strict": "meiji98-prism-cracked-none",
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.2
   },
   {
    "id": "held2-09",
@@ -340,10 +340,10 @@
     "Something in the middle centre is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "These photos show more than one card. Search one card at a time.",
-   "seconds": 4.7,
+   "seconds": 4.9,
    "baseline": "carddass96-charizard-green",
    "baseline_strict": null,
-   "baseline_seconds": 0.4
+   "baseline_seconds": 0.5
   },
   {
    "id": "held2-11",
@@ -367,7 +367,7 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 3.6,
+   "seconds": 3.3,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": "jbase-charizard-norarity",
    "baseline_seconds": 0.6
@@ -395,10 +395,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 4.6,
+   "seconds": 4.2,
    "baseline": "topsun-gengar-green",
    "baseline_strict": "topsun-gengar-green",
-   "baseline_seconds": 0.6
+   "baseline_seconds": 0.7
   }
  ]
 }

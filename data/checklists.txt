@@ -1061,3 +1061,31 @@ list order
 = product Pentazo; maker Indofood Fritolay Makmur
 ? Indonesia, no year given. The list was read up to 186.
 152-186=152-184,185-186
+
+@ bktoys99 | burgerking | https://bulbapedia.bulbagarden.net/wiki/1999_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King toy
+= product Burger King Pokémon toys; year 1999; maker Burger King
+? The page gives no numbers.
+list order
+~ marks launcher
+1: Bulbasaur, Lapras, Rhyhorn, Slowpoke, Venusaur, Arcanine, Rapidash, Tauros, Nidoran♂
+~ marks light-up
+10: Charmander, Gengar, Mew, Mewtwo, Raichu
+~ marks key chain
+15: Cubone, Dragonite, Electabuzz, Geodude, Hitmonlee, Kangaskhan, Muk, Nidoking, Nidoqueen, Nidorino, Sandshrew, Sandslash, Vileplume
+~ marks beanbag
+28: Butterfree, Golbat, Gyarados, Meowth, Oddish, Poliwhirl, Snorlax, Togepi
+~ marks spinner
+36: Chansey, Clefairy, Diglett, Ditto, Golem, Graveler, Koffing, Magnemite, Tangela, Venonat, Voltorb, Jigglypuff
+~ marks squirter
+48: Blastoise, Kabuto, Poliwag, Poliwrath, Psyduck, Seadra, Shellder, Squirtle, Tentacruel
+~ marks talking, says "Pikachu"
+57: Pikachu
+~ marks talking, says "Pika Pika Pika"
+58: Pikachu
+~ marks talking, says "Pika-chu"
+59: Pikachu
+
+@ bkgold99 | burgerking | https://bulbapedia.bulbagarden.net/wiki/1999_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King gold-plated card
+= product Burger King gold-plated cards; year 1999; finish 23-karat gold plated; maker Burger King
+list order
+1: Charizard, Jigglypuff, Mewtwo, Pikachu, Poliwhirl, Togepi

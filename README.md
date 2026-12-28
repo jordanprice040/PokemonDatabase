@@ -2,19 +2,19 @@
 
 Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
 
-**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources; the pictures in `data/refs` are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 38 of the roughly 12,200 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
 
 ## Run it (Windows)
 
-Needs Python 3.11 or newer.
+Needs Python 3.11 or 3.12 and about 340 MB. Keep the environment outside OneDrive, which would otherwise try to sync thousands of small files. In PowerShell, from this folder:
 
 ```
-py -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python app.py
+py -3.11 -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
+& "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" -m pip install -r requirements.txt
+& "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" app.py
 ```
 
-Your browser opens http://127.0.0.1:8765. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/` instead.
+Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
 
 ## The four answers
 
@@ -34,12 +34,20 @@ Text can raise a doubt or support a guess. It can never make a match exact. A li
 | Tuning cases (seen while building) | 18 | 18 | 4 of 4 |
 | Blind round 1, first run | 12 | 10 | 2 of 2 |
 | Blind round 2, first run | 12 | 10 | 4 of 4 |
+| Blind round 3, first run | 24 | 18 | 4 of 4 |
 
-The blind cases were written by a separate Claude agent that never saw the matcher. The matcher was changed between the rounds, so round 1 no longer counts as blind, and four of its cases now get a more cautious answer than its author expected. Six right out of six is too few to claim a precision: it is consistent with anything above about 61% (95% confidence).
+The blind cases were written by a separate Claude agent that never saw the matcher. The matcher was changed between the rounds, so round 1 no longer counts as blind, and four of its cases now get a more cautious answer than its author expected. Ten right out of ten across the three first runs is still too few to claim a precision: it is consistent with anything above about 74% (95% confidence), and only for drawn cards.
 
-`python bench/run.py dev heldout heldout2` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests.
+In round 3 the six answers that differed from what the author expected were:
 
-A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. The backs failed: Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. They will need a check on ink colour instead. On those three backs, ink colour did separate blue from green. The drawn cards also put the number in a different corner from the real ones.
+- Three clear photos got "probable" instead of "exact", because the catalogue now holds versions without a picture that the photo can't rule out.
+- One got a correct "exact" where the author expected "probable".
+- One front-only photo got "probable" because the title named the back colour. That is how the app is meant to work, but the author expected "not enough evidence".
+- One card with an unlisted WIN stamp got "probable" with a warning. That is a real weakness.
+
+`python bench/run.py dev heldout heldout2 heldout3` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests.
+
+A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. The app now recognises that pattern and reads only its ink colour. The drawn cards also put the number in a different corner from the real ones.
 
 **Foil is switched off.** The foil check worked on drawn foil but called a real square-prism Carddass "cracked ice", so the app now says it can't judge foil and asks you to look. Two tuning cases that depended on it were changed to expect "not enough evidence". The first-run blind scores above are unchanged.
 
@@ -48,11 +56,16 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 ## Layout
 
 - `finder/`: `vision.py` lines a photo up with a reference and compares it patch by patch, `engine.py` decides, `corrections.py` stores what you rejected, `schema.py` holds the records.
-- `data/build_catalog.py`: the catalogue, one source link per fact. Missing facts stay missing.
+- `data/build_catalog.py`: the 38 pictured items, one source link per fact. Missing facts stay missing.
+- `data/checklists.txt`: about 12,200 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads the file and its format is explained at the top. `finder/names.py` holds Pokémon names.
+- `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
+- `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
 - `web/`: the page. `web/build_demo.py` rebuilds the examples.
 - `private/`: your listings, photos and corrections. Git ignores it, and `photos/`.
 
 ## Adding a real reference
 
-Add the item in `data/build_catalog.py`, put a flat, straight scan of the front (and back) where its `images` entry points, and check the boxes for that kind of card in `finder/layouts.py`. They were measured for the drawn cards. Only use scans you own or have permission for, and keep them out of this public repository.
+A checklist entry says that a card exists and what is known about it, nothing more. Entries marked "reported" come from collectors rather than a publisher or an encyclopedia.
+
+To match photos, add the item in `data/build_catalog.py`, put a flat, straight scan of the front (and back) where its `images` entry points, and check the boxes for that kind of card in `finder/layouts.py`. They were measured for the drawn cards. Only use scans you own or have permission for, and keep them out of this public repository.
