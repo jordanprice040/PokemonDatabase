@@ -73,3 +73,23 @@ def test_arcade_plush_and_text_order():
     assert ids["battrio07-07-star-treecko"].get("card_number") == "07-★" and "battrio07-07-star-piplup" in ids       # one printed mark, two pucks
     for text, first in (("topsun charizard blue back", "topsun-charizard-blue"), ("トップサン リザードン 青裏", "topsun-charizard-blue"), ("mezastar zacian", "mezastar1-1-001"), ("play by play plush charizard", "playbyplay-3")):
         assert e.identify([], text)["candidates"][0]["id"] == first
+
+
+def test_second_sources(tmp_path):
+    f = tmp_path / "x.txt"; wiki = "https://bulbapedia.bulbagarden.net/wiki/X"
+    def items(*lines): f.write_text("\n".join([f"@ k | topps | {wiki} | X", "= product Box; maker Topps", *lines, "+ finish foil | finish plain", "1-3=1-3"])); return {c.id: c for c in load(f)}
+    assert {c.bulbapedia() for c in items().values()} == {"all"}
+    got = items("& https://a.example | name; card_number; year 1999 | 1-2", "& https://b.example | finish foil; product; maker; name; card_number")
+    assert got["k-1-foil"].bulbapedia() == "none" and got["k-1-plain"].bulbapedia() == "some" and got["k-3-plain"].bulbapedia() == "all"      # a source that names one finish leaves the other alone
+    assert got["k-1-foil"].facts["year"].source == "https://a.example" and got["k-3-foil"].get("year") is None
+    for bad in ("& https://a.example | name | 7-9", "& https://a.example | finish gold", "& https://a.example | nmae", "& a.example | name"):
+        with pytest.raises(ValueError): items(bad)
+
+
+def test_what_still_rests_on_bulbapedia():
+    by = {c.id: c for c in LIST}
+    assert by["topsun97-7-blue"].bulbapedia() == by["topsun97-7-green"].bulbapedia() == "none"
+    assert by["carddass97p3-4"].get("card_number") == "004" and by["carddass97p3-4"].bulbapedia() == "some"      # which part it is in rests on Bulbapedia
+    arcade = next(c for c in LIST if c.id.startswith("battrio01-")) if any(c.id.startswith("battrio01-") for c in LIST) else None
+    assert arcade is None or arcade.bulbapedia() == "all" and arcade.get("year") == "2007"
+    d = by["topsun97-7-blue"].to_dict(); assert d["bulbapedia"] == "none" and d["facts"]["year"]["also"]

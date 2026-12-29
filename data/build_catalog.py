@@ -90,5 +90,19 @@ add("suica-pokemon-2006", "JR East Pokémon-design Suica (announced 2006)", "tra
     notes="Announced April 2006. No verified image, so photos cannot be matched to it.")
 add("jreast-rally-2025-pikachu", "JR East 2025 stamp rally Pikachu ex, jumbo", "transit", None, JR, (), character="Pikachu ex", product="JR East Pokémon Stamp Rally prize", year=2025, language="Japanese", size="jumbo",
     notes="Stage 1 prize. Card number and other versions not confirmed.")
-Path(__file__).with_name("catalog.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+# Other sources, read on 2026-12-29, that give the same facts.
+REG = "https://www.psacard.com/psasetregistry/"; YU = "https://yurutoreca.com/collection/pokemon-topsun"; BASE = "character product year language maker "
+BLUE, GREEN = REG + "non-sports/company-sets/1995-pokemon-japanese-topsun-blue-back/composition/20727", REG + "tcg/company-sets/1995-pokemon-japanese-topsun-green-back/composition/18518"
+GUIDE = "https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/"
+for start, url, names in ((("topsun-charizard-nonum", "topsun-pikachu-nonum"), YU, BASE + "copyright_year back printing card_number artwork"),
+                          (("topsun-charizard-blue", "topsun-gengar-blue", "topsun-pikachu-blue"), BLUE, BASE + "back card_number artwork"), (("topsun-charizard-green", "topsun-gengar-green", "topsun-pikachu-green"), GREEN, BASE + "back card_number artwork"),
+                          (tuple(f"topsun-{n}-{b}" for n in ("charizard", "gengar", "pikachu") for b in ("blue", "green")), YU, "copyright_year"),
+                          (("carddass96-",), GUIDE, BASE + "border printing artwork"), (("carddass96-charizard-",), GUIDE, "set_name"),
+                          (("carddass97-",), REG + "non-sports/company-sets/1997-pocket-monsters-carddass/composition/18328", BASE), (("carddass97-",), GUIDE, "set_name"),
+                          (("burgerking-",), REG + "tcg/english-company-sets/1999-pokemon-burger-king/composition/23573", "character product year language card_number")):
+    for r in rows:
+        for k in names.split() if r["id"].startswith(start) else ():
+            f = r["facts"].get(k)
+            if f and f["source"] != url: f["also"] = [*f.get("also", []), url]
+Path(__file__).with_name("catalog.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(rows), "items")

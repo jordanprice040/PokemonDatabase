@@ -14,7 +14,7 @@ RULES = [   # field, value, pattern
     ("finish", "cracked ice", r"cracked[- ]ice"), ("finish", "prism square", r"prism square|square prism"),
     ("marks", "ride logo", r"ride (promo|logo)|pcg-?p"), ("language", "English", r"\benglish\b|英語版"), ("language", "Japanese", r"japanese|日本語版"),
 ]
-FAMILY = {"sealgum": r"seal ?gum|シールガム", "burgerking": r"burger ?king|poke ?trivia", "merlin": r"\bmerlin\b|flix ?pix|magic message", "topsun": r"top ?sun|トップサン", "carddass": r"carddass|カードダス", "pokepark": r"pok[eé] ?park|ポケパーク", "jbase": r"base set|旧裏|第1弾",
+FAMILY = {"sealgum": r"seal ?gum|シールガム", "burgerking": r"burger ?king|poke ?trivia", "merlin": r"\bmerlin\b|flix ?pix|magic message", "topsun": r"top ?sun|トップサン", "sealdass": r"sealdass|シールダス", "carddass": r"carddass|カードダス", "pokepark": r"pok[eé] ?park|ポケパーク", "jbase": r"base set|旧裏|第1弾",
           "meiji": r"meiji|明治", "transit": r"suica|スイカ|stamp rally|スタンプラリー",
           "promo": r"\b(?:adv|pcg|dp)-?p\b", "topps": r"\btopps\b", "artbox": r"\bartbox|\bflipz\b", "amada": r"\bamada\b|\bensky\b|アマダ|エンスカイ", "lamincard": r"\blamincards?\b", "tazo": r"\b(?:pen)?tazos?\b|\bflippos?\b", "panini": r"advanced action card",
           "arcade": r"\bmezastar|\bbattrio|\bga-?ol[eé]|\btretta|メザスタ|バトリオ|ガオーレ|トレッタ",

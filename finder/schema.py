@@ -12,6 +12,8 @@ from pathlib import Path
 FIELDS = ["character", "franchise", "product", "set_name", "year", "copyright_year", "language",
           "card_number", "maker", "finish", "border", "back", "marks", "printing", "artwork", "size"]
 
+OWN_WORDS = {"franchise"}      # the same for every entry, so its source says nothing
+
 # How well a catalogue fact is sourced. Nothing in the starter catalogue has been checked in hand.
 SOURCE_STATUS = ["hand_checked", "documented", "reported"]
 SALE_STATUS = ["sold", "active", "ended_by_seller", "unknown"]
@@ -22,10 +24,13 @@ class Fact:
     value: str
     status: str            # one of SOURCE_STATUS
     source: str            # URL, or "owner" for a card checked in hand
+    also: list[str] = field(default_factory=list)          # other sources that say the same
 
     def __post_init__(self):
         if self.status not in SOURCE_STATUS:
             raise ValueError(f"bad source status {self.status!r}")
+
+    def only_bulbapedia(self) -> bool: return all("bulbagarden.net" in s for s in [self.source, *self.also])
 
 
 @dataclass
@@ -45,8 +50,17 @@ class Collectible:
     def unknown_fields(self) -> list[str]:
         return [f for f in FIELDS if f not in self.facts]
 
+    def bulbapedia(self) -> str:
+        """How far the entry rests on Bulbapedia, whose licence bars commercial use.
+        "all": what the item is comes from nowhere else. "some": that is backed elsewhere, but other facts are not. "none": every fact is."""
+        only = {k for k, f in self.facts.items() if f.only_bulbapedia() and k not in OWN_WORDS}
+        what = next((k for k in ("character", "artwork", "product") if k in self.facts), None)
+        return "none" if not only else "all" if what is None or what in only else "some"
+
     def to_dict(self):
-        return asdict(self) | {"unknown": self.unknown_fields()}
+        d = asdict(self) | {"unknown": self.unknown_fields(), "bulbapedia": self.bulbapedia()}
+        for f in d["facts"].values(): f["also"] or f.pop("also")
+        return d
 
 
 @dataclass
