@@ -7,9 +7,9 @@ from urllib.parse import unquote
 from zipfile import BadZipFile
 from finder import backup, sheets
 from finder.service import ROOT, Service, unpack
-WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8"}
+WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8", "/contribute.js": "text/javascript; charset=utf-8"}
 PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
-PORT = 8765; LOCK, BOOK = threading.Lock(), threading.Lock(); S: Service
+PORT = 8765; LOCK, BOOK, OFFERED = threading.Lock(), threading.Lock(), threading.Lock(); S: Service
 
 
 class H(BaseHTTPRequestHandler):
@@ -41,6 +41,11 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/guides": return self._out((ROOT / "data/guides.json").read_bytes())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())
+        if p == "/api/contributions":
+            with OFFERED: return self._out(S.contributions.all())
+        if p.startswith("/contributed/"):
+            try: return self._out(S.contributions.picture(*p.split("/")[2:4]), "image/jpeg")
+            except (TypeError, ValueError, OSError): return self._out(dict(error="not found"), code=404)
         if p == "/api/corrections": return self._out(S.corrections.all())
         for pre, folder, kind in (("/data/refs/", ROOT / "data/refs", "image/png"), ("/mine/", S.dir / "collection-photos", "image/jpeg"), ("/photos/", S.dir / "photos", "application/octet-stream")):
             f = folder / Path(p).name
@@ -53,7 +58,7 @@ class H(BaseHTTPRequestHandler):
         if n > 130_000_000: return self._out(dict(error="Those photos are too large."), code=413)
         try:
             d = json.loads(self.rfile.read(n) or b"{}")
-            with BOOK if self.path in PROFILE else LOCK: r = self._do(self.path, d)     # saving to a collection must not wait for a photo search
+            with BOOK if self.path in PROFILE else OFFERED if self.path.startswith("/api/contribut") else LOCK: r = self._do(self.path, d)     # saving to a collection must not wait for a photo search
             self._out(r)
         except (ValueError, KeyError, OSError) as e: self._out(dict(error=str(e) or "Bad request"), code=400)
         except Exception: traceback.print_exc(); self._out(dict(error="Something went wrong. Details are in the terminal window."), code=500)
@@ -75,6 +80,12 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/binder/remove": return S.profiles.remove_binder(d)
         if p == "/api/profile": return S.profiles.save(d)
         if p == "/api/profile/remove": return S.profiles.remove(d["id"])
+        if p == "/api/contribute/plan": return S.contributions.plan(d["item"])
+        if p == "/api/contribute/check": return S.contributions.check(d, unpack(d.get("images")))
+        if p == "/api/contribute": return S.contributions.submit(d, unpack(d.get("images")))
+        if p == "/api/contribution": return S.contributions.open(d["id"])
+        if p == "/api/contribution/review": return S.contributions.review(d)
+        if p == "/api/contribution/withdraw": return S.contributions.withdraw(d)
         raise ValueError("Unknown request")
 
     def log_message(self, *a): pass

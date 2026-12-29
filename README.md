@@ -31,7 +31,21 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 - **Stats** on the collection page show totals, what you paid, your own estimates, and progress by region and set. Currencies are never added together, and no price comes from anywhere but you.
 - **Export or print** saves the collection or wishlist as Excel or CSV, which can be imported again, or lays out a list with your photos to print or save as PDF.
 
+- **Photos for the catalogue** (first step, on this computer only): open an item and choose "Add a photo to the catalogue". See below.
+
 Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. Location and camera details are removed from your photos.
+
+## Photos for the catalogue
+
+A trial of how people could offer photos later. There are no accounts, nothing is sent anywhere, and the photo terms are a draft.
+
+- **The form** asks for the sides that separate an item from its lookalikes. It finds the four corners of a card or sticker, straightens it, and lets you cover private details. Location and camera details are removed, and the uncovered picture is never saved.
+- **The check**, under More > Photos, asks two things: is it fine to show, and does it prove the exact version? You tick only details a photo shows. While one known lookalike is still possible, the photo can't be shown. Where the catalogue doesn't record how two entries differ, it stays under "Version not certain".
+- **Labels** say who checked it: its owner only, one person, or two. Profiles have no passwords, so this relies on people being honest about which profile they use.
+- **Taking photos back** deletes them and keeps only the record of what was agreed.
+- **Not connected to matching yet.** Photos are marked as test copies unless you untick that.
+
+Files are in `private/contributions`, which Git ignores and the backup file does not include. The size, blur and glare limits in `finder/contributions.py` are judgement and have only been tried on drawn cards.
 
 ## Sets and the version guide
 
@@ -104,6 +118,7 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 - `bench/`: the drawn cards, cases, scores and case format.
 - `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders. `finder/sheets.py`: reads Excel files.
 - `web/`: the page. `core.js` holds the search, sorting and binder rules, and `library.js` draws those pages. `web/build_demo.py` rebuilds the examples, and `--page` rebuilds only the web demo.
+- `finder/contributions.py` and `web/contribute.js`: photos offered to the catalogue, their checks and their review. The website doesn't include them.
 - `private/`: your listings, photos and corrections. Git ignores it, and `photos/`.
 
 ## Adding a real reference
