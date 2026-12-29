@@ -1945,3 +1945,812 @@ list order
 @ carddass97sp | carddass | https://www.psacard.com/psasetregistry/non-sports/company-sets/1997-pocket-monsters-carddass/composition/18328 | Carddass 1997
 = product Bandai Carddass; year 1997; language Japanese; maker Bandai
 000: Bandai Starters
+
+# Playing cards and hanafuda, read on 2026-12-29.
+
+@ poker96g | playingcard | https://www.psacard.com/psasetregistry/tcg/company-sets/1996-pokemon-green-version-playing-cards/composition/24111 | Pokémon playing card, Green deck,
+= product Pokémon playing cards (トランプ); set_name Green deck; year 1996; language Japanese; maker Nintendo; back Venusaur on green
+? Nearly every number card from 2 to 10 exists with four pictures (the 8 of spades has three on file). Where one Pokémon has two, the source doesn't say how they differ.
+ace of diamonds: Bulbasaur
+4 of diamonds: Ivysaur
+4 of diamonds: Venusaur
+ace of clubs: Charmander
+4 of clubs: Charmeleon
+4 of clubs: Charizard
+ace of hearts: Squirtle
+4 of hearts: Wartortle
+4 of hearts: Blastoise
+2 of diamonds: Caterpie
+2 of diamonds: Metapod
+2 of diamonds: Metapod (other version)
+2 of diamonds: Butterfree
+5 of clubs: Weedle
+5 of clubs: Kakuna
+5 of clubs: Kakuna (other version)
+5 of clubs: Beedrill
+2 of spades: Pidgey
+2 of spades: Pidgey (other version)
+2 of spades: Pidgeotto
+2 of spades: Pidgeot
+3 of clubs: Rattata
+3 of clubs: Rattata (other version)
+3 of clubs: Raticate
+8 of clubs: Spearow
+8 of clubs: Fearow
+3 of diamonds: Pikachu
+3 of diamonds: Raichu
+queen of hearts: Sandshrew
+king of hearts: Sandslash
+9 of spades: Nidoran♀
+2 of hearts: Nidorina
+3 of hearts: Nidoqueen
+10 of clubs: Nidoran♂
+3 of spades: Nidorino
+3 of spades: Nidoking
+9 of hearts: Clefairy
+9 of hearts: Clefairy (other version)
+9 of hearts: Clefable
+queen of clubs: Vulpix
+king of clubs: Ninetales
+6 of clubs: Jigglypuff
+6 of clubs: Wigglytuff
+6 of clubs: Wigglytuff (other version)
+3 of spades: Zubat
+3 of spades: Golbat
+3 of diamonds: Paras
+3 of diamonds: Parasect
+9 of diamonds: Venonat
+9 of diamonds: Venomoth
+9 of diamonds: Venomoth (other version)
+8 of hearts: Diglett
+8 of hearts: Dugtrio
+queen of spades: Meowth
+king of spades: Persian
+9 of clubs: Psyduck
+9 of clubs: Golduck
+9 of clubs: Golduck (other version)
+3 of hearts: Poliwag
+3 of hearts: Poliwhirl
+3 of hearts: Poliwrath
+8 of spades: Abra
+8 of spades: Kadabra
+8 of spades: Alakazam
+3 of clubs: Machop
+7 of clubs: Machoke
+7 of clubs: Machamp
+jack of diamonds: Bellsprout
+queen of diamonds: Weepinbell
+king of diamonds: Victreebel
+4 of spades: Tentacool
+4 of spades: Tentacruel
+2 of clubs: Geodude
+2 of clubs: Graveler
+2 of clubs: Golem
+2 of clubs: Golem (other version)
+7 of spades: Ponyta
+7 of diamonds: Rapidash
+7 of hearts: Slowpoke
+7 of hearts: Slowbro
+5 of diamonds: Magnemite
+5 of diamonds: Magneton
+10 of clubs: Farfetch'd
+7 of diamonds: Doduo
+7 of diamonds: Dodrio
+6 of diamonds: Seel
+6 of diamonds: Dewgong
+5 of spades: Grimer
+5 of spades: Muk
+5 of spades: Shellder
+5 of spades: Cloyster
+6 of spades: Gastly
+6 of spades: Haunter
+6 of spades: Gengar
+6 of spades: Gengar (other version)
+7 of clubs: Onix
+9 of spades: Drowzee
+9 of spades: Hypno
+8 of hearts: Krabby
+8 of hearts: Kingler
+6 of diamonds: Voltorb
+6 of diamonds: Electrode
+8 of diamonds: Exeggcute
+8 of diamonds: Exeggutor
+8 of clubs: Cubone
+8 of clubs: Marowak
+7 of hearts: Hitmonlee
+10 of hearts: Hitmonchan
+6 of clubs: Lickitung
+7 of spades: Koffing
+7 of spades: Koffing (other version)
+7 of spades: Weezing
+6 of hearts: Rhyhorn
+6 of hearts: Rhyhorn (other version)
+6 of hearts: Rhydon
+7 of diamonds: Chansey
+4 of spades: Tangela
+8 of diamonds: Kangaskhan
+5 of hearts: Horsea
+5 of hearts: Horsea (other version)
+5 of hearts: Seadra
+5 of diamonds: Goldeen
+5 of diamonds: Seaking
+10 of diamonds: Staryu
+10 of diamonds: Starmie
+7 of clubs: Mr. Mime
+10 of hearts: Jynx
+jack of clubs: Magmar
+jack of hearts: Pinsir
+10 of diamonds: Tauros
+2 of hearts: Magikarp
+2 of hearts: Magikarp (other version)
+2 of hearts: Gyarados
+8 of diamonds: Lapras
+10 of diamonds: Ditto
+9 of spades: Eevee
+9 of hearts: Vaporeon
+9 of diamonds: Jolteon
+9 of clubs: Flareon
+5 of hearts: Porygon
+7 of hearts: Omanyte
+6 of hearts: Omastar
+10 of hearts: Kabuto
+10 of hearts: Kabutops
+10 of clubs: Aerodactyl
+10 of clubs: Aerodactyl (other version)
+4 of spades: Snorlax
+4 of hearts: Articuno
+4 of hearts: Articuno (other version)
+4 of diamonds: Zapdos
+4 of diamonds: Zapdos (other version)
+4 of clubs: Moltres
+4 of clubs: Moltres (other version)
+10 of spades: Dratini
+10 of spades: Dragonair
+10 of spades: Dragonair (other version)
+10 of spades: Dragonite
+ace of spades: Mewtwo
+jack of spades: Red (trainer)
+joker 1: Gym Leaders
+joker 2: Professor Oak
+
+@ poker96r | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Red deck,
+= product Pokémon playing cards (トランプ); set_name Red deck; year 1996; language Japanese; maker Nintendo; back Charizard on red
+? Nearly every number card from 2 to 10 exists with four pictures (the 8 of spades has three on file). Where one Pokémon has two, the source doesn't say how they differ.
+ace of diamonds: Bulbasaur
+4 of diamonds: Ivysaur
+4 of diamonds: Venusaur
+ace of clubs: Charmander
+4 of clubs: Charmeleon
+4 of clubs: Charizard
+ace of hearts: Squirtle
+4 of hearts: Wartortle
+4 of hearts: Blastoise
+2 of diamonds: Caterpie
+2 of diamonds: Metapod
+2 of diamonds: Metapod (other version)
+2 of diamonds: Butterfree
+5 of clubs: Weedle
+5 of clubs: Kakuna
+5 of clubs: Kakuna (other version)
+5 of clubs: Beedrill
+2 of spades: Pidgey
+2 of spades: Pidgey (other version)
+2 of spades: Pidgeotto
+2 of spades: Pidgeot
+3 of clubs: Rattata
+3 of clubs: Rattata (other version)
+3 of clubs: Raticate
+8 of clubs: Spearow
+8 of clubs: Fearow
+3 of diamonds: Pikachu
+3 of diamonds: Raichu
+9 of spades: Nidoran♀
+2 of hearts: Nidorina
+3 of hearts: Nidoqueen
+10 of clubs: Nidoran♂
+3 of spades: Nidorino
+3 of spades: Nidoking
+9 of hearts: Clefairy
+9 of hearts: Clefairy (other version)
+9 of hearts: Clefable
+6 of clubs: Jigglypuff
+6 of clubs: Wigglytuff
+6 of clubs: Wigglytuff (other version)
+3 of spades: Zubat
+3 of spades: Golbat
+3 of diamonds: Paras
+3 of diamonds: Parasect
+9 of diamonds: Venonat
+9 of diamonds: Venomoth
+9 of diamonds: Venomoth (other version)
+8 of hearts: Diglett
+8 of hearts: Dugtrio
+9 of clubs: Psyduck
+9 of clubs: Golduck
+9 of clubs: Golduck (other version)
+3 of hearts: Poliwag
+3 of hearts: Poliwhirl
+3 of hearts: Poliwrath
+8 of spades: Abra
+8 of spades: Kadabra
+8 of spades: Alakazam
+3 of clubs: Machop
+7 of clubs: Machoke
+7 of clubs: Machamp
+4 of spades: Tentacool
+4 of spades: Tentacruel
+2 of clubs: Geodude
+2 of clubs: Graveler
+2 of clubs: Golem
+2 of clubs: Golem (other version)
+7 of spades: Ponyta
+7 of diamonds: Rapidash
+7 of hearts: Slowpoke
+7 of hearts: Slowbro
+5 of diamonds: Magnemite
+5 of diamonds: Magneton
+10 of clubs: Farfetch'd
+7 of diamonds: Doduo
+7 of diamonds: Dodrio
+6 of diamonds: Seel
+6 of diamonds: Dewgong
+5 of spades: Grimer
+5 of spades: Muk
+5 of spades: Shellder
+5 of spades: Cloyster
+6 of spades: Gastly
+6 of spades: Haunter
+6 of spades: Gengar
+6 of spades: Gengar (other version)
+7 of clubs: Onix
+9 of spades: Drowzee
+9 of spades: Hypno
+8 of hearts: Krabby
+8 of hearts: Kingler
+6 of diamonds: Voltorb
+6 of diamonds: Electrode
+8 of diamonds: Exeggcute
+8 of diamonds: Exeggutor
+8 of clubs: Cubone
+8 of clubs: Marowak
+7 of hearts: Hitmonlee
+10 of hearts: Hitmonchan
+6 of clubs: Lickitung
+7 of spades: Koffing
+7 of spades: Koffing (other version)
+7 of spades: Weezing
+6 of hearts: Rhyhorn
+6 of hearts: Rhyhorn (other version)
+6 of hearts: Rhydon
+7 of diamonds: Chansey
+4 of spades: Tangela
+8 of diamonds: Kangaskhan
+5 of hearts: Horsea
+5 of hearts: Horsea (other version)
+5 of hearts: Seadra
+5 of diamonds: Goldeen
+5 of diamonds: Seaking
+10 of diamonds: Staryu
+10 of diamonds: Starmie
+7 of clubs: Mr. Mime
+10 of hearts: Jynx
+10 of diamonds: Tauros
+2 of hearts: Magikarp
+2 of hearts: Magikarp (other version)
+2 of hearts: Gyarados
+8 of diamonds: Lapras
+10 of diamonds: Ditto
+9 of spades: Eevee
+9 of hearts: Vaporeon
+9 of diamonds: Jolteon
+9 of clubs: Flareon
+5 of hearts: Porygon
+7 of hearts: Omanyte
+6 of hearts: Omastar
+10 of hearts: Kabuto
+10 of hearts: Kabutops
+10 of clubs: Aerodactyl
+10 of clubs: Aerodactyl (other version)
+4 of spades: Snorlax
+4 of hearts: Articuno
+4 of hearts: Articuno (other version)
+4 of diamonds: Zapdos
+4 of diamonds: Zapdos (other version)
+4 of clubs: Moltres
+4 of clubs: Moltres (other version)
+10 of spades: Dratini
+10 of spades: Dragonair
+10 of spades: Dragonair (other version)
+10 of spades: Dragonite
+ace of spades: Mewtwo
+jack of spades: Red (trainer)
+jack of clubs: Electabuzz
+jack of diamonds: Oddish
+jack of hearts: Scyther
+queen of spades: Ekans
+queen of clubs: Growlithe
+queen of diamonds: Gloom
+queen of hearts: Mankey
+king of spades: Arbok
+king of clubs: Arcanine
+king of diamonds: Vileplume
+king of hearts: Primeape
+
+@ poker00g | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Gold deck,
+= product Pokémon playing cards (トランプ); set_name Gold deck; language Japanese
+? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace. The year is about 2000.
+jack of spades: Heracross
+jack of clubs: Quagsire
+jack of diamonds: Spinarak
+jack of hearts: Gligar
+queen of spades: Blissey
+queen of clubs: Wooper
+queen of diamonds: Ariados
+queen of hearts: Miltank
+king of spades: Donphan
+king of clubs: Scizor
+king of diamonds: Togepi
+king of hearts: Elekid
+ace of spades: Ho-Oh
+ace of clubs: Chikorita
+ace of diamonds: Totodile
+ace of hearts: Cyndaquil
+
+@ poker00s | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Silver deck,
+= product Pokémon playing cards (トランプ); set_name Silver deck; language Japanese
+? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace. The year is about 2000.
+jack of spades: Sentret
+jack of clubs: Ledyba
+jack of diamonds: Aipom
+jack of hearts: Hoothoot
+queen of spades: Cleffa
+queen of clubs: Bellossom
+queen of diamonds: Mareep
+queen of hearts: Igglybuff
+king of spades: Slowking
+king of clubs: Ledian
+king of diamonds: Ampharos
+king of hearts: Suicune
+ace of spades: Lugia
+ace of clubs: Chikorita
+ace of diamonds: Totodile
+ace of hearts: Cyndaquil
+
+@ poker00 | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Gold and Silver decks,
+= product Pokémon playing cards (トランプ); set_name Gold and Silver decks; language Japanese
+? The source has one table for both decks and doesn't say if these cards differ between them. The year is about 2000.
+2 of spades: Croconaw
+2 of spades: Croconaw (other version)
+2 of spades: Sudowoodo
+2 of spades: Sudowoodo (other version)
+2 of clubs: Snubbull
+2 of clubs: Snubbull (other version)
+2 of clubs: Smeargle
+2 of clubs: Smeargle (other version)
+2 of diamonds: Diglett
+2 of diamonds: Doduo
+2 of diamonds: Dodrio
+2 of diamonds: Koffing
+2 of hearts: Typhlosion
+2 of hearts: Typhlosion (other version)
+2 of hearts: Sneasel
+2 of hearts: Sneasel (other version)
+3 of spades: Growlithe
+3 of spades: Machamp
+3 of spades: Pinsir
+3 of spades: Dragonite
+3 of clubs: Golbat
+3 of clubs: Venonat
+3 of clubs: Graveler
+3 of clubs: Golem
+3 of diamonds: Togetic
+3 of diamonds: Togetic (other version)
+3 of diamonds: Houndour
+3 of diamonds: Houndour (other version)
+3 of hearts: Nidorina
+3 of hearts: Nidoran♂
+3 of hearts: Nidorino
+3 of hearts: Meowth
+4 of spades: Furret
+4 of spades: Furret (other version)
+4 of spades: Noctowl
+4 of spades: Noctowl (other version)
+4 of clubs: Skiploom
+4 of clubs: Skiploom (other version)
+4 of clubs: Bayleef
+4 of clubs: Bayleef (other version)
+4 of diamonds: Poliwag
+4 of diamonds: Poliwhirl
+4 of diamonds: Poliwrath
+4 of diamonds: Seel
+4 of hearts: Seaking
+4 of hearts: Eevee
+4 of hearts: Ekans
+4 of hearts: Arbok
+5 of spades: Kakuna
+5 of spades: Rattata
+5 of spades: Psyduck
+5 of spades: Golduck
+5 of clubs: Primeape
+5 of clubs: Victreebel
+5 of clubs: Hitmonchan
+5 of clubs: Electabuzz
+5 of diamonds: Flaaffy
+5 of diamonds: Flaaffy (other version)
+5 of diamonds: Forretress
+5 of diamonds: Forretress (other version)
+5 of hearts: Feraligatr
+5 of hearts: Feraligatr (other version)
+5 of hearts: Espeon
+5 of hearts: Espeon (other version)
+6 of spades: Steelix
+6 of spades: Steelix (other version)
+6 of spades: Hoppip
+6 of spades: Hoppip (other version)
+6 of clubs: Sandshrew
+6 of clubs: Sandshrew (other version)
+6 of clubs: Sandslash
+6 of clubs: Staryu
+6 of clubs: Jolteon
+6 of diamonds: Abra
+6 of diamonds: Gengar
+6 of diamonds: Tauros
+6 of diamonds: Magikarp
+6 of hearts: Metapod
+6 of hearts: Oddish
+6 of hearts: Tentacruel
+6 of hearts: Goldeen
+7 of spades: Dewgong
+7 of spades: Shellder
+7 of spades: Starmie
+7 of spades: Vaporeon
+7 of clubs: Meganium
+7 of clubs: Meganium (other version)
+7 of clubs: Quilava
+7 of clubs: Quilava (other version)
+7 of diamonds: Butterfree
+7 of diamonds: Paras
+7 of diamonds: Parasect
+7 of diamonds: Dragonair
+7 of hearts: Jumpluff
+7 of hearts: Jumpluff (other version)
+7 of hearts: Entei
+7 of hearts: Entei (other version)
+8 of spades: Muk
+8 of spades: Flareon
+8 of spades: Aerodactyl
+8 of spades: Snorlax
+8 of clubs: Beedrill
+8 of clubs: Zubat
+8 of clubs: Hypno
+8 of clubs: Scyther
+8 of diamonds: Sunflora
+8 of diamonds: Sunflora (other version)
+8 of diamonds: Stantler
+8 of diamonds: Stantler (other version)
+8 of hearts: Weedle
+8 of hearts: Clefable
+8 of hearts: Cloyster
+8 of hearts: Mr. Mime
+9 of spades: Dugtrio
+9 of spades: Grimer
+9 of spades: Drowzee
+9 of spades: Horsea
+9 of clubs: Farfetch'd
+9 of clubs: Voltorb
+9 of clubs: Cubone
+9 of clubs: Marowak
+9 of diamonds: Pidgeotto
+9 of diamonds: Pidgeot
+9 of diamonds: Clefairy
+9 of diamonds: Exeggcute
+9 of hearts: Sunkern
+9 of hearts: Sunkern (other version)
+9 of hearts: Umbreon
+9 of hearts: Umbreon (other version)
+10 of spades: Murkrow
+10 of spades: Murkrow (other version)
+10 of spades: Raikou
+10 of spades: Raikou (other version)
+10 of clubs: Pineco
+10 of clubs: Pineco (other version)
+10 of clubs: Shuckle
+10 of clubs: Shuckle (other version)
+10 of diamonds: Marill
+10 of diamonds: Marill (other version)
+10 of diamonds: Hitmontop
+10 of diamonds: Hitmontop (other version)
+10 of hearts: Nidoran♀
+10 of hearts: Nidoqueen
+10 of hearts: Nidoking
+10 of hearts: Exeggutor
+joker 1: Pikachu
+joker 2: Pikachu
+
+@ poker99blue | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, 1999 blue mini deck,
+= product Pokémon mini playing cards; set_name blue mini deck; year 1999; language English; maker Nintendo; back Poké Ball with the Pokémon logo
+2 of spades: Lickitung
+2 of clubs: Golem
+2 of diamonds: Drowzee
+2 of hearts: Paras
+3 of spades: Tauros
+3 of clubs: Pikachu
+3 of diamonds: Raichu
+3 of hearts: Horsea
+4 of spades: Weedle
+4 of clubs: Alakazam
+4 of diamonds: Nidoqueen
+4 of hearts: Raticate
+5 of spades: Nidoran♀
+5 of clubs: Doduo
+5 of diamonds: Bellsprout
+5 of hearts: Magnemite
+6 of spades: Machop
+6 of clubs: Venonat
+6 of diamonds: Starmie
+6 of hearts: Kadabra
+7 of spades: Shellder
+7 of clubs: Machoke
+7 of diamonds: Metapod
+7 of hearts: Weepinbell
+8 of spades: Porygon
+8 of clubs: Kangaskhan
+8 of diamonds: Marowak
+8 of hearts: Ditto
+9 of spades: Hitmonchan
+9 of clubs: Hypno
+9 of diamonds: Kabutops
+9 of hearts: Cloyster
+10 of spades: Articuno
+10 of clubs: Electabuzz
+10 of diamonds: Clefairy
+10 of hearts: Caterpie
+jack of spades: Jynx
+jack of clubs: Flareon
+jack of diamonds: Dodrio
+jack of hearts: Sandshrew
+queen of spades: Nidorina
+queen of clubs: Blastoise
+queen of diamonds: Seadra
+queen of hearts: Bulbasaur
+king of spades: Beedrill
+king of clubs: Poliwhirl
+king of diamonds: Vileplume
+king of hearts: Charmander
+ace of spades: Pokémon logo
+ace of clubs: Oddish
+ace of diamonds: Krabby
+ace of hearts: Pokémon logo
+
+@ poker99green | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, 1999 green mini deck,
+= product Pokémon mini playing cards; set_name green mini deck; year 1999; language English; maker Nintendo; back Poké Ball with the Pokémon logo
+2 of spades: Graveler
+2 of clubs: Machamp
+2 of diamonds: Magmar
+2 of hearts: Haunter
+3 of spades: Voltorb
+3 of clubs: Pinsir
+3 of diamonds: Sandslash
+3 of hearts: Squirtle
+4 of spades: Gloom
+4 of clubs: Koffing
+4 of diamonds: Hitmonlee
+4 of hearts: Chansey
+5 of spades: Charmeleon
+5 of clubs: Dugtrio
+5 of diamonds: Psyduck
+5 of hearts: Parasect
+6 of spades: Wartortle
+6 of clubs: Golbat
+6 of diamonds: Arcanine
+6 of hearts: Exeggcute
+7 of spades: Mewtwo
+7 of clubs: Staryu
+7 of diamonds: Eevee
+7 of hearts: Muk
+8 of spades: Tentacruel
+8 of clubs: Magikarp
+8 of diamonds: Exeggutor
+8 of hearts: Dewgong
+9 of spades: Aerodactyl
+9 of clubs: Ninetales
+9 of diamonds: Kabutops
+9 of hearts: Pidgeotto
+10 of spades: Omanyte
+10 of clubs: Ekans
+10 of diamonds: Zapdos
+10 of hearts: Lapras
+jack of spades: Slowbro
+jack of clubs: Omastar
+jack of diamonds: Dratini
+jack of hearts: Vulpix
+queen of spades: Pidgeot
+queen of clubs: Scyther
+queen of diamonds: Growlithe
+queen of hearts: Rhydon
+king of spades: Arbok
+king of clubs: Tentacool
+king of diamonds: Mr. Mime
+king of hearts: Charizard
+ace of spades: Pokémon logo
+ace of clubs: Dragonair
+ace of diamonds: Cubone
+ace of hearts: Pokémon logo
+
+@ poker99red | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, 1999 red mini deck,
+= product Pokémon mini playing cards; set_name red mini deck; year 1999; language English; maker Nintendo; back Poké Ball with the Pokémon logo
+? The source doesn't say which Nidoran is on the 4 of hearts.
+2 of spades: Magneton
+2 of clubs: Ponyta
+2 of diamonds: Farfetch'd
+2 of hearts: Electrode
+3 of spades: Snorlax
+3 of clubs: Vaporeon
+3 of diamonds: Abra
+3 of hearts: Diglett
+4 of spades: Gengar
+4 of clubs: Poliwrath
+4 of diamonds: Jigglypuff
+4 of hearts: Nidoran
+5 of spades: Tangela
+5 of clubs: Butterfree
+5 of diamonds: Kingler
+5 of hearts: Mankey
+6 of spades: Goldeen
+6 of clubs: Venomoth
+6 of diamonds: Rhyhorn
+6 of hearts: Venusaur
+7 of spades: Spearow
+7 of clubs: Poliwag
+7 of diamonds: Clefable
+7 of hearts: Rattata
+8 of spades: Weezing
+8 of clubs: Nidorino
+8 of diamonds: Wigglytuff
+8 of hearts: Fearow
+9 of spades: Seel
+9 of clubs: Hypno
+9 of diamonds: Zubat
+9 of hearts: Pidgey
+10 of spades: Gyarados
+10 of clubs: Ivysaur
+10 of diamonds: Primeape
+10 of hearts: Seaking
+jack of spades: Slowbro
+jack of clubs: Grimer
+jack of diamonds: Meowth
+jack of hearts: Jolteon
+queen of spades: Kabuto
+queen of clubs: Victreebel
+queen of diamonds: Onix
+queen of hearts: Dragonite
+king of spades: Persian
+king of clubs: Moltres
+king of diamonds: Geodude
+king of hearts: Gastly
+ace of spades: Pokémon logo
+ace of clubs: Nidoking
+ace of diamonds: Rapidash
+ace of hearts: Pokémon logo
+
+@ hana13 | playingcard | https://www.psacard.com/psasetregistry/tcg/company-sets/2013-pokemon-hanafuda-kanto/composition/23781 | Pokémon hanafuda, Kanto deck,
+= product Pokémon hanafuda (花札); set_name Kanto deck; year 2013; language Japanese
+& https://gigazine.net/gsc_news/en/20131129-pokemon-hanafuda-review/ | name; product; year
+? The cards have a black back. PSA lists them by month and gives no numbers.
+January card 1: Moltres
+January card 2: Dragonite / Gyarados
+January card 3: Meowth / Tauros
+January card 4: Blastoise
+February card 1: Farfetch'd
+February card 2: Weezing / Golem
+February card 3: Chansey / Lickitung
+February card 4: Hitmonlee / Hitmonchan
+March card 1: Articuno
+March card 2: Rattata / Raticate
+March card 3: Jigglypuff / Kangaskhan
+March card 4: Nidoran♂ / Nidoran♀
+April card 1: Pidgey / Pidgeot
+April card 2: Aerodactyl
+April card 3: Ninetales / Persian
+April card 4: Pinsir / Magmar
+May card 1: Psyduck / Ditto / Oddish
+May card 2: Jynx
+May card 3: Porygon / Grimer
+May card 4: Slowpoke / Arbok
+June card 1: Butterfree / Vileplume
+June card 2: Paras / Parasect
+June card 3: Venusaur / Venonat / Kingler
+June card 4: Goldeen / Seaking
+July card 1: Exeggcute / Rhyhorn
+July card 2: Omanyte / Kabuto
+July card 3: Primeape / Arcanine
+July card 4: Electabuzz / Scyther
+August card 1: Cubone / Clefairy / Clefable
+August card 2: Snorlax / Spearow / Fearow
+August card 3: Voltorb / Diglett / Dugtrio
+August card 4: Machamp / Onix / Electrode / Geodude
+September card 1: Zapdos / Pikachu
+September card 2: Dewgong / Lapras
+September card 3: Weedle / Beedrill
+September card 4: Magnemite / Sandslash
+October card 1: Ponyta / Rapidash
+October card 2: Tentacruel / Cloyster
+October card 3: Staryu / Starmie
+October card 4: Seadra / Gengar / Dodrio
+November card 1: Exeggutor / Poliwag / Mr. Mime
+November card 2: Victreebel / Zubat
+November card 3: Drowzee / Gastly / Abra
+November card 4: Tangela
+December card 1: Charizard
+December card 2: Mewtwo / Mew
+December card 3: Vaporeon / Jolteon / Flareon / Eevee
+December card 4: Bulbasaur / Charmander / Squirtle
+
+
+@ hana16 | playingcard | https://www.psacard.com/psasetregistry/tcg/company-sets/2016-pokemon-hanafuda-mario-pikachu/composition/23785 | Pokémon hanafuda, Mario Pikachu deck,
+= product Pokémon hanafuda (花札); set_name Mario Pikachu deck; year 2016; language Japanese
+? PSA lists the cards by month and gives no numbers.
+January card 1: Mario Pikachu
+January card 2: Psyduck
+January card 3: Tropius
+January card 4: Venusaur
+February card 1: Charizard
+February card 2: Flabébé
+February card 3: Natu
+February card 4: Vileplume
+March card 1: Blastoise
+March card 2: Cherrim
+March card 3: Luigi Pikachu
+March card 4: Wartortle
+April card 1: Burmy
+April card 2: Foongus
+April card 3: Greninja
+April card 4: Landorus
+May card 1: Hoppip / Carnivine
+May card 2: Noibat / Goomy
+May card 3: Poliwag / Inkay
+May card 4: Serperior
+June card 1: Beautifly
+June card 2: Blaziken
+June card 3: Roselia
+June card 4: Roserade
+July card 1: Jirachi / Swampert
+July card 2: Swinub / Piloswine
+July card 3: Sceptile
+July card 4: Squirtle
+August card 1: Ferroseed
+August card 2: Mario Pikachu
+August card 3: Pidgeot / Pidgeotto
+August card 4: Shroomish
+September card 1: Fennekin
+September card 2: Meganium
+September card 3: Pyroar
+September card 4: Qwilfish
+October card 1: Braixen
+October card 2: Deerling
+October card 3: Typhlosion
+October card 4: Volcarona
+November card 1: Feraligatr
+November card 2: Jolteon
+November card 3: Slowpoke / Luigi Pikachu
+November card 4: Taillow / Froakie
+December card 1: Ho-Oh / Mario Pikachu
+December card 2: Luigi Pikachu
+December card 3: Mario Pikachu
+December card 4: Pikachu
+
+
+@ scratch97 | scratch | https://www.psacard.com/psasetregistry/tcg/company-sets/1997-tomy-pokemon-scratch-cards-unscratched/composition/21831 | Tomy scratch card
+= product Tomy Pokémon scratch cards; year 1997; language Japanese; maker Tomy
+? Graders list scratched and unscratched copies apart. The number is the Pokédex number. PSA prints Dugtrio for 85, which is Dodrio's number.
+1-9=1-9; 12=12; 15=15; 18-20=18-20; 22=22; 24-26=24-26; 28=28; 31=31; 34-36=34-36; 38-39=38-39; 45=45; 52=52; 54=54; 57=57; 59=59; 61=61; 65-67=65-67; 73=73; 76=76; 78=78; 80=80; 82=82; 85=85; 87=87; 89=89; 91=91; 93=93; 97-99=97-99; 101=101; 105-108=105-108; 112-113=112-113; 115=115; 119=119; 122-123=122-123; 128=128; 130-131=130-131; 134=134; 136-137=136-137; 139=139; 143-146=143-146; 149-151=149-151
+
+# PokéPark Edy cards, read on 2026-12-29.
+
+@ pparkedy | pokepark | https://folio.fyi/blog/pokepark-pokemon-cards | PokéPark Edy card,
+= product PokéPark Edy card; year 2005; language Japanese
+? Prepaid Edy money cards. At least six designs exist; the three advance designs are not described, so they are not listed.
+list order
+1: Lugia (Spinning Ship)
+2: Pikachu (crowd scene)
+3: Lucario (movie design)

@@ -4356,3 +4356,1072 @@ list order
 30: Thwackey
 + printing Battle Free Trial Special Edition; card_number 3-1-029
 31: Scorbunny
+
+# Pokémon Frienda picks, read on 2026-12-29.
+
+@ frienda11 | arcade | https://serebii.net/frienda/sets/set1 | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 1; year 2024; maker Takara Tomy; language Japanese
+? Released on 11 July 2024. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+1-1-001: Koraidon, Miraidon, Ogerpon, Meowscarada, Skeledirge, Quaquaval, Lucario, Celebi, Arcanine, Milotic
+~ marks grade 4
+1-1-011: Okidogi, Munkidori, Fezandipiti, Venusaur, Charizard, Blastoise, Slowking, Houndoom, Arboliva, Pikachu, Donphan, Avalugg, Kilowattrel, Cetitan, Clodsire
+~ marks grade 2
+1-1-026: Sprigatito, Floragato
+~ marks grade 3
+1-1-028: Meowscarada
+~ marks grade 2
+1-1-029: Fuecoco, Crocalor
+~ marks grade 3
+1-1-031: Skeledirge
+~ marks grade 2
+1-1-032: Quaxly, Quaxwell
+~ marks grade 3
+1-1-034: Quaquaval
+~ marks grade 2
+1-1-035: Bulbasaur, Ivysaur
+~ marks grade 3
+1-1-037: Venusaur
+~ marks grade 2
+1-1-038: Charmander, Charmeleon
+~ marks grade 3
+1-1-040: Charizard
+~ marks grade 2
+1-1-041: Squirtle, Wartortle
+~ marks grade 3
+1-1-043: Blastoise
+~ marks grade 2
+1-1-044: Smoliv, Dolliv
+~ marks grade 3
+1-1-046: Arboliva
+~ marks grade 2
+1-1-047: Wattrel
+~ marks grade 3
+1-1-048: Kilowattrel
+~ marks grade 2
+1-1-049: Cetoddle
+~ marks grade 3
+1-1-050: Cetitan
+~ marks grade 2
+1-1-051: Wooper
+~ marks grade 3
+1-1-052: Clodsire
+~ marks grade 2
+1-1-053: Wiglett
+~ marks grade 3
+1-1-054: Wugtrio, Pikachu
+~ marks grade 2
+1-1-056: Ponyta
+~ marks grade 3
+1-1-057: Rapidash
+~ marks grade 2
+1-1-058: Staryu
+~ marks grade 3
+1-1-059: Starmie, Jynx, Lapras
+~ marks grade 2
+1-1-062: Phanpy
+~ marks grade 3
+1-1-063: Donphan
+~ marks grade 2
+1-1-064: Cottonee
+~ marks grade 3
+1-1-065: Whimsicott
+~ marks grade 2
+1-1-066: Salandit
+~ marks grade 3
+1-1-067: Salazzle, Turtonator, Cramorant, Eevee
+
+@ frienda12 | arcade | https://serebii.net/frienda/sets/set2/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
+? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+1-2-001: Rayquaza, Lugia, Ho-Oh, Ogerpon, Ogerpon, Melmetal
+1-2-008: Chesnaught, Delphox, Greninja, Wo-Chien, Chien-Pao, Ting-Lu, Chi-Yu, Meowscarada, Skeledirge, Quaquaval
+~ marks grade 4
+1-2-018: Corviknight, Pawmot, Garganacl, Aggron, Bewear, Tauros, Revavroom, Houndstone
+~ marks grade 2
+1-2-026: Chespin, Quilladin
+~ marks grade 3
+1-2-028: Chesnaught
+~ marks grade 2
+1-2-029: Fennekin, Braixen
+~ marks grade 3
+1-2-031: Delphox
+~ marks grade 2
+1-2-032: Froakie, Frogadier
+~ marks grade 3
+1-2-034: Greninja
+~ marks grade 2
+1-2-035: Pawmi, Pawmo
+~ marks grade 3
+1-2-037: Pawmot
+~ marks grade 2
+1-2-038: Nacli, Naclstack
+~ marks grade 3
+1-2-040: Garganacl
+~ marks grade 2
+1-2-041: Varoom
+~ marks grade 3
+1-2-042: Revavroom, Cyclizar
+~ marks grade 2
+1-2-044: Greavard
+~ marks grade 3
+1-2-045: Houndstone, Flamigo
+~ marks grade 2
+1-2-047: Pikipek, Trumbeak
+~ marks grade 3
+1-2-049: Toucannon
+~ marks grade 2
+1-2-050: Aron, Lairon
+~ marks grade 3
+1-2-052: Aggron
+~ marks grade 2
+1-2-053: Chinchou
+~ marks grade 3
+1-2-054: Lanturn
+~ marks grade 2
+1-2-055: Cubone
+~ marks grade 3
+1-2-056: Marowak
+~ marks grade 2
+1-2-057: Crabrawler
+~ marks grade 3
+1-2-058: Crabominable
+~ marks grade 2
+1-2-059: Hoothoot, Noctowl, Stufful
+~ marks grade 3
+1-2-062: Bewear
+~ marks grade 2
+1-2-063: Cufant
+~ marks grade 3
+1-2-064: Copperajah
+~ marks grade 2
+1-2-065: Pancham
+~ marks grade 3
+1-2-066: Pangoro, Skarmory, Pachirisu, Stunfisk, Klefki
+
+@ frienda12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Frienda) | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
+? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
+? Serebii prints Tinkatuff for 1-2-007; Bulbapedia has Tinkaton, which fits the grade.
+~ marks grade 5
+1-2-007: Tinkaton
+
+@ frienda13 | arcade | https://serebii.net/frienda/sets/set3/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 3; year 2024; maker Takara Tomy; language Japanese
+? Released on 22 November 2024. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+1-3-001: Terapagos, Ogerpon, Deoxys, Keldeo, Zarude, Kingambit, Charizard, Roaring Moon, Iron Valiant, Rayquaza
+~ marks grade 4
+1-3-011: Torterra, Infernape, Empoleon, Great Tusk, Slither Wing, Iron Jugulis, Iron Thorns, Grafaiai, Espathra, Lokix, Wigglytuff, Gothitelle, Ceruledge, Arboliva, Moltres
+~ marks grade 2
+1-3-026: Turtwig, Grotle
+~ marks grade 3
+1-3-028: Torterra
+~ marks grade 2
+1-3-029: Chimchar, Monferno
+~ marks grade 3
+1-3-031: Infernape
+~ marks grade 2
+1-3-032: Piplup, Prinplup
+~ marks grade 3
+1-3-034: Empoleon
+~ marks grade 2
+1-3-035: Lechonk
+~ marks grade 3
+1-3-036: Oinkologne
+~ marks grade 2
+1-3-037: Nymble
+~ marks grade 3
+1-3-038: Lokix
+~ marks grade 2
+1-3-039: Shroodle
+~ marks grade 3
+1-3-040: Grafaiai
+~ marks grade 2
+1-3-041: Flittle
+~ marks grade 3
+1-3-042: Espathra
+~ marks grade 2
+1-3-043: Bombirdier
+~ marks grade 3
+1-3-044: Tauros
+~ marks grade 2
+1-3-045: Slowpoke
+~ marks grade 3
+1-3-046: Slowbro, Slowking
+~ marks grade 2
+1-3-048: Lillipup, Herdier
+~ marks grade 3
+1-3-050: Stoutland
+~ marks grade 2
+1-3-051: Igglybuff, Jigglypuff
+~ marks grade 3
+1-3-053: Wigglytuff
+~ marks grade 2
+1-3-054: Riolu
+~ marks grade 3
+1-3-055: Lucario
+~ marks grade 2
+1-3-056: Rattata
+~ marks grade 3
+1-3-057: Raticate
+~ marks grade 2
+1-3-058: Houndour
+~ marks grade 3
+1-3-059: Houndoom
+~ marks grade 2
+1-3-060: Gulpin
+~ marks grade 3
+1-3-061: Swalot
+~ marks grade 2
+1-3-062: Cacnea
+~ marks grade 3
+1-3-063: Cacturne
+~ marks grade 2
+1-3-064: Bronzor
+~ marks grade 3
+1-3-065: Bronzong
+~ marks grade 2
+1-3-066: Ponyta
+~ marks grade 3
+1-3-067: Rapidash
+~ marks grade 2
+1-3-068: Clobbopus
+~ marks grade 3
+1-3-069: Grapploct, Falinks
+
+@ frienda14 | arcade | https://serebii.net/frienda/sets/set4/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 4; year 2025; maker Takara Tomy; language Japanese
+? Released on 6 February 2025. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+1-4-001: Reshiram, Zekrom, Kyurem, Ogerpon, Iron Leaves, Iron Boulder, Iron Crown, Tyranitar, Metagross, Gouging Fire
+~ marks grade 4
+1-4-011: Chesnaught, Delphox, Greninja, Scream Tail, Flutter Mane, Iron Bundle, Iron Hands, Dachsbun, Tinkaton, Noivern, Gigalith, Eelektross, Talonflame, Lapras, Kleavor
+~ marks grade 2
+1-4-026: Bulbasaur, Ivysaur
+~ marks grade 3
+1-4-028: Venusaur
+~ marks grade 2
+1-4-029: Charmander, Charmeleon
+~ marks grade 3
+1-4-031: Charizard
+~ marks grade 2
+1-4-032: Squirtle, Wartortle
+~ marks grade 3
+1-4-034: Blastoise
+~ marks grade 2
+1-4-035: Tarountula
+~ marks grade 3
+1-4-036: Spidops
+~ marks grade 2
+1-4-037: Fidough
+~ marks grade 3
+1-4-038: Dachsbun
+~ marks grade 2
+1-4-039: Tinkatink, Tinkatuff
+~ marks grade 3
+1-4-041: Tinkaton
+~ marks grade 2
+1-4-042: Timburr, Gurdurr
+~ marks grade 3
+1-4-044: Conkeldurr
+~ marks grade 2
+1-4-045: Paras
+~ marks grade 3
+1-4-046: Parasect
+~ marks grade 2
+1-4-047: Venonat
+~ marks grade 3
+1-4-048: Venomoth
+~ marks grade 2
+1-4-049: Doduo
+~ marks grade 3
+1-4-050: Dodrio
+~ marks grade 2
+1-4-051: Lileep
+~ marks grade 3
+1-4-052: Cradily
+~ marks grade 2
+1-4-053: Combee
+~ marks grade 3
+1-4-054: Vespiquen
+~ marks grade 2
+1-4-055: Misdreavus
+~ marks grade 3
+1-4-056: Mismagius
+~ marks grade 2
+1-4-057: Murkrow
+~ marks grade 3
+1-4-058: Honchkrow
+~ marks grade 2
+1-4-059: Bonsly
+~ marks grade 3
+1-4-060: Sudowoodo
+~ marks grade 2
+1-4-061: Bergmite
+~ marks grade 3
+1-4-062: Avalugg
+~ marks grade 2
+1-4-063: Nickit
+~ marks grade 3
+1-4-064: Thievul
+~ marks grade 2
+1-4-065: Snom
+~ marks grade 3
+1-4-066: Frosmoth, Eevee, Mawile, Dedenne, Dhelmise
+
+@ frienda15 | arcade | https://serebii.net/frienda/sets/set5/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 5; year 2025; maker Takara Tomy; language Japanese
+? Released on 24 April 2025. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+1-5-001: Xerneas, Yveltal, Terapagos, Raging Bolt, Walking Wake, Gouging Fire, Salamence, Kommo-o, Maushold, Dondozo, Serperior, Emboar, Samurott, Brute Bonnet, Sandy Shocks, Iron Treads, Iron Moth, Gallade, Hatterene, Bellibolt
+~ marks grade 4
+1-5-021: Tatsugiri, Espeon, Umbreon, Leafeon, Glaceon
+~ marks grade 2
+1-5-026: Snivy, Servine
+~ marks grade 3
+1-5-028: Serperior
+~ marks grade 2
+1-5-029: Tepig, Pignite
+~ marks grade 3
+1-5-031: Emboar
+~ marks grade 2
+1-5-032: Oshawott, Dewott
+~ marks grade 3
+1-5-034: Samurott
+~ marks grade 2
+1-5-035: Tadbulb
+~ marks grade 3
+1-5-036: Bellibolt
+~ marks grade 2
+1-5-037: Maschiff
+~ marks grade 3
+1-5-038: Mabosstiff
+~ marks grade 2
+1-5-039: Dunsparce
+~ marks grade 3
+1-5-040: Dudunsparce, Tatsugiri, Tatsugiri
+~ marks grade 2
+1-5-043: Cleffa, Clefairy
+~ marks grade 3
+1-5-045: Clefable
+~ marks grade 2
+1-5-046: Machop, Machoke
+~ marks grade 3
+1-5-048: Machamp
+~ marks grade 2
+1-5-049: Gothita, Gothorita
+~ marks grade 3
+1-5-051: Gothitelle
+~ marks grade 2
+1-5-052: Rookidee, Corvisquire
+~ marks grade 3
+1-5-054: Corviknight
+~ marks grade 2
+1-5-055: Koffing
+~ marks grade 3
+1-5-056: Weezing
+~ marks grade 2
+1-5-057: Exeggcute
+~ marks grade 3
+1-5-058: Exeggutor
+~ marks grade 2
+1-5-059: Mime Jr.
+~ marks grade 3
+1-5-060: Mr. Mime
+~ marks grade 2
+1-5-061: Ferroseed
+~ marks grade 3
+1-5-062: Ferrothorn
+~ marks grade 2
+1-5-063: Trubbish
+~ marks grade 3
+1-5-064: Garbodor
+~ marks grade 2
+1-5-065: Sizzlipede
+~ marks grade 3
+1-5-066: Centiskorch, Miltank, Hawlucha, Komala, Drampa
+
+@ frienda21 | arcade | https://serebii.net/frienda/sets/besttag1/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 1; year 2025; maker Takara Tomy; language Japanese
+? Released on 10 July 2025. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+2-1-001: Mewtwo, Solgaleo, Lunala, Pecharunt, Jirachi, Gengar, Gyarados, Lucario, Gardevoir, Hydrapple
+~ marks grade 4
+2-1-011: Meganium, Typhlosion, Feraligatr, Nidoking, Heracross, Sableye, Mawile, Pikachu, Weavile, Ninetales, Sirfetch'd, Cyclizar, Glimmora, Farigiraf, Sinistcha
+~ marks grade 2
+2-1-026: Chikorita, Bayleef
+~ marks grade 3
+2-1-028: Meganium
+~ marks grade 2
+2-1-029: Cyndaquil, Quilava
+~ marks grade 3
+2-1-031: Typhlosion
+~ marks grade 2
+2-1-032: Totodile, Croconaw
+~ marks grade 3
+2-1-034: Feraligatr
+~ marks grade 2
+2-1-035: Rellor
+~ marks grade 3
+2-1-036: Rabsca, Cyclizar
+~ marks grade 2
+2-1-038: Glimmet
+~ marks grade 3
+2-1-039: Glimmora
+~ marks grade 2
+2-1-040: Girafarig
+~ marks grade 3
+2-1-041: Farigiraf
+~ marks grade 2
+2-1-042: Poltchageist
+~ marks grade 3
+2-1-043: Sinistcha, Pikachu
+~ marks grade 2
+2-1-045: Eevee
+~ marks grade 3
+2-1-046: Espeon, Umbreon
+~ marks grade 2
+2-1-048: Gastly, Haunter
+~ marks grade 3
+2-1-050: Gengar
+~ marks grade 2
+2-1-051: Swinub, Piloswine
+~ marks grade 3
+2-1-053: Mamoswine
+~ marks grade 2
+2-1-054: Ralts, Kirlia
+~ marks grade 3
+2-1-056: Gallade
+~ marks grade 2
+2-1-057: Grubbin, Charjabug
+~ marks grade 3
+2-1-059: Vikavolt
+~ marks grade 2
+2-1-060: Vulpix
+~ marks grade 3
+2-1-061: Ninetales
+~ marks grade 2
+2-1-062: Grimer
+~ marks grade 3
+2-1-063: Muk
+~ marks grade 2
+2-1-064: Nosepass
+~ marks grade 3
+2-1-065: Probopass
+~ marks grade 2
+2-1-066: Woobat
+~ marks grade 3
+2-1-067: Swoobat, Mawile, Oricorio, Togedemaru
+
+@ frienda22 | arcade | https://serebii.net/frienda/sets/besttag2/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 2; year 2025; maker Takara Tomy; language Japanese
+? Released on 18 September 2025. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+2-2-001: Kyogre, Groudon, Giratina, Scizor, Gardevoir, Salamence, Ursaluna, Armarouge, Shaymin, Tapu Koko
+~ marks grade 4
+2-2-011: Chandelure, Lycanroc, Golisopod, Steelix, Absol, Abomasnow, Lycanroc, Lilligant, Krookodile, Heatran, Volcanion, Raichu, Vanilluxe, Toedscruel, Scovillain
+~ marks grade 2
+2-2-026: Treecko, Grovyle
+~ marks grade 3
+2-2-028: Sceptile
+~ marks grade 2
+2-2-029: Torchic, Combusken
+~ marks grade 3
+2-2-031: Blaziken
+~ marks grade 2
+2-2-032: Mudkip, Marshtomp
+~ marks grade 3
+2-2-034: Swampert, Squawkabilly
+~ marks grade 2
+2-2-036: Toedscool
+~ marks grade 3
+2-2-037: Toedscruel, Klawf
+~ marks grade 2
+2-2-039: Capsakid
+~ marks grade 3
+2-2-040: Scovillain
+~ marks grade 2
+2-2-041: Pichu, Pikachu
+~ marks grade 3
+2-2-043: Raichu
+~ marks grade 2
+2-2-044: Eevee
+~ marks grade 3
+2-2-045: Vaporeon, Jolteon, Flareon
+~ marks grade 2
+2-2-048: Vanillite, Vanillish
+~ marks grade 3
+~ marks grade 2
+2-2-051: Litwick, Lampent
+~ marks grade 3
+2-2-053: Chandelure
+~ marks grade 2
+2-2-054: Rolycoly, Carkol
+~ marks grade 3
+2-2-056: Coalossal
+~ marks grade 2
+2-2-057: Meowth
+~ marks grade 3
+2-2-058: Persian
+~ marks grade 2
+2-2-059: Wingull
+~ marks grade 3
+2-2-060: Pelipper
+~ marks grade 2
+2-2-061: Drifloon
+~ marks grade 3
+2-2-062: Drifblim
+~ marks grade 2
+2-2-063: Petilil
+~ marks grade 3
+2-2-064: Lilligant
+~ marks grade 2
+2-2-065: Mareanie
+~ marks grade 3
+2-2-066: Toxapex
+~ marks grade 2
+~ marks grade 3
+2-2-069: Farfetch'd, Sableye
+
+@ frienda22 | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_2_(Frienda) | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 2; year 2025; maker Takara Tomy; language Japanese
+? Released on 18 September 2025. An A or a star after the number marks a second version of the same pick.
+? Serebii prints other names for 2-2-050, 2-2-067 and 2-2-068; the names here are Bulbapedia's.
+~ marks grade 3
+2-2-050: Vanilluxe
+~ marks grade 2
+2-2-067: Wimpod
+~ marks grade 3
+2-2-068: Golisopod
+
+@ frienda23 | arcade | https://serebii.net/frienda/sets/besttag3/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 3; year 2025; maker Takara Tomy; language Japanese
+? Released on 27 November 2025. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+2-3-001: Zacian, Zamazenta, Hoopa, Charizard, Metagross, Garchomp, Gallade, Alcremie, Archaludon, Palafin
+~ marks grade 4
+2-3-011: Clefable, Hitmonchan, Toxtricity, Beedrill, Aerodactyl, Houndoom, Clodsire, Kingambit, Clawitzer, Magnezone, Togekiss, Dusknoir, Volcarona, Flapple, Appletun
+~ marks grade 2
+2-3-026: Chikorita
+2-3-026A: Chikorita
+2-3-027: Bayleef
+~ marks grade 3
+2-3-028: Meganium
+~ marks grade 2
+2-3-029: Tepig
+2-3-029A: Tepig
+2-3-030: Pignite
+~ marks grade 3
+2-3-031: Emboar
+~ marks grade 2
+2-3-032: Totodile
+2-3-032A: Totodile
+2-3-033: Croconaw
+~ marks grade 3
+~ marks grade 2
+2-3-035: Fletchling, Fletchinder
+~ marks grade 3
+2-3-037: Talonflame
+~ marks grade 2
+2-3-038: Pancham
+~ marks grade 3
+2-3-039: Pangoro
+~ marks grade 2
+2-3-040: Noibat
+~ marks grade 3
+2-3-041: Noivern, Klefki
+~ marks grade 2
+2-3-043: Pikachu
+2-3-043A: Pikachu
+2-3-044: Eevee
+~ marks grade 3
+2-3-045: Leafeon, Glaceon
+~ marks grade 2
+2-3-047: Magnemite, Magneton
+~ marks grade 3
+2-3-049: Magnezone
+~ marks grade 2
+2-3-050: Togepi, Togetic
+~ marks grade 3
+2-3-052: Togekiss
+~ marks grade 2
+2-3-053: Growlithe
+~ marks grade 3
+2-3-054: Arcanine
+~ marks grade 2
+2-3-055: Onix
+~ marks grade 3
+2-3-056: Steelix
+~ marks grade 2
+2-3-057: Scyther
+~ marks grade 3
+2-3-058: Scizor, Kleavor
+~ marks grade 2
+2-3-060: Feebas
+~ marks grade 3
+2-3-061: Milotic
+~ marks grade 2
+2-3-062: Shuppet
+~ marks grade 3
+2-3-063: Banette
+~ marks grade 2
+2-3-064: Applin
+~ marks grade 3
+2-3-065: Flapple, Appletun
+~ marks grade 2
+2-3-067: Milcery
+~ marks grade 3
+2-3-068: Alcremie
+~ marks grade 2
+2-3-069: Tandemaus
+~ marks grade 3
+2-3-070: Maushold
+
+@ frienda23 | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_3_(Frienda) | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 3; year 2025; maker Takara Tomy; language Japanese
+? Released on 27 November 2025. An A or a star after the number marks a second version of the same pick.
+? Serebii prints Scizor for 2-3-034; the name here is Bulbapedia's.
+~ marks grade 3
+2-3-034: Feraligatr
+
+@ frienda24 | arcade | https://serebii.net/frienda/sets/besttag4/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 4; year 2026; maker Takara Tomy; language Japanese
+? Released on 5 February 2026. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+2-4-001: Zygarde, Giratina, Regigigas, Hawlucha, Dragonite, Tyranitar, Victini, Zeraora, Snorlax, Shaymin
+~ marks grade 4
+2-4-011: Talonflame, Flygon, Victreebel, Altaria, Haxorus, Keldeo, Regirock, Regice, Registeel, Tyrantrum, Aurorus, Tinkaton, Terapagos, Lucario, Pecharunt
+~ marks grade 2
+2-4-026: Chespin
+2-4-026A: Chespin
+2-4-027: Quilladin
+~ marks grade 3
+2-4-028: Chesnaught
+~ marks grade 2
+2-4-029: Fennekin
+2-4-029A: Fennekin
+2-4-030: Braixen
+~ marks grade 3
+2-4-031: Delphox
+~ marks grade 2
+2-4-032: Froakie
+2-4-032A: Froakie
+2-4-033: Frogadier
+~ marks grade 3
+2-4-034: Greninja
+~ marks grade 2
+2-4-035: Pikachu, Eevee
+~ marks grade 3
+2-4-037: Sylveon
+2-4-037★: Sylveon
+~ marks grade 2
+2-4-038: Trapinch, Vibrava
+~ marks grade 3
+2-4-040: Flygon
+~ marks grade 2
+2-4-041: Shinx
+2-4-041★: Shinx
+2-4-042: Luxio
+2-4-042★: Luxio
+~ marks grade 3
+2-4-043: Luxray
+2-4-043★: Luxray
+~ marks grade 2
+2-4-044: Sandile, Krokorok
+~ marks grade 3
+2-4-046: Krookodile
+~ marks grade 2
+2-4-047: Axew, Fraxure
+~ marks grade 3
+2-4-049: Haxorus
+~ marks grade 2
+2-4-050: Sandshrew
+~ marks grade 3
+2-4-051: Sandslash
+~ marks grade 2
+2-4-052: Staryu
+2-4-052★: Staryu
+~ marks grade 3
+2-4-053: Starmie
+2-4-053★: Starmie
+~ marks grade 2
+2-4-054: Bonsly
+~ marks grade 3
+2-4-055: Sudowoodo
+~ marks grade 2
+2-4-056: Swablu
+~ marks grade 3
+2-4-057: Altaria
+~ marks grade 2
+2-4-058: Drilbur
+~ marks grade 3
+2-4-059: Excadrill
+~ marks grade 2
+2-4-060: Slowpoke
+~ marks grade 3
+2-4-061: Slowbro, Slowking
+~ marks grade 2
+2-4-063: Charcadet
+~ marks grade 3
+2-4-064: Armarouge, Ceruledge, Hitmonchan, Hitmonlee, Pinsir, Heracross, Dedenne
+2-4-070A: Dedenne
+
+@ frienda25 | arcade | https://serebii.net/frienda/sets/besttag5/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 5; year 2026; maker Takara Tomy; language Japanese
+? Released on 23 April 2026. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+2-5-001: Dialga, Palkia, Rayquaza, Zygarde, Darkrai, Meganium, Emboar, Feraligatr, Gholdengo, Mimikyu
+~ marks grade 4
+2-5-011: Starmie, Pinsir, Aggron, Excadrill, Scolipede, Runerigus, Grimmsnarl, Pawmot, Walrein, Mabosstiff, Hoopa, Zygarde, Meowscarada, Skeledirge, Pikachu
+~ marks grade 2
+2-5-026: Sprigatito
+2-5-026A: Sprigatito
+2-5-027: Floragato
+2-5-027A: Floragato
+~ marks grade 3
+2-5-028: Meowscarada
+~ marks grade 2
+2-5-029: Fuecoco
+2-5-029A: Fuecoco
+2-5-030: Crocalor
+2-5-030A: Crocalor
+~ marks grade 3
+2-5-031: Skeledirge
+~ marks grade 2
+2-5-032: Quaxly
+2-5-032A: Quaxly
+2-5-033: Quaxwell
+2-5-033A: Quaxwell
+~ marks grade 3
+2-5-034: Quaquaval, Pikachu
+~ marks grade 2
+2-5-036: Eevee, Venipede, Whirlipede
+~ marks grade 3
+2-5-039: Scolipede
+~ marks grade 2
+2-5-041: Impidimp
+2-5-041★: Impidimp
+~ marks grade 3
+2-5-042: Grimmsnarl
+2-5-042★: Grimmsnarl
+~ marks grade 2
+2-5-043: Hippopotas
+~ marks grade 3
+2-5-044: Hippowdon
+~ marks grade 2
+2-5-045: Munchlax
+~ marks grade 3
+2-5-046: Snorlax
+~ marks grade 2
+2-5-047: Mareep, Flaaffy
+~ marks grade 3
+2-5-049: Ampharos
+~ marks grade 2
+2-5-050: Abra, Kadabra
+~ marks grade 3
+2-5-052: Alakazam
+~ marks grade 2
+2-5-053: Makuhita
+~ marks grade 3
+2-5-054: Hariyama
+~ marks grade 2
+2-5-055: Aron, Lairon
+~ marks grade 3
+2-5-057: Aggron
+~ marks grade 2
+2-5-058: Bergmite
+~ marks grade 3
+2-5-059: Avalugg
+~ marks grade 2
+2-5-060: Exeggcute
+2-5-060★: Exeggcute
+~ marks grade 3
+2-5-061: Exeggutor
+2-5-061★: Exeggutor
+~ marks grade 2
+2-5-062: Meowth
+~ marks grade 3
+2-5-063: Perrserker, Turtonator, Stonjourner, Stunfisk, Pincurchin, Falinks
+2-5-068★: Falinks
+2-5-069: Cramorant, Bombirdier
+
+@ frienda31 | arcade | https://serebii.net/frienda/sets/xtreasure1/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name X Treasure set 1; year 2026; maker Takara Tomy; language Japanese
+? Released on 9 July 2026. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+3-1-001: Mewtwo, Mewtwo, Zeraora, Venusaur, Charizard, Blastoise, Koraidon, Miraidon, Solgaleo, Lunala
+~ marks grade 4
+3-1-011: Tangrowth, Togekiss, Sirfetch'd, Raichu, Raichu, Golisopod, Clefable, Houndstone, Rhyperior, Donphan, Avalugg, Garganacl, Pidgeot, Ludicolo, Crabominable
+~ marks grade 2
+3-1-026: Bulbasaur
+3-1-026A: Bulbasaur
+3-1-027: Ivysaur
+~ marks grade 3
+3-1-028: Venusaur
+3-1-028★: Venusaur
+~ marks grade 2
+3-1-029: Charmander
+3-1-029A: Charmander
+3-1-030: Charmeleon
+~ marks grade 3
+3-1-031: Charizard
+3-1-031★: Charizard
+~ marks grade 2
+3-1-032: Squirtle
+3-1-032A: Squirtle
+3-1-033: Wartortle
+~ marks grade 3
+3-1-034: Blastoise
+3-1-034★: Blastoise
+~ marks grade 2
+3-1-035: Tangela
+~ marks grade 3
+3-1-036: Tangrowth
+~ marks grade 2
+3-1-037: Togepi, Togetic
+~ marks grade 3
+3-1-039: Togekiss
+~ marks grade 2
+3-1-040: Farfetch'd
+~ marks grade 3
+3-1-041: Sirfetch'd
+~ marks grade 2
+3-1-042: Pichu, Pikachu
+~ marks grade 3
+3-1-044: Raichu
+~ marks grade 2
+3-1-045: Cleffa, Clefairy
+~ marks grade 3
+3-1-047: Clefable
+~ marks grade 2
+3-1-048: Greavard
+~ marks grade 3
+3-1-049: Houndstone
+~ marks grade 2
+3-1-050: Phanpy
+~ marks grade 3
+3-1-051: Donphan
+~ marks grade 2
+3-1-052: Bergmite
+~ marks grade 3
+3-1-053: Avalugg
+~ marks grade 2
+3-1-054: Pidgey, Pidgeotto
+~ marks grade 3
+3-1-056: Pidgeot
+~ marks grade 2
+3-1-057: Lotad, Lombre
+~ marks grade 3
+3-1-059: Ludicolo
+~ marks grade 2
+3-1-060: Psyduck
+3-1-060★: Psyduck
+~ marks grade 3
+3-1-061: Golduck, Miltank
+~ marks grade 2
+3-1-063: Cacnea
+~ marks grade 3
+3-1-064: Cacturne, Lunatone, Solrock, Stunfisk, Togedemaru, Dhelmise, Flamigo
+~ marks grade 4
+3-1-071: Pinsir, Pawmot
+
+@ frienda32 | arcade | https://serebii.net/frienda/sets/xtreasure2/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name X Treasure set 2; year 2026; maker Takara Tomy; language Japanese
+? Released on 17 September 2026. An A or a star after the number marks a second version of the same pick.
+~ marks grade 5
+3-2-001: Arceus, Dialga, Palkia, Lapras, Melmetal, Lucario, Garchomp, Goodra, Zoroark, Hydreigon
+~ marks grade 4
+3-2-011: Wigglytuff, Exeggutor, Magnezone, Staraptor, Ampharos, Flygon, Abomasnow, Cobalion, Terrakion, Virizion, Gothitelle, Alcremie, Electivire, Magmortar, Annihilape
+~ marks grade 2
+3-2-026: Chespin, Quilladin
+~ marks grade 3
+3-2-028: Chesnaught
+~ marks grade 2
+3-2-029: Fennekin, Braixen
+~ marks grade 3
+3-2-031: Delphox
+~ marks grade 2
+3-2-032: Froakie, Frogadier
+~ marks grade 3
+3-2-034: Greninja
+~ marks grade 2
+3-2-035: Igglybuff, Jigglypuff
+3-2-036A: Jigglypuff
+~ marks grade 3
+3-2-037: Wigglytuff
+~ marks grade 2
+3-2-038: Exeggcute
+~ marks grade 3
+3-2-039: Exeggutor
+~ marks grade 2
+3-2-040: Snover
+~ marks grade 3
+3-2-041: Abomasnow
+~ marks grade 2
+3-2-042: Milcery
+~ marks grade 3
+3-2-043: Alcremie
+3-2-043★: Alcremie
+~ marks grade 2
+3-2-044: Elekid
+3-2-044A: Elekid
+3-2-045: Electabuzz
+~ marks grade 3
+3-2-046: Electivire
+~ marks grade 2
+3-2-047: Magby
+3-2-047A: Magby
+~ marks grade 3
+3-2-049: Magmortar
+~ marks grade 2
+3-2-050: Mankey, Primeape
+~ marks grade 3
+3-2-052: Annihilape
+~ marks grade 2
+3-2-053: Doduo
+~ marks grade 3
+3-2-054: Dodrio
+3-2-054★: Dodrio
+~ marks grade 2
+3-2-055: Misdreavus
+~ marks grade 3
+3-2-056: Mismagius
+3-2-056★: Mismagius
+3-2-057: Skarmory, Pachirisu
+~ marks grade 2
+3-2-059: Ferroseed
+~ marks grade 3
+3-2-060: Ferrothorn
+~ marks grade 2
+3-2-061: Mudbray
+~ marks grade 3
+3-2-062: Mudsdale, Komala
+3-2-063A: Komala
+3-2-064: Drampa
+~ marks grade 2
+3-2-065: Applin
+3-2-065★: Applin
+~ marks grade 3
+3-2-066: Flapple, Appletun
+~ marks grade 2
+3-2-068: Arrokuda
+~ marks grade 3
+3-2-069: Barraskewda, Orthworm
+~ marks grade 4
+3-2-071: Arcanine, Heracross
+
+@ frienda33 | arcade | https://serebii.net/frienda/sets/xtreasure3/ | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name X Treasure set 3; year 2026; maker Takara Tomy; language Japanese
+? Released on 26 November 2026. An A or a star after the number marks a second version of the same pick.
+? The page prints these numbers as 3-2-, the prefix of the set before. 3-3- is read from the set's place in the series.
+~ marks grade 5
+3-3-001: Eternatus, Snorlax, Calyrex, Calyrex, Sceptile, Blaziken, Swampert, Reshiram, Zekrom, Mew
+~ marks grade 4
+3-3-011: Rillaboom, Cinderace, Inteleon, Alakazam, Glalie, Froslass, Tatsugiri, Dusknoir, Lycanroc, Gallade, Turtonator, Lilligant, Clawitzer, Cresselia, Klinklang
+~ marks grade 2
+3-3-026: Treecko, Grovyle
+~ marks grade 3
+3-3-028: Sceptile
+~ marks grade 2
+3-3-029: Torchic, Combusken
+~ marks grade 3
+3-3-031: Blaziken
+~ marks grade 2
+3-3-032: Mudkip, Marshtomp
+~ marks grade 3
+3-3-034: Swampert
+~ marks grade 2
+3-3-035: Abra, Kadabra
+~ marks grade 3
+3-3-037: Alakazam
+~ marks grade 2
+3-3-038: Snorunt
+3-3-038A: Snorunt
+~ marks grade 3
+3-3-039: Glalie, Froslass, Tatsugiri
+~ marks grade 2
+3-3-042: Duskull, Dusclops
+~ marks grade 3
+3-3-044: Dusknoir
+~ marks grade 2
+3-3-045: Rockruff
+3-3-045A: Rockruff
+~ marks grade 3
+3-3-046: Lycanroc
+~ marks grade 2
+3-3-047: Ralts, Kirlia
+~ marks grade 3
+3-3-049: Gardevoir, Gallade, Turtonator
+~ marks grade 2
+3-3-052: Petilil
+~ marks grade 3
+3-3-053: Lilligant
+~ marks grade 2
+3-3-054: Clauncher
+~ marks grade 3
+3-3-055: Clawitzer
+3-3-055★: Clawitzer
+~ marks grade 2
+3-3-056: Klink, Klang
+~ marks grade 3
+3-3-058: Klinklang
+~ marks grade 2
+3-3-059: Slowpoke
+3-3-059★: Slowpoke
+~ marks grade 3
+3-3-060: Slowbro, Slowking
+~ marks grade 2
+3-3-062: Bonsly
+~ marks grade 3
+3-3-063: Sudowoodo
+3-3-063★: Sudowoodo
+~ marks grade 2
+3-3-064: Combee
+~ marks grade 3
+3-3-065: Vespiquen
+~ marks grade 2
+3-3-066: Salandit
+~ marks grade 3
+3-3-067: Salazzle
+3-3-067★: Salazzle
+~ marks grade 2
+3-3-068: Togedemaru
+3-3-068A: Togedemaru
+~ marks grade 3
+3-3-069: Arctozolt
+3-3-069A: Arctozolt
+3-3-070: Arctovish
+~ marks grade 4
+3-3-071: Lapras, Haxorus
+
+@ friendap | arcade | https://serebii.net/frienda/sets/promo/ | Pokémon Frienda pick, promo
+= product Pokémon Frienda; set_name promo; maker Takara Tomy; language Japanese
+? The page shows no star grade for promo picks and gives no year here.
+P001: Pikachu, Lucario, Floragato, Quaquaval, Skeledirge, Meowscarada, Quaquaval, Skeledirge, Meowscarada, Arcanine, Pikachu, Ogerpon, Tinkaton, Celebi, Houndoom, Pikachu, Miraidon, Koraidon, Ceruledge, Charizard, Pikachu, Ogerpon, Ho-Oh, Lugia, Greninja, Quaquaval, Skeledirge, Meowscarada, Terapagos, Ogerpon, Kyurem, Zekrom, Reshiram, Rayquaza, Pikachu, Melmetal, Garganacl, Pawmot, Corviknight, Deoxys, Keldeo, Tinkaton, Iron Valiant, Roaring Moon, Charizard, Pikachu, Lucario, Meowscarada, Blastoise, Charizard, Venusaur, Pikachu, Lucario, Milotic, Metagross, Tyranitar, Lugia, Ho-Oh, Maushold, Pikachu, Charizard, Celebi, Gouging Fire, Aggron, Kommo-o, Arcanine, Sableye, Gardevoir, Salamence, Gengar, Lucario, Charizard, Charizard, Charizard, Xerneas, Raging Bolt, Gouging Fire, Walking Wake, Mewtwo, Salamence, Metagross, Yveltal, Garchomp, Scizor, Gyarados, Dragonite, Iron Crown, Iron Boulder, Iron Leaves, Mewtwo, Kyurem, Piplup, Charmander, Sprigatito, Charizard, Zygarde, Ogerpon, Ogerpon, Ogerpon, Lugia, Ho-Oh, Mew, Quaquaval, Skeledirge, Meowscarada, Charizard, Terapagos, Venusaur, Zeraora, Dragonite, Pikachu, Salamence, Tyranitar, Dragonite, Kyurem, Zekrom, Reshiram, Kyogre, Rayquaza, Pikachu, Lucario, Groudon, Zygarde, Yveltal, Xerneas, Zeraora, Suicune, Entei, Raikou, Dragonite, Charizard, Zapdos, Moltres, Articuno, Squirtle, Charmander, Bulbasaur, Ogerpon, Miraidon, Koraidon, Garchomp
+
+@ friendaw | arcade | https://serebii.net/frienda/sets/wonderpicks/ | Pokémon Frienda pick, wonder pick,
+= product Pokémon Frienda; set_name wonder picks; marks grade 5; maker Takara Tomy; language Japanese
+~ year 2024
+1-2-W01: Gengar, Mimikyu, Ceruledge
+~ year 2024
+1-3-W01: Rayquaza, Rayquaza
+~ year 2025
+1-4-W01: Vaporeon, Jolteon, Flareon, Sylveon
+~ year 2025
+1-5-W01: Venusaur, Charizard, Charizard, Blastoise
+~ year 2025
+2-1-W01: Articuno, Zapdos, Moltres
+~ year 2025
+2-2-W01: Pikachu, Banette, Darkrai
+~ year 2025
+2-3-W01: Mew, Lapras, Ninetales
+~ year 2026
+2-4-W01: Espeon, Umbreon, Leafeon, Glaceon
+~ year 2026
+2-5-W01: Latias, Latios, Ceruledge, Gardevoir
+~ year 2026
+3-1-W01: Raikou, Entei, Suicune
+~ year 2026
+3-2-W01: Gengar, Chandelure, Marshadow
