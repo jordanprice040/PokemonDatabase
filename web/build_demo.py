@@ -1,4 +1,6 @@
-"""Runs the real matcher on the examples and saves the answers: data/demo.json for the app, web/demo.html as one shareable page."""
+"""Runs the real matcher on the examples and saves the answers: data/demo.json for the app, web/demo.html as one shareable page.
+
+python web/build_demo.py --page   rebuilds only the page, from the answers already saved."""
 import base64, io, json, sys, tempfile
 from pathlib import Path
 from PIL import Image
@@ -23,8 +25,20 @@ def small(b, w=520):
     im = Image.open(io.BytesIO(b)).convert("RGB"); im.thumbnail((w, 700)); o = io.BytesIO(); im.save(o, "JPEG", quality=80); return "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode()
 
 
-if __name__ == "__main__":
-    s = Service(Path(tempfile.mkdtemp())); cat = R.items(); ex = []
+def sample_profile(s):
+    """A made-up collection for the web demo, picked from real catalogue entries."""
+    rows = s.catalog()["items"]; take = lambda pre, n, step=1: [r[0] for r in rows if r[0].startswith(pre)][:n * step:step]
+    mine = take("topsun97-", 9, 14) + take("carddass96p1-", 8, 9) + take("merlin1-", 6, 11) + take("battrio01", 5, 4) + take("toppsmovie1-", 4, 12) + take("daiichi1-", 5, 3)
+    mine += [r[0] for r in rows if r[5] == 4][:120:30] + [r[0] for r in rows if r[5] == 5][:120:40]; want = take("carddass96p2-", 5, 11) + ["topsun-charizard-blue", "topsun-charizard-green"]
+    pr = s.profiles; pid = pr.save(dict(name="Sample collection"))["id"]
+    for i, x in enumerate(mine): pr.mark(dict(profile=pid, item=x, owned=dict(qty=2 if i % 11 == 3 else 1)))
+    for i, x in enumerate(want): pr.mark(dict(profile=pid, item=x, wanted=dict(priority="high" if i > 4 else "normal")))
+    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True))); pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="red")))
+    return [pr.binder(dict(profile=pid, binder=dict(name="Carddass", sort="number", pockets=4, colour="green", rule=dict(line="Carddass"))))]
+
+
+def answers(s):
+    cat = R.items(); ex = []
     for cid, label in EX:
         c = D[cid]; raw = [R.render_view(cat, v) for v in c["photos"]]; full = ["data:image/jpeg;base64," + base64.b64encode(b).decode() for b in raw]
         r = s.search(raw, c["text"]); ex.append(dict(label=label, text=c["text"], photos=full, result=r))
@@ -33,10 +47,18 @@ if __name__ == "__main__":
         raw = [R.render_view(cat, v) for v in ph]; r = s.judge(T + "blue", Listing(id=f"s{i}", title=t, currency="JPY", observed_at="2026-12-28", is_fixture=True, marketplace="Sample market", **k), raw); r["listing"]["images"] = [small(raw[-1], 240)]; rows.append(r)
     demo = dict(examples=ex, listings={T + "blue": rows})
     (ROOT / "data/demo.json").write_text(json.dumps(demo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    refs = {p.name: small(p.read_bytes(), 300) for p in (ROOT / "data/refs").glob("*.png")}
-    for e in ex: e["photos"] = [small(base64.b64decode(u.split(",")[1])) for u in e["photos"]]
-    js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    h = (ROOT / "web/index.html").read_text(encoding="utf-8").replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
-    (ROOT / "web/demo.html").write_text(h, encoding="utf-8")
     for e in ex: print(e["label"], "->", e["result"]["outcome"]["verdict"], e["result"]["outcome"]["text"], e["result"]["copy"]["cut"])
     for r in rows: print(r["listing"]["title"], r["group"], r["match"]["verdict"], r["counts_as_comp"])
+
+
+if __name__ == "__main__":
+    s = Service(Path(tempfile.mkdtemp()))
+    if "--page" not in sys.argv: answers(s)
+    demo = json.loads((ROOT / "data/demo.json").read_text(encoding="utf-8")); ex = demo["examples"]
+    refs = {p.name: small(p.read_bytes(), 300) for p in (ROOT / "data/refs").glob("*.png")}
+    for e in ex: e["photos"] = [small(base64.b64decode(u.split(",")[1])) for u in e["photos"]]
+    js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), profiles=sample_profile(s), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    h = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    for f in ("core.js", "library.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
+    h = h.replace('<link rel="stylesheet" href="/library.css">', "<style>\n" + (ROOT / "web/library.css").read_text(encoding="utf-8") + "</style>").replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
+    (ROOT / "web/demo.html").write_text(h, encoding="utf-8")
