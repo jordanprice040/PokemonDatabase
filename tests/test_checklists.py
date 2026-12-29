@@ -93,3 +93,17 @@ def test_what_still_rests_on_bulbapedia():
     arcade = next(c for c in LIST if c.id.startswith("battrio01-")) if any(c.id.startswith("battrio01-") for c in LIST) else None
     assert arcade is None or arcade.bulbapedia() == "all" and arcade.get("year") == "2007"
     d = by["topsun97-7-blue"].to_dict(); assert d["bulbapedia"] == "none" and d["facts"]["year"]["also"]
+
+
+def test_lines_added_on_request(tmp_path):
+    """Poker cards, hanafuda, scratch cards, Frienda, capsule toys, Edy: present, and read as their own family."""
+    root = Path(__file__).resolve().parent.parent; from finder.schema import load_all
+    c = load_all(root / "data"); n = lambda p: sum(x.id.startswith(p) for x in c)
+    assert n("scratch97-") == 72 and n("hana13-") == n("hana16-") == 48 and n("pparkedy-") == 3 and n("frienda") > 900
+    for text, fam in [("Pokemon poker card Mew", "playingcard"), ("ポケモン花札 ピカチュウ", "playingcard"), ("Tomy scratch card Mew", "scratch"), ("フルカラースタジアム ピカチュウ", "capsule"),
+                      ("Pokemon Frienda Mew", "arcade"), ("Zukan figure Mew", "figure")]: assert claims.parse(text)["family"] == fam
+
+
+def test_ranges_for_numbers_with_hyphens(tmp_path):
+    f = tmp_path / "x.txt"; f.write_text("\n".join(["@ k | arcade | https://a.example | X", "= product Box", "& https://b.example | name; card_number | 2-2-048-2-2-050, 2-2-070", *(f"2-2-0{i}: Mew" for i in (47, 48, 50, 70, 71))]))
+    assert [bool(x.facts["name"].also) if "name" in x.facts else bool(x.facts["character"].also) for x in load(f)] == [False, True, True, True, False]

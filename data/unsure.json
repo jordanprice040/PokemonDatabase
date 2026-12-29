@@ -209,10 +209,10 @@
  },
  {
   "group": "Sets without a list",
-  "name": "Pokémon Kids figures from 172 on",
-  "known": "Figures 1 to 171, the Anime Kids and the Character Kids are on file.",
-  "why": "The page is too long to be read in full, so later sets are missing.",
-  "settle": "Someone opening the page and copying the rest.",
+  "name": "Pokémon Kids figures, the parts still missing",
+  "known": "Figures 1 to 171, the Anime Kids, the Character Kids and most parts from 2001, 2003, 2004 and 2006 are on file.",
+  "why": "No readable list yet for 2002, 2005, and 2007 on.",
+  "settle": "A list for those years, or the leaflet from the box.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids"
  },
  {
@@ -258,7 +258,7 @@
  {
   "group": "Sets without a list",
   "name": "Tomy gacha figures, danglers and bobble heads",
-  "known": "The set names, such as Evolution Figures 2 and Danglers 4.",
+  "known": "Bandai and Yujin capsule sets from 1997 to 2007 are on file. These Tomy sets are known by name only, such as Evolution Figures 2 and Danglers 4.",
   "why": "The source shows pictures of each set but doesn't list what is in it.",
   "settle": "The leaflet that came in the capsule.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Gacha_sets"
@@ -345,14 +345,6 @@
  },
  {
   "group": "Sets without a list",
-  "name": "Tomy Zukan figures, all editions",
-  "known": "The edition and set numbers.",
-  "why": "The source lists the sets, not the Pokémon in them.",
-  "settle": "The leaflet from the box, or photos of figure bases.",
-  "url": "https://bulbapedia.bulbagarden.net/wiki/Zukan_figures"
- },
- {
-  "group": "Sets without a list",
   "name": "Bean-filled Hasbro plush and Pikachu Around the World plush",
   "known": "Both lines exist.",
   "why": "The source pages could not be opened.",
@@ -398,5 +390,93 @@
   "why": "Bulbapedia gives 2005 and another site gives 2006.",
   "settle": "The copyright line on a card or packet.",
   "url": "https://dittodan.neocities.org/lamincard"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Weekly cards, 2005",
+  "known": "A Carddass 100 set of 63 cards from December 2005. Five numbers are known: 2 Eevee's evolutions, 8 Meowth, 19 Cubone, 26 Electabuzz and 33 Pichu.",
+  "why": "No list that may be copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Zukan cards, 2003 to 2007",
+  "known": "The set sizes: 2003 parts 1 and 2 (109 each), the Complete File (218 slots), Evolution and Gold & Silver (108), FireRed & LeafGreen (77 and 74), Rayquaza Special (113), EX Nationwide (405), 2005 Special (81), EX Pair Manaphy (50) and Diamond & Pearl (50).",
+  "why": "The source gives sizes and dates, not the cards.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://dream-hobby.hatenablog.com/entry/2023/08/20/213638"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Carddass file cards, 1997",
+  "known": "Two secret cards are described: FILE NO.000 (April 1997) and #CARDDASS (June 1997).",
+  "why": "No list that may be copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://pokeboon.com/about-the-series-of-a-bandai-pokemon-carddass/"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Channel Nice Cards, 2003",
+  "known": "Made by Amada, out in late April 2003, 146 kinds.",
+  "why": "The source gives the size, not the cards.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://dream-hobby.hatenablog.com/entry/2024/03/19/164926"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Marumiya curry and furikake stickers",
+  "known": "Many yearly sets of about 40 stickers. The set was redesigned in September 2021.",
+  "why": "The one list found is on a site whose terms bar copying it.",
+  "settle": "The sticker list on the packet, or photos of any you own.",
+  "url": "https://dtimes.jp/post-497861/"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Nissui stickers",
+  "known": "Battle seals and special battle seals from the late 1990s, and Diamond & Pearl evolution seals.",
+  "why": "No list that may be copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon karuta sets",
+  "known": "Showa Note and others made them.",
+  "why": "No list of the picture cards was found.",
+  "settle": "Photos of the boxes and cards.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "Pokémon phone cards",
+  "known": "Many designs exist, from shops, films and magazines.",
+  "why": "No list that can be read and copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "Pokémon transit cards",
+  "known": "The railway cards on file are the ones tied to the card game.",
+  "why": "No published list of designs was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "PokéPark Edy cards, 2005",
+  "known": "At least six designs. Lugia, Pikachu and Lucario are in the catalogue. Three advance designs are not. ANA also had an Edy with a Pikachu figure in 2005.",
+  "why": "The three advance designs are not described.",
+  "settle": "Photos of any you own.",
+  "url": "https://folio.fyi/blog/pokepark-pokemon-cards"
+ },
+ {
+  "group": "Numbers",
+  "name": "Pokémon Frienda 2-5-040 and 3-2-048",
+  "known": "The picks exist.",
+  "why": "The one list found seems to give the wrong Pokémon for both.",
+  "settle": "A photo of either pick.",
+  "url": "https://serebii.net/frienda/sets/"
  }
 ]
