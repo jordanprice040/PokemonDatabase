@@ -29,7 +29,7 @@ class Service:
 
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""
-        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in self.library])
+        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in (self.engine.library or ())])
 
     def unsure(self): return json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8"))
 
