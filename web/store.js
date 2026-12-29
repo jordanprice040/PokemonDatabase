@@ -1,0 +1,137 @@
+// Saves profiles on the person's own device. It answers the same calls as finder/profiles.py, with the same checks and messages,
+// and tests/test_site.py runs both side by side. Profiles are plain data here; Store.open keeps them in the browser's IndexedDB.
+const Store = (() => {
+  const COLOURS = ['blue', 'red', 'green', 'gold', 'violet', 'slate'], SORTS = ['hand', 'dex', 'pokemon', 'name', 'number', 'year', 'kind', 'set', 'added'], CURRENCIES = ['JPY', 'USD', 'EUR', 'GBP'], POCKETS = [4, 9, 12]
+  const ID = /^[0-9a-f]{10}$/, OWN = /^own-[0-9a-f]{10}$/, PHOTO = /^[0-9a-f]{32}\.jpg$/, MAX = 10000, FORMAT = 'collection-backup'
+  const fail = m => { throw Error(m) }, obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, none = v => v === null || v === undefined || v === ''
+  const text = (d, k, n) => [...String(d[k] || '').trim()].slice(0, n).join('')
+  const pick = (v, ok, what) => ok.includes(v) ? v : fail(`Unknown ${what}.`)
+  const int = (v, lo, hi, what) => { if (none(v)) return null; if (!/^\s*[+-]?\d+\s*$/.test(String(v))) fail(`The ${what} must be a whole number.`); v = +v; return v >= lo && v <= hi ? v : fail(`The ${what} must be from ${lo} to ${hi}.`) }
+  const money = (d, k, what) => { if (none(d[k])) return null; const v = String(d[k]).trim() ? +d[k] : NaN; if (Number.isNaN(v)) fail(`The ${what} must be a number.`); return Number.isFinite(v) && v >= 0 ? v : fail(`The ${what} must be zero or more.`) }
+  const today = () => { const d = new Date; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+  const day = (d, k) => { const v = d[k]; if (!v) return null; const t = new Date(v + 'T00:00:00Z'); if (!/^\d{4}-\d\d-\d\d$/.test(v) || Number.isNaN(+t) || t.toISOString().slice(0, 10) !== v) fail('The date must look like 2026-01-31.'); return v <= today() ? v : fail('The date is in the future.') }
+  const hex = n => { const b = crypto.getRandomValues(new Uint8Array(n / 2)); return [...b].map(x => x.toString(16).padStart(2, '0')).join('') }
+  // A field this version doesn't know may come from a newer one, so it is kept as it is. It has to be small, and it never replaces a checked field.
+  const extra = (d, known) => Object.fromEntries(Object.entries(d).filter(([k, v]) => !known.includes(k) && /^[a-z][a-z0-9_]{0,39}$/i.test(k) && !(k in Object.prototype) && v !== undefined && JSON.stringify(v).length <= 100000))
+
+  // ctx: title(id) of a catalogue entry or undefined, kinds, dexes, hasPhoto(name)
+  const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null })
+  const wanted = d => ({ ...extra(d, ['title', 'added', 'item']), priority: pick(d.priority || 'normal', ['high', 'normal', 'low'], 'priority'), most: money(d, 'most', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), note: text(d, 'note', 1000) })
+  function custom(d, ctx) {
+    d = obj(d); const r = { ...extra(d, []), title: text(d, 'title', 300), kind: pick(d.kind || ctx.kinds[ctx.kinds.length - 1], ctx.kinds, 'product type'), line: text(d, 'line', 60), set: text(d, 'set', 200), number: text(d, 'number', 60), year: int(d.year, 1990, new Date().getFullYear() + 1, 'year'), lang: text(d, 'lang', 40), note: text(d, 'note', 1000), dex: [...(Array.isArray(d.dex) ? d.dex : [])].slice(0, 20).map(x => int(x, 1, ctx.dexes, 'Pokédex number')) }
+    return r.title ? r : fail('Give the item a name.')
+  }
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k), at = (o, k) => has(o, k) ? o[k] : undefined
+  function mark(p, d, ctx) {
+    const id = String(d.item), old = { ...at(p.wanted, id), ...at(p.owned, id) }, own = at(p.custom, id), known = ctx.title(id), set = k => d[k] !== null && d[k] !== undefined
+    if (known === undefined && !own && !Object.keys(old).length && (set('owned') || set('wanted')) || id in Object.prototype) fail('Unknown item.')
+    const title = known ?? (own ? own.title : [...String(old.title ?? id)].slice(0, 300).join(''))
+    for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) if (set(k)) { const r = clean(obj(d[k]), ctx); p[k][id] = { title, added: day(d[k], 'added') || today(), ...r } } else delete p[k][id]
+  }
+  function binder(b) {
+    b = obj(b); const name = text(b, 'name', 60), r = obj(b.rule); if (!name) fail('Give the binder a name.'); if (b.id && !ID.test(String(b.id))) fail('Unknown binder.')
+    const slots = (Array.isArray(b.slots) ? b.slots : []).slice(0, 20000).map(s => none(s) ? null : String(s).slice(0, 200)), used = slots.filter(Boolean); if (new Set(used).size !== used.length) fail('An item can only be in one pocket of a binder.')
+    while (slots.length && slots[slots.length - 1] === null) slots.pop()
+    return { ...extra(b, []), id: b.id || hex(10), name, colour: pick(b.colour || COLOURS[0], COLOURS, 'colour'), pockets: pick(b.pockets || 9, POCKETS, 'page size'), fill: pick(b.fill || 'auto', ['auto', 'hand'], 'way to fill a binder'), sort: pick(b.sort || 'dex', SORTS, 'order'), desc: !!b.desc, breaks: !!b.breaks, wanted: !!b.wanted,
+      rule: { ...extra(r, []), kind: text(r, 'kind', 60), line: text(r, 'line', 60), set: text(r, 'set', 300), dex: int(r.dex, 1, 9999, 'Pokédex number'), year_from: int(r.year_from, 1990, 2100, 'year'), year_to: int(r.year_to, 1990, 2100, 'year') }, slots }
+  }
+  const named = d => { const colour = pick(d.colour || COLOURS[0], COLOURS, 'colour'), name = text(d, 'name', 60); return name ? { name, colour } : fail('Give the profile a name.') }
+  const fresh = d => ({ id: hex(10), created: today(), ...named(d), owned: {}, wanted: {}, custom: {}, binders: [] })
+
+  // One change to one profile. Returns a new profile, or throws and leaves the old one alone.
+  function change(was, path, d, ctx) {
+    const p = structuredClone(was); p.custom ||= {}
+    if (path === '/api/mark') return change(p, '/api/marks', { marks: [d] }, ctx)
+    if (path === '/api/marks') {
+      const marks = d.marks || [], own = Object.entries(d.custom || {}); if (marks.length > MAX || Object.keys(p.custom).length + own.length > MAX) fail('Add up to 10,000 items at a time.')
+      for (const [id, c] of own) { if (!OWN.test(id)) fail('Unknown item.'); if (c !== null) p.custom[id] = custom(c, ctx) }
+      for (const m of marks) mark(p, m, ctx)
+      for (const [id, c] of own) if (c === null) for (const k of ['custom', 'owned', 'wanted']) delete p[k][id]
+    } else if (path === '/api/binder') { const b = binder(d.binder), i = p.binders.findIndex(x => x.id === b.id); i < 0 ? p.binders.push(b) : p.binders[i] = b }
+    else if (path === '/api/binder/remove') p.binders = p.binders.filter(b => b.id !== d.id)
+    else if (path === '/api/profile') Object.assign(p, named(d))
+    else fail('Unknown request')
+    return p
+  }
+
+  // A backup is a file from outside, so every part of it goes through the same checks as something typed in.
+  function readBackup(raw, ctx) {
+    let f; try { f = JSON.parse(raw) } catch { fail('That file is not a backup from this app.') }
+    if (obj(f).format !== FORMAT || !Array.isArray(f.profiles)) fail('That file is not a backup from this app.'); if (f.version !== 1) fail('That backup is from a newer version. Update the app and try again.')
+    const photos = new Map; for (const [n, b] of Object.entries(obj(f.photos))) { let s; try { s = atob(b) } catch { s = '' } if (!PHOTO.test(n) || !s.startsWith('\xff\xd8')) fail('A photo in that backup is damaged. Nothing was brought in.'); photos.set(n, Uint8Array.from(s, c => c.charCodeAt(0))) }
+    const c = { ...ctx, hasPhoto: n => photos.has(n) || ctx.hasPhoto(n) }
+    const profiles = f.profiles.map(x => {
+      x = obj(x); const p = { ...extra(x, []), ...fresh(x), id: ID.test(x.id) ? x.id : hex(10) }; try { p.created = day(x, 'created') || today() } catch { p.created = today() }
+      for (const [id, d] of Object.entries(obj(x.custom))) { if (!OWN.test(id)) fail('Unknown item.'); p.custom[id] = custom(d, c) }
+      for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) for (const [id, r] of Object.entries(obj(x[k]))) { if (id.length > 200 || id in Object.prototype) fail('Unknown item.'); const d = obj(r); p[k][id] = { title: c.title(id) ?? (text(d, 'title', 300) || id), added: day(d, 'added') || today(), ...clean(d, c) } }
+      p.binders = (Array.isArray(x.binders) ? x.binders : []).map(binder); if (new Set(p.binders.map(b => b.id)).size !== p.binders.length) fail('Unknown binder.'); return p
+    })
+    return { profiles, photos }
+  }
+  const blank = p => ![p.owned, p.wanted, p.custom || {}].some(x => Object.keys(x).length) && !p.binders.length
+  const same = (a, b) => { const s = x => Array.isArray(x) ? x.map(s) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, s(x[k])])) : x; return JSON.stringify(s(a)) === JSON.stringify(s(b)) }
+  // Nothing already on the device is replaced. A profile that differs from the one here comes in beside it.
+  function combine(here, coming) {
+    const add = [], drop = []; let already = 0
+    for (const p of coming) { const h = here.find(x => x.id === p.id); if (!h) add.push(p); else if (same(h, p)) already++; else add.push({ ...p, id: hex(10), name: [...p.name].slice(0, 49).join('') + ' (imported)' }) }
+    if (add.length && here.length === 1 && blank(here[0])) drop.push(here[0].id)
+    return { add, drop, already }
+  }
+
+  // ---- in the browser ------------------------------------------------------------------------------
+  const req = r => new Promise((y, n) => { r.onsuccess = () => y(r.result); r.onerror = () => n(r.error) })
+  async function shrink(url) {
+    let im; try { im = await createImageBitmap(await (await fetch(url)).blob()) } catch { fail('One of the photos could not be opened. Save it as JPEG or PNG and try again.') }
+    const s = Math.min(1, 1000 / Math.max(im.width, im.height)), c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(im.width * s)), height: Math.max(1, Math.round(im.height * s)) }), g = c.getContext('2d')
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return new Promise((y, n) => c.toBlob(b => b ? y(b) : n(Error('That photo could not be saved.')), 'image/jpeg', .88))      // drawing it again drops the location and camera details
+  }
+  async function open(about, onChange = () => { }) {
+    const o = indexedDB.open('collection', 1); o.onupgradeneeded = () => { o.result.createObjectStore('profiles', { keyPath: 'id' }); o.result.createObjectStore('photos'); o.result.createObjectStore('meta') }
+    const db = await req(o).catch(() => fail('This browser is not letting the site save anything. Private windows often do that.')), urls = new Map, ctx = { ...about, hasPhoto: n => urls.has(n) }; db.onversionchange = () => db.close()
+    // Reading and writing happen in one transaction, so two open tabs can't overwrite each other's changes.
+    async function tx(work, write = true) {
+      const t = db.transaction(['profiles', 'photos', 'meta'], write ? 'readwrite' : 'readonly'), done = new Promise((y, n) => { t.oncomplete = y; t.onabort = () => n(t.error?.name === 'QuotaExceededError' ? Error('This device is out of space, so that was not saved.') : t.error || Error('That was not saved.')) }); done.catch(() => { })
+      const s = n => t.objectStore(n); let r; try { r = await work(s) } catch (e) { try { t.abort() } catch { } throw e }
+      await done; return r
+    }
+    const all = async s => (await req(s('profiles').getAll())).sort((a, b) => a.created < b.created ? -1 : a.created > b.created ? 1 : a.id < b.id ? -1 : 1)
+    const count = async s => s('meta').put((await req(s('meta').get('changes')) || 0) + 1, 'changes')
+    const show = (n, b) => { if (!urls.has(n)) urls.set(n, URL.createObjectURL(b)) }
+    await tx(async s => {
+      if (!(await req(s('profiles').count()))) s('profiles').put(fresh({ name: 'My collection' }))
+      const used = new Set((await all(s)).flatMap(p => Object.values(p.owned).map(r => r.photo))), names = await req(s('photos').getAllKeys()), blobs = await req(s('photos').getAll())
+      names.forEach((n, i) => used.has(n) ? show(n, blobs[i]) : s('photos').delete(n))
+    })
+    let asked = false; const saved = async () => { if (!asked) { asked = true; navigator.storage?.persist?.().catch(() => { }) } onChange(await status()) }
+    const status = () => tx(async s => { const n = await req(s('meta').get('changes')) || 0, b = await req(s('meta').get('backup')); return { unsaved: n - (b?.changes || 0), at: b?.at || null } }, false)
+
+    async function call(path, d) {
+      if (path === '/api/profiles') return tx(all, false)
+      let r, img = path === '/api/photo' && d.images?.length ? await shrink(d.images[0]) : null
+      if (path === '/api/profile/remove') r = await tx(async s => { s('profiles').delete(d.id); let left = (await all(s)).filter(p => p.id !== d.id); if (!left.length) { left = [fresh({ name: 'My collection' })]; s('profiles').put(left[0]) } await count(s); return left })
+      else if (path === '/api/profile' && !d.id) r = await tx(async s => { const p = fresh(d); s('profiles').put(p); await count(s); return p })
+      else r = await tx(async s => {
+        const was = await req(s('profiles').get(d.profile || d.id || '')); if (!was) fail('That profile no longer exists.'); let p
+        if (path === '/api/photo') { p = structuredClone(was); const o = at(p.owned, d.item); if (!o) fail('Add the item to the collection first.'); if (o.photo) s('photos').delete(o.photo); o.photo = null; if (img) { o.photo = hex(32) + '.jpg'; s('photos').put(img, o.photo) } }
+        else p = change(was, path, d, ctx)
+        s('profiles').put(p); await count(s); return p
+      })
+      if (img) show(r.owned[d.item].photo, img); await saved(); return r
+    }
+    async function backup() {
+      const { profiles, names, blobs, changes } = await tx(async s => ({ profiles: await all(s), names: await req(s('photos').getAllKeys()), blobs: await req(s('photos').getAll()), changes: await req(s('meta').get('changes')) || 0 }), false)
+      const used = new Set(profiles.flatMap(p => Object.values(p.owned).map(r => r.photo))), parts = [JSON.stringify({ format: FORMAT, version: 1, made: today(), profiles }).slice(0, -1), ',"photos":{']; let first = true
+      for (const [i, n] of names.entries()) if (used.has(n)) { const b = new Uint8Array(await blobs[i].arrayBuffer()); let t = ''; for (let k = 0; k < b.length; k += 8192) t += String.fromCharCode(...b.subarray(k, k + 8192)); parts.push(`${first ? '' : ','}"${n}":"${btoa(t)}"`); first = false }
+      parts.push('}}')
+      return { file: new File(parts, `collection-backup-${today()}.json`, { type: 'application/json' }), done: async () => { await tx(async s => { s('meta').put({ at: today(), changes }, 'backup') }); onChange(await status()) } }
+    }
+    async function restore(file) {
+      if (file.size > 400e6) fail('That file is too large to open here.'); const { profiles, photos } = readBackup(await file.text(), ctx), blobs = [...photos].map(([n, b]) => [n, new Blob([b], { type: 'image/jpeg' })])
+      const r = await tx(async s => { const c = combine(await all(s), profiles); if (c.add.length) { c.add.forEach(p => s('profiles').put(p)); c.drop.forEach(i => s('profiles').delete(i)); blobs.forEach(([n, b]) => s('photos').put(b, n)); await count(s) } return c })
+      if (r.add.length) blobs.forEach(([n, b]) => show(n, b)); await saved(); return r
+    }
+    return { call, backup, restore, status, pic: n => urls.get(n) || '' }
+  }
+  return { open, change, fresh, readBackup, combine, today }
+})()
+if (typeof module !== 'undefined') module.exports = Store

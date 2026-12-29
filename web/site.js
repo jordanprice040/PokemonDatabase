@@ -1,0 +1,71 @@
+// Starts the website: loads the catalogue files, opens the collection saved on this device, and adds the backup and credits pages.
+(async () => {
+  const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), n = x => x.toLocaleString('en-US')
+  const VIEWS = ['search', 'mine', 'wish', 'binders', 'import', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
+  const STATUS = { reported: 'collector report', hand_checked: 'checked in hand', documented: 'published reference' }
+  let info, where, store, lib, ready = false
+  const factsHtml = it => `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>)</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
+  async function api(path, b) {
+    if (path === '/api/item') return Catalogue.item(await get(`data/facts-${where.get(b.id)}.json`), b.id)
+    if (path === '/api/sheet') return Xlsx.read(await (await fetch(b.file)).arrayBuffer())
+    return store.call(path, b)
+  }
+
+  // ---- addresses: #page, and ?item=id for one item ---------------------------------------------------
+  const itemNow = () => new URLSearchParams(location.search).get('item'), url = (item, page) => location.pathname + (item ? '?item=' + encodeURIComponent(item) : '') + (page ? '#' + page : ''), here = () => location.hash.slice(1)
+  function tab(t) {
+    const at = t === 'import' ? 'mine' : t; for (const v of VIEWS) { $(v).hidden = v !== t; const b = $('t-' + v); if (b) v === at ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }
+    $('t-' + at)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (here() !== t) history[here() ? 'pushState' : 'replaceState'](null, '', url(itemNow(), t))
+    if (t === 'backup') backupPage(); if (t === 'credits') credits(); lib.show(t)
+  }
+  function route() {
+    if (!ready) return; tab(VIEWS.includes(here()) ? here() : 'search'); const id = itemNow()
+    if (!id) { if ($('sheet').open) $('sheet').close() } else if (!lib.open(id)) { history.replaceState(null, '', url(null, here())); say('That item is not in the catalogue.') }
+  }
+  const sheet = id => { if (id === itemNow()) return; if (id) history[itemNow() ? 'replaceState' : 'pushState'](null, '', url(id, here())); else history.replaceState(null, '', url(null, here())) }
+  async function share(id) {
+    const u = location.origin + url(id, ''), t = document.title; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: t, url: u }); await navigator.clipboard.writeText(u); return 'Link copied' } catch (e) { return e.name === 'AbortError' ? '' : u }
+  }
+
+  // ---- messages above the page --------------------------------------------------------------------------
+  const say = (text, label, act) => { $('note').hidden = !text; $('note').innerHTML = `<span>${esc(text)}</span>${label ? `<button>${esc(label)}</button>` : ''}`; if (label) $('note').querySelector('button').onclick = act }
+  let hushed = false
+  const nudge = s => { if (!hushed && s.unsaved >= 25) { hushed = true; say(`${n(s.unsaved)} changes ${s.at ? 'since your last backup' : 'and no backup yet'}. Your collection is only on this device.`, 'Back up now', () => { say(''); tab('backup') }) } if (!$('backup').hidden) backupPage() }
+
+  // ---- backup --------------------------------------------------------------------------------------------
+  let told = ''
+  async function backupPage() {
+    const s = await store.status(), kept = await navigator.storage?.persisted?.().catch(() => false)
+    $('backup').innerHTML = `<div><h2>Backup</h2><p>Your collection, wishlist, binders and photos are saved in this browser on this device, and nowhere else. ${kept ? 'The browser has agreed to keep them, but clearing its data still deletes them.' : 'Clearing the browser’s data deletes them, and some browsers clear sites you haven’t opened for a while.'}</p><p role="status"><b>${esc(told)}</b></p>
+    <div class="sec"><h3>Save a backup</h3><p>${s.at ? `Last backup: ${esc(s.at)}. ${s.unsaved ? `${n(s.unsaved)} ${s.unsaved === 1 ? 'change' : 'changes'} since then.` : 'Nothing has changed since then.'}` : 'You haven’t made a backup on this device yet.'} The file holds every profile and photo, so keep it somewhere private.</p><button class="main" id="b-save">Save a backup file</button></div>
+    <div class="sec"><h3>Bring in a backup</h3><p>Use this to move to a new phone or computer, or to bring in a collection from the PC app. Nothing here is replaced: a profile that differs is added beside the one you have.</p><label>Backup file<input type="file" id="b-file" accept=".json,application/json"></label></div><p class="err" id="b-err" role="alert"></p></div>`
+    const run = async (el, f) => { el.disabled = true; told = ''; $('b-err').textContent = ''; try { await f(); await backupPage() } catch (e) { if (e.name !== 'AbortError') $('b-err').textContent = e.message; el.disabled = false } }
+    $('b-save').onclick = e => run(e.target, async () => {
+      const b = await store.backup(), app = matchMedia('(display-mode:standalone)').matches && matchMedia('(pointer:coarse)').matches
+      if (app && navigator.canShare?.({ files: [b.file] })) await navigator.share({ files: [b.file] }); else { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b.file), download: b.file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000) }
+      await b.done(); told = 'Backup file made. Check that it is where you want it.'; say('')
+    })
+    $('b-file').onchange = e => e.target.files[0] && run(e.target, async () => {
+      const r = await store.restore(e.target.files[0]), items = r.add.reduce((a, p) => a + Object.keys(p.owned).length, 0); await lib.reload(r.add[0]?.id)
+      told = r.add.length ? `Brought in ${r.add.map(p => p.name).join(', ')}, with ${n(items)} ${items === 1 ? 'item' : 'items'}.` : 'Everything in that file is already here.'
+    })
+  }
+
+  function credits() {
+    $('credits').innerHTML = `<h2>Sources and credits</h2><p>The catalogue holds facts such as names, numbers and years. Each entry links to the page its facts came from. It has no pictures taken from those pages.</p>${info.sources.map(s => `<div class="card"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${n(s.count)} entries. ${esc(s.note)}${s.licence ? ` <a href="${esc(s.licence)}" target="_blank" rel="noopener license">${esc(s.licence_name)}</a>` : ''}</p><p class="dim">File: <a href="data/${esc(s.key)}.json">${esc(s.key)}.json</a></p></div>`).join('')}<p class="dim" style="margin-top:18px">Catalogue version ${esc(info.version)}, made ${esc(info.made)}.</p>`
+  }
+
+  // ---- start ---------------------------------------------------------------------------------------------
+  try {
+    info = await get('data/index.json'); const m = Catalogue.merge(await Promise.all(info.sources.map(s => get(`data/${s.key}.json`))), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where
+    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge)
+    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: ' This can’t be undone.' } })
+    await lib.start(m.catalog); $('loading').remove(); $('whoBtn').hidden = false; ready = true; route(); addEventListener('popstate', route); nudge(await store.status())
+    document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.id.slice(2)) })
+  } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }
+  if ('serviceWorker' in navigator) {
+    const first = !navigator.serviceWorker.controller, r = await navigator.serviceWorker.register('sw.js').catch(() => null); if (!r) return
+    const offer = w => w && say('A new version is ready.', 'Reload', () => w.postMessage('now')); let going = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (!first && !going) { going = true; location.reload() } })
+    if (r.waiting && !first) offer(r.waiting); r.addEventListener('updatefound', () => { const w = r.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && !first) offer(w) }) })
+  }
+})()

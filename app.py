@@ -5,7 +5,7 @@ from base64 import b64decode
 from pathlib import Path
 from urllib.parse import unquote
 from zipfile import BadZipFile
-from finder import sheets
+from finder import backup, sheets
 from finder.service import ROOT, Service, unpack
 WEB = {"/library.css": "text/css; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8"}
 PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
@@ -13,9 +13,11 @@ PORT = 8765; LOCK, BOOK = threading.Lock(), threading.Lock(); S: Service
 
 
 class H(BaseHTTPRequestHandler):
-    def _out(self, body, kind="application/json", code=200):
+    def _out(self, body, kind="application/json", code=200, name=None):
         b = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
-        self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(b))); self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b)
+        self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(b))); self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("Cache-Control", "no-store")
+        if name: self.send_header("Content-Disposition", f'attachment; filename="{name}"')
+        self.end_headers(); self.wfile.write(b)
 
     def _local(self):      # other websites open in the same browser must not reach this server
         hosts = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}; o = self.headers.get("Origin")
@@ -28,6 +30,9 @@ class H(BaseHTTPRequestHandler):
         if p in WEB: return self._out((ROOT / "web" / p[1:]).read_bytes(), WEB[p])
         if p == "/api/profiles":
             with BOOK: return self._out(S.profiles.all())
+        if p == "/api/backup":              # every profile and photo in one file, which the website can bring in
+            with BOOK: b = backup.make(S.profiles)
+            return self._out(b, "application/json", name=backup.filename())
         if p == "/api/reference":           # the owner's private pictures, for this computer only
             try: b = S.library.raw(unquote(self.path.partition("?id=")[2]))
             except (KeyError, ValueError, OSError, BadZipFile): return self._out(dict(error="not found"), code=404)
