@@ -72,7 +72,8 @@ def test_split_catalogue_is_the_same_catalogue(dist):
 def test_sources_are_kept_apart(dist, tmp_path):
     for f in (dist / "data").glob("*.json"):
         if f.name == "index.json" or "bulbapedia" in f.name: continue
-        assert "bulbagarden" not in f.read_text(encoding="utf-8"), f.name
+        d = json.loads(f.read_text(encoding="utf-8")); links = [s["url"] for s in d["sets"]] if "sets" in d else [d["urls"][x[3]] for i in d["items"].values() for x in i[1]]
+        assert links and not [u for u in links if "bulbagarden" in u], f.name          # another source may still list Bulbapedia as a second one that agrees
     assert json.loads((dist / "data/bulbapedia.json").read_text(encoding="utf-8"))["licence_name"].startswith("CC BY-NC-SA")
     r = site.build(tmp_path / "d", without=["bulbapedia"]); assert "bulbapedia" not in r["sources"] and not list((tmp_path / "d/data").glob("*bulbapedia*")) and r["entries"] > 5000
     with pytest.raises(SystemExit): site.build(tmp_path / "d", without=["typo"])

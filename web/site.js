@@ -55,13 +55,15 @@
     $('credits').innerHTML = `<h2>Sources and credits</h2><p>The catalogue holds facts such as names, numbers and years. Each entry links to the page its facts came from. It has no pictures taken from those pages.</p>${info.sources.map(s => `<div class="card"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${n(s.count)} entries. ${esc(s.note)}${s.licence ? ` <a href="${esc(s.licence)}" target="_blank" rel="noopener license">${esc(s.licence_name)}</a>` : ''}</p><p class="dim">File: <a href="data/${esc(s.key)}.json">${esc(s.key)}.json</a></p></div>`).join('')}<p class="dim" style="margin-top:18px">Catalogue version ${esc(info.version)}, made ${esc(info.made)}.</p>`
   }
 
+  // A tap while the catalogue is still loading is remembered, and route() opens that page once it is ready.
+  document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'), t = b?.id.slice(2); if (t) ready ? tab(t) : history.replaceState(null, '', url(itemNow(), t)) })
+
   // ---- start ---------------------------------------------------------------------------------------------
   try {
     info = await get('data/index.json'); const m = Catalogue.merge(await Promise.all(info.sources.map(s => get(`data/${s.key}.json`))), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where
     store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge)
     lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); $('loading').remove(); $('whoBtn').hidden = false; ready = true; route(); addEventListener('popstate', route); nudge(await store.status())
-    document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.id.slice(2)) })
   } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }
   if ('serviceWorker' in navigator) {
     const first = !navigator.serviceWorker.controller, r = await navigator.serviceWorker.register('sw.js').catch(() => null); if (!r) return
