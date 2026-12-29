@@ -1484,3 +1484,2586 @@ K20278: 盆栽四合一套装
 4000701: Oran Berry Tag
 4000702: Trophy Tag
 4000703: Sitrus Berry Tag
+
+# Zukan figures, read on 2026-12-29.
+
+@ zukanrse1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 1,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 1; year 2003; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Treecko line | Wurmple line | Poochyena / Mightyena | Absol | Taillow / Swellow | Doduo / Dodrio | Wynaut / Wobbuffet | Bagon line | Groudon
+
+@ zukanrse2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 2,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 2; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Torchic line | Zigzagoon / Linoone | Skitty / Delcatty | Seedot line | Wingull / Pelipper | Tentacool / Tentacruel | Magikarp | Roselia / Volbeat / Illumise | Slugma / Magcargo | Trapinch / Vibrava / Flygon | Jirachi
+
+@ zukanrse3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 3,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 3; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Mudkip line | Lotad line | Nincada line | Geodude line | Aron line | Meditite / Medicham | Koffing / Weezing | Zangoose / Seviper | Snorunt / Glalie
+
+@ zukanrse4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 4,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 4; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Azurill line | Electrike / Manectric | Sandshrew / Sandslash | Cacnea / Cacturne | Corphish / Crawdaunt | Psyduck / Golduck | Chinchou / Lanturn / Relicanth / Luvdisc | Horsea line | Latias / Latios
+
+@ zukanrse5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 5,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 5; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Goldeen / Seaking | Zubat line | Machop line | Feebas / Milotic | Staryu / Starmie | Corsola | Pichu / Pikachu / Raichu | Natu / Xatu | Girafarig | Skarmory | Pinsir | Heracross | Kyogre
+
+@ zukanrse6 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 6,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 6; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Slakoth line | Gyarados | Nosepass / Sableye / Mawile / Chimecho | Voltorb / Electrode | Plusle / Minun | Igglybuff line | Duskull / Dusclops | Tropius | Spheal line | Regirock | Deoxys
+
+@ zukanrse7 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 7,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 7; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Ralts line | Surskit / Masquerain | Magnemite / Magneton | Oddish / Gloom / Vileplume / Bellossom | Gulpin / Swalot | Spoink / Grumpig | Carvanha / Sharpedo | Spinda | Beldum line | Registeel | Deoxys
+
+@ zukanrse8 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 8,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 8; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Shroomish / Breloom | Kecleon | Whismur line | Vulpix / Ninetales | Torkoal | Grimer / Muk | Swablu / Altaria | Lunatone / Solrock | Baltoy / Claydol | Lileep / Cradily | Rhyhorn / Rhydon | Regice | Deoxys (Speed Forme)
+
+@ zukanrse9 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 9,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 9; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
+list order
+1: Abra line | Makuhita / Hariyama | Wailmer | Numel / Camerupt | Anorith / Armaldo | Castform | Shuppet / Banette | Phanpy / Donphan | Barboach / Whiscash | Clamperl line | Rayquaza
+
+@ zukangsc1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 1,
+= product Pokémon Zukan figures; set_name Gold/Silver/Crystal 1; year 2005; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
+list order
+1: Pidgey line | Cleffa line | Mankey / Primeape | Tyrogue line | Scyther / Scizor | Eevee line | Hoppip line | Gligar | Dunsparce | Houndour / Houndoom | Groudon
+
+@ zukangsc2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 2,
+= product Pokémon Zukan figures; set_name Gold/Silver/Crystal 2; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
+list order
+1: Caterpie line | Spearow / Fearow | Chansey / Blissey | Omanyte / Omastar | Kabuto / Kabutops | Pineco / Forretress | Smoochum / Jynx | Qwilfish / Mantine / Remoraid / Octillery | Mr. Mime | Sudowoodo | Sneasel | Mew
+
+@ zukangsc3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 3,
+= product Pokémon Zukan figures; set_name Gold/Silver/Crystal 3; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
+list order
+1: Weedle line | Diglett / Dugtrio | Poliwag line | Shellder / Cloyster | Drowzee / Hypno | Krabby / Kingler | Elekid / Electabuzz | Dratini line | Mewtwo | Unown A to G | Swinub / Piloswine | Delibird
+
+@ zukangsc4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 4,
+= product Pokémon Zukan figures; set_name Gold/Silver/Crystal 4; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
+list order
+1: Unown H to N | Nidoran♀ line | Paras / Parasect | Venonat / Venomoth | Seel / Dewgong | Kangaskhan | Articuno | Hoothoot / Noctowl | Spinarak line and Ledyba line | Aipom | Stantler | Smeargle | Miltank | Snubbull / Granbull | Teddiursa / Ursaring
+
+@ zukangsc5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 5,
+= product Pokémon Zukan figures; set_name Gold/Silver/Crystal 5; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
+list order
+1: Gastly / Haunter | Haunter / Gengar | Lickitung | Tangela | Ditto | Magby / Magmar | Lapras | Zapdos | Kyogre
+
+@ zukangsc6 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 6,
+= product Pokémon Zukan figures; set_name Gold/Silver/Crystal 6; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
+list order
+1: Unown O to U | Rattata / Raticate | Sentret / Furret | Nidoran♂ line | Ponyta / Rapidash | Tauros | Yanma | Officer Jenny / Growlithe | Nurse Joy / Vulpix / Eevee | Nurse Chansey
+
+@ zukandp1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 1,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 1; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Turtwig / Chimchar / Piplup | Sneasel / Weavile | Bonsly / Sudowoodo | Mime Jr. / Mr. Mime | Lucario | Palkia
+
+@ zukandp2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 2,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 2; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Turtwig line | Starly line | Buizel / Floatzel | Mantyke / Mantine | Croagunk / Toxicroak | Manaphy
+
+@ zukandp3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 3,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 3; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Chimchar line | Budew / Roselia / Roserade | Buneary / Lopunny | Elekid / Electabuzz / Electivire | Eevee / Leafeon / Glaceon | Dialga
+
+@ zukandp4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 4,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 4; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Piplup line | Magby line | Shinx line | Uxie / Mesprit / Azelf | Drifloon / Drifblim | Heatran
+
+@ zukandp5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 5,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 5; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Giratina (Altered Forme) | Lickitung / Lickilicky | Magnemite line | Togepi line | Burmy / Wormadam / Mothim | Skorupi / Drapion
+
+@ zukandp6 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 6,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 6; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Dialga | Phione / Manaphy | Cresselia | Rhyhorn / Rhydon | Rhyperior | Yanma / Yanmega | Murkrow / Honchkrow | Chatot | Exeggcute / Exeggutor | Sunkern / Sunflora
+
+@ zukandp7 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 7,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 7; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Darkrai | Nosepass / Probopass | Finneon / Lumineon | Duskull line | Snorunt line | Cubone / Marowak | Riolu / Lucario | Shellos / Gastrodon
+
+@ zukandp8 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 8,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 8; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Giratina (Origin Forme) | Shaymin | Gligar / Gliscor | Swinub / Piloswine | Mamoswine | Shieldon / Bastiodon
+
+@ zukandp9 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 9,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 9; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Palkia | Combee / Vespiquen | Stunky / Skuntank | Kricketot / Kricketune | Gible line | Wooper / Quagsire | Farfetch'd
+
+@ zukandp10 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 10,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 10; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Regigigas | Tangela / Tangrowth | Rotom, Fan Rotom and Frost Rotom | Misdreavus / Mismagius | Mareep line | Bidoof / Bibarel / Pachirisu
+
+@ zukandp11 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 11,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 11; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Giratina (Altered Forme) | Wash, Mow and Heat Rotom | Snover / Abomasnow | Hippopotas / Hippowdon | Cranidos / Rampardos | Slowpoke line
+
+@ zukandp12 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 12,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Arceus | Heatran (1/40 remake) | Piplup / Gible / Pichu | Chikorita / Cyndaquil / Totodile | Bronzor / Bronzong
+
+@ zukandp13 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 13,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 13; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Chikorita line | Cyndaquil line | Totodile line | Glameow / Purugly | Chingling / Chimecho / Spiritomb
+
+@ zukandp14 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 14,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 14; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Entei | Suicune | Raikou | Cherubi / Cherrim | Carnivine | Unown V to Z, ! and ? | Porygon line
+
+@ zukandp15 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 15,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 15; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Zorua / Zoroark | Moltres | Aipom / Ambipom | Ralts / Kirlia / Gallade | Happiny / Chansey / Blissey | Larvitar line
+
+@ zukanbw1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 01,
+= product Pokémon Zukan figures; set_name Black/White 01; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+list order
+1: Zekrom | Snivy / Tepig / Oshawott | Reshiram | Munna / Musharna | Patrat / Watchog
+
+@ zukanbw2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 02,
+= product Pokémon Zukan figures; set_name Black/White 02; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+list order
+1: Snivy line | Pidove line | Drilbur / Excadrill | Darumaka / Darmanitan | Minccino / Cinccino
+
+@ zukanbw3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 03,
+= product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+list order
+1: Tepig line | Pansage / Pansear | Purrloin / Liepard | Tornadus | Thundurus | Landorus
+
+@ zukanbw4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 04,
+= product Pokémon Zukan figures; set_name Black/White 04; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+list order
+1: Landorus (Therian Forme) | Thundurus (Therian Forme) | Tornadus (Therian Forme) | Oshawott line | Dratini line | Rayquaza
+
+@ zukanbw5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 05,
+= product Pokémon Zukan figures; set_name Black/White 05; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+list order
+1: Genesect | Axew line | Druddigon | Venipede line | Litwick line
+
+@ zukanxy1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, XY 1,
+= product Pokémon Zukan figures; set_name XY 1; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black with a Poké Ball sticker.
+list order
+1: Xerneas | Yveltal | Chespin / Fennekin / Froakie | Bulbasaur / Charmander / Squirtle
+
+@ zukanxy2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, XY 2,
+= product Pokémon Zukan figures; set_name XY 2; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black with a Poké Ball sticker.
+list order
+1: Chespin line | Fennekin line | Froakie line | Pancham / Pangoro
+
+@ zukanxy3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, XY 3,
+= product Pokémon Zukan figures; set_name XY 3; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black with a Poké Ball sticker.
+list order
+1: Mega Charizard X | Mega Venusaur | Honedge line | Litleo / Pyroar
+
+@ zukanxy4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, XY 4,
+= product Pokémon Zukan figures; set_name XY 4; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black with a Poké Ball sticker.
+list order
+1: Primal Groudon | Mega Blastoise | Goomy line | Skrelp / Dragalge
+
+@ zukanrsesp1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 1,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 1; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Bulbasaur line | Charmander line | Squirtle line | Meowth / Persian | Ekans / Arbok | Bellsprout line | Growlithe / Arcanine | Electabuzz | Scyther
+
+@ zukanrsesp2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 2,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 2; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Surskit / Masquerain | Pikachu / Torkoal | Metagross | Plusle / Minun | Professor Oak | Munchlax | Blastoise | Blaziken | Wobbuffet / Meowth / Seviper | Deoxys (Attack Forme) | Deoxys (Defense Forme) | Rayquaza
+
+@ zukanrsesp3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 3,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 3; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Chikorita line | Cyndaquil line | Totodile line | Eevee / Espeon / Umbreon | Togepi line | Aerodactyl | Celebi | Munchlax / Snorlax | Entei | Suicune | Raikou
+
+@ zukanrsesp4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 4,
+= product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 4; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+list order
+1: Squirtle / Pikachu / Phanpy / Grovyle / Combusken / Munchlax | two Weavile, Bonsly and Mime Jr. | Registeel | Regice | Regirock | Kabutops / Omastar / Aerodactyl | Jesse / James / Meowth | Lucario | Mew (day base) | Mew (night base)
+
+@ zukandpsp | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl special (red base),
+= product Pokémon Zukan figures; set_name Diamond/Pearl special (red base); maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is red.
+list order
+1: Shiny Entei | Shiny Suicune | Shiny Raikou | Zorua / Zoroark | Celebi / Pikachu / Piplup
+
+@ zukanbwmz | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White movie, Black Hero Zekrom,
+= product Pokémon Zukan figures; set_name Black/White movie, Black Hero Zekrom; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale.
+list order
+1: Zekrom (Overdrive) | Solosis line | Golurk | Sigilyph | Victini / Scraggy
+
+@ zukanbwmr | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White movie, White Hero Reshiram,
+= product Pokémon Zukan figures; set_name Black/White movie, White Hero Reshiram; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale.
+list order
+1: Reshiram (Overdrive) | Gothita line | Hydreigon | Sigilyph | Victini / Scraggy
+
+@ zukanbwm12 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 2012 movie SP1,
+= product Pokémon Zukan figures; set_name Black/White 2012 movie SP1; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale.
+list order
+1: Cobalion | Terrakion | Virizion | Kyurem | Keldeo / Pikachu
+
+@ zukandparc | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Arceus special,
+= product Pokémon Zukan figures; set_name Diamond/Pearl Arceus special; maker Tomy; size 1/40 scale
+? Seventeen forms, one for each type of the time.
+list order
+1: Arceus (Normal type), Arceus (Fire type), Arceus (Water type), Arceus (Electric type), Arceus (Grass type), Arceus (Ice type), Arceus (Fighting type), Arceus (Poison type), Arceus (Ground type), Arceus (Flying type), Arceus (Psychic type), Arceus (Bug type), Arceus (Rock type), Arceus (Ghost type), Arceus (Dragon type), Arceus (Dark type), Arceus (Steel type)
+
+@ tmcol1 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 1,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 1; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S003, S009, S006, S051, S311, S312, S315, S359, S365, S384
+? Sold in capsules for 100 yen from May 2005. The name is the Pokémon, then its move.
+S003: Venusaur Solar Beam
+S009: Blastoise Skull Bash
+S006: Charizard Dragon Rage
+S051: Dugtrio Dig
+S311: Plusle Shock Wave
+S312: Minun Helping Hand
+S315: Roselia Toxic
+S359: Absol Taunt
+S365: Walrein Hail
+S384: Rayquaza Dragon Claw
+
+@ tmcol2 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 2,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 2; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S089, S106, S107, S143, S243, S244, S245, S383, S385, S448
+? Sold in capsules for 100 yen from June 2005. The name is the Pokémon, then its move.
+S089: Muk Sludge Bomb
+S106: Hitmonlee Brick Break
+S107: Hitmonchan Mega Punch
+S143: Snorlax Rest
+S243: Raikou Reflect
+S244: Entei Roar
+S245: Suicune Calm Mind
+S383: Groudon Fire Blast
+S385: Jirachi Future Sight
+S448: Lucario Bite
+
+@ tmcol3 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 3,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 3; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S092, S150, S151, S254, S257, S260, S357, S382, S446, S448
+? Sold in capsules for 100 yen from July 2005. The name is the Pokémon, then its move.
+S092: Gastly Frustration
+S150: Mewtwo Psychic
+S151: Mew Confusion
+S254: Sceptile Leaf Blade
+S257: Blaziken Bulk Up
+S260: Swampert Earthquake
+S357: Tropius Magical Leaf
+S382: Kyogre Sheer Cold
+S446: Munchlax Tackle
+S448: Lucario Jump Kick
+
+@ tmcol4 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 4,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 4; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S025, S052, S192, S377, S378, S379, S386, S438, S439, S461
+? Sold in capsules for 100 yen from August 2005. The name is the Pokémon, then its move.
+S025: Pikachu Thunderbolt
+S052: Meowth Return
+S192: Sunflora Bullet Seed
+S377: Regirock Ancient Power
+S378: Regice Lock-On
+S379: Registeel Hyper Beam
+S386: Deoxys Cosmic Power
+S438: Bonsly Fake Tears
+S439: Mime Jr. Teeter Dance
+S461: Weavile Revenge
+
+@ tmcol5 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 5,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 5; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S080, S231, S252, S255, S258, S324, S380, S381
+? Sold in capsules for 100 yen from September 2005. The name is the Pokémon, then its move.
+? For S276 a second list says Swellow. The number is Taillow's.
+S080: Slowbro Amnesia
+S231: Phanpy Flail
+S252: Treecko Giga Drain
+S255: Torchic Flamethrower
+S258: Mudkip Growl
+S276: Taillow Aerial Ace
+S324: Torkoal Overheat
+S380: Latias Protect
+S381: Latios Safeguard
+S386S: Deoxys Agility (Speed Forme)
+
+@ tmcol6 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 6,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 6; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S154, S157, S160, S249, S251, S262, S274, S306, S350
+? Sold in capsules for 100 yen from October 2005. The name is the Pokémon, then its move.
+S154: Meganium Light Screen
+S157: Typhlosion Flame Wheel
+S160: Feraligatr Hydro Pump
+S249: Lugia Aeroblast
+S251: Celebi Secret Power
+S262: Mightyena Thief
+S274: Nuzleaf Torment
+S306: Aggron Iron Tail
+S350: Milotic Rain Dance
+S386A: Deoxys Psycho Boost (Attack Forme)
+
+@ tmcol7 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 7,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 7; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S144, S145, S146, S196, S197, S289, S330, S344
+? Sold in capsules for 100 yen from November 2005. The name is the Pokémon, then its move.
+S144: Articuno Blizzard
+S145: Zapdos Thunder
+S146: Moltres Sky Attack
+S196: Espeon Morning Sun
+S197: Umbreon Moonlight
+S288: Vigoroth Focus Punch
+S289: Slaking Facade
+S330: Flygon Sandstorm
+S344: Claydol Rock Tomb
+S386D: Deoxys Snatch (Defense Forme)
+
+@ tmcol8 | figure | https://pkmncollectors.fandom.com/wiki/TM_Collection | Pokémon TM Collection pencil topper, set 8,
+= product Pokémon TM Collection (わざマシンコレクション); set_name set 8; year 2005; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | name; product; set_name; year; maker | S065, S123, S131, S227, S250, S300, S308, S321, S354, S448
+? Sold in capsules for 100 yen from December 2005. The name is the Pokémon, then its move.
+S065: Alakazam Skill Swap
+S123: Scyther Double Team
+S131: Lapras Ice Beam
+S227: Skarmory Steel Wing
+S250: Ho-Oh Sunny Day
+S300: Skitty Attract
+S308: Medicham Hidden Power
+S321: Wailord Water Pulse
+S354: Banette Shadow Ball
+S448: Lucario Iron Defense
+
+# Capsule toys, read on 2026-12-29.
+
+@ capsfcc1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 1,
+= product Bandai capsule toys; set_name Full Color Collection part 1; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu, Venusaur, Charizard, Blastoise, Clefairy, Ditto, Scyther, Dragonite, Aerodactyl, Zapdos, Mewtwo
+
+@ capsfcc2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 2,
+= product Bandai capsule toys; set_name Full Color Collection part 2; year 1997; language Japanese; maker Bandai
+list order
+1: Ivysaur, Charmeleon, Wartortle, Poliwhirl, Gyarados, Seel, Poké Ball, Hitmonchan, Hitmonlee, Articuno, Mew
+
+@ capsfcc3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 3,
+= product Bandai capsule toys; set_name Full Color Collection part 3; year 1997; language Japanese; maker Bandai
+list order
+1: Raichu, Nidoking, Nidoqueen, Cubone, Slowpoke, Doduo, Eevee, Dragonair, Omanyte, fossil, Moltres
+
+@ capsfcc4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 4,
+= product Bandai capsule toys; set_name Full Color Collection part 4; year 1997; language Japanese; maker Bandai
+list order
+1: Clefable, Arbok, Golem, Gengar, Arcanine, Chansey, Snorlax, Porygon, Flareon, Jolteon, Lapras
+
+@ capsfcc5 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 5,
+= product Bandai capsule toys; set_name Full Color Collection part 5; year 1997; language Japanese; maker Bandai
+list order
+1: Bulbasaur, Pidgeot, Wigglytuff, Machamp, Weedle, Kakuna, Ponyta, Haunter, Pinsir, Lickitung, Vaporeon
+
+@ capsfcc6 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 6,
+= product Bandai capsule toys; set_name Full Color Collection part 6; year 1997; language Japanese; maker Bandai
+list order
+1: Squirtle, Pidgey, Beedrill, Alakazam, Ninetales, Electabuzz, Exeggutor, Kabutops, Slowbro, Dratini, Great Ball
+
+@ capsfcc7 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 7,
+= product Bandai capsule toys; set_name Full Color Collection part 7; year 1997; language Japanese; maker Bandai
+? The source lists Magnemite more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Caterpie, Metapod, Butterfree, Nidoran♀, Meowth, Ekans, Magnemite, Kadabra, Koffing, Rapidash, Onix, Gastly, Moltres, Mewtwo
+
+@ capsfcc8 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 8,
+= product Bandai capsule toys; set_name Full Color Collection part 8; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu, Clefable, Nidoran♂, Oddish, Gloom, Goldeen, Seaking, Zubat, Exeggcute, Sandshrew, Dewgong, Marowak, Drowzee, Abra, Kangaskhan, Zapdos
+
+@ capsfcc9 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Full Color Collection part 9,
+= product Bandai capsule toys; set_name Full Color Collection part 9; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu, Charizard, Diglett, Poliwag, Vileplume, Primeape, Magikarp, Vulpix, Geodude, Weepinbell, Voltorb, Magneton, Porygon, Tangela, Jynx
+
+@ capsfcc10 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Collection part 10,
+= product Bandai capsule toys; set_name Full Color Collection part 10; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Venusaur, Rattata, Fearow, Nidorina, Venonat, Venomoth, Paras, Staryu, Psyduck, Starmie, Krabby, Poliwrath, Dodrio, Seadra, Dugtrio, Articuno
+
+@ capsfcc11 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Collection part 11,
+= product Bandai capsule toys; set_name Full Color Collection part 11; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Blastoise, Raticate, Sandslash, Bellsprout, Machop, Golbat, Weezing, Mr. Mime, Parasect, Golduck, Graveler, Grimer, Kabuto, Hypno, Magmar, Omastar, Dragonair
+
+@ capsfcc12 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Collection part 12,
+= product Bandai capsule toys; set_name Full Color Collection part 12; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Pidgeotto, Nidorino, Machoke, Persian, Growlithe, Victreebel, Spearow, Electrode, Rhyhorn, Tentacool, Tentacruel, Muk, Horsea, Kingler, Gengar, Cloyster, Mew
+
+@ capstown | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Pokémon Town,
+= product Bandai capsule toys; set_name Pokémon Town; year 1997; language Japanese; maker Bandai
+list order
+1: Pokémon Center + Jigglypuff, Pokémon Lab + Charmander, Pokémon Gym + Rhydon, Poké Mart + Pikachu, Safari Zone + Tauros
+
+@ capsact1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Action Figure part 1,
+= product Bandai capsule toys; set_name Action Figure part 1; year 1997; language Japanese; maker Bandai
+list order
+1: Charizard, Blastoise, Zapdos, Articuno, Mewtwo
+
+@ capsact2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Action Figure part 2,
+= product Bandai capsule toys; set_name Action Figure part 2; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu, Scyther, Kabutops, Dragonite, Moltres
+
+@ capsact3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Action Figure part 3,
+= product Bandai capsule toys; set_name Action Figure part 3; year 1998; language Japanese; maker Bandai
+list order
+1: Venusaur, Raichu, Hitmonchan, Hitmonlee, Mew
+
+@ capsact4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Action Figure part 4,
+= product Bandai capsule toys; set_name Action Figure part 4; year 2000; language Japanese; maker Bandai
+list order
+1: Pichu, Suicune, Scizor, Steelix, Ampharos
+
+@ capsbnd1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Bound Pokémon Ball part 1,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 1; year 1997; language Japanese; maker Bandai
+list order
+1: Squirtle, Jigglypuff, Chansey, Mew, Poké Ball, Master Ball
+
+@ capsbnd2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Bound Pokémon Ball part 2,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 2; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu, Clefairy, Voltorb, Poliwhirl, Gengar, Snorlax
+
+@ capsbnd3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Bound Pokémon Ball part 3,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 3; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Raichu, Electrode, Golem, Ditto, Slowpoke
+
+@ capsbnd4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Bound Pokémon Ball part 4,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 4; year 1998; language Japanese; maker Bandai
+list order
+1: Togepi, Bulbasaur, Sandshrew, Psyduck, Lickitung, Tangela
+
+@ capsbnd5 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Bound Pokémon Ball part 5,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 5; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Togepi, Venusaur, Meowth, Poliwrath, Clefairy Doll
+
+@ capsbnd6 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Bound Pokémon Ball part 6,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 6; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Togepi, Venonat, Marill, Ledyba, Hoothoot
+
+@ capsbnd7 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Bound Pokémon Ball part 7,
+= product Bandai capsule toys; set_name Bound Pokémon Ball part 7; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Totodile, Cleffa, Quagsire, Mareep, Sentret
+
+@ capsfuwa | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Fuwakko Club,
+= product Bandai capsule toys; set_name Fuwakko Club; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle, Clefairy, Mew
+
+@ capsfcs1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 1,
+= product Bandai capsule toys; set_name Full Color Stadium part 1; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Charmander, Charizard, Squirtle, Raichu, Jigglypuff, Tauros, Ditto, Dragonite, Mewtwo, Mew
+
+@ capsfcs4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 4,
+= product Bandai capsule toys; set_name Full Color Stadium part 4; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Dugtrio, Gengar, Electrode, Exeggutor, Cubone, Lickitung, Jynx, Jolteon, Vaporeon, Snorlax, Togepi
+
+@ capsfcs5 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 5,
+= product Bandai capsule toys; set_name Full Color Stadium part 5; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Ivysaur, Charmeleon, Wartortle, Slowpoke, Dratini, Rhyhorn, Doduo, Tauros, Pinsir, Scyther, Kangaskhan
+
+@ capsfcs6 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 6,
+= product Bandai capsule toys; set_name Full Color Stadium part 6; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Fearow, Ninetales, Gloom, Golduck, Poliwrath, Bellsprout, Magnemite, Gastly, Electabuzz, Gyarados, Flareon
+
+@ capsfcs7 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 7,
+= product Bandai capsule toys; set_name Full Color Stadium part 7; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Nidoran♂, Nidorino, Nidoking, Mankey, Primeape, Machop, Machoke, Machamp, Hitmonchan, Hitmonlee, Farfetch'd
+
+@ capsfcs8 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 8,
+= product Bandai capsule toys; set_name Full Color Stadium part 8; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Jigglypuff, Chansey, Ditto, Starmie, Beedrill, Arcanine, Dugtrio, Jolteon, Exeggutor, Alakazam, Gyarados
+
+@ capsfcs9 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 9,
+= product Bandai capsule toys; set_name Full Color Stadium part 9; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Togepi, Venusaur, Nidoqueen, Gengar, Cloyster, Jynx, Golem, Scyther, Kangaskhan, Aerodactyl, Vaporeon
+
+@ capsfcs10 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 10,
+= product Bandai capsule toys; set_name Full Color Stadium part 10; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Charizard, Machamp, Electrode, Hypno, Magneton, Onix, Snorlax, Tauros, Pinsir, Lapras, Articuno
+
+@ capsfcs11 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 11,
+= product Bandai capsule toys; set_name Full Color Stadium part 11; year 1999; language Japanese; maker Bandai
+? The page prints 1998 for this part, but the parts before and after it are from 1999 and it is on the 1999 page.
+list order
+1: Pikachu, Blastoise, Meowth, Chansey, Fearow, Nidoking, Primeape, Haunter, Scyther, Flareon, Dragonite, Zapdos
+
+@ capsfcs12 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 12,
+= product Bandai capsule toys; set_name Full Color Stadium part 12; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Charizard, Squirtle, Oddish, Psyduck, Ninetales, Lapras, Zapdos, Articuno, Moltres, Togepi
+
+@ capsfcs13 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 13,
+= product Bandai capsule toys; set_name Full Color Stadium part 13; year 1999; language Japanese; maker Bandai
+? The page prints 1998 for this part, but the parts before and after it are from 1999 and it is on the 1999 page.
+list order
+1: Pikachu, Goldeen, Seel, Venonat, Arbok, Diglett, Koffing, Tangela, Marill, Hoothoot, Ledyba, Elekid
+
+@ capsfcs14 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 14,
+= product Bandai capsule toys; set_name Full Color Stadium part 14; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Staryu, Vulpix, Weepinbell, Muk, Porygon, Slowbro, Sandslash, Snorlax, Mew, Slowking, Bellossom
+
+@ capsfcs15 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Full Color Stadium part 15,
+= product Bandai capsule toys; set_name Full Color Stadium part 15; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Venusaur, Charizard, Blastoise, Golbat, Ditto, Omastar, Golduck, Geodude, Clefable, Lugia
+
+@ capskut1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Kuttsukun Desu part 1,
+= product Bandai capsule toys; set_name Kuttsukun Desu part 1; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Clefairy, Jigglypuff, Chansey, Oddish, Poliwhirl, Seel, Magnemite
+
+@ capskut2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Kuttsukun Desu part 2,
+= product Bandai capsule toys; set_name Kuttsukun Desu part 2; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Raichu, Togepi, Meowth, Vulpix, Dratini, Slowpoke, Mew
+
+@ capskut3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Kuttsukun Desu part 3,
+= product Bandai capsule toys; set_name Kuttsukun Desu part 3; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle, Diglett, Ditto, Lapras, Cubone
+
+@ capskut4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Kuttsukun Desu part 4,
+= product Bandai capsule toys; set_name Kuttsukun Desu part 4; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Clefable, Eevee, Poliwag, Seaking, Psyduck, Wigglytuff, Snorlax
+
+@ capskut5 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Kuttsukun Desu part 5,
+= product Bandai capsule toys; set_name Kuttsukun Desu part 5; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Venonat, Marill, Elekid, Hoothoot, Ledyba, Slowking
+
+@ capsparty1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Pokémon Party part 1,
+= product Bandai capsule toys; set_name Pokémon Party part 1; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Clefairy, Jigglypuff, Psyduck, Diglett, Snorlax
+
+@ capsparty2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pokémon Party part 2,
+= product Bandai capsule toys; set_name Pokémon Party part 2; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Charmander, Eevee, Ditto, Chansey, Togepi
+
+@ capsparty3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pokémon Party part 3,
+= product Bandai capsule toys; set_name Pokémon Party part 3; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Squirtle, Meowth, Slowpoke, Seel, Farfetch'd
+
+@ capsparty4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pokémon Party part 4,
+= product Bandai capsule toys; set_name Pokémon Party part 4; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Meowth, Marill, Ditto, Oddish, Jynx
+
+@ capsbtn98 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Mascot Button,
+= product Bandai capsule toys; set_name Mascot Button; year 1998; language Japanese; maker Bandai
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Togepi, Bulbasaur, Charmander, Squirtle, Jigglypuff, Mew
+
+@ capsstrap98 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Strap Mascot,
+= product Bandai capsule toys; set_name Strap Mascot; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle, Togepi, Poké Ball
+
+@ capsgarden | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pocket Garden,
+= product Bandai capsule toys; set_name Pocket Garden; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Clefairy, Diglett, Oddish, Marill
+
+@ capsbtnmate | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Button Mate,
+= product Bandai capsule toys; set_name Button Mate; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Raichu, Venusaur, Charizard, Blastoise, Clefairy, Chansey, Poliwhirl
+
+@ capsbm1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 1,
+= product Bandai capsule toys; set_name Battle Museum part 1; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Growlithe, Rapidash, Muk, Magmar, Kabutops, Omanyte, Chikorita, Marill, Snubbull, Donphan, Heracross
+
+@ capsbm2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 2,
+= product Bandai capsule toys; set_name Battle Museum part 2; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Cyndaquil, Totodile, Murkrow, Sentret, Elekid, Mew, Caterpie, Cubone, Sandshrew, Pinsir, Dragonair
+
+@ capsbm3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 3,
+= product Bandai capsule toys; set_name Battle Museum part 3; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Ledyba, Spinarak, Quagsire, Stantler, Bellossom, Ekans, Haunter, Victreebel, Kingler, Metapod, Vileplume
+
+@ capsbm4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 4,
+= product Bandai capsule toys; set_name Battle Museum part 4; year 2000; language Japanese; maker Bandai
+list order
+1: Clefairy, Scyther, Scizor, Butterfree, Starmie, Wooper, Voltorb, Steelix, Gligar, Mareep, Sunkern, Sunflora
+
+@ capsbm5 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 5,
+= product Bandai capsule toys; set_name Battle Museum part 5; year 2000; language Japanese; maker Bandai
+list order
+1: Pichu, Hitmontop, Graveler, Blissey, Chansey, Slowpoke, Slowking, Bellsprout, Umbreon, Hoppip, Smeargle, Pineco
+
+@ capsbm6 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 6,
+= product Bandai capsule toys; set_name Battle Museum part 6; year 2000; language Japanese; maker Bandai
+? The source prints メガニューラ, which is no Pokémon's name. It is read as ニューラ, Sneasel.
+list order
+1: Hoothoot, Sneasel, Miltank, Aipom, Sudowoodo, Espeon, Houndour, Kakuna, Krabby, Eevee, Tentacruel, Gyarados
+
+@ capsbm7 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 7,
+= product Bandai capsule toys; set_name Battle Museum part 7; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Pichu, Entei, Wobbuffet, Skarmory, Ampharos, Unown, Kabuto, Weedle, Bulbasaur, Charmander, Squirtle
+
+@ capsbm8 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 8,
+= product Bandai capsule toys; set_name Battle Museum part 8; year 2000; language Japanese; maker Bandai
+list order
+1: Bayleef, Quilava, Croconaw, Scizor, Clefairy, Cleffa, Unown, Raikou, Nidoran♀, Ivysaur, Charmeleon, Wartortle
+
+@ capsbm9 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 9,
+= product Bandai capsule toys; set_name Battle Museum part 9; year 2000; language Japanese; maker Bandai
+list order
+1: Feraligatr, Blastoise, Jigglypuff, Igglybuff, Granbull, Ursaring, Teddiursa, Nidoran♂, Tangela, Shellder, Gengar, Suicune
+
+@ capsbm10 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 10,
+= product Bandai capsule toys; set_name Battle Museum part 10; year 2000; language Japanese; maker Bandai
+list order
+1: Typhlosion, Charizard, Unown, Pupitar, Larvitar, Tyranitar, Jumpluff, Skiploom, Porygon, Porygon2, Nidorina, Nidorino
+
+@ capsbm11 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 11,
+= product Bandai capsule toys; set_name Battle Museum part 11; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Pichu, Meowth, Meganium, Venusaur, Togetic, Furret, Hoothoot, Ledian, Tauros, Golbat, Crobat
+
+@ capsbm12 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Battle Museum part 12,
+= product Bandai capsule toys; set_name Battle Museum part 12; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Chikorita, Skiploom, Wigglytuff, Dunsparce, Ditto, Politoed, Poliwhirl, Aerodactyl, Delibird, Ho-Oh, Lugia
+
+@ capssw9 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Pokémon Swing part 9,
+= product Bandai capsule toys; set_name Pokémon Swing part 9; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu + Pichu, Jigglypuff + Igglybuff, Chikorita + Meganium, Cyndaquil + Typhlosion, Totodile + Feraligatr
+
+@ capsacc2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Pocket Accessory part 2,
+= product Bandai capsule toys; set_name Pocket Accessory part 2; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu, Mew, Chikorita, Marill, Bellossom
+
+@ capsstat | capsule | https://dream-hobby.hatenablog.com/entry/2023/03/14/213459 | Bandai capsule toy, Pocket Stationery,
+= product Bandai capsule toys; set_name Pocket Stationery; year 2000; language Japanese; maker Bandai
+list order
+1: Pikachu (stapler), Pichu (stapler), Cleffa (embosser), Marill (hole punch), Chikorita (hole punch), Ash (embosser)
+
+@ capsfcs2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 2,
+= product Bandai capsule toys; set_name Full Color Stadium part 2; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Venusaur, Charizard, Blastoise, Wigglytuff, Pidgeotto, Eevee, Poliwhirl, Hitmonchan, Mewtwo, Mew
+
+@ capsfcs3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Full Color Stadium part 3,
+= product Bandai capsule toys; set_name Full Color Stadium part 3; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Venusaur, Charizard, Blastoise, Pidgeotto, Wigglytuff, Poliwhirl, Hitmonchan, Lapras, Eevee, Mewtwo, Mew
+
+@ capssw1 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Pokémon Swing part 1,
+= product Bandai capsule toys; set_name Pokémon Swing part 1; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu + Raichu, Bulbasaur + Venusaur, Charmander + Charizard, Squirtle + Blastoise, Mew + Mewtwo
+
+@ capssw2 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/091201 | Bandai capsule toy, Pokémon Swing part 2,
+= product Bandai capsule toys; set_name Pokémon Swing part 2; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu + Poké Ball, Jigglypuff, Gengar + Nidorino, Hitmonchan + Hitmonlee, Articuno
+
+@ capssw3 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Pokémon Swing part 3,
+= product Bandai capsule toys; set_name Pokémon Swing part 3; year 1998; language Japanese; maker Bandai
+list order
+1: Surfing Pikachu, Clefairy + Clefable, Magikarp + Gyarados, Chansey (nurse) + first aid box, Zapdos
+
+@ capssw4 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Pokémon Swing part 4,
+= product Bandai capsule toys; set_name Pokémon Swing part 4; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu + Ash, Pikachu + Meowth, Slowbro, Moltres, Mew + Mewtwo
+
+@ capssw5 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/092758 | Bandai capsule toy, Pokémon Swing part 5,
+= product Bandai capsule toys; set_name Pokémon Swing part 5; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu + Togepi, Misty + Psyduck, Kabutops + fossil, Eevee + Jolteon, Eevee + Vaporeon, Eevee + Flareon
+
+@ capssw6 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pokémon Swing part 6,
+= product Bandai capsule toys; set_name Pokémon Swing part 6; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu + Lapras, Jigglypuff + Wigglytuff, Haunter + Gengar, Dratini + Dragonair, Dragonite
+
+@ capssw7 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pokémon Swing part 7,
+= product Bandai capsule toys; set_name Pokémon Swing part 7; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu + Oddish, Pikachu + Poliwag, Snorlax + Poké Flute, Zapdos, Articuno, Moltres
+
+@ capssw8 | capsule | https://dream-hobby.hatenablog.com/entry/2023/02/25/094718 | Bandai capsule toy, Pokémon Swing part 8,
+= product Bandai capsule toys; set_name Pokémon Swing part 8; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu + Marill, Charmeleon + Onix, Oddish + Bellossom, Slowpoke + Slowking, Lugia
+
+@ capsfca4 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 4,
+= product Bandai capsule toys; set_name Full Color Advance part 4; year 2004; language Japanese; maker Bandai
+list order
+1: Grovyle, Combusken, Marshtomp, Delcatty, Shelgon, Crawdaunt, Corphish, Zigzagoon, Banette, Bagon, Castform, Shuppet
+
+@ capsfca5 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 5,
+= product Bandai capsule toys; set_name Full Color Advance part 5; year 2004; language Japanese; maker Bandai
+? The source lists Castform (rainy form) more than once in this set and doesn't say how they differ.
+list order
+1: Blaziken, Sceptile, Swampert, Plusle, Minun, Castform (rainy form), Torkoal, Barboach, Whiscash, Trapinch, Vibrava
+
+@ capsfca6 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 6,
+= product Bandai capsule toys; set_name Full Color Advance part 6; year 2004; language Japanese; maker Bandai
+list order
+1: Charmander, Charmeleon, Charizard, Castform (snowy form), Spheal, Sealeo, Walrein, Shroomish, Breloom, Lairon, Zangoose, Latios
+
+@ capsfca7 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 7,
+= product Bandai capsule toys; set_name Full Color Advance part 7; year 2004; language Japanese; maker Bandai
+list order
+1: Bulbasaur, Ivysaur, Venusaur, Snorunt, Swablu, Altaria, Carvanha, Sharpedo, Kecleon, Castform (sunny form), Glalie, Latias
+
+@ capsfca8 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 8,
+= product Bandai capsule toys; set_name Full Color Advance part 8; year 2004; language Japanese; maker Bandai
+list order
+1: Squirtle, Wartortle, Blastoise, Numel, Camerupt, Tropius, Regirock, Registeel, Regice, Chimecho, Wingull, Pelipper
+
+@ capsfca9 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 9,
+= product Bandai capsule toys; set_name Full Color Advance part 9; year 2004; language Japanese; maker Bandai
+list order
+1: Deoxys (Normal Forme), Deoxys (Attack Forme), Rayquaza, Beldum, Metang, Metagross, Surskit, Masquerain, Wailmer, Wailord, Lileep, Cradily
+
+@ capsfca10 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 10,
+= product Bandai capsule toys; set_name Full Color Advance part 10; year 2004; language Japanese; maker Bandai
+list order
+1: Plusle + Minun, Deoxys (Normal Forme), Deoxys (Defense Forme), Munchlax, Snorlax, Anorith, Slakoth, Slaking, Armaldo, Solrock, Lunatone, Vigoroth
+
+@ capsfca11 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 11,
+= product Bandai capsule toys; set_name Full Color Advance part 11; year 2004; language Japanese; maker Bandai
+list order
+1: Meditite, Medicham, Seedot, Nuzleaf, Shiftry, Spinda, Gulpin, Swalot, Feebas, Milotic, Mew, Mewtwo
+
+@ capsfca12 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 12,
+= product Bandai capsule toys; set_name Full Color Advance part 12; year 2004; language Japanese; maker Bandai
+list order
+1: Zapdos, Articuno, Moltres, Wurmple, Cascoon, Dustox, Roselia, Relicanth, Silcoon, Beautifly, Makuhita, Hariyama
+
+@ capsfca13 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance part 13,
+= product Bandai capsule toys; set_name Full Color Advance part 13; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Pichu, Raichu, Meowth, Persian, Manectric, Jirachi, Electrike, Clamperl, Gorebyss, Huntail, Deoxys (Speed Forme)
+
+@ capsfcams | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Full Color Advance Movie Special,
+= product Bandai capsule toys; set_name Full Color Advance Movie Special; year 2004; language Japanese; maker Bandai
+list order
+1: Deoxys (Normal Forme), Deoxys (Defense Forme), Deoxys (Attack Forme), Rayquaza, Metagross, Blaziken, Blastoise, Walrein, Plusle, Minun, Munchlax, Snorlax, Grovyle, Torkoal, Corphish
+
+@ capsbat1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, The Pokémon Battle part 1,
+= product Bandai capsule toys; set_name The Pokémon Battle part 1; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Blaziken, Torkoal, Blastoise, Deoxys, Rayquaza
+
+@ capssws3 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Pokémon Swing Strap part 3, Legendary Pokémon,
+= product Bandai capsule toys; set_name Pokémon Swing Strap part 3, Legendary Pokémon; year 2004; language Japanese; maker Bandai
+list order
+1: Venusaur, Charizard, Blastoise, Zapdos, Articuno, Moltres, Mewtwo, Mew
+
+@ capssws4 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Pokémon Swing Strap part 4, Mystery of the Aurora,
+= product Bandai capsule toys; set_name Pokémon Swing Strap part 4, Mystery of the Aurora; year 2004; language Japanese; maker Bandai
+list order
+1: Blaziken, Chimecho, Spinda, Skitty, Munchlax + Snorlax, Ho-Oh, Lugia, Deoxys (Speed Forme)
+
+@ capsswre | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Pokémon Swing FireRed & LeafGreen reissue,
+= product Bandai capsule toys; set_name Pokémon Swing FireRed & LeafGreen reissue; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu + Raichu, Bulbasaur + Venusaur, Charmander + Charizard, Squirtle + Blastoise, Mew + Mewtwo
+
+@ capsswm04 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Pokémon Swing 2004 movie version,
+= product Bandai capsule toys; set_name Pokémon Swing 2004 movie version; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu + Munchlax, Meowth + Wobbuffet, Plusle + Minun, Metagross, Rayquaza, Deoxys (Normal Forme and Attack Forme), Deoxys (Normal Forme and Defense Forme)
+
+@ capsswbox04 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Pokémon Swing and Swing Strap Gacha Box 2004,
+= product Bandai capsule toys; set_name Pokémon Swing and Swing Strap Gacha Box 2004; year 2004; language Japanese; maker Bandai
+? Sold only at 7-Eleven.
+list order
+1: Rayquaza, Plusle + Minun, Jirachi, Latios, Latias, Pikachu + Treecko, May + Torchic, Salamence, Flygon, Absol, Kirlia + Dusclops, Corphish
+
+@ capsactre | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Action Figure FireRed & LeafGreen reissue,
+= product Bandai capsule toys; set_name Action Figure FireRed & LeafGreen reissue; year 2004; language Japanese; maker Bandai
+list order
+1: Charizard, Blastoise, Zapdos, Articuno, Mewtwo
+
+@ capsactm04 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Action Figure 2004 movie version,
+= product Bandai capsule toys; set_name Action Figure 2004 movie version; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Blaziken, Metagross, Rayquaza, Deoxys
+
+@ capspar2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Pokémon Parade part 2,
+= product Bandai capsule toys; set_name Pokémon Parade part 2; year 2004; language Japanese; maker Bandai
+list order
+1: Treecko, Torchic, Mudkip, Skitty, Spinda, Kirlia, Altaria, Corphish, Wailmer (wind-up), Pelipper (wind-up)
+
+@ capsmug | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Mug Cup Club,
+= product Bandai capsule toys; set_name Mug Cup Club; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Plusle + Minun, Treecko, Torchic, Mudkip, Skitty, Spinda, Wynaut + Wobbuffet, Spoink, Gulpin
+
+@ capston1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Capsule Tonton part 1,
+= product Bandai capsule toys; set_name Capsule Tonton part 1; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu set, Treecko set, Torchic set, Wailmer + Mudkip set, Plusle + Minun set, Skitty set
+
+@ capston2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Capsule Tonton part 2,
+= product Bandai capsule toys; set_name Capsule Tonton part 2; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu + Pichu set, Meowth set, Torchic set, Mudkip + Treecko set, Wobbuffet set, Jirachi set
+
+@ capsstmp | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Stamp Mate Double,
+= product Bandai capsule toys; set_name Stamp Mate Double; year 2004; language Japanese; maker Bandai
+? The source lists Deoxys more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Plusle, Minun, Meowth, Munchlax, Rayquaza, Deoxys
+
+@ capspez1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Mini PEZ part 1,
+= product Bandai capsule toys; set_name Mini PEZ part 1; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Treecko, Torchic, Mudkip, Jirachi
+
+@ capspez2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/02/22/090613 | Bandai capsule toy, Mini PEZ part 2,
+= product Bandai capsule toys; set_name Mini PEZ part 2; year 2004; language Japanese; maker Bandai
+list order
+1: Plusle, Minun, Deoxys, Meowth, Munchlax
+
+@ capsfcarse | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Full Color Advance Ruby, Sapphire & Emerald Special,
+= product Bandai capsule toys; set_name Full Color Advance Ruby, Sapphire & Emerald Special; year 2005; language Japanese; maker Bandai
+list order
+1: Groudon, Kyogre, Rayquaza, Latios, Latias, Treecko, Torchic, Mudkip, Sceptile, Swampert, Salamence, Flygon, Regirock, Registeel, Regice
+
+@ capsfca14 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Full Color Advance part 14,
+= product Bandai capsule toys; set_name Full Color Advance part 14; year 2005; language Japanese; maker Bandai
+list order
+1: Eevee, Ditto, Spoink, Ninjask, Grumpig, Azumarill, Marill, Azurill, Shedinja, Nincada, Ho-Oh, Lugia
+
+@ capsfca15 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Full Color Advance part 15,
+= product Bandai capsule toys; set_name Full Color Advance part 15; year 2005; language Japanese; maker Bandai
+list order
+1: Lapras, Mawile, Scyther, Claydol, Hitmonlee, Hitmonchan, Sableye, Volbeat, Illumise, Baltoy, Nosepass, Celebi
+
+@ capsactag2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Action Figure AG part 2, Emerald,
+= product Bandai capsule toys; set_name Action Figure AG part 2, Emerald; year 2005; language Japanese; maker Bandai
+list order
+1: Deoxys, Groudon, Latios, Registeel, Flygon
+
+@ capsactag3 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Action Figure AG part 3, Lucario,
+= product Bandai capsule toys; set_name Action Figure AG part 3, Lucario; year 2005; language Japanese; maker Bandai
+list order
+1: Lucario, Mew, Munchlax, Regirock, Kyogre
+
+@ capsbat2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, The Pokémon Battle part 2,
+= product Bandai capsule toys; set_name The Pokémon Battle part 2; year 2005; language Japanese; maker Bandai
+list order
+1: Groudon, Kyogre, Jirachi, Skitty, Latios, Deoxys (Attack Forme)
+
+@ capsbat3 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, The Pokémon Battle part 3,
+= product Bandai capsule toys; set_name The Pokémon Battle part 3; year 2005; language Japanese; maker Bandai
+list order
+1: Lucario, Mew, Munchlax, Tropius, Regirock, Registeel
+
+@ capskutag1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Kuttsukun Desu AG part 1,
+= product Bandai capsule toys; set_name Kuttsukun Desu AG part 1; year 2005; language Japanese; maker Bandai
+list order
+1: Pikachu, Treecko, Torchic, Mudkip, Zangoose, Seviper, Rayquaza, Deoxys
+
+@ capsget1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Pokémon Getto da ze! part 1,
+= product Bandai capsule toys; set_name Pokémon Getto da ze! part 1; year 2005; language Japanese; maker Bandai
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Plusle, Minun, Voltorb, Electrode, Rayquaza, Deoxys, Jirachi
+
+@ capsget2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Pokémon Getto da ze! part 2,
+= product Bandai capsule toys; set_name Pokémon Getto da ze! part 2; year 2005; language Japanese; maker Bandai
+list order
+1: Bulbasaur + Poké Ball, May's Bulbasaur + Poké Ball, Grovyle + Poké Ball, Ash's Grovyle + Poké Ball, Blaziken + Ultra Ball, Wailmer + Great Ball, Wailmer + Net Ball, Castform + Poké Ball, Groudon + Master Ball
+
+@ capsmag05 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Magnet Ball,
+= product Bandai capsule toys; set_name Magnet Ball; year 2005; language Japanese; maker Bandai
+list order
+1: Pikachu + Ultra Ball, Weavile + Great Ball, Mime Jr. + Poké Ball, Bonsly + Poké Ball, Phanpy + Repeat Ball, Munchlax + Poké Ball, Mew + Poké Ball, Lucario + Master Ball
+
+@ capsspin | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Poké Ball Spin,
+= product Bandai capsule toys; set_name Poké Ball Spin; year 2005; language Japanese; maker Bandai
+list order
+1: Pikachu, Eevee, Bonsly, Munchlax, Lucario, Mew, Lugia, Deoxys
+
+@ capsbnd05 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Bound Pokémon Ball 2005 set,
+= product Bandai capsule toys; set_name Bound Pokémon Ball 2005 set; year 2005; language Japanese; maker Bandai
+list order
+1: Pikachu, Mew, Jirachi, Munchlax, Wobbuffet, Phanpy
+
+@ capssw05 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Pokémon Swing Red Flame and Blue Storm,
+= product Bandai capsule toys; set_name Pokémon Swing Red Flame and Blue Storm; year 2005; language Japanese; maker Bandai
+list order
+1: Groudon, Kyogre, Grovyle, Combusken, Marshtomp, Swellow, Ludicolo, Magikarp
+
+@ capstdx1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Tsunagete Pokémon DX part 1,
+= product Bandai capsule toys; set_name Tsunagete Pokémon DX part 1; year 2005; language Japanese; maker Bandai
+list order
+1: Pikachu, Lucario, Mew, Mime Jr., Bonsly, Regirock, Registeel, Regice
+
+@ capstdx2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Tsunagete Pokémon DX part 2,
+= product Bandai capsule toys; set_name Tsunagete Pokémon DX part 2; year 2005; language Japanese; maker Bandai
+list order
+1: Lucario, Mew, Jirachi, Celebi, Ho-Oh, Lugia, Zapdos, Articuno, Moltres
+
+@ capspez3 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Mini PEZ part 3,
+= product Bandai capsule toys; set_name Mini PEZ part 3; year 2005; language Japanese; maker Bandai
+list order
+1: Pikachu, Mew, Lucario, Mime Jr., Weavile
+
+@ capsstr05 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Pokémon Strap Gacha Box 2005,
+= product Bandai capsule toys; set_name Pokémon Strap Gacha Box 2005; year 2005; language Japanese; maker Bandai
+list order
+1: Lucario, Mew, Weavile, Bonsly, Mime Jr., Chimecho, Swellow, Grovyle, Combusken, Regirock, Registeel, Regice
+
+@ capskin05 | capsule | https://dream-hobby.hatenablog.com/entry/2024/06/02/101316 | Bandai capsule toy, Pokémon Kinchaku pouch Gacha Box 2005,
+= product Bandai capsule toys; set_name Pokémon Kinchaku pouch Gacha Box 2005; year 2005; language Japanese; maker Bandai
+list order
+1: Ash + Pikachu, Lucario, Mew, Weavile, Bonsly, Mime Jr.
+
+@ capscg1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Chō Get Taizen part 1,
+= product Bandai capsule toys; set_name Chō Get Taizen part 1; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Meditite, Medicham, Wingull, Pelipper, Dialga, Palkia
+
+@ capscg2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Chō Get Taizen part 2,
+= product Bandai capsule toys; set_name Chō Get Taizen part 2; year 2006; language Japanese; maker Bandai
+list order
+1: Chimchar, Monferno, Infernape, Purugly, Glameow, Snorlax, Munchlax, Milotic, Feebas, Burmy (Plant Cloak)
+
+@ capsgim | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Pokémon Advance Gimmick,
+= product Bandai capsule toys; set_name Pokémon Advance Gimmick; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Chatot, Buizel, Kyogre, Manaphy
+
+@ capscln1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Mascot Cleaner part 1,
+= product Bandai capsule toys; set_name Mascot Cleaner part 1; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Aipom, Meowth
+
+@ capsstr06 | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Pokémon Strap 2006 movie version,
+= product Bandai capsule toys; set_name Pokémon Strap 2006 movie version; year 2006; language Japanese; maker Bandai
+? Each one also exists in clear colours.
+list order
+1: Pikachu, Manaphy, Chatot, Buizel, Mantyke, Kyogre
+
+@ capskutag2 | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Kuttsukun Desu AG part 2,
+= product Bandai capsule toys; set_name Kuttsukun Desu AG part 2; year 2006; language Japanese; maker Bandai
+list order
+1: Plusle, Minun, Munchlax, Ho-Oh, Lugia, Jirachi, Mew, Lucario
+
+@ capslite | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Pokémon Light Mascot,
+= product Bandai capsule toys; set_name Pokémon Light Mascot; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Aipom, Manaphy, Dialga, Palkia
+
+@ capspou1 | capsule | https://dream-hobby.hatenablog.com/entry/2024/10/04/225221 | Bandai capsule toy, Pokémon Pouch part 1,
+= product Bandai capsule toys; set_name Pokémon Pouch part 1; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Dialga, Palkia
+
+@ capschiki | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Chiki Chiki Pokémon,
+= product Bandai capsule toys; set_name Chiki Chiki Pokémon; year 2007; language Japanese; maker Bandai
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Aipom, Manaphy
+
+@ capscg3 | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Chō Get Taizen part 3,
+= product Bandai capsule toys; set_name Chō Get Taizen part 3; year 2007; language Japanese; maker Bandai
+list order
+1: Piplup, Prinplup, Empoleon, Starly, Kricketot, Cherubi, Raichu, Roselia, Kirlia, Mismagius
+
+@ capscg4 | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Chō Get Taizen part 4,
+= product Bandai capsule toys; set_name Chō Get Taizen part 4; year 2007; language Japanese; maker Bandai
+list order
+1: Turtwig, Grotle, Torterra, Kricketune, Skorupi, Shellos (West Sea), Clefairy, Croagunk, Rhyperior, Budew
+
+@ capscg5 | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Chō Get Taizen part 5,
+= product Bandai capsule toys; set_name Chō Get Taizen part 5; year 2007; language Japanese; maker Bandai
+list order
+1: Dialga, Mesprit, Staravia, Shinx, Whiscash, Carnivine, Shellos, Mamoswine
+
+@ capsstrdp | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Pokémon Strap DP,
+= product Bandai capsule toys; set_name Pokémon Strap DP; year 2007; language Japanese; maker Bandai
+list order
+1: Torterra, Infernape, Empoleon, Buneary, Pachirisu, Palkia
+
+@ capscln2 | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Mascot Cleaner part 2,
+= product Bandai capsule toys; set_name Mascot Cleaner part 2; year 2007; language Japanese; maker Bandai
+list order
+1: Pikachu, Drifblim, Happiny, Riolu, Dialga, Palkia
+
+@ capssnd | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Sound Drop,
+= product Bandai capsule toys; set_name Sound Drop; year 2007; language Japanese; maker Bandai
+? The source lists Ash, Meowth, Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Ash, Meowth, Wobbuffet
+
+@ capspou2 | capsule | https://dream-hobby.hatenablog.com/entry/2025/07/17/234808 | Bandai capsule toy, Pokémon Pouch part 2,
+= product Bandai capsule toys; set_name Pokémon Pouch part 2; year 2007; language Japanese; maker Bandai
+list order
+1: Pikachu, Torterra, Infernape, Empoleon, Dialga, Palkia
+
+@ capsyaw | capsule | https://dream-hobby.hatenablog.com/entry/2025/08/16/095551 | Yujin capsule toy, Soft Mascot,
+= product Yujin capsule toys; set_name Soft Mascot; year 2007; language Japanese; maker Yujin
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Munchlax, Manaphy
+
+@ capspen1 | capsule | https://dream-hobby.hatenablog.com/entry/2025/08/16/095551 | Yujin capsule toy, DS touch pen,
+= product Yujin capsule toys; set_name DS touch pen; year 2007; language Japanese; maker Yujin
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Pachirisu, Croagunk
+
+@ capsdsh | capsule | https://dream-hobby.hatenablog.com/entry/2025/08/16/095551 | Yujin capsule toy, DS game card holder,
+= product Yujin capsule toys; set_name DS game card holder; year 2007; language Japanese; maker Yujin
+list order
+1: Turtwig, Chimchar, Piplup, Pachirisu, Buizel, Shinx
+
+@ capsproj | capsule | https://dream-hobby.hatenablog.com/entry/2025/08/16/095551 | Yujin capsule toy, Projector Light Gacha Box 2007,
+= product Yujin capsule toys; set_name Projector Light Gacha Box 2007; year 2007; language Japanese; maker Yujin
+list order
+1: Pikachu, Dialga, Palkia, Pachirisu, Drifblim, Darkrai
+
+@ capspen2 | capsule | https://dream-hobby.hatenablog.com/entry/2025/08/16/095551 | Yujin capsule toy, DS touch pen Gacha Box DX 2007 movie,
+= product Yujin capsule toys; set_name DS touch pen Gacha Box DX 2007 movie; year 2007; language Japanese; maker Yujin
+list order
+1: Pikachu, Dialga, Palkia, Piplup, Buneary, Darkrai
+
+# Banpresto prize, read on 2026-12-29.
+
+@ bp98a | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, plush, Definitive Edition,
+= product Banpresto prize; set_name plush, Definitive Edition; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Bulbasaur, Ivysaur, Venusaur, Charmander, Charmeleon, Charizard, Squirtle, Wartortle, Blastoise, Clefairy, Jigglypuff, Psyduck, Vulpix, Oddish, Electrode, Eevee, Snorlax, Chansey, Dragonite, Mewtwo, Mew, Poké Ball, Master Ball
+
+@ bp98b | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, big size plush, January 1998, Mew and Clefairy set,
+= product Banpresto prize; set_name big size plush, January 1998, Mew and Clefairy set; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Clefairy, Mew
+
+@ bp98c | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, big size plush, January 1998, Charmander and Squirtle set,
+= product Banpresto prize; set_name big size plush, January 1998, Charmander and Squirtle set; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Charmander, Squirtle
+
+@ bp98d | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, big size plush, December 1998, Mewtwo and Togepi set,
+= product Banpresto prize; set_name big size plush, December 1998, Mewtwo and Togepi set; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Mewtwo, Togepi
+
+@ bp98e | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, taffeta plush, part 1,
+= product Banpresto prize; set_name taffeta plush, part 1; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Raichu, Charmander, Caterpie, Poliwhirl
+
+@ bp98f | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, taffeta plush, part 2,
+= product Banpresto prize; set_name taffeta plush, part 2; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Bulbasaur, Squirtle, Psyduck, Dratini
+
+@ bp98g | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, taffeta plush, part 3,
+= product Banpresto prize; set_name taffeta plush, part 3; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Meowth, Clefairy, Slowpoke, Mew
+
+@ bp98h | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, terry cloth plush, September 1998,
+= product Banpresto prize; set_name terry cloth plush, September 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Psyduck, Vulpix, Ditto, Mew
+
+@ bp98i | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, ball plush pair, February 1998,
+= product Banpresto prize; set_name ball plush pair, February 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu + Poké Ball, Bulbasaur + Chansey, Clefairy + Poliwhirl, Jigglypuff + Psyduck, Squirtle + Magikarp
+
+@ bp98j | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, Christmas plush, October 1998,
+= product Banpresto prize; set_name Christmas plush, October 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Charmander, Squirtle, Jigglypuff, Mew, Clefairy Doll
+
+@ bp98k | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, plush with message board, about 23 cm, November 1998,
+= product Banpresto prize; set_name plush with message board, about 23 cm, November 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu
+
+@ bp98l | plush | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, plush finger puppet, November 1998,
+= product Banpresto prize; set_name plush finger puppet, November 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Charmander, Squirtle, Meowth, Mew, Ash, Jessie, James
+
+@ bp98m | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, soft key chain, Definitive Edition,
+= product Banpresto prize; set_name soft key chain, Definitive Edition; year 1998; language Japanese; maker Banpresto
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Raichu, Bulbasaur, Ivysaur, Venusaur, Charmander, Charmeleon, Charizard, Squirtle, Wartortle, Blastoise, Clefairy, Jigglypuff, Wigglytuff, Eevee, Dugtrio, Sandshrew, Nidoking, Abra, Golem, Kangaskhan, Chansey, Mewtwo, Mew
+
+@ bp98n | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, soft key chain, part 4,
+= product Banpresto prize; set_name soft key chain, part 4; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Raichu, Meowth, Vulpix, Poliwag, Cubone, Weepinbell, Dragonite, Ash, Professor Oak
+
+@ bp98o | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, soft key chain, part 5,
+= product Banpresto prize; set_name soft key chain, part 5; year 1998; language Japanese; maker Banpresto
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Psyduck, Clefable, Slowpoke, Kakuna, Nidoran♂, Jynx, Lapras
+
+@ bp98p | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, soft key chain, part 6,
+= product Banpresto prize; set_name soft key chain, part 6; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Surfing Pikachu, Togepi, Bulbasaur, Charmander, Squirtle, Eevee, Jigglypuff, Mewtwo, Mew
+
+@ bp98q | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, Suzunari Pokémon bell key chain, part 2,
+= product Banpresto prize; set_name Suzunari Pokémon bell key chain, part 2; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Ivysaur, Charmeleon, Wartortle, Psyduck, Eevee, Vulpix, Poliwhirl, Pidgeotto, Caterpie, Oddish, Electabuzz, Sandshrew, Slowpoke, Scyther, Snorlax, Dratini
+
+@ bp98r | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, Suzunari Pokémon bell key chain, part 3,
+= product Banpresto prize; set_name Suzunari Pokémon bell key chain, part 3; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Raichu, Venusaur, Charizard, Blastoise, Meowth, Butterfree, Poliwrath, Slowbro, Gloom, Jolteon, Vaporeon, Flareon, Kabutops, Lapras, Dragonair, Mewtwo
+
+@ bp98s | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, bell key chain, part 1,
+= product Banpresto prize; set_name bell key chain, part 1; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Clefairy, Bulbasaur, Psyduck, Diglett, Voltorb, Koffing, Ditto, Chansey, Poké Ball, Great Ball, Master Ball
+
+@ bp98t | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, bell key chain, part 2,
+= product Banpresto prize; set_name bell key chain, part 2; year 1998; language Japanese; maker Banpresto
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Pikachu (gold), Pikachu (silver), Pikachu (bronze), Squirtle, Jigglypuff, Oddish, Poliwhirl, Seaking, Mew, Clefairy Doll
+
+@ bp98u | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, sound key chain, May 1998,
+= product Banpresto prize; set_name sound key chain, May 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Charmander, Squirtle, Slowbro, Mewtwo
+
+@ bp98v | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, sound key chain, December 1998,
+= product Banpresto prize; set_name sound key chain, December 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Bulbasaur, Clefairy, Vaporeon, Mew
+
+@ bp98w | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, room lamp, part 2,
+= product Banpresto prize; set_name room lamp, part 2; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu + Poké Ball, Pikachu (Ash's cap), Psyduck, Mew
+
+@ bp98x | toy | https://dream-hobby.hatenablog.com/entry/2022/12/30/170420 | Banpresto prize, table clock, March 1998,
+= product Banpresto prize; set_name table clock, March 1998; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Mew
+
+# Banpresto prize, read on 2026-12-29.
+
+@ bm98a | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, coin bank, part 4,
+= product Banpresto prize; set_name coin bank, part 4; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Raichu, Venusaur, Charizard, Blastoise, Jigglypuff
+
+@ bm98b | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, coin bank, part 5,
+= product Banpresto prize; set_name coin bank, part 5; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu (one hand up) | Pikachu (both hands up) | Pikachu (holding an apple) | Pikachu (excited) | Pikachu (one hand up, clear) | Pikachu (both hands up, clear) | Pikachu (holding an apple, clear) | Pikachu (excited, clear) | Pikachu (one hand up, gold)
+
+@ bm98c | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, coin bank, part 6,
+= product Banpresto prize; set_name coin bank, part 6; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Jigglypuff, Cubone, Mewtwo
+
+@ bm98d | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Stamp 151, part 6,
+= product Banpresto prize; set_name Stamp 151, part 6; year 1998; language Japanese; maker Banpresto
+list order
+1: Mew, Mewtwo, Eevee, Jolteon, Flareon, Staryu, Starmie, Magikarp, Gyarados, Goldeen, Seaking, Voltorb, Electrode, Scyther, Doduo, Dodrio, Kabuto, Kabutops, Jynx, Snorlax, Gastly, Haunter, Gengar, Rhyhorn, Rhydon, Chansey
+
+@ bm98e | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Stamp 151, Special,
+= product Banpresto prize; set_name Stamp 151, Special; year 1998; language Japanese; maker Banpresto
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Surfing Pikachu, Pikachu, Raichu, Mew, Mewtwo, Bulbasaur, Venusaur, Charmander, Charizard, Squirtle, Blastoise, Clefairy, Jigglypuff, Chansey, Poliwrath, Dragonite, Articuno
+
+@ bm98f | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Stamp 151, clear campaign set,
+= product Banpresto prize; set_name Stamp 151, clear campaign set; year 1998; language Japanese; maker Banpresto
+? A magazine campaign prize.
+list order
+1: Surfing Pikachu, Bulbasaur, Charmander, Squirtle, Mew
+
+@ bm98g | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Yawaraka Pokémon soft figure,
+= product Banpresto prize; set_name Yawaraka Pokémon soft figure; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Raichu, Bulbasaur, Charmander, Squirtle, Clefairy, Jigglypuff, Mew
+
+@ bm98h | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Pokémon Real Collection figure,
+= product Banpresto prize; set_name Pokémon Real Collection figure; year 1998; language Japanese; maker Banpresto
+list order
+1: Surfing Pikachu, Charizard, Blastoise, Mewtwo, Mew
+
+@ bm98i | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Dakitsuki Pokémon hugging figure, part 1,
+= product Banpresto prize; set_name Dakitsuki Pokémon hugging figure, part 1; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Charmander, Squirtle, Meowth, Clefairy, Psyduck, Poliwhirl, Slowbro, Horsea, Mew
+
+@ bm98j | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Dakitsuki Pokémon hugging figure, part 2,
+= product Banpresto prize; set_name Dakitsuki Pokémon hugging figure, part 2; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pikachu (winking), Raichu, Charmander, Squirtle, Blastoise, Wigglytuff, Mew
+
+@ bm98k | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Pokecot figure,
+= product Banpresto prize; set_name Pokecot figure; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pikachu (smiling), Ivysaur, Jigglypuff, Diglett, Snorlax, Mew
+
+@ bm98l | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Pokémon Diorama,
+= product Banpresto prize; set_name Pokémon Diorama; year 1998; language Japanese; maker Banpresto
+list order
+1: Surfing Pikachu, Venusaur, Blastoise, Mewtwo
+
+@ bm97a | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Funwari Pokémon figure, part 2,
+= product Banpresto prize; set_name Funwari Pokémon figure, part 2; year 1997; language Japanese; maker Banpresto
+list order
+1: Pikachu, Squirtle, Wartortle, Blastoise, Clefairy, Clefable, Caterpie, Metapod, Butterfree, Diglett, Dugtrio, Poliwag, Poliwhirl, Poliwrath, Venonat, Oddish, Gloom, Vileplume, Cubone, Marowak, Drowzee, Hypno, Abra, Kadabra, Alakazam
+
+@ bm98m | figure | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, Nendo Master figure,
+= product Banpresto prize; set_name Nendo Master figure; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Clefairy, Jigglypuff, Koffing, Mew, Poké Ball
+
+@ bm98n | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, medal key chain, part 1,
+= product Banpresto prize; set_name medal key chain, part 1; year 1998; language Japanese; maker Banpresto
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Charmander, Clefairy, Articuno, Mew
+
+@ bm98o | toy | https://dream-hobby.hatenablog.com/entry/2023/07/21/083650 | Banpresto prize, notebook, part 7,
+= product Banpresto prize; set_name notebook, part 7; year 1998; language Japanese; maker Banpresto
+list order
+1: Pikachu, Clefairy, Jigglypuff, Dugtrio, Vileplume, Snorlax
+
+@ bp00a | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, soft touch plush, part 2,
+= product Banpresto prize; set_name soft touch plush, part 2; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Snubbull, Bellossom, Slowking
+
+@ bp00b | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, soft touch plush, Johto,
+= product Banpresto prize; set_name soft touch plush, Johto; year 2000; language Japanese; maker Banpresto
+? The source prints ヤマアラシ for the second starter, which is read as ヒノアラシ, Cyndaquil.
+list order
+1: Pikachu, Chikorita, Cyndaquil, Totodile, Quagsire
+
+@ bp00c | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, soft touch plush, part 5,
+= product Banpresto prize; set_name soft touch plush, part 5; year 2000; language Japanese; maker Banpresto
+list order
+1: Pichu, Wooper, Igglybuff, Cleffa, Blissey
+
+@ bp00d | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, fleece plush, March 2000,
+= product Banpresto prize; set_name fleece plush, March 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Marill, Meowth
+
+@ bp00e | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Itsumo Issho plush, July 2000,
+= product Banpresto prize; set_name Itsumo Issho plush, July 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil, Totodile, Aipom
+
+@ bp00f | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, clip-on plush, July 2000,
+= product Banpresto prize; set_name clip-on plush, July 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil, Totodile, Aipom
+
+@ bp00g | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, DX Nakayoshi plush pair, August 2000,
+= product Banpresto prize; set_name DX Nakayoshi plush pair, August 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu + Pichu, Pikachu + Hoppip, Pikachu + Mareep
+
+@ bp00h | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, prize plush, August 2000,
+= product Banpresto prize; set_name prize plush, August 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu, Entei, Raikou, Suicune
+
+@ bp00i | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Nadenade plush, June 2000,
+= product Banpresto prize; set_name Nadenade plush, June 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Chikorita
+
+@ bp00j | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Nadenade plush, September 2000,
+= product Banpresto prize; set_name Nadenade plush, September 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Cyndaquil, Totodile
+
+@ bp00k | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, light-up cheeks plush, November 2000,
+= product Banpresto prize; set_name light-up cheeks plush, November 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu, Raichu
+
+@ bp00l | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, DX speaker plush, October 2000,
+= product Banpresto prize; set_name DX speaker plush, October 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu
+
+@ bp00m | figure | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, talking figure, February 2000,
+= product Banpresto prize; set_name talking figure, February 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Marill
+
+@ bp00n | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Niginigi mascot, part 2,
+= product Banpresto prize; set_name Niginigi mascot, part 2; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Chikorita, Cyndaquil, Totodile, Meowth, Lugia
+
+@ bp00o | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, soft key chain, part 10,
+= product Banpresto prize; set_name soft key chain, part 10; year 2000; language Japanese; maker Banpresto
+list order
+1: Pichu, Chikorita, Cyndaquil, Totodile, Cleffa, Igglybuff, Wooper
+
+@ bp00p | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, multi-hook key chain, part 1,
+= product Banpresto prize; set_name multi-hook key chain, part 1; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Mew, Togepi, Marill, Elekid
+
+@ bp00q | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, multi-hook key chain, part 2,
+= product Banpresto prize; set_name multi-hook key chain, part 2; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil, Totodile, Meowth
+
+@ bp00r | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, talking key chain, part 1,
+= product Banpresto prize; set_name talking key chain, part 1; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Starmie, Elekid
+
+@ bp00s | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, talking key chain, part 2,
+= product Banpresto prize; set_name talking key chain, part 2; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Chikorita, Totodile
+
+@ bp00t | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Kirarin Plate key chain, May 2000,
+= product Banpresto prize; set_name Kirarin Plate key chain, May 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Marill, Bellossom, Chikorita, Cyndaquil, Totodile
+
+@ bp00u | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, beads mascot, March 2000,
+= product Banpresto prize; set_name beads mascot, March 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Marill, Ledyba, Elekid, Bellossom
+
+@ bp00v | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, flashing antenna mascot, September 2000,
+= product Banpresto prize; set_name flashing antenna mascot, September 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil, Totodile
+
+@ bp00w | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, light-up talking coin bank plush, December 2000,
+= product Banpresto prize; set_name light-up talking coin bank plush, December 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu
+
+@ bp00x | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, bag with vinyl mascot, March 2000,
+= product Banpresto prize; set_name bag with vinyl mascot, March 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Marill
+
+@ bp00y | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, talking towel hanger, March 2000,
+= product Banpresto prize; set_name talking towel hanger, March 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Marill
+
+@ bp00z | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, talking key hook, December 2000,
+= product Banpresto prize; set_name talking key hook, December 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Meowth
+
+@ bp00aa | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Oyasumi pillow, part 1,
+= product Banpresto prize; set_name Oyasumi pillow, part 1; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Meowth, Quagsire
+
+@ bp00ab | plush | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Oyasumi pillow, part 2,
+= product Banpresto prize; set_name Oyasumi pillow, part 2; year 2000; language Japanese; maker Banpresto
+list order
+1: Pichu, Wooper, Teddiursa
+
+@ bp00ac | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, vibrating cushion, November 2000,
+= product Banpresto prize; set_name vibrating cushion, November 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu
+
+@ bp00ad | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, talking alarm clock, December 2000,
+= product Banpresto prize; set_name talking alarm clock, December 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu
+
+@ bp00ae | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Kirarin Plate, May 2000,
+= product Banpresto prize; set_name Kirarin Plate, May 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Togepi, Marill, Bellossom, Chikorita, Cyndaquil, Totodile
+
+@ bp00af | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, Yurarin music box, August 2000,
+= product Banpresto prize; set_name Yurarin music box, August 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu, Pichu
+
+@ bp00ag | toy | https://dream-hobby.hatenablog.com/entry/2023/03/21/194104 | Banpresto prize, mini wind chime, July 2000,
+= product Banpresto prize; set_name mini wind chime, July 2000; year 2000; language Japanese; maker Banpresto
+list order
+1: Pikachu + Chikorita, Pikachu + Cyndaquil, Pikachu + Totodile, Pichu + Togepi, Pichu + Bellossom
+
+@ bp03a | plush | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, prize plush, February 2003,
+= product Banpresto prize; set_name prize plush, February 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Pikachu, Treecko, Torchic, Mudkip, Duskull
+
+@ bp03b | plush | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, movie plush, July 2003,
+= product Banpresto prize; set_name movie plush, July 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Pikachu, Lotad, Whismur, Cacnea, Loudred
+
+@ bp03c | plush | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, DX plush, September 2003,
+= product Banpresto prize; set_name DX plush, September 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Treecko, Torchic, Mudkip
+
+@ bp03d | plush | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, DX movie plush, August 2003,
+= product Banpresto prize; set_name DX movie plush, August 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Pikachu, Absol, Jirachi
+
+@ bp03e | plush | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, DX nodding plush, October 2003,
+= product Banpresto prize; set_name DX nodding plush, October 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Plusle, Minun
+
+@ bp03f | plush | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, Korotto Manmaru plush, part 1,
+= product Banpresto prize; set_name Korotto Manmaru plush, part 1; year 2003; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Treecko, Torchic, Mudkip
+
+@ bp03g | toy | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, special move figure key chain, December 2003,
+= product Banpresto prize; set_name special move figure key chain, December 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle + Minun, Salamence, Groudon, Kyogre
+
+@ bp03h | toy | https://dream-hobby.hatenablog.com/entry/2024/01/01/175315 | Banpresto prize, wristband with pocket, May 2003,
+= product Banpresto prize; set_name wristband with pocket, May 2003; year 2003; language Japanese; maker Banpresto
+list order
+1: Pikachu, Treecko, Torchic, Mudkip
+
+@ bp04a | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, Korotto Manmaru plush, part 2,
+= product Banpresto prize; set_name Korotto Manmaru plush, part 2; year 2004; language Japanese; maker Banpresto
+list order
+1: Pichu, Skitty, Wailmer, Altaria, Groudon, Kyogre
+
+@ bp04b | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, DX nodding plush, February 2004,
+= product Banpresto prize; set_name DX nodding plush, February 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Torchic
+
+@ bp04c | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, ball chain plush, March 2004,
+= product Banpresto prize; set_name ball chain plush, March 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Treecko, Torchic, Mudkip, Bulbasaur, Charmander, Squirtle
+
+@ bp04d | toy | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, twin key chain with trainer's item, March 2004,
+= product Banpresto prize; set_name twin key chain with trainer's item, March 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Torchic, Mudkip, Feebas
+
+@ bp04e | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, Korotto Manmaru plush, part 3,
+= product Banpresto prize; set_name Korotto Manmaru plush, part 3; year 2004; language Japanese; maker Banpresto
+list order
+1: Jirachi, Salamence, Poochyena, Pelipper, Corphish, Roselia
+
+@ bp04f | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, Super DX face cushion, March 2004,
+= product Banpresto prize; set_name Super DX face cushion, March 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Treecko, Torchic, Mudkip
+
+@ bp04g | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, DX terry cloth plush, Ruby & Sapphire,
+= product Banpresto prize; set_name DX terry cloth plush, Ruby & Sapphire; year 2004; language Japanese; maker Banpresto
+list order
+1: Treecko, Torchic, Mudkip
+
+@ bp04h | toy | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, Fighting Pokémon key chain, part 1,
+= product Banpresto prize; set_name Fighting Pokémon key chain, part 1; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Sceptile, Blaziken, Swampert
+
+@ bp04i | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, DX terry cloth plush, FireRed & LeafGreen,
+= product Banpresto prize; set_name DX terry cloth plush, FireRed & LeafGreen; year 2004; language Japanese; maker Banpresto
+list order
+1: Bulbasaur, Charmander, Squirtle
+
+@ bp04j | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, 2004 movie plush, July 2004,
+= product Banpresto prize; set_name 2004 movie plush, July 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Munchlax, Deoxys, Rayquaza
+
+@ bp04k | toy | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, screen cleaner, July 2004,
+= product Banpresto prize; set_name screen cleaner, July 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Bulbasaur, Charmander, Squirtle, Torchic, Mudkip
+
+@ bp04l | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, DX 2004 movie plush, August 2004,
+= product Banpresto prize; set_name DX 2004 movie plush, August 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Rayquaza, Deoxys
+
+@ bp04m | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, Tsunagaru linking plush, part 1,
+= product Banpresto prize; set_name Tsunagaru linking plush, part 1; year 2004; language Japanese; maker Banpresto
+list order
+1: Bulbasaur, Charmander, Squirtle, Treecko, Torchic, Mudkip
+
+@ bp04n | toy | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, reel key chain, October 2004,
+= product Banpresto prize; set_name reel key chain, October 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle
+
+@ bp04o | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, touch and sound plush, November 2004,
+= product Banpresto prize; set_name touch and sound plush, November 2004; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Skitty, Wynaut
+
+@ bp04p | plush | https://dream-hobby.hatenablog.com/entry/2024/04/21/193127 | Banpresto prize, Tsunagaru linking plush, part 2,
+= product Banpresto prize; set_name Tsunagaru linking plush, part 2; year 2004; language Japanese; maker Banpresto
+list order
+1: Pikachu, Meowth, Skitty, Bulbasaur, Mudkip, Beautifly
+
+@ bp05a | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX plush, March 2005, Combusken and Munchlax,
+= product Banpresto prize; set_name Super DX plush, March 2005, Combusken and Munchlax; year 2005; language Japanese; maker Banpresto
+list order
+1: Combusken, Munchlax
+
+@ bp05b | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX plush, FireRed & LeafGreen,
+= product Banpresto prize; set_name Super DX plush, FireRed & LeafGreen; year 2005; language Japanese; maker Banpresto
+list order
+1: Venusaur, Charizard
+
+@ bp05c | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX plush, April 2005,
+= product Banpresto prize; set_name Super DX plush, April 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Blastoise
+
+@ bp05d | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, DX plush, Mew & Mewtwo,
+= product Banpresto prize; set_name DX plush, Mew & Mewtwo; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Mew, Mewtwo
+
+@ bp05e | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX plush, June 2005,
+= product Banpresto prize; set_name Super DX plush, June 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Mew
+
+@ bp05f | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX movie plush, July 2005,
+= product Banpresto prize; set_name Super DX movie plush, July 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Lucario, Mew
+
+@ bp05g | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX big face plush, part 1,
+= product Banpresto prize; set_name Super DX big face plush, part 1; year 2005; language Japanese; maker Banpresto
+list order
+1: Mime Jr., Munchlax
+
+@ bp05h | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX soft plush, November 2005,
+= product Banpresto prize; set_name Super DX soft plush, November 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Mew, Bonsly
+
+@ bp05i | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX plush, winter 2005,
+= product Banpresto prize; set_name Super DX plush, winter 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Munchlax
+
+@ bp05j | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Kawaii Pokémon plush, part 1,
+= product Banpresto prize; set_name Kawaii Pokémon plush, part 1; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle, Mew
+
+@ bp05k | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Kawaii Pokémon plush, part 2,
+= product Banpresto prize; set_name Kawaii Pokémon plush, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Eevee, Wobbuffet, Treecko, Torchic, Mudkip
+
+@ bp05l | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Kawaii Pokémon plush, part 3,
+= product Banpresto prize; set_name Kawaii Pokémon plush, part 3; year 2005; language Japanese; maker Banpresto
+list order
+1: Venusaur, Charizard, Blastoise, Clefairy, Kirlia
+
+@ bp05m | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Kawaii Pokémon plush, part 4,
+= product Banpresto prize; set_name Kawaii Pokémon plush, part 4; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Skitty, Dragonite, Lapras, Mewtwo
+
+@ bp05n | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Kuttari Pokémon plush, part 1,
+= product Banpresto prize; set_name Kuttari Pokémon plush, part 1; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Mudkip, Skitty
+
+@ bp05o | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Kuttari Pokémon plush, part 2,
+= product Banpresto prize; set_name Kuttari Pokémon plush, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Lucario, Mew, Munchlax, Phanpy
+
+@ bp05p | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Yawaraka Pokémon plush, part 1,
+= product Banpresto prize; set_name Yawaraka Pokémon plush, part 1; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Squirtle, Combusken, Phanpy, Mew
+
+@ bp05q | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Yawaraka Pokémon plush, part 2,
+= product Banpresto prize; set_name Yawaraka Pokémon plush, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Lucario, Mudkip, Munchlax, Mime Jr., Bonsly
+
+@ bp05r | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, round plush mascot, June 2005,
+= product Banpresto prize; set_name round plush mascot, June 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Meowth, Mudkip, Skitty
+
+@ bp05s | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, hugging plush, July 2005,
+= product Banpresto prize; set_name hugging plush, July 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Mudkip, Skitty
+
+@ bp05t | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, knit plush, December 2005,
+= product Banpresto prize; set_name knit plush, December 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Mew, Squirtle, Munchlax, Mime Jr.
+
+@ bp05u | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, waffle cloth plush, September 2005,
+= product Banpresto prize; set_name waffle cloth plush, September 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Squirtle, Mudkip, Phanpy, Munchlax
+
+@ bp05v | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, 2005 movie plush, part 2,
+= product Banpresto prize; set_name 2005 movie plush, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Lucario, Mew, Munchlax, Mime Jr., Bonsly
+
+@ bp05w | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, mini figure with suction cup, version 1,
+= product Banpresto prize; set_name mini figure with suction cup, version 1; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle, Eevee, Chansey, Meganium, Typhlosion, Feraligatr, Marill, Forretress, Lotad, Kirlia, Shedinja, Altaria, Spheal, Groudon, Kyogre, Rayquaza, Poké Ball
+
+@ bp05x | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, mini figure with suction cup, version 2,
+= product Banpresto prize; set_name mini figure with suction cup, version 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Jigglypuff, Dugtrio, Cubone, Pinsir, Lapras, Dragonair, Heracross, Lugia, Ho-Oh, Celebi, Pelipper, Cacnea, Corphish, Wynaut, Glalie, Luvdisc, Jirachi, Deoxys, Master Ball
+
+@ bp05y | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, mini figure with suction cup, version 3,
+= product Banpresto prize; set_name mini figure with suction cup, version 3; year 2005; language Japanese; maker Banpresto
+list order
+1: Venusaur, Charizard, Blastoise, Pikachu, Clefairy, Voltorb, Articuno, Zapdos, Moltres, Mewtwo, Bellossom, Phanpy, Treecko, Torchic, Mudkip, Poochyena, Skitty, Wailord, Feebas, Metagross
+
+@ bp05z | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, mini figure with suction cup, version 4,
+= product Banpresto prize; set_name mini figure with suction cup, version 4; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Meowth, Ditto, Dragonite, Mew, Chikorita, Cyndaquil, Totodile, Wobbuffet, Sceptile, Blaziken, Swampert, Zigzagoon, Taillow, Plusle, Minun, Salamence, Latias, Latios, Munchlax
+
+@ bp05aa | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, mini figure with suction cup, movie version,
+= product Banpresto prize; set_name mini figure with suction cup, movie version; year 2005; language Japanese; maker Banpresto
+list order
+1: Squirtle, Pikachu, Pidgeot, Meowth, Mew, Aipom, Wobbuffet, Forretress, Phanpy, Grovyle, Combusken, Mudkip, Swellow, Cacnea, Corphish, Bonsly, Mime Jr., Munchlax, Lucario, Weavile
+
+@ bp05ab | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, figure mascot, March 2005,
+= product Banpresto prize; set_name figure mascot, March 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Bulbasaur, Charmander, Squirtle, Pikachu, Eevee, Magikarp, Gengar, Mew
+
+@ bp05ac | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Mini Marukotto roly-poly mascot, part 2,
+= product Banpresto prize; set_name Mini Marukotto roly-poly mascot, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Mew, Skitty, Munchlax, Ultra Ball, Dive Ball, Repeat Ball
+
+@ bp05ad | figure | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, nodding mini figure, September 2005,
+= product Banpresto prize; set_name nodding mini figure, September 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Lucario, Mew, Munchlax, Mime Jr.
+
+@ bp05ae | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, twin key chain with cord, January 2005,
+= product Banpresto prize; set_name twin key chain with cord, January 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu + Charizard, Pikachu + Dragonite, Venusaur + Charizard, Venusaur + Blastoise, Blastoise + Dragonite
+
+@ bp05af | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, pair key chain, April 2005,
+= product Banpresto prize; set_name pair key chain, April 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu + Bulbasaur, Pikachu + Lapras, Pikachu + Pelipper, Plusle + Minun, Mew + Mewtwo
+
+@ bp05ag | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Fighting Pokémon key chain, part 2,
+= product Banpresto prize; set_name Fighting Pokémon key chain, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Venusaur, Charizard, Blastoise, Mewtwo
+
+@ bp05ah | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, movie figure key chain, July 2005,
+= product Banpresto prize; set_name movie figure key chain, July 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Lucario, Mew, Bonsly, Mime Jr., Weavile
+
+@ bp05ai | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, multi-hook key chain, August 2005,
+= product Banpresto prize; set_name multi-hook key chain, August 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle + Minun, Mudkip, Skitty, Munchlax
+
+@ bp05aj | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, vinyl key chain, version 2,
+= product Banpresto prize; set_name vinyl key chain, version 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Squirtle, Mew, Weavile, Mime Jr.
+
+@ bp05ak | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, screen cleaner, winter 2005,
+= product Banpresto prize; set_name screen cleaner, winter 2005; year 2005; language Japanese; maker Banpresto
+? The source lists Mudkip more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Mudkip, Munchlax, Castform
+
+@ bp05al | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, children's slippers, February 2005,
+= product Banpresto prize; set_name children's slippers, February 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Plusle, Minun
+
+@ bp05am | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX big face cushion, February 2005,
+= product Banpresto prize; set_name Super DX big face cushion, February 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pichu, Plusle, Minun
+
+@ bp05an | plush | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Super DX pillow, September 2005,
+= product Banpresto prize; set_name Super DX pillow, September 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Munchlax
+
+@ bp05ao | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, stainless steel pot, April 2005,
+= product Banpresto prize; set_name stainless steel pot, April 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu + Plusle + Minun, Groudon + Kyogre + Rayquaza, Mew + Mewtwo
+
+@ bp05ap | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, Christmas ornament mascot, October 2005,
+= product Banpresto prize; set_name Christmas ornament mascot, October 2005; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Phanpy, Bonsly, Munchlax, Mew
+
+@ bp05aq | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, bell with mini figure, part 1,
+= product Banpresto prize; set_name bell with mini figure, part 1; year 2005; language Japanese; maker Banpresto
+list order
+1: Pikachu, Lucario, Munchlax, Meowth, Jigglypuff, Wynaut, Bellossom, Lapras
+
+@ bp05ar | toy | https://dream-hobby.hatenablog.com/entry/2024/07/01/085552 | Banpresto prize, bell with mini figure, part 2,
+= product Banpresto prize; set_name bell with mini figure, part 2; year 2005; language Japanese; maker Banpresto
+list order
+1: Plusle, Minun, Bonsly, Mime Jr., Eevee, Torchic, Altaria, Mew
+
+@ bp06a | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX plush, January 2006,
+= product Banpresto prize; set_name Super DX plush, January 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Eevee, Marshtomp
+
+@ bp06b | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX Kuttari Pokémon plush, April 2006,
+= product Banpresto prize; set_name Super DX Kuttari Pokémon plush, April 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Eevee
+
+@ bp06c | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX big face plush, part 2,
+= product Banpresto prize; set_name Super DX big face plush, part 2; year 2006; language Japanese; maker Banpresto
+list order
+1: Squirtle, Eevee
+
+@ bp06d | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Season Pokémon plush, rain,
+= product Banpresto prize; set_name Season Pokémon plush, rain; year 2006; language Japanese; maker Banpresto
+list order
+1: Eevee, Politoed, Lotad, Castform, Mew
+
+@ bp06e | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Season Pokémon plush, sea,
+= product Banpresto prize; set_name Season Pokémon plush, sea; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Squirtle, Corsola, Wingull, Wailord
+
+@ bp06f | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Season Pokémon plush, summer,
+= product Banpresto prize; set_name Season Pokémon plush, summer; year 2006; language Japanese; maker Banpresto
+list order
+1: Plusle, Minun, Chimecho, Munchlax, Jirachi
+
+@ bp06g | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Yawaraka Pokémon plush, part 3,
+= product Banpresto prize; set_name Yawaraka Pokémon plush, part 3; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Eevee, Wynaut, Igglybuff, Azurill
+
+@ bp06h | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Yawaraka Pokémon plush, part 4,
+= product Banpresto prize; set_name Yawaraka Pokémon plush, part 4; year 2006; language Japanese; maker Banpresto
+list order
+1: Lugia, Latios, Latias, Jirachi, Celebi
+
+@ bp06i | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, finger puppet, April 2006,
+= product Banpresto prize; set_name finger puppet, April 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Squirtle, Combusken, Mime Jr., Munchlax, Mew
+
+@ bp06j | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, ball chain plush with bell, March 2006,
+= product Banpresto prize; set_name ball chain plush with bell, March 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun, Munchlax, Mew
+
+@ bp06k | figure | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, nodding figure, part 1,
+= product Banpresto prize; set_name nodding figure, part 1; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Eevee, Munchlax, Lucario, Mew
+
+@ bp06l | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, vinyl key chain, version 3,
+= product Banpresto prize; set_name vinyl key chain, version 3; year 2006; language Japanese; maker Banpresto
+list order
+1: Jirachi, Celebi, Lugia, Latias, Latios
+
+@ bp06m | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, neck strap with two figures, April 2006,
+= product Banpresto prize; set_name neck strap with two figures, April 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu + Munchlax, Plusle + Minun, Eevee + Skitty, Lucario + Mew
+
+@ bp06n | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, buzzer key chain, April 2006,
+= product Banpresto prize; set_name buzzer key chain, April 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun
+
+@ bp06o | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, plush bottle holder, June 2006,
+= product Banpresto prize; set_name plush bottle holder, June 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Wobbuffet, Mew
+
+@ bp06p | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, light-up cheeks plush pouch, August 2006,
+= product Banpresto prize; set_name light-up cheeks plush pouch, August 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun
+
+@ bp06q | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, wall tissue case, February 2006,
+= product Banpresto prize; set_name wall tissue case, February 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Eevee, Bonsly, Munchlax, Mew
+
+@ bp06r | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX die-cut cushion, February 2006,
+= product Banpresto prize; set_name Super DX die-cut cushion, February 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Munchlax, Mew
+
+@ bp06s | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, hanger with plush face, February 2006,
+= product Banpresto prize; set_name hanger with plush face, February 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Eevee, Mew
+
+@ bp06t | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, digital alarm clock, February 2006,
+= product Banpresto prize; set_name digital alarm clock, February 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Eevee, Munchlax
+
+@ bp06u | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX 2006 movie plush, July 2006,
+= product Banpresto prize; set_name Super DX 2006 movie plush, July 2006; year 2006; language Japanese; maker Banpresto
+? The source lists Manaphy more than once in this set and doesn't say how they differ.
+list order
+1: Manaphy
+
+@ bp06v | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX 2006 movie plush, August 2006,
+= product Banpresto prize; set_name Super DX 2006 movie plush, August 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Kyogre
+
+@ bp06w | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie plush, part 1,
+= product Banpresto prize; set_name 2006 movie plush, part 1; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Kyogre, Chatot
+
+@ bp06x | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie plush, part 2,
+= product Banpresto prize; set_name 2006 movie plush, part 2; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Buizel, Mantyke
+
+@ bp06y | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie Kuttari plush, August 2006,
+= product Banpresto prize; set_name 2006 movie Kuttari plush, August 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Kyogre, Buizel, Mantyke, Chatot
+
+@ bp06z | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie mini mascot, August 2006,
+= product Banpresto prize; set_name 2006 movie mini mascot, August 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Manaphy, Mantyke, Chatot, Buizel
+
+@ bp06aa | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie mini mascot with hook, August 2006,
+= product Banpresto prize; set_name 2006 movie mini mascot with hook, August 2006; year 2006; language Japanese; maker Banpresto
+? The source lists Manaphy more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Manaphy, Kyogre, Mantyke, Buizel, Chatot
+
+@ bp06ab | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie figure key chain, August 2006,
+= product Banpresto prize; set_name 2006 movie figure key chain, August 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Kyogre, Buizel, Chatot, Mantyke
+
+@ bp06ac | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie mini jelly sticker, July 2006,
+= product Banpresto prize; set_name 2006 movie mini jelly sticker, July 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Kyogre, Buizel, Mantyke, Chatot
+
+@ bp06ad | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie compressed towel, July 2006,
+= product Banpresto prize; set_name 2006 movie compressed towel, July 2006; year 2006; language Japanese; maker Banpresto
+? Two more towels in this set show a group picture.
+list order
+1: Pikachu, Manaphy, Kyogre
+
+@ bp06ae | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, beach sandals, July 2006,
+= product Banpresto prize; set_name beach sandals, July 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Plusle, Minun
+
+@ bp06af | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, 2006 movie multi case, August 2006,
+= product Banpresto prize; set_name 2006 movie multi case, August 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Manaphy, Kyogre, Buizel + Mantyke + Chatot
+
+@ bp06ag | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX plush, November 2006,
+= product Banpresto prize; set_name Super DX plush, November 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Turtwig, Chimchar, Piplup
+
+@ bp06ah | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Korotto Manmaru plush, New Pokémon,
+= product Banpresto prize; set_name Korotto Manmaru plush, New Pokémon; year 2006; language Japanese; maker Banpresto
+list order
+1: Turtwig, Chimchar, Piplup
+
+@ bp06ai | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Korotto Manmaru plush, Dialga version,
+= product Banpresto prize; set_name Korotto Manmaru plush, Dialga version; year 2006; language Japanese; maker Banpresto
+list order
+1: Dialga, Buneary, Croagunk
+
+@ bp06aj | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Korotto Manmaru plush, Palkia version,
+= product Banpresto prize; set_name Korotto Manmaru plush, Palkia version; year 2006; language Japanese; maker Banpresto
+list order
+1: Palkia, Sudowoodo, Staravia
+
+@ bp06ak | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, Super DX Korotto Manmaru plush, December 2006,
+= product Banpresto prize; set_name Super DX Korotto Manmaru plush, December 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Dialga, Palkia
+
+@ bp06al | plush | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, prize plush, December 2006,
+= product Banpresto prize; set_name prize plush, December 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup
+
+@ bp06am | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, figure key chain, December 2006,
+= product Banpresto prize; set_name figure key chain, December 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Turtwig, Chimchar, Piplup, Dialga, Palkia
+
+@ bp06an | toy | https://dream-hobby.hatenablog.com/entry/2024/09/29/093634 | Banpresto prize, bouncy ball, December 2006,
+= product Banpresto prize; set_name bouncy ball, December 2006; year 2006; language Japanese; maker Banpresto
+list order
+1: Turtwig, Chimchar, Piplup, Turtwig + Chimchar + Piplup, Happiny, Buneary + Pachirisu + Glameow, Dialga, Palkia, Poké Ball
+
+# Bandai food toy, read on 2026-12-29.
+
+@ kf01a | figure | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Kids Series II, part 4,
+= product Bandai food toy; set_name Pokémon Kids Series II, part 4; year 2001; language Japanese; maker Bandai
+list order
+1: Croconaw, Skarmory, Pupitar, Suicune, Delibird, Houndour, Togetic, Qwilfish, Porygon2, Meganium, Flaaffy, Ledian, Jumpluff
+
+@ kf01b | figure | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Kids Series II, part 5,
+= product Bandai food toy; set_name Pokémon Kids Series II, part 5; year 2001; language Japanese; maker Bandai
+list order
+1: Kingdra, Granbull, Xatu, Dunsparce, Typhlosion, Tyranitar, Teddiursa, Forretress, Bayleef, Magcargo, Azumarill, Smoochum, Lanturn, Lugia
+
+@ kf01c | figure | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Kids Series II, part 6,
+= product Bandai food toy; set_name Pokémon Kids Series II, part 6; year 2001; language Japanese; maker Bandai
+list order
+1: Swinub, Girafarig, Phanpy, Celebi, Chinchou, Shuckle, Togepi, Tyrogue, Cleffa, Magby, Ho-Oh, Skiploom, Mantine
+
+@ kf01d | figure | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, The Pokémon Kids, reissue 2001,
+= product Bandai food toy; set_name The Pokémon Kids, reissue 2001; year 2001; language Japanese; maker Bandai
+? A few clear figures were mixed in.
+list order
+1: Charmander, Jigglypuff, Pikachu, Poliwhirl, Mewtwo, Eevee, Gengar, Chansey, Lapras, Ditto, Primeape, Jynx, Meowth, Marill, Bellossom, Cyndaquil, Totodile, Chikorita, Pichu, Entei
+
+@ kf98a | figure | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, DX Pokémon Kids, series 2,
+= product Bandai food toy; set_name DX Pokémon Kids, series 2; year 1998; language Japanese; maker Bandai
+list order
+1: Ash, Togepi, Butterfree (pink), Poliwhirl, Mew
+
+@ kf98b | figure | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pokémon Kids, reissue 1, December 1998,
+= product Bandai food toy; set_name Pokémon Kids, reissue 1, December 1998; year 1998; language Japanese; maker Bandai
+list order
+1: Slowbro, Kangaskhan, Cubone, Psyduck, Mewtwo, Sandshrew, Nidoking, Wartortle, Voltorb, Weepinbell, Dratini, Wigglytuff, Porygon, Vaporeon, Raticate, Omanyte, Shellder, Nidoqueen, Rhyhorn, Oddish
+
+@ kf99a | figure | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, DX Pokémon Kids, series 3,
+= product Bandai food toy; set_name DX Pokémon Kids, series 3; year 1999; language Japanese; maker Bandai
+list order
+1: Lapras, Pikachu, Eevee, Jolteon, Vaporeon, Flareon
+
+@ kf99b | figure | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, DX Pokémon Kids, series 4,
+= product Bandai food toy; set_name DX Pokémon Kids, series 4; year 1999; language Japanese; maker Bandai
+list order
+1: Misty, Togepi, Staryu, Horsea, Golduck
+
+@ kf99c | figure | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, DX Pokémon Kids, series 5,
+= product Bandai food toy; set_name DX Pokémon Kids, series 5; year 1999; language Japanese; maker Bandai
+list order
+1: Lugia, Tracey, Marill, Donphan, Snubbull
+
+@ kf99d | figure | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, Pokémon Kids, reissue 2, June 1999,
+= product Bandai food toy; set_name Pokémon Kids, reissue 2, June 1999; year 1999; language Japanese; maker Bandai
+list order
+1: Weedle, Pidgeotto, Arbok, Nidorina, Clefable, Golbat, Geodude, Grimer, Drowzee, Kingler, Exeggcute, Lickitung, Electabuzz, Kabuto, Snorlax, Tauros, Exeggutor, Goldeen, Magmar, Weezing
+
+@ kf03a | figure | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, Pokémon Kids Advance, part 2,
+= product Bandai food toy; set_name Pokémon Kids Advance, part 2; year 2003; language Japanese; maker Bandai
+list order
+1: Beautifly, Shroomish, Whismur, Seedot, Cacnea, Sharpedo, Relicanth, Zigzagoon, Taillow, Nincada, Nosepass, Blaziken, Lotad, Seviper, Corphish, Pelipper, Poochyena, Cascoon, Vigoroth
+
+@ kf03b | figure | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, Pokémon Kids Advance, part 3,
+= product Bandai food toy; set_name Pokémon Kids Advance, part 3; year 2003; language Japanese; maker Bandai
+list order
+1: Grovyle, Wurmple, Kirlia, Surskit, Slaking, Skitty, Illumise, Wailord, Flygon, Dusclops, Absol, Groudon, Jirachi
+
+@ kf03c | figure | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, Pokémon Kids Advance, part 4,
+= product Bandai food toy; set_name Pokémon Kids Advance, part 4; year 2003; language Japanese; maker Bandai
+list order
+1: Latios, Marshtomp, Mightyena, Silcoon, Loudred, Mawile, Medicham, Plusle, Minun, Gulpin, Numel, Crawdaunt, Walrein
+
+@ kf03d | figure | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, The Pokémon Kids, reissue series, December 2003,
+= product Bandai food toy; set_name The Pokémon Kids, reissue series, December 2003; year 2003; language Japanese; maker Bandai
+list order
+1: Pikachu, Sandshrew, Oddish, Abra, Horsea, Golduck, Ninetales, Golem, Magikarp, Zubat, Machamp, Pichu, Corsola, Wobbuffet, Igglybuff, Skarmory, Xatu, Girafarig, Phanpy, Chinchou
+
+@ kf03e | figure | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, Pokémon Kids Movies, 2003 set,
+= product Bandai food toy; set_name Pokémon Kids Movies, 2003 set; year 2003; language Japanese; maker Bandai
+? Jirachi and Groudon are clear.
+list order
+1: Mew, Mewtwo, Lugia, Entei, Celebi, Suicune, Latias, Latios, Jirachi, Groudon
+
+@ kf04a | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids Advance, part 5,
+= product Bandai food toy; set_name Pokémon Kids Advance, part 5; year 2004; language Japanese; maker Bandai
+list order
+1: Combusken, Linoone, Dustox, Shiftry, Makuhita, Sableye, Aron, Trapinch, Altaria, Lunatone, Feebas, Tropius, Huntail, Kyogre
+
+@ kf04b | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids FireRed & LeafGreen, part 1,
+= product Bandai food toy; set_name Pokémon Kids FireRed & LeafGreen, part 1; year 2004; language Japanese; maker Bandai
+? Bulbasaur, Charmander, Charizard, Squirtle, Clefairy and Mewtwo are new sculpts.
+list order
+1: Bulbasaur, Charmander, Charizard, Squirtle, Clefairy, Mewtwo, Poliwhirl, Nidoking, Weepinbell, Dratini, Porygon, Vaporeon, Shellder, Diglett, Zapdos
+
+@ kf04c | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, The Pokémon Kids, reissue series 2,
+= product Bandai food toy; set_name The Pokémon Kids, reissue series 2; year 2004; language Japanese; maker Bandai
+list order
+1: Jigglypuff, Raichu, Psyduck, Wigglytuff, Voltorb, Vulpix, Seaking, Golbat, Geodude, Grimer, Kadabra, Magnemite, Weezing, Starmie
+
+@ kf04d | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids Advance, part 6,
+= product Bandai food toy; set_name Pokémon Kids Advance, part 6; year 2004; language Japanese; maker Bandai
+list order
+1: Sceptile, Wingull, Slakoth, Delcatty, Roselia, Spoink, Spinda, Spinda (shiny), Vibrava, Whiscash, Milotic, Castform, Chimecho, Beldum, Registeel, Deoxys
+
+@ kf04e | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids Movies, 2004 set A,
+= product Bandai food toy; set_name Pokémon Kids Movies, 2004 set A; year 2004; language Japanese; maker Bandai
+list order
+1: Deoxys (Normal Forme), Deoxys (Attack Forme), Plusle (glow in the dark), Blaziken, Munchlax
+
+@ kf04f | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids Movies, 2004 set B,
+= product Bandai food toy; set_name Pokémon Kids Movies, 2004 set B; year 2004; language Japanese; maker Bandai
+list order
+1: Deoxys (Normal Forme), Deoxys (Defense Forme), Minun (glow in the dark), Rayquaza, Metagross
+
+@ kf04g | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids FireRed & LeafGreen, part 2,
+= product Bandai food toy; set_name Pokémon Kids FireRed & LeafGreen, part 2; year 2004; language Japanese; maker Bandai
+? Venusaur, Blastoise, Dragonite and Mew are new sculpts.
+list order
+1: Venusaur, Blastoise, Dragonite, Mew, Slowbro, Cubone, Raticate, Omanyte, Nidoqueen, Exeggcute, Ekans, Jolteon, Metapod, Articuno, Pidgey, Scyther, Kabutops
+
+@ kf04h | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Kids Advance, part 7,
+= product Bandai food toy; set_name Pokémon Kids Advance, part 7; year 2004; language Japanese; maker Bandai
+list order
+1: Castform (snowy form), Metagross, Swampert, Ludicolo, Swellow, Gardevoir, Breloom, Lairon, Meditite, Camerupt, Zangoose, Claydol, Glalie, Regice
+
+@ kf04i | figure | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, The Pokémon Kids, reissue series 3,
+= product Bandai food toy; set_name The Pokémon Kids, reissue series 3; year 2004; language Japanese; maker Bandai
+list order
+1: Electrode, Goldeen, Gloom, Magneton, Doduo, Muk, Koffing, Alakazam, Tentacruel, Dodrio, Seadra, Gyarados, Marill, Heracross, Donphan, Lugia, Ho-Oh
+
+@ kf06a | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, The Pokémon Kids, reissue series 6,
+= product Bandai food toy; set_name The Pokémon Kids, reissue series 6; year 2006; language Japanese; maker Bandai
+list order
+1: Chikorita, Cyndaquil, Totodile, Slowking, Ledyba, Steelix, Wooper, Murkrow, Blissey, Furret, Pupitar, Octillery, Politoed, Piloswine, Ariados, Skiploom, Forretress, Porygon2, Qwilfish, Togepi
+
+@ kf06b | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids FireRed & LeafGreen, part 5,
+= product Bandai food toy; set_name Pokémon Kids FireRed & LeafGreen, part 5; year 2006; language Japanese; maker Bandai
+list order
+1: Squirtle, Bulbasaur, Charmander, Arbok, Seel, Kingler, Electabuzz, Dugtrio, Tangela, Nidoran♀, Tauros, Spearow, Bellsprout, Marowak, Mankey, Gastly, Hitmonlee, Omastar, Parasect, Ponyta
+
+@ kf06c | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids FireRed & LeafGreen, part 6,
+= product Bandai food toy; set_name Pokémon Kids FireRed & LeafGreen, part 6; year 2006; language Japanese; maker Bandai
+list order
+1: Mewtwo, Caterpie, Farfetch'd, Chansey, Clefable, Lickitung, Jynx, Poliwag, Nidorino, Slowpoke, Exeggutor, Rattata, Magmar, Dewgong, Hypno, Venomoth, Cloyster, Aerodactyl, Fearow
+
+@ kf06d | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Kimewaza Pokémon Kids, part 2,
+= product Bandai food toy; set_name Kimewaza Pokémon Kids, part 2; year 2006; language Japanese; maker Bandai
+? Each figure is posed for one of its moves.
+list order
+1: Mew, Eevee, Meowth, Donphan, Wobbuffet, Taillow, Flygon, Groudon, Medicham, Plusle, Minun, Makuhita, Altaria, Lucario, Weavile
+
+@ kf06e | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Kimewaza Pokémon Kids, part 3,
+= product Bandai food toy; set_name Kimewaza Pokémon Kids, part 3; year 2006; language Japanese; maker Bandai
+? Each figure is posed for one of its moves.
+list order
+1: Poliwhirl, Clefairy, Sandshrew, Wartortle, Weepinbell, Vaporeon, Raticate, Ivysaur, Charmeleon, Flareon, Jolteon, Magikarp, Pidgeot, Machamp, Deoxys, Rayquaza, Munchlax
+
+@ kf06f | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Kimewaza Pokémon Kids, part 4,
+= product Bandai food toy; set_name Kimewaza Pokémon Kids, part 4; year 2006; language Japanese; maker Bandai
+? Each figure is posed for one of its moves.
+list order
+1: Sceptile, Blaziken, Swampert, Mantine, Kirlia, Tropius, Beautifly, Mawile, Swellow, Gulpin, Delcatty, Pelipper, Crawdaunt, Vigoroth, Aron, Manaphy
+
+@ kf06g | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Kimewaza Pokémon Kids, part 5,
+= product Bandai food toy; set_name Kimewaza Pokémon Kids, part 5; year 2006; language Japanese; maker Bandai
+? Each figure is posed for one of its moves.
+list order
+1: Typhlosion, Venusaur, Charizard, Blastoise, Nidoking, Machop, Scyther, Aipom, Skarmory, Azurill, Slakoth, Sharpedo, Mantyke, Chatot, Buizel, Jirachi
+
+@ kf06h | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids Diamond & Pearl, part 1,
+= product Bandai food toy; set_name Pokémon Kids Diamond & Pearl, part 1; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Raichu, Seaking, Golduck, Golem, Roselia, Turtwig, Piplup, Chimchar, Cherrim (Sunshine Form), Electivire, Roserade, Bidoof, Kricketot, Starly
+
+@ kf06i | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids Encore, December 2006,
+= product Bandai food toy; set_name Pokémon Kids Encore, December 2006; year 2006; language Japanese; maker Bandai
+? The source lists Skitty more than once in this set and doesn't say how they differ.
+list order
+1: Skitty, Geodude, Goldeen, Zubat, Tentacruel, Gyarados, Marill, Heracross, Sudowoodo, Sneasel, Noctowl, Girafarig, Wurmple, Dustox, Feebas, Wingull, Whiscash, Milotic, Chimecho
+
+@ kf06j | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids Movies, 2006 sets,
+= product Bandai food toy; set_name Pokémon Kids Movies, 2006 sets; year 2006; language Japanese; maker Bandai
+? Sold as an Ash set, a Jackie set and a 7-Eleven box with both. Two different Manaphy, A and B.
+list order
+1: Ash, Pikachu, Manaphy (B), Chatot, Wailmer, Jack Walker, Manaphy (A), Mantyke, Kyogre
+
+@ kf06k | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids, 10th Anniversary Box,
+= product Bandai food toy; set_name Pokémon Kids, 10th Anniversary Box; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Buneary, Happiny, Cherubi, Drifloon, Dialga, Palkia
+
+@ kf06l | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids DX, part 2,
+= product Bandai food toy; set_name Pokémon Kids DX, part 2; year 2006; language Japanese; maker Bandai
+list order
+1: Ho-Oh, Lugia, Venusaur, Charizard, Blastoise, Wailord, Lucario
+
+@ kf06m | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids DX, part 3,
+= product Bandai food toy; set_name Pokémon Kids DX, part 3; year 2006; language Japanese; maker Bandai
+list order
+1: Groudon, Kyogre, Zapdos, Articuno, Moltres, Dragonite, Lapras, Wailord
+
+@ kf06n | figure | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Kids, Anniversary Pikachu,
+= product Bandai food toy; set_name Pokémon Kids, Anniversary Pikachu; year 2006; language Japanese; maker Bandai
+? A campaign prize given to 3,000 people.
+list order
+1: Pikachu
+
+@ fd98a | figure | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pokémon Collection, sets A to F,
+= product Bandai food toy; set_name Pokémon Collection, sets A to F; year 1998; language Japanese; maker Bandai
+? Sold in six sets of four.
+list order
+1: Venusaur, Mewtwo, Jigglypuff, Poliwhirl, Charizard, Machamp, Mew, Porygon, Blastoise, Articuno, Lapras, Gyarados, Raichu, Eevee, Cubone, Hitmonlee, Pikachu, Meowth, Abra, Psyduck, Arbok, Chansey, Gengar, Ditto
+
+@ fd98b | figure | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pocket Monsters Model, part 1,
+= product Bandai food toy; set_name Pocket Monsters Model, part 1; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Articuno, Mewtwo, Mew
+
+@ fd98c | figure | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pocket Monsters Model, part 2,
+= product Bandai food toy; set_name Pocket Monsters Model, part 2; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu + Togepi, Kabutops, Lapras, Moltres
+
+@ fd99c | figure | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, Pocket Monsters Model, part 3,
+= product Bandai food toy; set_name Pocket Monsters Model, part 3; year 1999; language Japanese; maker Bandai
+list order
+1: Venusaur, Charizard, Blastoise, Zapdos
+
+@ fd98d | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Talking Pokémon,
+= product Bandai food toy; set_name Talking Pokémon; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Ash
+
+@ fd98e | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pokémon Field,
+= product Bandai food toy; set_name Pokémon Field; year 1998; language Japanese; maker Bandai
+? A fifth one is a surfing contest and names no Pokémon.
+list order
+1: Snorlax, Pidgeotto, Chansey, Bulbasaur
+
+@ fd98f | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pokémon Kururin World,
+= product Bandai food toy; set_name Pokémon Kururin World; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu (surfing), Pikachu (flying), Charmander (swing), Squirtle (log), Mew (seesaw)
+
+@ fd98g | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pokémon to Issho,
+= product Bandai food toy; set_name Pokémon to Issho; year 1998; language Japanese; maker Bandai
+? The source lists Pikachu more than once in this set and doesn't say how they differ.
+list order
+1: Pikachu, Poliwhirl, Mewtwo, Mew
+
+@ fd98h | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Seal Mate, part 3,
+= product Bandai food toy; set_name Seal Mate, part 3; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Raichu, Scyther, Snorlax
+
+@ fd98i | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Pokémon Tape Mate, October 1998,
+= product Bandai food toy; set_name Pokémon Tape Mate, October 1998; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle
+
+@ fd98j | toy | https://dream-hobby.hatenablog.com/entry/2022/12/19/223218 | Bandai food toy, Asonde Pokémon Gummy,
+= product Bandai food toy; set_name Asonde Pokémon Gummy; year 1998; language Japanese; maker Bandai
+list order
+1: Bulbasaur, Charmander, Squirtle, Pikachu, Mew, Jigglypuff, Gengar, Slowpoke
+
+@ fd99a | toy | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, Pokémon de Catch, 1999 sets,
+= product Bandai food toy; set_name Pokémon de Catch, 1999 sets; year 1999; language Japanese; maker Bandai
+? Sold in three parts that share figures.
+list order
+1: Pikachu, Squirtle, Charmander, Blastoise, Psyduck, Mew, Raichu, Charizard, Snorlax
+
+@ fd99b | toy | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, Pokémon Pop, part 1,
+= product Bandai food toy; set_name Pokémon Pop, part 1; year 1999; language Japanese; maker Bandai
+list order
+1: Pikachu, Togepi, Psyduck, Bulbasaur, Squirtle, Clefairy, Jigglypuff, Poliwhirl
+
+@ fd99d | toy | https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | Bandai food toy, Pokémon Pop, part 2,
+= product Bandai food toy; set_name Pokémon Pop, part 2; year 1999; language Japanese; maker Bandai
+list order
+1: Raichu, Meowth, Slowbro, Ivysaur, Diglett, Pikachu, Togepi, Squirtle, Jigglypuff, Clefairy
+
+@ fd01a | plush | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Chibigurumi finger puppet,
+= product Bandai food toy; set_name Pokémon Chibigurumi finger puppet; year 2001; language Japanese; maker Bandai
+list order
+1: Pikachu, Pichu, Meowth, Jigglypuff, Togepi, Marill, Bellossom
+
+@ fd01b | toy | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Ugokuyo! wind-up figure, part 2,
+= product Bandai food toy; set_name Pokémon Ugokuyo! wind-up figure, part 2; year 2001; language Japanese; maker Bandai
+list order
+1: Pikachu + Pichu, Pichu, Cyndaquil, Totodile
+
+@ fd01c | figure | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Model 2001,
+= product Bandai food toy; set_name Pokémon Model 2001; year 2001; language Japanese; maker Bandai
+list order
+1: Zapdos, Articuno, Moltres, Lugia
+
+@ fd01d | toy | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Park diorama, part 2,
+= product Bandai food toy; set_name Pokémon Park diorama, part 2; year 2001; language Japanese; maker Bandai
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil, Totodile
+
+@ fd01e | toy | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon water play toy,
+= product Bandai food toy; set_name Pokémon water play toy; year 2001; language Japanese; maker Bandai
+list order
+1: Pikachu, Pichu, Totodile, Poliwhirl, Wooper
+
+@ fd03a | toy | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, Pokémon Trainer's Pokémon de Catch, part 1,
+= product Bandai food toy; set_name Pokémon Trainer's Pokémon de Catch, part 1; year 2003; language Japanese; maker Bandai
+list order
+1: Jirachi, Mudkip, Groudon
+
+@ fd03b | toy | https://dream-hobby.hatenablog.com/entry/2023/11/22/092921 | Bandai food toy, Pokémon Mizudeppyu water toy, part 1,
+= product Bandai food toy; set_name Pokémon Mizudeppyu water toy, part 1; year 2003; language Japanese; maker Bandai
+list order
+1: Pikachu, Mudkip, Lotad, Sharpedo, Corphish
+
+@ fd04a | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Lilycove City diorama,
+= product Bandai food toy; set_name Lilycove City diorama; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Treecko, Torchic, Mudkip, Beautifly
+
+@ fd04b | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, LaRousse City diorama,
+= product Bandai food toy; set_name LaRousse City diorama; year 2004; language Japanese; maker Bandai
+list order
+1: Plusle, Minun, Munchlax, Pikachu, Skitty
+
+@ fd04c | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon de Catch, part 2,
+= product Bandai food toy; set_name Pokémon de Catch, part 2; year 2004; language Japanese; maker Bandai
+list order
+1: Pikachu, Treecko, Blaziken, Latias
+
+@ fd04d | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon de Catch, part 3,
+= product Bandai food toy; set_name Pokémon de Catch, part 3; year 2004; language Japanese; maker Bandai
+list order
+1: Charmander, Charizard, Squirtle, Mewtwo
+
+@ fd04e | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon de Catch, part 4,
+= product Bandai food toy; set_name Pokémon de Catch, part 4; year 2004; language Japanese; maker Bandai
+list order
+1: Plusle, Minun, Deoxys, Rayquaza
+
+@ fd04f | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon de Catch, part 5,
+= product Bandai food toy; set_name Pokémon de Catch, part 5; year 2004; language Japanese; maker Bandai
+list order
+1: Combusken, Latios, Blastoise, Snorlax
+
+@ fd04g | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Mizudeppyu water toy, part 2,
+= product Bandai food toy; set_name Pokémon Mizudeppyu water toy, part 2; year 2004; language Japanese; maker Bandai
+list order
+1: Plusle + Minun, Marshtomp, Squirtle, Blastoise, Wailord
+
+@ fd04h | toy | https://dream-hobby.hatenablog.com/entry/2024/02/15/085822 | Bandai food toy, Pokémon Mizudeppyu water toy, part 3,
+= product Bandai food toy; set_name Pokémon Mizudeppyu water toy, part 3; year 2004; language Japanese; maker Bandai
+list order
+1: Swampert, Kyogre, Lapras, Marill, Meowth
+
+@ fd06a | toy | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Action Key Chain,
+= product Bandai food toy; set_name Pokémon Action Key Chain; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Chatot, Buizel, Kyogre, Manaphy
+
+@ fd06b | toy | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Swimmers,
+= product Bandai food toy; set_name Pokémon Swimmers; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Wailord, Kyogre, Manaphy
+
+@ fd06c | toy | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Pokémon Air Kids, part 2,
+= product Bandai food toy; set_name Pokémon Air Kids, part 2; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Lucario, Lugia, Kyogre, Lapras, Snorlax
+
+@ fd06d | toy | https://dream-hobby.hatenablog.com/entry/2024/09/13/110511 | Bandai food toy, Mega Bloks mini box, Pokémon Block Park,
+= product Bandai food toy; set_name Mega Bloks mini box, Pokémon Block Park; year 2006; language Japanese; maker Bandai
+list order
+1: Pikachu, Turtwig, Chimchar, Piplup, Manaphy
+
+# Tomy toy, read on 2026-12-29.
+
+@ tm00a | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pokémon plush, 2000 releases,
+= product Tomy toy; set_name Pokémon plush, 2000 releases; year 2000; language Japanese; maker Tomy
+list order
+1: Hoppip, Furret, Teddiursa, Hitmontop, Delibird
+
+@ tm00b | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pokémon plush box,
+= product Tomy toy; set_name Pokémon plush box; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu + two Pichu, Igglybuff, Smeargle, Wooper, Magby
+
+@ tm00c | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pokémon plush, big size 2000,
+= product Tomy toy; set_name Pokémon plush, big size 2000; year 2000; language Japanese; maker Tomy
+list order
+1: Chikorita, Cyndaquil, Totodile
+
+@ tm00d | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Kutakuta Pokémon plush,
+= product Tomy toy; set_name Kutakuta Pokémon plush; year 2000; language Japanese; maker Tomy
+list order
+1: Pichu, Cleffa, Sentret, Quagsire, Snubbull, Ledyba
+
+@ tm00e | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pakipaki Pokémon plush,
+= product Tomy toy; set_name Pakipaki Pokémon plush; year 2000; language Japanese; maker Tomy
+list order
+1: Charizard, Heracross, Lugia
+
+@ tm01a | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Tsurutsuru Fuwafuwa plush,
+= product Tomy toy; set_name Tsurutsuru Fuwafuwa plush; year 2001; language Japanese; maker Tomy
+list order
+1: Pichu, Teddiursa, Phanpy
+
+@ tm00f | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Poké Pair Christmas plush,
+= product Tomy toy; set_name Poké Pair Christmas plush; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu + Pichu + Mareep, Pichu + Delibird
+
+@ tm00g | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pokémon Santa 2000 plush,
+= product Tomy toy; set_name Pokémon Santa 2000 plush; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil, Totodile
+
+@ tm01b | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pokémon Christmas plush 2001,
+= product Tomy toy; set_name Pokémon Christmas plush 2001; year 2001; language Japanese; maker Tomy
+list order
+1: Pikachu, Pichu
+
+@ tm00h | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, life-size plush, part 3,
+= product Tomy toy; set_name life-size plush, part 3; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu
+
+@ tm00i | toy | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Chicchana Nakamatachi,
+= product Tomy toy; set_name Chicchana Nakamatachi; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu, Pichu
+
+@ tm00j | toy | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Remote Control Battle,
+= product Tomy toy; set_name Remote Control Battle; year 2000; language Japanese; maker Tomy
+list order
+1: Chikorita, Cyndaquil
+
+@ tm00k | toy | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Tenohira Pichu,
+= product Tomy toy; set_name Tenohira Pichu; year 2000; language Japanese; maker Tomy
+list order
+1: Pichu
+
+@ tm00l | toy | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Talking Pichu,
+= product Tomy toy; set_name Talking Pichu; year 2000; language Japanese; maker Tomy
+list order
+1: Pichu
+
+@ tm00m | plush | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Christmas Pokémon Ornament 2000,
+= product Tomy toy; set_name Christmas Pokémon Ornament 2000; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu, Pichu, Chikorita, Cyndaquil
+
+@ tm00n | toy | https://dream-hobby.hatenablog.com/entry/2023/07/09/180626 | Tomy toy, Pocket Monsters Christmas Ornament,
+= product Tomy toy; set_name Pocket Monsters Christmas Ornament; year 2000; language Japanese; maker Tomy
+list order
+1: Pikachu, Pichu, Delibird, Charmander, Eevee, Poké Ball
+
+@ tm04a | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Poké Colle Cap, part 7,
+= product Tomy toy; set_name Poké Colle Cap, part 7; year 2004; language Japanese; maker Tomy
+list order
+1: Bulbasaur, Charmander, Squirtle, Meowth
+
+@ tm04b | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Poké Colle Cap, part 8,
+= product Tomy toy; set_name Poké Colle Cap, part 8; year 2004; language Japanese; maker Tomy
+list order
+1: Plusle + Minun, Grovyle, Swampert, Skitty, Manectric
+
+@ tm04c | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Poké Colle Cap, part 9,
+= product Tomy toy; set_name Poké Colle Cap, part 9; year 2004; language Japanese; maker Tomy
+? A fifth cap is named in a way that can't be read as a Pokémon (ガシャモク).
+list order
+1: Blastoise, Munchlax, Deoxys (Normal Forme), Rayquaza
+
+@ tm04d | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Ball Choco figure, part 2,
+= product Tomy toy; set_name Pokémon Ball Choco figure, part 2; year 2004; language Japanese; maker Tomy
+list order
+1: Pichu, Plusle, Minun, Azurill, Sceptile, Blaziken, Swampert, Wynaut, Wobbuffet, Skitty, Taillow, Lotad, Volbeat, Duskull, Kyogre, Rayquaza, Pikachu (secret)
+
+@ tm04e | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Ball Choco figure, part 3,
+= product Tomy toy; set_name Pokémon Ball Choco figure, part 3; year 2004; language Japanese; maker Tomy
+? One more secret figure is not named.
+list order
+1: Pikachu, Bulbasaur, Charmander, Squirtle, Venusaur, Charizard, Blastoise, Grovyle, Combusken, Marshtomp, Corphish, Torkoal, Swellow, Munchlax, Metagross
+
+@ tm04f | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Pose Figure,
+= product Tomy toy; set_name Pokémon Pose Figure; year 2004; language Japanese; maker Tomy
+list order
+1: Venusaur, Charizard, Blastoise, Blaziken, Groudon
+
+@ tm04g | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Battle Figure, part 1,
+= product Tomy toy; set_name Pokémon Battle Figure, part 1; year 2004; language Japanese; maker Tomy
+? Made with Kaiyodo.
+list order
+1: Pikachu, Treecko, Torchic, Mudkip, Skitty, Loudred, Kirlia, Manectric, Groudon, Kyogre, Rayquaza, Jirachi
+
+@ tm04h | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Battle Figure, Special Edition,
+= product Tomy toy; set_name Pokémon Battle Figure, Special Edition; year 2004; language Japanese; maker Tomy
+? Sold at two events in 2004.
+list order
+1: Pikachu
+
+@ tm04i | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Battle Figure, part II-A,
+= product Tomy toy; set_name Pokémon Battle Figure, part II-A; year 2004; language Japanese; maker Tomy
+list order
+1: Bulbasaur, Charizard, Blastoise, Koffing, Metagross, Plusle
+
+@ tm04j | figure | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Battle Figure, part II-B,
+= product Tomy toy; set_name Pokémon Battle Figure, part II-B; year 2004; language Japanese; maker Tomy
+list order
+1: Deoxys, Minun, Latios, Lapras, Torkoal, Banette
+
+@ tm04k | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Mascot Holder, part 2,
+= product Tomy toy; set_name Pokémon Mascot Holder, part 2; year 2004; language Japanese; maker Tomy
+list order
+1: Plusle + Minun, Skitty, Grovyle, Blaziken, Absol
+
+@ tm04l | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Mascot Holder, part 3,
+= product Tomy toy; set_name Pokémon Mascot Holder, part 3; year 2004; language Japanese; maker Tomy
+list order
+1: Combusken, Bulbasaur, Blastoise, Munchlax, Deoxys
+
+@ tm04m | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Metal Plate, part 1,
+= product Tomy toy; set_name Pokémon Metal Plate, part 1; year 2004; language Japanese; maker Tomy
+list order
+1: Pikachu | Bulbasaur | Venusaur | Charmander | Charizard | Squirtle | Blastoise | Snorlax | Zapdos | Mew (secret, hologram)
+
+@ tm04n | toy | https://dream-hobby.hatenablog.com/entry/2024/02/11/084645 | Tomy toy, Pokémon Metal Plate, part 2,
+= product Tomy toy; set_name Pokémon Metal Plate, part 2; year 2004; language Japanese; maker Tomy
+? One more secret plate is not named.
+list order
+1: Pikachu, Plusle + Minun, Blaziken, Swellow, Munchlax, Skitty, Milotic, Rayquaza, Deoxys

@@ -11,7 +11,7 @@ CARD, STICKER, ARCADE, DISC, PLUSH, FIGURE, OTHER = range(len(KINDS))
 LINES = {"snack": ("Food and snack extras", CARD), "topps": ("Topps", CARD), "amada": ("Amada and Ensky", STICKER), "arcade": ("Arcade games", ARCADE), "merlin": ("Merlin", CARD), "figure": ("Figures and models", FIGURE),
          "lamincard": ("Lamincards", CARD), "artbox": ("Artbox", CARD), "plush": ("Plush toys", PLUSH), "toy": ("Toys", FIGURE), "sealgum": ("Seal gum", STICKER), "carddass": ("Carddass", CARD), "sealdass": ("Sealdass", STICKER), "meiji": ("Meiji", CARD), "burgerking": ("Burger King", CARD),
          "topsun": ("Topsun", CARD), "promo": ("Japanese card game promos", CARD), "tazo": ("Tazos", DISC), "panini": ("Panini", CARD), "coin": ("Battling coins", DISC), "pokepark": ("PokéPark", CARD), "transit": ("Trains and transit", OTHER),
-         "jbase": ("Japanese Base Set", CARD)}
+         "jbase": ("Japanese Base Set", CARD), "playingcard": ("Playing cards and hanafuda", CARD), "scratch": ("Tomy scratch cards", CARD), "capsule": ("Capsule toys", FIGURE)}
 
 
 def kind(c: Collectible) -> int:
