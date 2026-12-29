@@ -1027,6 +1027,16 @@ L: Diancie
 
 @ ga-ole01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 1,
 = product Pokémon Ga-Olé; set_name set 1; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 01-001-01-059
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Venusaur | 01-004-01-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Charizard X | 01-008-01-008
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Blastoise | 01-012-01-012
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gyarados | 01-044-01-044
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Lucario | 01-048-01-048
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gengar | 01-050-01-050
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gardevoir | 01-054-01-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 50% Forme | 01-058-01-058
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde Complete Forme | 01-059-01-059
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 01-001: Bulbasaur
@@ -1140,6 +1150,13 @@ L: Diancie
 
 @ ga-ole02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 2,
 = product Pokémon Ga-Olé; set_name set 2; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 02-001-02-042
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Kangaskhan | 02-028-02-028
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Slowbro | 02-031-02-031
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Garchomp | 02-035-02-035
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 50% Forme | 02-039-02-039
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde Complete Forme | 02-040-02-040
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Ash-Greninja | 02-042-02-042
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 02-001: Turtwig
@@ -1222,6 +1239,7 @@ L: Diancie
 
 @ ga-ole03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 3,
 = product Pokémon Ga-Olé; set_name set 3; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 03-001-03-038
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 03-001: Rowlet
@@ -1303,6 +1321,11 @@ L: Diancie
 
 @ ga-ole04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 4,
 = product Pokémon Ga-Olé; set_name set 4; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 04-001-04-036
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with sun mark | 04-018-04-018
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midday Form | 04-019-04-021
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with moon mark | 04-022-04-022
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midnight Form | 04-023-04-025
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 04-001: Fomantis
@@ -1378,6 +1401,10 @@ L: Diancie
 
 @ ga-ole05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 5,
 = product Pokémon Ga-Olé; set_name set 5; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 05-001-05-038
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Eevee with Water Stone | 05-004-05-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Eevee with Thunder Stone | 05-007-05-007
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Eevee with Fire Stone | 05-010-05-010
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 05-001: Eevee
@@ -1452,6 +1479,9 @@ L: Diancie
 
 @ ga-oled1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 1,
 = product Pokémon Ga-Olé; set_name Dash set 1; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D1-001-D1-037, D1-040-D1-065, D1-067-D1-073
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D1-038-D1-039, D1-066-D1-066
+? A second list (https://pokemon-kouryaku.com/gaoore-pokemon-itiran/) gives grade 1 for D1-038, grade 2 for D1-039, grade 4 for D1-066.
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D1-001: Bulbasaur
@@ -1598,6 +1628,29 @@ D1-049★: Luxray
 
 @ ga-oled2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 2,
 = product Pokémon Ga-Olé; set_name Dash set 2; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D2-001-D2-054, D2-056-D2-081
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D2-055-D2-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Venusaur | D2-004-D2-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Charizard Y | D2-008-D2-008, D2-073-D2-073
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Blastoise | D2-012-D2-012
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Kirlia with Dawn Stone | D2-031-D2-031
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with sun mark | D2-034-D2-034
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midday Form | D2-035-D2-037
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with moon mark | D2-038-D2-038
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midnight Form | D2-039-D2-041
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Salamence | D2-047-D2-047
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Metagross | D2-051-D2-051
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | marks grade 4 | D2-055-D2-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gardevoir | D2-055-D2-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Lucario | D2-059-D2-059
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gengar | D2-061-D2-061
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Steelix | D2-063-D2-063
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gyarados | D2-066-D2-066
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Charizard X | D2-072-D2-072
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmog with sun mark | D2-074-D2-074
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmoem with sun mark | D2-075-D2-075
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmog with moon mark | D2-078-D2-078
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmoem with moon mark | D2-079-D2-079
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D2-001: Bulbasaur
@@ -1755,6 +1808,11 @@ D2-021★: Chandelure
 
 @ ga-oled3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 3,
 = product Pokémon Ga-Olé; set_name Dash set 3; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D3-001-D3-068
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Garchomp | D3-054-D3-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Kangaskhan | D3-056-D3-056
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Dusk Form | D3-065-D3-067
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Silvally Fighting type | D3-068-D3-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D3-001: Snivy
@@ -1886,6 +1944,17 @@ D3-067★: Lycanroc
 
 @ ga-oled4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 4,
 = product Pokémon Ga-Olé; set_name Dash set 4; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D4-001-D4-047, D4-049-D4-057, D4-059-D4-062
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D4-048-D4-048
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Baile Style | D4-002-D4-002
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Pom-Pom Style | D4-003-D4-003
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Pa'u Style | D4-004-D4-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Sensu Style | D4-005-D4-005
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with sun mark | D4-054-D4-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midday Form | D4-055-D4-057
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midnight Form | D4-059-D4-061
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Silvally Psychic type | D4-062-D4-062
+? A second list (https://pokemon-kouryaku.com/gaoore-pokemon-itiran/) gives grade 4 for D4-048, Lycanroc for D4-058.
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 3
 D4-001: Dhelmise, Oricorio, Oricorio, Oricorio, Oricorio
@@ -1998,6 +2067,14 @@ D4-032★: Krookodile
 
 @ ga-oled5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 5,
 = product Pokémon Ga-Olé; set_name Dash set 5; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D5-001-D5-025, D5-027-D5-027, D5-030-D5-053, D5-055-D5-063
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D5-028-D5-029, D5-054-D5-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Hoopa Confined | D5-051-D5-051
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Hoopa Unbound | D5-052-D5-052
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Giratina Altered Forme | D5-057-D5-057
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Giratina Origin Forme | D5-058-D5-058
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Silvally Dark type | D5-063-D5-063
+? A second list (https://pokemon-kouryaku.com/gaoore-pokemon-itiran/) gives Hariyama for D5-026, grade 1 for D5-028, grade 2 for D5-029, grade 5 for D5-054.
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 D5-001: Alolan Grimer
@@ -2420,6 +2497,14 @@ v01-022★: Pikachu
 
 @ ga-oleul1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 1,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 1; maker Takara Tomy A.R.T.S
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | UL1-001-UL1-054, UL1-056-UL1-062, UL1-066-UL1-070
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | UL1-055-UL1-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | marks grade 3 | UL1-055-UL1-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Garchomp | UL1-056-UL1-056
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Lucario | UL1-060-UL1-060
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 10% Forme | UL1-066-UL1-066
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 50% Forme | UL1-067-UL1-067
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde Complete Forme | UL1-068-UL1-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 UL1-001: Chikorita
