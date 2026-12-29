@@ -1089,3 +1089,663 @@ list order
 = product Burger King gold-plated cards; year 1999; finish 23-karat gold plated; maker Burger King
 list order
 1: Charizard, Jigglypuff, Mewtwo, Pikachu, Poliwhirl, Togepi
+
+@ kids | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids | Pokémon Kids figure
+= product Pokémon Kids; language Japanese; maker Bandai
+? Figures 1 to 8 were first sold in part 1 (October 1996) and 1 to 20 in part 2 (December 1996). The page was read up to figure 171.
+~ year 1997
+001: Squirtle, Charizard, Bulbasaur, Charmander, Jigglypuff, Pikachu, Slowbro, Mew, Venusaur, Blastoise, Dragonite, Raichu, Kangaskhan, Cubone, Psyduck, Poliwhirl, Clefairy, Mewtwo, Sandshrew, Nidoking, Wartortle, Voltorb, Weepinbell, Dratini, Wigglytuff, Porygon, Vaporeon, Raticate, Omanyte, Shellder, Eevee, Nidoqueen, Rhyhorn, Growlithe, Oddish
+~ year 1997
+036: Ivysaur, Charmeleon, Caterpie, Nidoran♂, Vulpix, Diglett, Abra, Machop, Farfetch'd, Gengar, Chansey, Seaking, Lapras, Ditto, Flareon
+~ year 1997
+051: Weedle, Pidgeotto, Arbok, Nidorina, Clefable, Golbat, Venonat, Primeape, Geodude, Seel, Grimer, Drowzee, Kingler, Exeggcute, Lickitung, Horsea, Jynx, Electabuzz, Kabuto, Snorlax
+~ year 1997
+071: Rhydon, Ekans, Onix, Paras, Poliwag, Jolteon, Nidorino, Dragonair, Dugtrio, Vileplume, Sandslash, Meowth, Slowpoke, Electrode, Tangela, Metapod, Butterfree, Golduck
+~ year 1997
+089: Kadabra, Rapidash, Nidoran♀, Tauros, Exeggutor, Goldeen, Rattata, Poliwrath, Zapdos, Graveler, Spearow, Bellsprout, Ninetales, Magmar, Magnemite, Weezing
+~ year 1998
+105: Victreebel, Marowak, Articuno, Mankey, Golem, Starmie, Persian, Magikarp, Pidgeot, Pinsir, Staryu, Dewgong, Gloom, Machoke, Hypno, Krabby, Arcanine, Gastly, Moltres, Hitmonlee
+~ year 1998
+125: Kakuna, Pidgey, Zubat, Venomoth, Tentacool, Magneton, Doduo, Muk, Cloyster, Hitmonchan, Koffing, Scyther, Aerodactyl
+~ year 1998
+138: Omastar, Beedrill, Fearow, Parasect, Alakazam, Machamp, Tentacruel, Ponyta, Dodrio, Haunter, Seadra, Mr. Mime, Kabutops, Gyarados
+~ year 1999
+152: Marill, Elekid, Ledyba, Bellossom, Hoothoot, Slowking, Cyndaquil, Totodile, Chikorita, Heracross, Spinarak, Stantler, Quagsire, Sentret
+~ year 2000
+166: Sunflora, Gligar, Smeargle, Scizor, Hoppip, Blissey
+
+@ kids6new | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids | Pokémon Kids figure
+= product Pokémon Kids; year 1998; language Japanese; maker Bandai; marks new pose
+? Sold with New Pokémon Kids 4 (August 1998) and again with series II (September 1999).
+006: Pikachu (new pose)
+
+@ kidsanime | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids | Pokémon Anime Kids figure
+= product Pokémon Anime Kids; language Japanese; maker Bandai
+~ year 1998
+001: Pikachu, Togepi, Ash's Squirtle, Chansey, Psyduck, Jigglypuff, Venonat, Santa's Jynx, Seel, Lapras, Nidoking, Charizard, Mewtwo
+~ year 1999
+014: Zapdos, Moltres, Articuno, Clefairy, Lt. Surge's Raichu, Charmander, Ash's Mankey, Vulpix, Dragonite, Ash's Primeape, Cubone, Mimey, Sparky
+
+@ kidschar | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids | Pokémon Character Kids figure
+= product Pokémon Character Kids; year 1999; language Japanese; maker Bandai
+001: Ash, Misty, Brock, Jessie, James, Gary, Professor Oak, Nurse Joy, Officer Jenny
+
+@ mc1 | figure | https://bulbapedia.bulbagarden.net/wiki/MC_First_Generation | Monster Collection first series figure
+= product Monster Collection; set_name first series; maker Tomy
+? The page gives 1997 for the series as a whole, not for each figure.
+01: Charizard|Venusaur|Blastoise|Nidoking|Clefairy|Pikachu|Moltres|Articuno|Zapdos|Dragonite|Gyarados|Mewtwo|Snorlax|Electabuzz|Lapras|Squirtle|Raichu|Eevee|Mew|Vulpix|Jigglypuff|Charmander|Flareon|Poliwhirl|Chansey|Porygon|Gengar|Wigglytuff|Abra|Meowth|Clefable + Poké Doll|Cubone + Thick Club|Farfetch'd + Stick|Scyther + Poké Ball|Vaporeon + Great Ball|Jolteon + Master Ball|Omastar + Helix Fossil|Kabutops + Dome Fossil|Aerodactyl + Old Amber|Metapod + Butterfree|Kakuna + Beedrill|Geodude + Golem|Psyduck + Golduck|Seel + Dewgong|Sandshrew + Sandslash|Rattata + Raticate|Slowpoke + Slowbro|Growlithe + Arcanine|Horsea + Seadra|Poliwag + Poliwrath|Venonat + Venomoth|Hitmonchan + Hitmonlee|Gloom + Vileplume|Mankey + Primeape|Machop + Machamp|Pidgey + Pidgeot|Ekans + Arbok|Dratini + Dragonair|Drowzee + Hypno|Jynx + Mr. Mime|Surfing Pikachu|Kadabra + Alakazam|Goldeen + Seaking|Spearow + Fearow|Togepi|Charmeleon + Wartortle|Doduo + Dodrio|Starmie + Staryu|Bulbasaur + Ivysaur|Lickitung + Tangela|Koffing + Weezing|Rapidash + Ponyta|Krabby + Kingler|Caterpie + Weedle|Paras + Parasect|Pidgeotto + Marowak|Diglett + Dugtrio|Persian + Ninetales|Shellder + Cloyster|Kangaskhan + Tauros|Exeggutor + Exeggcute|Chikorita|Totodile|Cyndaquil|Snubbull|Mareep|Stantler|Wooper + Quagsire|Sunflora + Sunkern|Espeon + Umbreon|Bayleef + Meganium|Croconaw + Feraligatr|Quilava + Typhlosion|Lugia|Ho-Oh|Pikachu + Pichu
+
+@ mc2 | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Second_Generation | Monster Collection second series figure
+= product Monster Collection; set_name second series; maker Tomy
+? The page gives no years.
+skip 201
+1-251=1-251
+201a: Unown G
+25a: Surfing Pikachu
+
+@ mc4 | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fourth_Generation | Monster Collection MC series figure
+= product Monster Collection; set_name MC series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ marks earlier version, later renewed
+MC-1: Pichu
+MC-2: Pikachu
+MC-3: Raichu
+~
+MC-4: Bulbasaur
+~ marks earlier version, later renewed
+MC-5: Ivysaur
+MC-6: Venusaur
+~
+MC-7: Charmander
+~ marks earlier version, later renewed
+MC-8: Charmeleon
+MC-9: Charizard
+~
+MC-10: Squirtle
+~ marks earlier version, later renewed
+MC-11: Wartortle
+MC-12: Blastoise
+~ year 2009
+MC-13: Chikorita
+~
+MC-14: Bayleef
+MC-15: Meganium
+~ year 2009
+MC-16: Cyndaquil
+~
+MC-17: Quilava
+MC-18: Typhlosion
+~ year 2009
+MC-19: Totodile
+~
+MC-20: Croconaw
+MC-21: Feraligatr
+MC-22: Treecko
+MC-23: Grovyle
+MC-24: Sceptile
+MC-25: Torchic
+MC-26: Combusken
+MC-27: Blaziken
+MC-28: Mudkip
+MC-29: Marshtomp
+MC-30: Swampert
+MC-31: Eevee
+~ marks earlier version, later renewed
+MC-32: Vaporeon
+MC-33: Jolteon
+MC-34: Flareon
+~
+MC-35: Espeon
+MC-36: Umbreon
+~ marks earlier version, later renewed
+MC-37: Articuno
+MC-38: Zapdos
+MC-39: Moltres
+MC-40: Mewtwo
+~
+MC-41: Mew
+MC-42: Raikou
+MC-43: Entei
+MC-44: Suicune
+MC-45: Lugia
+MC-46: Ho-Oh
+~ marks earlier version, later renewed
+MC-47: Celebi
+~
+MC-48: Regirock
+MC-49: Regice
+MC-50: Registeel
+MC-51: Latias
+MC-52: Latios
+MC-53: Kyogre
+MC-54: Groudon
+MC-55: Rayquaza
+MC-56: Jirachi
+MC-57: Deoxys
+MC-58: Plusle
+MC-59: Minun
+~ marks earlier figure, number reused
+MC-60: Aipom
+~
+MC-61: Arbok
+~ marks earlier version, later renewed
+MC-62: Meowth
+~
+MC-63: Arcanine
+~ marks earlier figure, number reused
+MC-64: Machamp
+MC-65: Golem
+MC-66: Rapidash
+MC-67: Haunter
+~
+MC-68: Gengar
+MC-69: Onix
+~ marks earlier figure, number reused
+MC-70: Hitmonlee
+MC-71: Rhydon
+MC-72: Mr. Mime
+~
+MC-73: Scyther
+~ marks earlier figure, number reused
+MC-74: Pinsir
+MC-75: Tauros
+~
+MC-76: Gyarados
+~ marks earlier figure, number reused
+MC-77: Snorlax
+MC-78: Dragonair
+~
+MC-79: Dragonite
+~ marks earlier figure, number reused
+MC-80: Ariados
+MC-81: Marill
+MC-82: Sudowoodo
+~
+MC-83: Wobbuffet
+MC-84: Steelix
+MC-85: Scizor
+~ marks earlier figure, number reused
+MC-86: Heracross
+MC-87: Sneasel
+MC-88: Teddiursa
+~
+MC-89: Houndoom
+~ marks earlier figure, number reused
+MC-90: Phanpy
+MC-91: Donphan
+MC-92: Blissey
+~
+MC-93: Tyranitar
+~ marks earlier figure, number reused
+MC-94: Mightyena
+MC-95: Beautifly
+MC-96: Ludicolo
+MC-97: Swellow
+MC-98: Gardevoir
+MC-99: Slaking
+MC-100: Ninjask
+MC-101: Hariyama
+MC-102: Azurill
+MC-103: Skitty
+~
+MC-104: Aggron
+~ marks earlier figure, number reused
+MC-105: Roselia
+MC-106: Sharpedo
+MC-107: Wailord
+MC-108: Torkoal
+MC-109: Vibrava
+~
+MC-110: Flygon
+~ marks earlier figure, number reused
+MC-111: Zangoose
+MC-112: Corphish
+~
+MC-113: Armaldo
+MC-114: Milotic
+MC-115: Tropius
+MC-116: Absol
+~ marks earlier figure, number reused
+MC-117: Wynaut
+MC-118: Spheal
+~
+MC-119: Salamence
+MC-120: Metagross
+~ marks earlier figure, number reused
+MC-121: Munchlax
+~
+MC-122: Lucario
+~ marks earlier figure, number reused
+MC-123: Mime Jr.
+MC-124: Bonsly
+MC-125: Weavile
+~
+MC-126: Manaphy
+~ marks earlier figure, number reused
+MC-127: Mantyke
+MC-128: Chatot
+~
+MC-129: Buizel
+~ year 2006
+MC-130: Turtwig
+MC-131: Piplup
+MC-132: Chimchar
+MC-133: Buneary
+~ year 2006; marks earlier figure, number reused
+MC-134: Cherrim
+MC-135: Kricketot
+~ year 2006; marks earlier version, later renewed
+MC-136: Dialga
+~ year 2006
+MC-137: Electivire
+~ year 2006; marks earlier version, later renewed
+MC-138: Palkia
+~ year 2006
+MC-139: Pachirisu
+MC-140: Drapion
+~ year 2006; marks earlier figure, number reused
+MC-141: Starly
+~ year 2007; marks earlier figure, number reused
+MC-142: Budew
+~ year 2007
+MC-143: Croagunk
+MC-144: Prinplup
+MC-145: Staravia
+MC-146: Floatzel
+MC-147: Cranidos
+MC-148: Glameow
+MC-149: Shinx
+MC-150: Riolu
+
+@ mc4b | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fourth_Generation | Monster Collection MC series figure
+= product Monster Collection; set_name MC series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ year 2009
+MC-1: Spiky-eared Pichu
+~ year 2010
+MC-2: Pikachu
+MC-3: Raichu
+~ year 2008
+MC-5: Ivysaur
+~ year 2007
+MC-6: Venusaur
+~ year 2008
+MC-8: Charmeleon
+~ year 2007
+MC-9: Charizard
+~ year 2008
+MC-11: Wartortle
+~ year 2007
+MC-12: Blastoise
+MC-32: Vaporeon
+MC-33: Jolteon
+MC-34: Flareon
+~ year 2008
+MC-37: Articuno
+MC-38: Zapdos
+MC-39: Moltres
+~
+MC-40: Mewtwo
+~ year 2010
+MC-47: Celebi
+~ year 2008
+MC-60: Leafeon
+~ year 2007
+MC-62: Meowth
+~ year 2008; marks earlier figure, number reused
+MC-64: Ambipom
+~ year 2007; marks earlier figure, number reused
+MC-65: Kricketune
+~ year 2007
+MC-66: Magmortar
+~ year 2008; marks earlier figure, number reused
+MC-67: Carnivine
+~ year 2007; marks earlier figure, number reused
+MC-70: Probopass
+~ year 2008
+MC-71: Mesprit
+~ year 2007
+MC-72: Luxray
+~ year 2008
+MC-74: Magnezone
+MC-75: Hippowdon
+MC-77: Land Forme Shaymin
+MC-78: Grotle
+MC-80: Heatran
+MC-81: Dusknoir
+MC-82: Rotom
+MC-86: Azelf
+MC-87: Origin Forme Giratina
+~ year 2007
+MC-88: Darkrai
+MC-90: Rhyperior
+MC-91: Roserade
+~ year 2007; marks earlier figure, number reused
+MC-92: Lickilicky
+~ year 2007
+MC-94: Gallade
+MC-95: Happiny
+MC-96: Empoleon
+~ year 2007; marks earlier figure, number reused
+MC-97: Drifblim
+~ year 2007
+MC-98: Torterra
+MC-99: Vespiquen
+MC-100: Infernape
+~ year 2008
+MC-101: Gligar
+MC-102: Regigigas
+MC-103: Gliscor
+MC-105: Glaceon
+~ year 2007
+MC-106: Mismagius
+~ year 2008
+MC-107: Garchomp
+~ year 2007; marks earlier figure, number reused
+MC-108: Hippopotas
+~ year 2007
+MC-109: Shieldon
+~ year 2008; marks earlier version, later renewed
+MC-111: Giratina
+~ year 2008
+MC-112: Yanmega
+MC-117: Sky Forme Shaymin
+~ year 2007
+MC-118: Rampardos
+~ year 2008
+MC-121: Gible
+~ year 2009
+MC-123: Monferno
+~ year 2008
+MC-124: Chingling
+MC-125: Cresselia
+~ year 2009
+MC-127: Toxicroak
+~ year 2008
+MC-128: Lopunny
+~ year 2010
+MC-134: Zorua
+~ year 2008
+MC-135: Mamoswine
+~ year 2009
+MC-136: Dialga
+MC-138: Palkia
+~ year 2008
+MC-141: Uxie
+MC-142: Luxio
+
+@ mc4c | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fourth_Generation | Monster Collection MC series figure
+= product Monster Collection; set_name MC series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ year 2010
+MC-1: Pichu
+MC-64: Zoroark
+~ year 2008; marks earlier figure, number reused
+MC-65: Mothim
+~ year 2009
+MC-67: Staraptor
+MC-70: Arceus
+MC-92: Spiritomb
+MC-97: Bastiodon
+MC-108: Phione
+MC-111: Altered Forme Giratina
+
+@ mc4d | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fourth_Generation | Monster Collection MC series figure
+= product Monster Collection; set_name MC series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ year 2010
+MC-65: Togekiss
+
+@ mc5 | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fifth_Generation | Monster Collection M series figure
+= product Monster Collection; set_name M series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ year 2010
+M-001: Snivy
+M-002: Tepig
+M-003: Oshawott
+M-004: Axew
+~ year 2010; marks earlier figure, number reused
+M-005: Drilbur
+M-006: Pidove
+~ year 2010
+M-007: Sandile
+M-008: Munna
+M-009: Reshiram
+M-010: Zekrom
+M-011: Woobat
+M-012: Pansage
+M-013: Darumaka
+M-014: Yamask
+~ year 2011
+M-015: Servine
+M-016: Pignite
+M-017: Dewott
+M-018: Serperior
+M-019: Emboar
+M-020: Samurott
+M-021: Victini
+M-022: Minccino
+M-023: Deerling
+M-024: Scraggy
+M-025: Pansear
+M-026: Panpour
+M-027: Excadrill
+M-028: Emolga
+M-029: Druddigon
+M-030: Darmanitan
+M-031: Archeops
+M-032: Carracosta
+M-033: Escavalier
+M-034: Accelgor
+M-035: Golurk
+M-036: Hydreigon
+~ year 2011; marks limited edition, with Battrio puck
+M-037: Kyurem
+M-038: Volcarona
+~ year 2011
+M-039: Beartic
+M-040: Reuniclus
+M-041: Gothitelle
+M-042: Braviary
+~ year 2011; marks limited edition, with Battrio puck
+M-043: Tornadus
+M-044: Thundurus
+M-045: Landorus
+~ year 2012
+M-046: Stunfisk
+M-047: Cubchoo
+M-048: Cobalion
+M-049: Terrakion
+M-050: Virizion
+~ year 2011; marks earlier figure, number reused
+M-096: Kyogre
+M-128: Lucario
+M-141: Pachirisu
+M-142: Magmortar
+M-143: Electivire
+M-144: Rotom
+M-145: Staraptor
+M-146: Gliscor
+M-147: Rhyperior
+M-148: Togekiss
+~ year 2011
+M-149: Luxray
+~ year 2011; marks earlier figure, number reused
+M-150: Spiritomb
+~ year 2011
+M-051: Pichu
+M-052: Pikachu
+M-053: Raichu
+M-054: Bulbasaur
+M-055: Ivysaur
+M-056: Venusaur
+M-057: Charmander
+M-058: Charmeleon
+M-059: Charizard
+M-060: Squirtle
+M-061: Wartortle
+M-062: Blastoise
+M-063: Articuno
+M-064: Zapdos
+M-065: Moltres
+M-066: Mewtwo
+M-067: Mew
+M-068: Scyther
+M-069: Eevee
+M-070: Meowth
+M-071: Chikorita
+M-072: Bayleef
+M-073: Meganium
+M-074: Cyndaquil
+M-075: Quilava
+M-076: Typhlosion
+M-077: Totodile
+M-078: Croconaw
+M-079: Feraligatr
+M-080: Celebi
+M-081: Lugia
+M-082: Ho-Oh
+M-083: Raikou
+M-084: Suicune
+M-085: Entei
+M-086: Tyranitar
+M-087: Treecko
+M-088: Grovyle
+M-089: Sceptile
+M-090: Torchic
+M-091: Combusken
+M-092: Blaziken
+M-093: Mudkip
+M-094: Marshtomp
+M-095: Swampert
+M-097: Groudon
+M-098: Rayquaza
+M-099: Latias
+M-100: Latios
+M-101: Metagross
+M-102: Regirock
+M-103: Regice
+M-104: Registeel
+M-105: Jirachi
+M-106: Deoxys
+M-107: Aggron
+M-108: Salamence
+M-109: Flygon
+M-110: Milotic
+M-111: Turtwig
+M-112: Grotle
+M-113: Torterra
+M-114: Chimchar
+M-115: Monferno
+M-116: Infernape
+M-117: Piplup
+M-118: Prinplup
+M-119: Empoleon
+M-120: Dialga
+M-121: Palkia
+M-122: Darkrai
+M-123: Giratina
+M-124: Garchomp
+M-125: Regigigas
+M-126: Shaymin
+M-127: Arceus
+M-129: Manaphy
+M-130: Heatran
+M-131: Cresselia
+M-132: Zoroark
+M-133: Zorua
+M-134: Espeon
+M-135: Umbreon
+M-136: Jolteon
+M-137: Flareon
+M-138: Vaporeon
+M-139: Leafeon
+M-140: Glaceon
+
+@ mc5b | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fifth_Generation | Monster Collection M series figure
+= product Monster Collection; set_name M series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ year 2012
+M-005: Chandelure
+M-006: Sewaddle
+~ year 2011; marks earlier figure, number reused
+M-037: Kyurem
+~ year 2011
+M-038: Volcarona
+M-043: Tornadus
+M-044: Thundurus
+M-045: Landorus
+~ year 2013
+M-096: Sylveon
+M-128: Timburr
+~ year 2012
+M-141: Keldeo Ordinary Form
+M-142: Keldeo Resolute Form
+M-143: Cryogonal
+M-144: Audino
+M-145: Throh
+M-146: Meloetta Aria Forme
+M-147: Meloetta Pirouette Forme
+M-148: Sawk
+M-150: Boldore
+
+@ mc5c | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Fifth_Generation | Monster Collection M series figure
+= product Monster Collection; set_name M series; maker Takara Tomy
+? Some numbers were used again for another figure or a new version.
+~ year 2013
+M-037: Foongus
+
+@ mcplus | figure | https://bulbapedia.bulbagarden.net/wiki/Moncolle_plus | Moncolle plus figure
+= product Moncolle plus; maker Takara Tomy
+? The line began on June 6, 2009. The page gives no date for each figure.
+P-1: Pikachu, Turtwig, Piplup, Chimchar, Dialga, Palkia, Arceus, Croagunk, Rampardos, Darkrai, Scizor, Staraptor, Charizard, Regigigas, Rhyperior, Metagross, Dusknoir, Lucario, Glaceon, Mew, Giratina, Heatran, Garchomp, Entei, Suicune, Raikou, Ho-Oh, Lugia, Groudon, Zapdos, Kyogre, Moltres, Rayquaza, Articuno, Celebi, Mewtwo, Land Forme Shaymin, Zorua, Zoroark
+MP-01: Snivy, Tepig, Oshawott, Reshiram, Zekrom, Serperior, Emboar, Samurott, Victini, Excadrill, Druddigon, Golurk, Hydreigon
+
+@ mcl | figure | https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_L_Size | Moncollé L Size figure
+= product Moncollé L Size; size L; maker Takara Tomy
+? The page gives no dates.
+skip ML-27
+ML-01: Ho-Oh, Lugia, Groudon, Kyogre, Rayquaza, Dialga, Palkia, Reshiram, Zekrom, White Kyurem, Black Kyurem, Xerneas, Yveltal, Solgaleo, Lunala, Necrozma (Dusk Mane), Necrozma (Dawn Wings), Zacian, Zamazenta, Mewtwo, Necrozma (Ultra), Arceus, Giratina, White Zygarde (50% Forme), Eternatus, Zygarde (Complete Forme), White Zygarde (Complete Forme), Palkia (Origin Forme), Koraidon, Miraidon, Black Rayquaza
+
+@ mcget | figure | https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_Get | Moncollé Get figure
+= product Moncollé Get; maker Takara Tomy
+? The page gives no numbers. Each volume also has three secret figures it doesn't name.
+list order
+~ year 2016; marks volume 1, Meadow of Encounters
+1: Rowlet, Bounsweet, Bewear, Tauros, Snorlax, Garchomp
+~ year 2016; marks volume 2, Smoldering Cave
+7: Litten, Salandit, Turtonator, Lucario, Charizard, Magmortar
+~ year 2017; marks volume 3, Shore of Beginnings
+13: Popplio, Pyukumuku, Crabrawler, Lapras, Gyarados, Salamence
+~ year 2017; marks volume 4, Outlying Power Plant
+19: Pikachu, Pichu, Emolga, Electivire, Magnemite, Togedemaru
+
+@ kit98 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kit_Models | Pokémon kit model
+= product Pokémon kit models; year 1998; maker Tomy with Auldey; language Japanese
+? 001 to 019 walk when wound up. P-01 to P-16 are the second release, called Plamon.
+001: Dragonite, Charizard, Pikachu, Venusaur, Blastoise, Rhydon, Clefairy, Lapras, Nidoking, Mewtwo, Surfing Pikachu, Magikarp, Poliwrath, Shellder, Porygon, Psyduck, Parasect, Cubone, Togepi
+P-01: Charizard, Blastoise, Mewtwo, Scyther, Aerodactyl, Zapdos, Articuno, Gyarados, Raichu, Venusaur, Pikachu, Mew, Dragonite, Squirtle, Charmander, Bulbasaur
+
+@ coin99 | coin | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Battling_Coin_Game | Pokémon Battling Coin
+= product Pokémon Battling Coin Game; year 1999; maker Hasbro; language English
+? Coin 151, Mew, probably doesn't exist.
+~ artwork green base
+1-3=1-3; 10-11=10-11; 13-15=13-15; 43-47=43-47; 69-71=69-71; 102-103=102-103; 114=114; 123=123; 127=127
+~ artwork red base
+4-6=4-6; 37-38=37-38; 58-59=58-59; 77-78=77-78; 126=126; 136=136; 146=146
+~ artwork blue base
+7-9=7-9; 54-55=54-55; 60-62=60-62; 72-73=72-73; 86-87=86-87; 90-91=90-91; 98-99=98-99; 116-121=116-121; 129-131=129-131; 134=134; 138-139=138-139; 144=144
+~ artwork cyan base
+12=12; 16-18=16-18; 21-22=21-22; 83-85=83-85; 142=142
+~ artwork gray base
+19-20=19-20; 35-36=35-36; 39-40=39-40; 52-53=52-53; 108=108; 113=113; 115=115; 128=128; 132-133=132-133; 137=137; 143=143
+~ artwork black base
+23-24=23-24; 29-30=29-30; 32-33=32-33; 41-42=41-42; 48-49=48-49; 88-89=88-89; 92-94=92-94; 109-110=109-110
+~ artwork yellow base
+25-26=25-26; 81-82=81-82; 100-101=100-101; 125=125; 135=135; 145=145
+~ artwork brown base
+27-28=27-28; 31=31; 34=34; 50-51=50-51; 74-76=74-76; 95=95; 104-105=104-105; 111-112=111-112; 140-141=140-141
+~ artwork orange base
+56-57=56-57; 66-68=66-68; 106-107=106-107
+~ artwork purple base
+63-65=63-65; 79-80=79-80; 96-97=96-97; 122=122; 124=124; 147-150=147-150

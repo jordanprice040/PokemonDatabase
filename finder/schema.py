@@ -102,6 +102,6 @@ def load_catalog(path: str | Path) -> list[Collectible]:
 def load_all(data: str | Path) -> list[Collectible]:
     """The entries with their own page of facts, then the checklists."""
     from .checklists import load
-    out = load_catalog(Path(data) / "catalog.json") + load(Path(data) / "checklists.txt")
+    out = load_catalog(Path(data) / "catalog.json") + load(Path(data) / "checklists.txt") + load(Path(data) / "daiichi.txt")
     if len({c.id for c in out}) != len(out): raise ValueError("duplicate catalogue ids")
     return out
