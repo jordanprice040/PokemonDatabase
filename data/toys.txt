@@ -151,3 +151,233 @@ list order
 19: Mimikyu
 ~ year 2024
 20: Dragonite
+
+# Figures and other toys. Read from Bulbapedia on 2026-12-29.
+@ battletrainer | toy | https://bulbapedia.bulbagarden.net/wiki/Battle_Trainer | Battle Trainer figure
+= product Battle Trainer
+? The source gives no sizes.
+list order
+~ maker Hasbro; year 2005; printing Advanced Generation
+1: Venusaur, Charizard, Blastoise, Pikachu, Typhlosion, Sceptile, Blaziken, Swampert, Groudon, Rayquaza
+~ maker Hasbro; year 2005; printing 10th Anniversary Target bundle
+11: Pikachu and Groudon
+~ maker Bandai; printing Diamond & Pearl
+12: Torterra, Infernape, Empoleon, Dialga, Palkia
+
+@ funismeevee | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism blind box figure
+= product Funism blind box figure; maker Funism
+? The source gives no sizes or years for each series. Funism's first Pokémon figures came out in August 2022.
+list order
+~ printing Let's Go! Eevee Series
+1: Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon
+~ printing Adventure! Eevee Series
+10: Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon
+~ printing Enjoy! Eevee Series
+19: Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon
+
+@ funismpalm | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism Palmsize Wonders figure
+= product Pokémon Palmsize Wonders; maker Funism
+? The source gives no sizes or years. Two different Pikachu are listed in series 1.
+list order
+~ printing series 1
+1: Pikachu, Pikachu, Eevee, Bulbasaur, Charmander, Squirtle, Psyduck
+~ printing series 2
+8: Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon
+~ printing series 3
+16: Mew, Mewtwo, Gengar, Dragonite, Vulpix, Jigglypuff
+~ printing 30th Anniversary First Partners
+22: Bulbasaur/Charmander/Squirtle | Chikorita/Cyndaquil/Totodile | Treecko/Torchic/Mudkip | Turtwig/Chimchar/Piplup | Snivy/Tepig/Oshawott | Chespin/Fennekin/Froakie | Rowlet/Litten/Popplio | Grookey/Scorbunny/Sobble | Sprigatito/Fuecoco/Quaxly
+
+@ funismflock | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism flocked figure
+= product Pokémon Flocking Figures; maker Funism; set_name series 1; finish flocked
+? The source gives no sizes or years.
+list order
+1: Pikachu, Psyduck, Jigglypuff, Eevee
+
+@ funismpeek | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism Peekrin figure
+= product Pokémon Peekrin Figures; maker Funism; set_name series 1
+? The source gives no sizes or years.
+list order
+1: Pikachu, Eevee, Bulbasaur, Charmander, Squirtle, Meowth, Gengar, Pawmi
+
+@ funismhome | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism Home Collection
+= product Funism Home Collection; maker Funism
+? The source gives no sizes or years.
+list order
+1: Cubone, Gengar, Pikachu, Charmander, Bulbasaur, Sylveon, Leafeon, Psyduck, Captain Pikachu, Eevee
+
+@ funismprime | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism Prime Figure
+= product Funism Prime Figure; maker Funism
+? The source gives no sizes or years.
+list order
+~
+1: Pikachu, Eevee and Pikachu Party, Eevee and Pikachu Nebula, Psyduck and Slowpoke, Pikachu Stars, Charmander, Bulbasaur, Squirtle, Psyduck, Sylveon, Gengar, Jigglypuff, Leafeon, Fuecoco, Quaxly, Sprigatito, Pikachu Thunder, Ultimate Blastoise
+~ printing Good Buddy
+19: Charizard and Pikachu, Snorlax and Eevee, Mewtwo and Mew, Gardevoir and Sylveon
+
+@ funismtwink | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism Twinkmont figure
+= product Funism Twinkmont; maker Funism
+? The source gives no sizes or years.
+list order
+1: Pikachu, Gengar, Sylveon, Scorbunny, Meowth, Mewtwo, Gardevoir, Garchomp, Gyarados, Magikarp, Mew, Dragonite, Piplup, Togepi, Greninja, Lucario, Gholdengo, Tinkaton, Weezing, Sirfetch'd, Psyduck, Slowpoke, Gigantamax Pikachu, Gigantamax Gengar, Bulbasaur, Charmander, Squirtle, Armarouge, Ceruledge, Scizor, Scyther, Gigantamax Charizard, Gigantamax Eevee, Eevee, Espeon, Umbreon, Gastly, Mega Scizor, Vulpix, Snorlax, Maushold, Chansey, Jigglypuff, Mega Charizard Y, Mega Gengar, Mega Lucario, Haunter
+
+@ funismfriend | toy | https://bulbapedia.bulbagarden.net/wiki/Funism | Funism Pikachu and Friend figure
+= product Funism Pikachu and Friend; maker Funism
+? The source gives no sizes or years.
+list order
+1: Pikachu and Ditto, Pikachu and Jigglypuff, Pikachu and Mimikyu, Pikachu and Piplup, Pikachu and Psyduck, Pikachu and Rowlet, Pikachu and Squirtle, Pikachu and Vulpix
+
+@ first4figures | toy | https://bulbapedia.bulbagarden.net/wiki/First_4_Figures | First 4 Figures statue
+= product First 4 Figures Pokémon statue; maker First 4 Figures
+? The source gives no sizes, and years only for Charizard.
+list order
+~ year 2021
+1: Charizard Rising Flames
+~
+2: Blastoise Drenching Waters, Looming Shadows, Venusaur Charging Light, Dragonite Piercing Beam, Garchomp Raging Fury, Gyarados Beaming Ferocity, Toxtricity Amplifying Waves
+
+@ marbles | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Collector_Marbles | Pokémon Collector Marble
+= product Pokémon Collector Marbles; maker Marble King (sold by Toy Biz)
+? Marbles were also made as larger Power marbles. The source doesn't list which Pokémon exist in which size.
+list order
+~ printing series 1 pouch; year 2000
+1: Charmander, Dragonite, Hitmonlee, Koffing, Machamp, Meowth, Pikachu, Rhydon
+~ printing series 2 pouch; year 2000
+9: Butterfree, Charmeleon, Clefairy, Eevee, Electrode, Golem, Sandshrew, Vileplume
+~ printing series 3 pouch
+17: Blastoise, Poliwhirl, Slowbro, Exeggutor, Kangaskhan, Electabuzz, Snorlax
+~ printing case; year 2000
+24: Arcanine, Beedrill, Cubone, Hitmonchan, Raichu, Squirtle, Venusaur, Zapdos
+~ printing Poké Ball Carry Case Power marble
+32: Ash, Brock, James, Jessie, Misty
+
+@ mightybeanz | toy | https://bulbapedia.bulbagarden.net/wiki/Mighty_Beanz_Pok%C3%A9mon:_Advanced | Mighty Beanz Pokémon: Advanced
+= product Mighty Beanz Pokémon: Advanced; maker Moose Toys; year 2005
+1: Pikachu, Pichu, Raichu, Igglybuff, Jigglypuff, Wigglytuff, Azurill, Marill, Azumarill, Geodude, Graveler, Golem, Mudkip, Marshtomp, Swampert, Torchic, Combusken, Blaziken, Treecko, Grovyle, Sceptile, Shuppet, Banette, Psyduck, Golduck, Wynaut, Wobbuffet, Duskull, Dusclops, Poochyena, Mightyena, Ash, Brock, Jessie, James, Cacnea, Groudon, Kyogre, Donphan, Phanpy, Ninjask, Sableye, Baltoy, Beautifly, Corphish, Crawdaunt, Electrike, Makuhita, Hariyama, Claydol, Nosepass, Absol, Seviper, Zigzagoon, Shiftry, Nuzleaf, Latios, Latias
+
+@ jakksbf | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Action_Figure | Pokémon Battle Frontier action figure
+= product Pokémon Action Figure; maker Jakks Pacific; year 2007; set_name Battle Frontier
+? The source gives no sizes.
+list order
+~ printing series 1 single pack
+1: Squirtle, Sitting Pikachu, Standing Pikachu, Geodude, Mudkip, Breloom, Latias, Bonsly, Munchlax, Lucario
+~ printing series 2 single pack
+11: Charmander, Attacking Pikachu, Sitting Pikachu, Geodude, Mew, Aipom, Grovyle, Blaziken, Ludicolo, Weavile
+~ printing series 1 multi-pack
+21: Pikachu/Squirtle/Latios | Geodude/Numel/Latias | Spheal/Shiftry/Mudkip | Bonsly/Ludicolo/Pikachu | Munchlax/Blaziken/Grovyle
+~ printing series 2 multi-pack
+26: Pikachu/Salamence/Minun | Meowth/Groudon/Aipom | Totodile/Charizard/Plusle | Latias/Shiftry/Phanpy | Mime Jr./Weavile/Mew
+
+@ jakksdp | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Action_Figure | Pokémon Diamond & Pearl action figure
+= product Pokémon Action Figure; maker Jakks Pacific; set_name Diamond & Pearl
+? Sold between 2007 and 2010. The source gives no sizes.
+list order
+~ printing series 1 single pack
+1: Aipom, Machop, Pikachu, Munchlax, Chatot, Manaphy, Mime Jr., Mantyke, Buizel, Pikachu, Croagunk
+~ printing series 2 single pack
+12: Starly, Pachirisu, Buneary, Electivire, Cherrim, Chimchar, Turtwig, Piplup, Pikachu, Croagunk, Kricketot, Golem
+~ printing series 3 single pack
+24: Chatot, Kricketot, Sudowoodo, Glameow, Drapion, Dialga, Palkia, Bidoof, Ponyta, Carnivine, Golem, Manaphy
+~ printing series 4 single pack
+36: Crobat, Staravia, Electivire, Shinx, Monferno, Prinplup, Grotle, Shieldon, Misdreavus, Budew, Cherrim, Girafarig
+~ printing series 5 single pack
+48: Torterra, Infernape, Shellos (East Sea), Buneary, Empoleon, Roselia, Shellos (West Sea), Riolu, Kricketot, Golduck, Cranidos
+~ printing series 6 single pack
+59: Yanma, Cranidos, Whiscash, Drifloon, Feebas, Riolu, Rhydon, Croagunk, Geodude, Chimecho, Golduck
+~ printing series 7 single pack
+70: Happiny, Roselia, Snorlax, Wobbuffet, Sneasel, Gallade, Psyduck, Drifblim
+~ printing series 8 single pack
+78: Kricketot, Buizel, Drapion, Medicham, Mantyke, Chatot, Rhydon, Starly, Chimecho
+~ printing series 9 single pack
+87: Mantine, Darkrai, Zubat, Purugly, Meditite, Wingull, Kricketune, Magmar, Kirlia, Rhyperior, Skorupi
+~ printing series 10 single pack
+98: Riolu, Pelipper, Girafarig, Stunky, Magmortar, Cranidos, Golduck, Magnemite
+~ printing series 11 single pack
+106: Magneton, Cherubi, Feebas, Rhydon, Wurmple, Beautifly, Dustox, Lickitung, Togepi
+~ printing series 12 single pack
+115: Chingling, Gligar, Hippopotas, Pichu, Wooper, Gastly, Porygon, Golbat, Gardevoir, Kabuto, Omanyte
+~ printing series 13 single pack
+126: Shaymin, Carnivine, Mamoswine, Magnezone, Happiny, Giratina, Monferno, Prinplup, Grotle, Ambipom, Yanmega, Regigigas
+~ printing series 14 single pack
+138: Shaymin, Regirock, Registeel, Unown, Rapidash, Porygon2, Regice, Haunter, Glaceon, Jolteon, Flareon, Giratina
+~ printing series 15 single pack
+150: Gligar, Cleffa, Goldeen, Hoothoot, Chikorita, Cyndaquil, Totodile, Crobat, Togetic, Eevee, Ponyta, Aipom
+~ printing series 16 single pack
+162: Meowth, Arceus, Misdreavus, Quagsire, Sneasel, Wooper, Electabuzz, Ho-Oh, Lugia, Heracross
+~ printing series 17 single pack
+172: Arceus, Rotom, Espeon, Umbreon, Leafeon, Azurill, Gible, Swinub, Vaporeon, Luxio, Mismagius, Bibarel
+~ printing series 18 single pack
+184: Entei, Raikou, Suicune, Zoroark, Zorua, Celebi, Cyndaquil, Infernape, Torterra, Piplup, Buneary
+
+@ jakksdpm | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Action_Figure | Pokémon Diamond & Pearl action figure pack
+= product Pokémon Action Figure; maker Jakks Pacific; set_name Diamond & Pearl
+? Sold between 2007 and 2010. The source gives no sizes.
+list order
+~ printing series 1 to 8 multi-pack
+1: Machop/Starly/Piplup | Croagunk/Pikachu/Chimchar | Pikachu/Turtwig/Cherrim | Electivire/Buneary/Meowth | Geodude/Pachirisu/Lucario | Sudowoodo/Pikachu/Carnivine | Budew/Ponyta/Bonsly | Bidoof/Drapion/Pikachu | Palkia/Golem/Weavile | Kricketot/Munchlax/Dialga | Chatot/Glameow/Monferno | Prinplup/Crobat/Manaphy | Buizel/Shinx/Grotle | Pikachu/Staravia/Girafarig | Shieldon/Mantyke/Misdreavus | Burmy/Cranidos/Piplup | Chimchar/Burmy/Torterra | Pachirisu/Golduck/Empoleon | Riolu/Roselia/Turtwig | Burmy/Pikachu/Infernape | Dialga/Shellos/Mothim | Glameow/Uxie/Wormadam | Kricketot/Azelf/Wormadam | Palkia/Shellos/Wormadam | Sudowoodo/Roserade/Mesprit | Chatot/Golduck/Croagunk | Monferno/Glameow/Shinx | Electivire/Grotle/Buneary | Geodude/Shieldon/Ponyta | Prinplup/Buizel/Cherrim | Kricketot/Burmy/Palkia | Rhydon/Glameow/Meowth | Staravia/Mime Jr./Burmy | Dialga/Feebas/Drifloon | Whiscash/Burmy/Chimecho | Girafarig/Gallade/Happiny | Lickilicky/Lucario/Wobbuffet | Snorlax/Machop/Drifblim | Psyduck/Bonsly/Cranidos | Sneasel/Yanma/Budew
+~ printing series 9 multi-pack
+41: Aipom/Feebas/Wormadam | Chimecho/Buizel/Wormadam | Drapion/Chatot/Kricketot | Medicham/Mantyke/Starly | Rhydon/Munchlax/Wormadam
+~ printing series 10 multi-pack
+46: Shieldon/Meditite/Mantine | Weavile/Wingull/Meowth | Shinx/Zubat/Rhyperior | Skorupi/Kirlia/Darkrai | Kricketune/Eevee/Whiscash
+~ printing series 12 multi-pack
+51: Wurmple/Magneton/Empoleon | Lickitung/Beautifly/Torterra | Infernape/Shieldon/Dustox | Mothim/Togepi/Cranidos | Sudowoodo/Cherubi/Munchlax
+~ printing series 13 multi-pack
+56: Omanyte/Wooper/Pichu | Gligar/Porygon/Gardevoir | Golbat/Gastly/Electivire | Chingling/Kabuto/Hippopotas | Chimecho/Croagunk/Magikarp
+~ printing series 14 multi-pack
+61: Wobbuffet/Yanmega/Shaymin | Ambipom/Buizel/Giratina | Magnezone/Roserade/Prinplup
+~ printing series 16 multi-pack
+64: Mantine/Snorlax/Gold Chikorita | Golem/Machop/Gold Cyndaquil | Magneton/Rhydon/Gold Totodile
+~ printing series 17 multi-pack
+67: Phanpy/Porygon/Silver Chikorita | Gastly/Wobbuffet/Silver Cyndaquil | Magmar/Girafarig/Silver Totodile
+~ printing series 18 multi-pack
+70: Darkrai/Arceus/Shaymin | Dialga/Palkia/Giratina | Pikachu/Regigigas/Manaphy
+~ printing series 19 multi-pack
+73: Entei/Celebi/Wobbuffet | Mime Jr./Zorua/Raikou | Suicune/Zoroark/Carnivine
+
+@ jakkselec | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Deluxe_Electronic_Figures | Pokémon Deluxe Electronic Figure
+= product Pokémon Deluxe Electronic Figures; maker Jakks Pacific
+? The source gives no sizes.
+list order
+~ printing Battle Frontier series 1; year 2006
+1: Blastoise, Pikachu
+~ printing Battle Frontier series 2; year 2006
+3: Machamp, Mewtwo, Blaziken, Metagross, Defense Forme Deoxys
+~ printing Diamond and Pearl series 1; year 2007
+8: Lucario, Electivire, Dialga, Palkia
+~ printing Diamond and Pearl series 2; year 2007
+12: Grotle, Monferno, Prinplup, Cranidos
+
+@ choroq | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Diamond_and_Pearl_Choro-Qs | Pokémon Diamond and Pearl Choro-Q
+= product Pokémon: Diamond and Pearl Choro-Qs; maker Takara Tomy
+list order
+~ printing first release; year 2007
+1: Pikachu, Turtwig, Chimchar, Piplup
+~ printing second release; year 2008
+5: Torterra, Infernape, Empoleon
+~ printing third release; year 2008
+8: Dialga, Altered Forme Giratina, Sky Forme Shaymin
+
+@ figuarts | toy | https://bulbapedia.bulbagarden.net/wiki/S.H.Figuarts | Bandai Pokémon action figure
+= maker Bandai; product Bandai action figure
+? The source gives no sizes.
+list order
+~ product D-Arts; printing D-Arts; year 2013
+1: Mewtwo, Charizard, Blastoise, Venusaur
+~ product S.H.Figuarts; printing S.H.Figuarts Arts Remix; year 2019
+5: Mewtwo
+~ product S.H.Figuarts; printing S.H.Figuarts Arts Remix; year 2016
+6: Charizard
+~ product S.H.Figuarts; printing S.H.Figuarts Arts Remix; year 2019
+7: Blastoise
+~ product S.H.Figuarts; printing S.H.Figuarts; year 2014
+8: Mega Blaziken, Lucario
+~ product S.H.Figuarts; printing S.H.Figuarts; year 2016
+10: Pikachu
+~ product S.H.Figuarts; year 2017; printing S.H.Figuarts reissue
+11: Pikachu
+
+@ chogokin | toy | https://bulbapedia.bulbagarden.net/wiki/Chogokin | Chogokin
+= product Chogokin; maker Bandai; year 2024
+? Both released on November 28, 2024.
+list order
+1: Iron Bundle, Iron Moth

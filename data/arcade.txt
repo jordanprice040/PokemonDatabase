@@ -2826,6 +2826,1223 @@ v02-034★: Oshawott
 ~ marks rank Special
 15-058★: Wooper
 
+@ battrio17 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Gathering_of_Legendary_%26_Mirage_Pok%C3%A9mon!_Explosive_Double_Moves_(Battrio) | Pokémon Battrio puck, Great Gathering of Legendary & Mirage Pokémon! Explosive Double Moves,
+= product Pokémon Battrio; set_name Great Gathering of Legendary & Mirage Pokémon! Explosive Double Moves; maker Takara Tomy A.R.T.S
+~ marks rank Master
+17-001: Mewtwo, Mew, Ho-Oh, Lugia, Celebi, Kyogre, Groudon, Rayquaza, Lucario, Regigigas
+~ marks rank Hyper
+17-011: Charizard, Machamp, Blissey, Latias, Latios, Torterra, Infernape, Empoleon, Garchomp, Metagross, Dusknoir, Togekiss, Staraptor
+~ marks rank Super
+17-024: Pikachu, Monferno, Bronzong, Drapion, Weavile, Chansey, Lapras, Rampardos, Magmar, Steelix, Umbreon, Ambipom, Metang
+~ marks rank Normal
+17-037: Sneasel, Shinx, Bronzor, Gible, Happiny, Munchlax, Scyther, Riolu, Onix, Torkoal, Buneary, Eevee
+
+@ battrio18 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Gathering_of_Legendary_%26_Mirage_Pok%C3%A9mon!_Transforming_Forme_Change_(Battrio) | Pokémon Battrio puck, Great Gathering of Legendary & Mirage Pokémon! Transforming Forme Change,
+= product Pokémon Battrio; set_name Great Gathering of Legendary & Mirage Pokémon! Transforming Forme Change; maker Takara Tomy A.R.T.S
+~ marks rank Master
+18-001: Arceus, Dialga, Palkia, Giratina, Deoxys, Shaymin, Jirachi, Raikou, Entei, Suicune, Manaphy, Darkrai
+~ marks rank Hyper
+18-013: Articuno, Zapdos, Moltres, Regirock, Regice, Registeel, Uxie, Mesprit, Azelf, Heatran, Cresselia, Blaziken, Swampert
+~ marks rank Super
+18-026: Rotom, Rotom, Rotom, Rotom, Rotom
+~ marks rank Special
+18-031: Plusle, Minun, Croagunk, Wooper, Gyarados, Regigigas, Garchomp, Luxray, Raichu
+~ marks rank Normal
+18-040: Chimchar, Turtwig, Piplup, Leafeon, Umbreon
+~
+18-045: Pikachu
+~ marks rank Super
+18-046: Gyarados, Snorlax, Magmortar, Electivire, Machamp, Combusken, Marshtomp, Grovyle, Abomasnow, Drapion
+
+@ battriov04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Sacred_Sword_Gathering_(Battrio) | Pokémon Battrio puck, Sacred Sword Gathering,
+= product Pokémon Battrio; set_name Sacred Sword Gathering; maker Takara Tomy A.R.T.S
+~ marks rarity V
+v04-001: Cobalion, Terrakion, Virizion
+~ marks rarity Fourth
+v04-004: Tornadus, Thundurus, Landorus
+~ marks rarity Triple
+v04-007: Cobalion, Terrakion, Virizion
+~ marks rarity Double
+v04-010: Emboar, Serperior, Samurott
+~ marks rarity Single
+v04-013: Scolipede, Gigalith, Pansage, Minccino
+~ marks rarity Double
+v04-017: Volcarona, Lugia, Ho-Oh
+~ marks rarity Single
+v04-020: Cofagrigus, Gigalith, Panpour, Snivy
+~ marks rarity Double
+v04-024: Zekrom, Bisharp
+~ marks rarity Single
+v04-026: Gothitelle, Hydreigon, Audino, Emolga
+~ marks rarity Double
+v04-030: Reshiram, Gothitelle
+~ marks rarity Single
+v04-032: Bisharp, Scraggy, Mandibuzz, Pansear, Tepig
+~ marks rarity Double
+v04-037: Victini
+~ marks rarity Single
+v04-038: Accelgor, Escavalier, Zoroark, Braviary, Excadrill
+~ marks rarity Double
+v04-043: Kyurem, Klinklang
+~ marks rarity Single
+v04-045: Zoroark, Darmanitan, Musharna, Oshawott
+~ marks rarity Double
+v04-★: Arceus
+
+@ battriov05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Legendary_%26_Mirage_Shining_Victory_(Battrio) | Pokémon Battrio puck, Legendary & Mirage Shining Victory,
+= product Pokémon Battrio; set_name Legendary & Mirage Shining Victory; maker Takara Tomy A.R.T.S
+~ marks rarity V
+v05-001: Reshiram, Zekrom
+~ marks rarity Fourth
+v05-003: Kyurem
+~ marks rarity Triple
+v05-004: Victini, Volcarona
+~ marks rarity Double
+v05-006: Thundurus
+~ marks rarity Single
+v05-007: Darkrai, Lugia, Ho-Oh, Articuno, Zapdos, Moltres
+~ marks rarity Double
+v05-013: Landorus
+~ marks rarity Single
+v05-014: Arceus, Dialga, Palkia, Giratina, Giratina, Jirachi
+~ marks rarity Double
+v05-020: Tornadus
+~ marks rarity Single
+v05-021: Kyogre, Groudon, Rayquaza, Manaphy, Shaymin, Shaymin, Phione
+~ marks rarity Double
+v05-028: Virizion
+~ marks rarity Single
+v05-029: Cresselia, Latias, Latios, Uxie, Mesprit, Azelf
+~ marks rarity Double
+v05-035: Cobalion
+~ marks rarity Single
+v05-036: Mewtwo, Mew, Deoxys, Raikou, Entei, Suicune
+~ marks rarity Double
+v05-042: Terrakion
+~ marks rarity Single
+v05-043: Regigigas, Heatran, Celebi, Regirock, Regice, Registeel
+~
+v05-★: Snivy
+v05-★: Tepig
+v05-★: Oshawott
+v05-★: Pichu
+
+@ ga-oleul2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 2,
+= product Pokémon Ga-Olé; set_name Ultra Legend set 2; maker Takara Tomy A.R.T.S
+~ marks grade 3
+UL2-001: Espeon
+~ marks grade 4
+UL2-002: Espeon
+~ marks grade 3
+UL2-003: Umbreon
+~ marks grade 4
+UL2-004: Umbreon
+~ marks grade 1
+UL2-005: Poliwag
+~ marks grade 2
+UL2-006: Poliwhirl
+~ marks grade 3
+UL2-007: Politoed
+~ marks grade 1
+UL2-008: Tentacool
+~ marks grade 2
+UL2-009: Tentacruel
+~ marks grade 3
+UL2-010: Tentacruel
+~ marks grade 1
+UL2-011: Happiny
+~ marks grade 2
+UL2-012: Chansey
+~ marks grade 3
+UL2-013: Blissey
+~ marks grade 4
+UL2-014: Blissey
+~ marks grade 1
+UL2-015: Nosepass
+~ marks grade 2
+UL2-016: Probopass
+~ marks grade 3
+UL2-017: Probopass
+~ marks grade 1
+UL2-018: Litwick
+~ marks grade 2
+UL2-019: Lampent
+~ marks grade 3
+UL2-020: Chandelure
+~ marks grade 1
+UL2-021: Vanillite
+~ marks grade 2
+UL2-022: Vanillish
+~ marks grade 3
+UL2-023: Vanilluxe
+~ marks grade 4
+UL2-024: Vanilluxe
+~ marks grade 2
+UL2-025: Golett
+~ marks grade 3
+UL2-026: Golurk
+~ marks grade 4
+UL2-027: Golurk
+~ marks grade 1
+UL2-028: Munchlax
+~ marks grade 2
+UL2-029: Munchlax
+~ marks grade 3
+UL2-030: Snorlax
+~ marks grade 4
+UL2-031: Snorlax
+~ marks grade 1
+UL2-032: Magnemite
+~ marks grade 2
+UL2-033: Magneton
+~ marks grade 3
+UL2-034: Magnezone
+~ marks grade 4
+UL2-035: Magnezone
+~ marks grade 1
+UL2-036: Roggenrola
+~ marks grade 2
+UL2-037: Boldore
+~ marks grade 3
+UL2-038: Gigalith
+~ marks grade 4
+UL2-039: Gigalith
+~ marks grade 1
+UL2-040: Bounsweet
+~ marks grade 2
+UL2-041: Steenee
+~ marks grade 3
+UL2-042: Tsareena
+~ marks grade 4
+UL2-043: Tsareena
+~ marks grade 3
+UL2-044: Scyther
+~ marks grade 4
+UL2-045: Scizor
+~ marks grade 1
+UL2-046: Bagon
+~ marks grade 2
+UL2-047: Shelgon
+~ marks grade 3
+UL2-048: Salamence
+~ marks grade 4
+UL2-049: Salamence, Tornadus, Tornadus, Thundurus, Thundurus, Landorus, Landorus
+~ marks grade 5
+UL2-056: Reshiram, Zekrom, Rayquaza, Darkrai, Necrozma, Necrozma, Celesteela, Xurkitree
+~ marks grade 3
+UL2-007★: Politoed
+~ marks grade 4
+UL2-027★: Golurk
+~ marks grade 3
+D4-051☆: Poipole
+~ marks grade 4
+D4-052☆: Poipole
+
+@ ga-oleul3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 3,
+= product Pokémon Ga-Olé; set_name Ultra Legend set 3; maker Takara Tomy A.R.T.S
+~ marks grade 1
+UL3-001: Bulbasaur
+~ marks grade 2
+UL3-002: Ivysaur
+~ marks grade 3
+UL3-003: Venusaur
+~ marks grade 4
+UL3-004: Venusaur
+~ marks grade 1
+UL3-005: Charmander
+~ marks grade 2
+UL3-006: Charmeleon
+~ marks grade 3
+UL3-007: Charizard
+~ marks grade 4
+UL3-008: Charizard, Charizard
+~ marks grade 1
+UL3-010: Squirtle
+~ marks grade 2
+UL3-011: Wartortle
+~ marks grade 3
+UL3-012: Blastoise
+~ marks grade 4
+UL3-013: Blastoise
+~ marks grade 3
+UL3-014: Leafeon
+~ marks grade 4
+UL3-015: Leafeon
+~ marks grade 3
+UL3-016: Glaceon
+~ marks grade 4
+UL3-017: Glaceon
+~ marks grade 3
+UL3-018: Sylveon
+~ marks grade 4
+UL3-019: Sylveon
+~ marks grade 1
+UL3-020: Venonat
+~ marks grade 2
+UL3-021: Venomoth
+~ marks grade 3
+UL3-022: Venomoth
+~ marks grade 1
+UL3-023: Mankey
+~ marks grade 2
+UL3-024: Primeape
+~ marks grade 3
+UL3-025: Primeape
+~ marks grade 1
+UL3-026: Ponyta
+~ marks grade 2
+UL3-027: Rapidash
+~ marks grade 3
+UL3-028: Rapidash
+~ marks grade 2
+UL3-029: Porygon
+~ marks grade 3
+UL3-030: Porygon2
+~ marks grade 4
+UL3-031: Porygon-Z
+~ marks grade 2
+UL3-032: Tangela
+~ marks grade 3
+UL3-033: Tangrowth
+~ marks grade 4
+UL3-034: Tangrowth
+~ marks grade 1
+UL3-035: Dratini
+~ marks grade 2
+UL3-036: Dragonair
+~ marks grade 3
+UL3-037: Dragonite
+~ marks grade 4
+UL3-038: Dragonite
+~ marks grade 1
+UL3-039: Abra
+~ marks grade 2
+UL3-040: Kadabra
+~ marks grade 3
+UL3-041: Alakazam
+~ marks grade 4
+UL3-042: Alakazam
+~ marks grade 1
+UL3-043: Gastly
+~ marks grade 2
+UL3-044: Haunter
+~ marks grade 3
+UL3-045: Gengar
+~ marks grade 4
+UL3-046: Gengar
+~ marks grade 2
+UL3-047: Onix
+~ marks grade 3
+UL3-048: Steelix
+~ marks grade 4
+UL3-049: Steelix
+~ marks grade 3
+UL3-050: Kangaskhan
+~ marks grade 4
+UL3-051: Kangaskhan
+~ marks grade 2
+UL3-052: Magikarp
+~ marks grade 3
+UL3-053: Gyarados
+~ marks grade 4
+UL3-054: Gyarados, Cresselia, Manaphy, Heatran
+~ marks grade 5
+UL3-058: Articuno, Zapdos, Moltres, Mewtwo, Mewtwo, Mew, White Kyurem, Black Kyurem, Zeraora, Stakataka, Blacephalon
+~ marks grade 3
+UL3-028★: Rapidash
+~ marks grade 4
+UL3-031★: Porygon-Z
+
+@ ga-oleul4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 4,
+= product Pokémon Ga-Olé; set_name Ultra Legend set 4; maker Takara Tomy A.R.T.S
+~ marks grade 1
+UL4-001: Treecko
+~ marks grade 2
+UL4-002: Grovyle
+~ marks grade 3
+UL4-003: Sceptile
+~ marks grade 4
+UL4-004: Sceptile
+~ marks grade 1
+UL4-005: Torchic
+~ marks grade 2
+UL4-006: Combusken
+~ marks grade 3
+UL4-007: Blaziken
+~ marks grade 4
+UL4-008: Blaziken
+~ marks grade 1
+UL4-009: Mudkip
+~ marks grade 2
+UL4-010: Marshtomp
+~ marks grade 3
+UL4-011: Swampert
+~ marks grade 4
+UL4-012: Swampert
+~ marks grade 1
+UL4-013: Chikorita
+~ marks grade 2
+UL4-014: Bayleef
+~ marks grade 3
+UL4-015: Meganium
+~ marks grade 4
+UL4-016: Meganium
+~ marks grade 1
+UL4-017: Cyndaquil
+~ marks grade 2
+UL4-018: Quilava
+~ marks grade 3
+UL4-019: Typhlosion
+~ marks grade 4
+UL4-020: Typhlosion
+~ marks grade 1
+UL4-021: Totodile
+~ marks grade 2
+UL4-022: Croconaw
+~ marks grade 3
+UL4-023: Feraligatr
+~ marks grade 4
+UL4-024: Feraligatr
+~ marks grade 1
+UL4-025: Meowth
+~ marks grade 2
+UL4-026: Persian
+~ marks grade 3
+UL4-027: Persian
+~ marks grade 1
+UL4-028: Doduo
+~ marks grade 2
+UL4-029: Dodrio
+~ marks grade 3
+UL4-030: Dodrio
+~ marks grade 1
+UL4-031: Murkrow
+~ marks grade 2
+UL4-032: Honchkrow
+~ marks grade 3
+UL4-033: Honchkrow
+~ marks grade 1
+UL4-034: Geodude
+~ marks grade 2
+UL4-035: Graveler
+~ marks grade 3
+UL4-036: Golem
+~ marks grade 4
+UL4-037: Golem
+~ marks grade 1
+UL4-038: Machop
+~ marks grade 2
+UL4-039: Machoke
+~ marks grade 3
+UL4-040: Machamp
+~ marks grade 4
+UL4-041: Machamp
+~ marks grade 1
+UL4-042: Rhyhorn
+~ marks grade 2
+UL4-043: Rhydon
+~ marks grade 3
+UL4-044: Rhyperior
+~ marks grade 4
+UL4-045: Rhyperior
+~ marks grade 3
+UL4-046: Aerodactyl
+~ marks grade 4
+UL4-047: Aerodactyl
+~ marks grade 1
+UL4-048: Beldum
+~ marks grade 2
+UL4-049: Metang
+~ marks grade 3
+UL4-050: Metagross
+~ marks grade 4
+UL4-051: Metagross
+~ marks grade 5
+UL4-052: Latias, Latios
+~ marks grade 4
+UL4-054: Uxie, Mesprit, Azelf
+~ marks grade 5
+UL4-057: Dialga, Palkia, Arceus, Arceus, Arceus, Arceus
+~ marks grade 3
+UL4-063: Meltan
+~ marks grade 4
+UL4-064: Melmetal
+~ marks grade 5
+UL4-065: Melmetal, Pheromosa, Kartana
+~ marks grade 3
+UL4-033★: Honchkrow
+UL4-030★: Dodrio
+
+@ ga-oleul5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 5,
+= product Pokémon Ga-Olé; set_name Ultra Legend set 5; maker Takara Tomy A.R.T.S
+~ marks grade 1
+UL5-001: Turtwig
+~ marks grade 2
+UL5-002: Grotle
+~ marks grade 3
+UL5-003: Torterra
+~ marks grade 4
+UL5-004: Torterra
+~ marks grade 1
+UL5-005: Chimchar
+~ marks grade 2
+UL5-006: Monferno
+~ marks grade 3
+UL5-007: Infernape
+~ marks grade 4
+UL5-008: Infernape
+~ marks grade 1
+UL5-009: Piplup
+~ marks grade 2
+UL5-010: Prinplup
+~ marks grade 3
+UL5-011: Empoleon
+~ marks grade 4
+UL5-012: Empoleon
+~ marks grade 1
+UL5-013: Mime Jr.
+~ marks grade 2
+UL5-014: Mr. Mime
+~ marks grade 3
+UL5-015: Mr. Mime
+~ marks grade 1
+UL5-016: Slowpoke
+~ marks grade 2
+UL5-017: Slowbro
+~ marks grade 3
+UL5-018: Slowking
+~ marks grade 4
+UL5-019: Slowking
+~ marks grade 1
+UL5-020: Elekid
+~ marks grade 2
+UL5-021: Electabuzz
+~ marks grade 3
+UL5-022: Electivire
+~ marks grade 4
+UL5-023: Electivire
+~ marks grade 1
+UL5-024: Magby
+~ marks grade 2
+UL5-025: Magmar
+~ marks grade 3
+UL5-026: Magmortar
+~ marks grade 4
+UL5-027: Magmortar
+~ marks grade 1
+UL5-028: Swinub
+~ marks grade 2
+UL5-029: Piloswine
+~ marks grade 3
+UL5-030: Mamoswine
+~ marks grade 4
+UL5-031: Mamoswine
+~ marks grade 1
+UL5-032: Larvitar
+~ marks grade 2
+UL5-033: Pupitar
+~ marks grade 3
+UL5-034: Tyranitar
+~ marks grade 4
+UL5-035: Tyranitar
+~ marks grade 1
+UL5-036: Riolu
+~ marks grade 2
+UL5-037: Lucario
+~ marks grade 3
+UL5-038: Lucario
+~ marks grade 4
+UL5-039: Lucario
+~ marks grade 1
+UL5-040: Ralts
+~ marks grade 2
+UL5-041: Kirlia
+~ marks grade 3
+UL5-042: Gardevoir
+~ marks grade 4
+UL5-043: Gardevoir
+~ marks grade 3
+UL5-044: Pinsir
+~ marks grade 4
+UL5-045: Pinsir
+~ marks grade 3
+UL5-046: Heracross
+~ marks grade 4
+UL5-047: Heracross
+~ marks grade 5
+UL5-048: Primal Kyogre, Primal Groudon, Deoxys, Deoxys, Deoxys, Deoxys
+~ marks grade 4
+UL5-054: Jirachi, Shaymin, Shaymin, Victini, Keldeo
+~ marks grade 5
+UL5-059: Keldeo
+~ marks grade 4
+UL5-060: Meloetta, Meloetta, Genesect, Diancie
+~ marks grade 5
+UL5-064: Diancie
+~ marks grade 4
+UL5-065: Magearna
+~ marks grade 5
+UL5-066: Guzzlord, Naganadel
+~ marks grade 3
+UL5-015★: Mr. Mime
+~ marks grade 4
+UL5-031★: Mamoswine
+
+@ ga-olegr3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 3,
+= product Pokémon Ga-Olé; set_name Grand Rush set 3; maker Takara Tomy A.R.T.S
+~ marks grade 1
+GR3-001: Chikorita
+~ marks grade 2
+GR3-002: Bayleef
+~ marks grade 3
+GR3-003: Meganium
+~ marks grade 4
+GR3-004: Meganium
+~ marks grade 1
+GR3-005: Cyndaquil
+~ marks grade 2
+GR3-006: Quilava
+~ marks grade 3
+GR3-007: Typhlosion
+~ marks grade 4
+GR3-008: Typhlosion
+~ marks grade 1
+GR3-009: Totodile
+~ marks grade 2
+GR3-010: Croconaw
+~ marks grade 3
+GR3-011: Feraligatr
+~ marks grade 4
+GR3-012: Feraligatr
+~ marks grade 1
+GR3-013: Combee
+~ marks grade 2
+GR3-014: Vespiquen
+~ marks grade 3
+GR3-015: Vespiquen
+~ marks grade 1
+GR3-016: Bergmite
+~ marks grade 2
+GR3-017: Avalugg
+~ marks grade 3
+GR3-018: Avalugg
+~ marks grade 1
+GR3-019: Ferroseed
+~ marks grade 2
+GR3-020: Ferrothorn
+~ marks grade 3
+GR3-021: Ferrothorn
+~ marks grade 1
+GR3-022: Budew
+~ marks grade 2
+GR3-023: Roselia
+~ marks grade 3
+GR3-024: Roserade
+~ marks grade 4
+GR3-025: Roserade
+~ marks grade 1
+GR3-026: Axew
+~ marks grade 2
+GR3-027: Fraxure
+~ marks grade 3
+GR3-028: Haxorus
+~ marks grade 4
+GR3-029: Haxorus
+~ marks grade 1
+GR3-030: Tympole
+~ marks grade 2
+GR3-031: Palpitoad
+~ marks grade 3
+GR3-032: Seismitoad
+~ marks grade 4
+GR3-033: Seismitoad
+~ marks grade 3
+GR3-034: Leafeon
+~ marks grade 4
+GR3-035: Leafeon
+~ marks grade 3
+GR3-036: Glaceon
+~ marks grade 4
+GR3-037: Glaceon, Tornadus, Thundurus, Landorus, Tornadus, Thundurus, Landorus
+~ marks grade 1
+GR3-044: Roggenrola
+~ marks grade 2
+GR3-045: Boldore
+~ marks grade 3
+GR3-046: Gigalith
+~ marks grade 4
+GR3-047: Gigalith
+~ marks grade 1
+GR3-048: Jangmo-o
+~ marks grade 2
+GR3-049: Hakamo-o
+~ marks grade 3
+GR3-050: Kommo-o
+~ marks grade 4
+GR3-051: Kommo-o
+~ marks grade 1
+GR3-052: Abra
+~ marks grade 2
+GR3-053: Kadabra
+~ marks grade 3
+GR3-054: Alakazam
+~ marks grade 4
+GR3-055: Alakazam
+~ marks grade 2
+GR3-056: Onix
+~ marks grade 3
+GR3-057: Steelix
+~ marks grade 4
+GR3-058: Steelix
+~ marks grade 5
+GR3-059: Articuno, Zapdos, Moltres, Regigigas, Darkrai, Reshiram, Zekrom, Rayquaza, Celesteela, Kartana
+~ marks grade 3
+GR3-021★: Ferrothorn
+~ marks grade 4
+GR3-029★: Haxorus
+
+@ ga-olegr4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 4,
+= product Pokémon Ga-Olé; set_name Grand Rush set 4; maker Takara Tomy A.R.T.S
+~ marks grade 1
+GR4-001: Turtwig
+~ marks grade 2
+GR4-002: Grotle
+~ marks grade 3
+GR4-003: Torterra
+~ marks grade 4
+GR4-004: Torterra
+~ marks grade 1
+GR4-005: Chimchar
+~ marks grade 2
+GR4-006: Monferno
+~ marks grade 3
+GR4-007: Infernape
+~ marks grade 4
+GR4-008: Infernape
+~ marks grade 1
+GR4-009: Piplup
+~ marks grade 2
+GR4-010: Prinplup
+~ marks grade 3
+GR4-011: Empoleon
+~ marks grade 4
+GR4-012: Empoleon
+~ marks grade 1
+GR4-013: Snivy
+~ marks grade 2
+GR4-014: Servine
+~ marks grade 3
+GR4-015: Serperior
+~ marks grade 4
+GR4-016: Serperior
+~ marks grade 1
+GR4-017: Tepig
+~ marks grade 2
+GR4-018: Pignite
+~ marks grade 3
+GR4-019: Emboar
+~ marks grade 4
+GR4-020: Emboar
+~ marks grade 1
+GR4-021: Oshawott
+~ marks grade 2
+GR4-022: Dewott
+~ marks grade 3
+GR4-023: Samurott
+~ marks grade 4
+GR4-024: Samurott
+~ marks grade 1
+GR4-025: Feebas
+~ marks grade 2
+GR4-026: Milotic
+~ marks grade 3
+GR4-027: Milotic
+~ marks grade 1
+GR4-028: Bronzor
+~ marks grade 2
+GR4-029: Bronzong
+~ marks grade 3
+GR4-030: Bronzong
+~ marks grade 1
+GR4-031: Woobat
+~ marks grade 2
+GR4-032: Swoobat
+~ marks grade 3
+GR4-033: Swoobat
+~ marks grade 1
+GR4-034: Trubbish
+~ marks grade 2
+GR4-035: Garbodor
+~ marks grade 3
+GR4-036: Garbodor
+~ marks grade 1
+GR4-037: Elekid
+~ marks grade 2
+GR4-038: Electabuzz
+~ marks grade 3
+GR4-039: Electivire
+~ marks grade 4
+GR4-040: Electivire
+~ marks grade 1
+GR4-041: Magby
+~ marks grade 2
+GR4-042: Magmar
+~ marks grade 3
+GR4-043: Magmortar
+~ marks grade 4
+GR4-044: Magmortar
+~ marks grade 1
+GR4-045: Bagon
+~ marks grade 2
+GR4-046: Shelgon
+~ marks grade 3
+GR4-047: Salamence
+~ marks grade 4
+GR4-048: Salamence
+~ marks grade 1
+GR4-049: Magnemite
+~ marks grade 2
+GR4-050: Magneton
+~ marks grade 3
+GR4-051: Magnezone
+~ marks grade 4
+GR4-052: Magnezone
+~ marks grade 3
+GR4-053: Aerodactyl
+~ marks grade 4
+GR4-054: Aerodactyl
+~ marks grade 1
+GR4-055: Gible
+~ marks grade 2
+GR4-056: Gabite
+~ marks grade 3
+GR4-057: Garchomp
+~ marks grade 4
+GR4-058: Garchomp
+~ marks grade 5
+GR4-059: Latias, Latios, Dialga, Palkia, Giratina, Giratina, Xerneas, Yveltal, Blacephalon, Stakataka
+~ marks grade 3
+GR4-030★: Bronzong
+GR4-033★: Swoobat
+
+@ ga-olegr5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 5,
+= product Pokémon Ga-Olé; set_name Grand Rush set 5; maker Takara Tomy A.R.T.S
+~ marks grade 1
+GR5-001: Grookey
+~ marks grade 2
+GR5-002: Thwackey
+~ marks grade 3
+GR5-003: Rillaboom
+~ marks grade 4
+GR5-004: Rillaboom
+~ marks grade 1
+GR5-005: Scorbunny
+~ marks grade 2
+GR5-006: Raboot
+~ marks grade 3
+GR5-007: Cinderace
+~ marks grade 4
+GR5-008: Cinderace
+~ marks grade 1
+GR5-009: Sobble
+~ marks grade 2
+GR5-010: Drizzile
+~ marks grade 3
+GR5-011: Inteleon
+~ marks grade 4
+GR5-012: Inteleon
+~ marks grade 1
+GR5-013: Chespin
+~ marks grade 2
+GR5-014: Quilladin
+~ marks grade 3
+GR5-015: Chesnaught
+~ marks grade 4
+GR5-016: Chesnaught
+~ marks grade 1
+GR5-017: Fennekin
+~ marks grade 2
+GR5-018: Braixen
+~ marks grade 3
+GR5-019: Delphox
+~ marks grade 4
+GR5-020: Delphox
+~ marks grade 1
+GR5-021: Froakie
+~ marks grade 2
+GR5-022: Frogadier
+~ marks grade 3
+GR5-023: Greninja
+~ marks grade 4
+GR5-024: Greninja
+~ marks grade 1
+GR5-025: Hoothoot
+~ marks grade 2
+GR5-026: Noctowl
+~ marks grade 3
+GR5-027: Noctowl
+~ marks grade 1
+GR5-028: Cottonee
+~ marks grade 2
+GR5-029: Whimsicott
+~ marks grade 3
+GR5-030: Whimsicott
+~ marks grade 4
+GR5-031: Sylveon
+~ marks grade 1
+GR5-032: Ralts
+~ marks grade 2
+GR5-033: Kirlia
+~ marks grade 3
+GR5-034: Gardevoir
+~ marks grade 4
+GR5-035: Gardevoir
+~ marks grade 1
+GR5-036: Ralts
+~ marks grade 2
+GR5-037: Kirlia
+~ marks grade 3
+GR5-038: Gallade
+~ marks grade 4
+GR5-039: Gallade, Cobalion, Terrakion, Virizion
+~ marks grade 2
+GR5-043: Pikachu
+~ marks grade 3
+GR5-044: Pikachu
+~ marks grade 4
+GR5-045: Pikachu
+~ marks grade 1
+GR5-046: Riolu
+~ marks grade 2
+GR5-047: Lucario
+~ marks grade 3
+GR5-048: Lucario
+~ marks grade 4
+GR5-049: Lucario
+~ marks grade 3
+GR5-050: Kangaskhan
+~ marks grade 4
+GR5-051: Kangaskhan
+~ marks grade 1
+GR5-052: Beldum
+~ marks grade 2
+GR5-053: Metang
+~ marks grade 3
+GR5-054: Metagross
+~ marks grade 4
+GR5-055: Metagross, Celebi
+~ marks grade 5
+GR5-057: Mewtwo, Mewtwo, Primal Kyogre, Primal Groudon, Arceus, White Kyurem, Black Kyurem, Zygarde, Guzzlord, Naganadel
+~ marks grade 4
+GR5-XXX: Zeraora
+~ marks grade 3
+GR5-027★: Noctowl
+GR5-030★: Whimsicott
+
+@ tretta3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Black_Kyurem_%26_White_Kyurem_(Tretta) | Pokémon Tretta, Black Kyurem & White Kyurem,
+= product Pokémon Tretta; set_name Black Kyurem & White Kyurem; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+3-00: Reshiram
+~ marks rank Master
+3-01: White Kyurem, Black Kyurem
+~ marks rank Hyper
+3-03: Tornadus, Thundurus, Landorus, Cobalion, Terrakion, Virizion, Electivire, Magmortar, Zekrom, Lucario
+~ marks rank Super
+3-13: White Kyurem, Black Kyurem, Zekrom, Lucario, Pikachu, Psyduck, Stunfisk, Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Tornadus, Thundurus, Landorus
+~ marks rank Normal
+3-31: Cobalion, Terrakion, Virizion, Electivire, Magmortar, Lucario, Pikachu, Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Psyduck, Stunfisk
+
+@ tretta4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Witness_Genesect!_(Tretta) | Pokémon Tretta, Witness Genesect!,
+= product Pokémon Tretta; set_name Witness Genesect!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+4-00: Zekrom
+~ marks rank Master
+4-01: Tornadus, Thundurus, Landorus, Genesect
+~ marks rank Hyper
+4-05: Reshiram, Meloetta, Rotom, Rotom, Rotom, Rotom, Rotom, Haxorus, Braviary, Escavalier
+~ marks rank Super
+4-15: Tornadus, Thundurus, Landorus, Snivy, Tepig, Oshawott, Electivire, Magmortar, Rotom, Genesect, Meloetta, Reshiram, Accelgor, Mandibuzz, Chandelure
+~ marks rank Normal
+4-30: Meloetta, Rotom, Rotom, Rotom, Rotom, Rotom, Rotom, Electivire, Magmortar, Chandelure, Haxorus, Braviary, Mandibuzz, Accelgor, Escavalier, Snivy, Tepig, Oshawott
+
+@ tretta5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Search_with_Meowth!_That_Trio!!_(Tretta) | Pokémon Tretta, Search with Meowth! That Trio!!,
+= product Pokémon Tretta; set_name Search with Meowth! That Trio!!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+5-00: Rayquaza
+~ marks rank Master
+5-01: Black Kyurem, White Kyurem, Genesect, Charizard
+~ marks rank Hyper
+5-05: Serperior, Emboar, Samurott, Vanilluxe, Hydreigon, Accelgor, Mandibuzz, Braviary, Darmanitan, Pikachu
+~ marks rank Super
+5-15: Black Kyurem, White Kyurem, Genesect, Charizard, Serperior, Emboar, Samurott, Meowth, Purrloin, Croagunk, Stunfisk, Leafeon, Glaceon, Emolga, Foongus
+~ marks rank Normal
+5-30: Serperior, Emboar, Samurott, Vanilluxe, Hydreigon, Accelgor, Mandibuzz, Braviary, Darmanitan, Pikachu, Meowth, Purrloin, Croagunk, Stunfisk, Leafeon, Glaceon, Emolga, Foongus
+
+@ tretta6 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gather!_New_Leaguers_(Tretta) | Pokémon Tretta, Gather! New Leaguers,
+= product Pokémon Tretta; set_name Gather! New Leaguers; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+6-00: Mewtwo
+~ marks rank Master
+6-01: Genesect, Charizard, Darkrai
+~ marks rank Hyper
+6-04: Dragonite, Tyranitar, Volcarona, Heracross, Golurk, Bisharp, Chandelure, Lucario, Pikachu
+~ marks rank Super
+6-13: Genesect, Charizard, Darkrai, Magnemite, Drilbur, Sableye, Riolu, Litwick, Eevee, Scraggy, Sandile, Emolga, Psyduck, Rotom
+~ marks rank Normal
+6-27: Dragonite, Tyranitar, Volcarona, Heracross, Golurk, Bisharp, Chandelure, Pikachu, Magnemite, Drilbur, Sableye, Riolu, Litwick, Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon
+
+@ tretta7 | arcade | https://bulbapedia.bulbagarden.net/wiki/Let's_Go_Everyone!_Let's_Catch_It!_(Tretta) | Pokémon Tretta, Let's Go Everyone! Let's Catch It!,
+= product Pokémon Tretta; set_name Let's Go Everyone! Let's Catch It!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+7-00: Arceus
+~ marks rank Master
+7-01: Mewtwo, Red Genesect, Rayquaza, Victini
+~ marks rank Hyper
+7-05: Serperior, Emboar, Samurott, Conkeldurr, Scizor, Garchomp, Vanilluxe, Gengar
+~ marks rank Super
+7-13: Mewtwo, Red Genesect, Rayquaza, Victini, Garchomp, Minccino, Darumaka, Yamask, Piplup, Pichu, Ducklett, Meowth, Espeon, Umbreon, Croagunk, Foongus
+~ marks rank Normal
+7-29: Serperior, Emboar, Samurott, Conkeldurr, Scizor, Garchomp, Vanilluxe, Gengar, Minccino, Darumaka, Yamask, Piplup, Pichu, Ducklett, Meowth, Axew, Snivy, Tepig, Oshawott
+
+@ tretta8 | arcade | https://bulbapedia.bulbagarden.net/wiki/Have_You_Seen_Them%3F!_The_New_Powers!!_(Tretta) | Pokémon Tretta, Have You Seen Them?! The New Powers!!,
+= product Pokémon Tretta; set_name Have You Seen Them?! The New Powers!!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+8-00: Mew
+~ marks rank Master
+8-01: Reshiram, Zekrom, Kyurem, Blaziken
+~ marks rank Hyper
+8-05: Dragonite, Pikachu, Absol, Krookodile, Druddigon, Excadrill, Crustle
+~ marks rank Super
+8-12: Reshiram, Zekrom, Kyurem, Blaziken, Snorlax, Scyther, Audino, Wobbuffet, Emolga, Axew, Pansage, Riolu, Piplup, Darmanitan, Servine, Pignite, Dewott
+~ marks rank Normal
+8-29: Dragonite, Pikachu, Absol, Krookodile, Druddigon, Excadrill, Crustle, Snorlax, Scyther, Audino, Wobbuffet, Pansage, Stunfisk, Meowth, Purrloin, Sableye, Litwick, Eevee, Scraggy
+
+@ tretta9 | arcade | https://bulbapedia.bulbagarden.net/wiki/Chespin!_Fennekin!_Froakie!_(Tretta) | Pokémon Tretta, Chespin! Fennekin! Froakie!,
+= product Pokémon Tretta; set_name Chespin! Fennekin! Froakie!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+00-00: Xerneas
+~ marks rank Master
+00-01: Giratina, Metagross, Chesnaught
+~ marks rank Hyper
+00-04: Xerneas, Haxorus, Sylveon, Pangoro, Gengar, Golurk, Quilladin, Braixen, Frogadier
+~ marks rank Super
+00-13: Giratina, Metagross, Chesnaught, Chespin, Fennekin, Froakie, Pikachu, Helioptile, Swirlix, Espurr, Tyrunt, Amaura, Croagunk, Druddigon
+~ marks rank Normal
+00-27: Quilladin, Braixen, Frogadier, Chespin, Fennekin, Froakie, Swirlix, Espurr, Tyrunt, Amaura, Pikachu, Helioptile, Sylveon, Pangoro, Gengar, Golurk, Haxorus, Yamask, Sandile, Sudowoodo
+~
+00-??: Milotic
+
+@ tretta10 | arcade | https://bulbapedia.bulbagarden.net/wiki/Experience_Mega_Evolution!_(Tretta) | Pokémon Tretta, Experience Mega Evolution!,
+= product Pokémon Tretta; set_name Experience Mega Evolution!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+01-00: Yveltal
+~ marks rank Master
+01-01: Mewtwo, Charizard, Delphox
+~ marks rank Hyper
+01-04: Yveltal, Dragalge, Clawitzer, Talonflame, Heliolisk, Volcarona, Bisharp, Conkeldurr, Excadrill
+~ marks rank Super
+01-13: Mewtwo, Charizard, Delphox, Chespin, Fennekin, Froakie, Pumpkaboo, Noibat, Fletchling, Audino, Vanilluxe, Sylveon, Vaporeon, Jolteon, Flareon
+~ marks rank Normal
+01-28: Dragalge, Clawitzer, Talonflame, Heliolisk, Volcarona, Bisharp, Conkeldurr, Excadrill, Pumpkaboo, Noibat, Fletchling, Helioptile, Swirlix, Emolga, Psyduck, Eevee, Munna, Foongus, Magnemite
+~
+01-??: Chansey
+
+@ tretta11 | arcade | https://bulbapedia.bulbagarden.net/wiki/Xerneas_%26_Yveltal_(Tretta) | Pokémon Tretta, Xerneas & Yveltal,
+= product Pokémon Tretta; set_name Xerneas & Yveltal; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+02-00: Darkrai
+~ marks rank Master
+02-01: Xerneas, Yveltal, Greninja, Lucario
+~ marks rank Hyper
+02-05: Darkrai, Lucario, Scizor, Aegislash, Hawlucha, Noivern, Klefki, Pangoro
+~ marks rank Super
+02-13: Xerneas, Yveltal, Greninja, Lucario, Scizor, Inkay, Dedenne, Carbink, Pikachu, Escavalier, Quilladin, Braixen, Frogadier
+~ marks rank Normal
+02-26: Aegislash, Hawlucha, Noivern, Klefki, Pangoro, Inkay, Dedenne, Carbink, Pikachu, Escavalier, Tyrunt, Amaura, Espurr, Pumpkaboo, Meowth, Wobbuffet, Stunfisk, Piplup, Rotom, Snorlax, Fletchling
+~
+02-??: Cresselia
+
+@ tretta12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Search!_Strongest_Friends_(Tretta) | Pokémon Tretta, Search! Strongest Friends,
+= product Pokémon Tretta; set_name Search! Strongest Friends; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+03-00: Dialga
+~ marks rank Master
+03-01: Diancie, Tyranitar, Charizard
+~ marks rank Hyper
+03-04: Dialga, Gengar, Meowstic, Meowstic, Talonflame, Chandelure, Dragalge, Electivire, Magmortar
+~ marks rank Super
+03-13: Diancie, Tyranitar, Charizard, Gengar, Bulbasaur, Charmander, Squirtle, Klefki, Carbink, Pumpkaboo, Hawlucha, Noibat, Espurr, Krookodile, Garchomp
+~ marks rank Normal
+03-28: Meowstic, Meowstic, Talonflame, Chandelure, Dragalge, Electivire, Magmortar, Bulbasaur, Charmander, Squirtle, Klefki, Carbink, Pumpkaboo, Litwick, Yamask, Sableye, Chespin, Fennekin, Froakie
+~
+03-??: Spiritomb
+
+@ tretta13 | arcade | https://bulbapedia.bulbagarden.net/wiki/Primal_Reversion's_Super_Power!_(Tretta) | Pokémon Tretta, Primal Reversion's Super Power!,
+= product Pokémon Tretta; set_name Primal Reversion's Super Power!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+04-00: Primal Groudon, Primal Kyogre
+~ marks rank Master
+04-02-A: Sceptile
+04-02-B: Sceptile
+04-03-A: Blaziken
+04-03-B: Blaziken
+04-04-A: Swampert
+04-04-B: Swampert
+~ marks rank Hyper
+04-05: Primal Groudon, Primal Kyogre, Ampharos, Absol, Chesnaught, Delphox, Greninja, Noivern, Milotic
+~ marks rank Super
+04-14: Sceptile, Blaziken, Swampert, Ampharos, Absol, Chesnaught, Delphox, Greninja, Noivern, Milotic, Pikachu, Inkay, Helioptile, Garchomp
+~ marks rank Normal
+04-28: Pikachu, Inkay, Helioptile, Grovyle, Combusken, Marshtomp, Treecko, Torchic, Mudkip, Plusle, Minun, Swablu, Nincada, Zangoose, Seviper, Corphish, Bagon, Beldum, Spoink
+~
+04-??: Diancie
+
+@ tretta14 | arcade | https://bulbapedia.bulbagarden.net/wiki/Invasion!_Mega_Rayquaza_(Tretta) | Pokémon Tretta, Invasion! Mega Rayquaza,
+= product Pokémon Tretta; set_name Invasion! Mega Rayquaza; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+05-00: Rayquaza
+~ marks rank Master
+05-01: Pikachu, Deoxys, Latios, Metagross, Salamence
+~ marks rank Hyper
+05-06: Rayquaza, Gallade, Gyarados, Lucario, Heracross, Dragonite, Hydreigon, Aegislash
+~ marks rank Super
+05-14: Deoxys, Latios, Metagross, Salamence, Gallade, Gyarados, Lucario, Heracross, Dragonite, Hydreigon, Aegislash, Quilladin, Braixen, Frogadier, Hawlucha, Heliolisk, Scyther
+~ marks rank Normal
+05-31: Hawlucha, Heliolisk, Scyther, Makuhita, Tropius, Snorunt, Kecleon, Ralts, Poliwhirl, Staryu, Tangela, Marill, Cubone, Voltorb, Chatot, Goomy
+~
+05-??: Latias
+
+@ tretta15 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dragon_Ascent!_Black_Mega_Rayquaza_Flight_(Tretta) | Pokémon Tretta, Dragon Ascent! Black Mega Rayquaza Flight,
+= product Pokémon Tretta; set_name Dragon Ascent! Black Mega Rayquaza Flight; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+U1-XX: Rayquaza
+~ marks rank Legend
+U1-00: Zygarde
+~ marks rank Master
+U1-01: Pancham, Dialga, Palkia, Giratina, Garchomp
+~ marks rank Hyper
+U1-06: Pidgeot, Gardevoir, Manectric, Abomasnow, Tyranitar, Goodra
+~ marks rank Super
+U1-12: Dialga, Palkia, Giratina, Garchomp, Pidgeot, Gardevoir, Manectric, Abomasnow, Tyranitar, Meowstic, Meowstic, Chespin, Fennekin, Froakie, Bulbasaur, Charmander, Squirtle
+~ marks rank Normal
+U1-29: Goodra, Bulbasaur, Charmander, Squirtle, Togepi, Slowpoke, Farfetch'd, Magikarp, Yanma, Mr. Mime, Lunatone, Solrock, Koffing, Clefairy, Buizel, Bunnelby, Skiddo, Litleo
+
+@ tretta16 | arcade | https://bulbapedia.bulbagarden.net/wiki/Glaciate!_Kyurem_Assault_(Tretta) | Pokémon Tretta, Glaciate! Kyurem Assault,
+= product Pokémon Tretta; set_name Glaciate! Kyurem Assault; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+U2-XX: Kyurem
+~ marks rank Legend
+U2-00: Lugia, Ho-Oh
+~ marks rank Master
+U2-02: Reshiram, Zekrom, Regigigas
+~ marks rank Hyper
+U2-05: Sceptile, Blaziken, Swampert, Banette, Steelix, Mawile, Gengar, Slowbro
+~ marks rank Super
+U2-13: Reshiram, Zekrom, Regigigas, Sceptile, Blaziken, Swampert, Banette, Steelix, Mawile, Gengar, Slowbro, Excadrill, Vanilluxe, Darmanitan, Braviary
+~ marks rank Normal
+U2-28: Inkay, Treecko, Torchic, Mudkip, Goomy, Growlithe, Vulpix, Electabuzz, Magmar, Shellder, Bellsprout, Magikarp, Mareep, Combee, Drifloon, Klink, Deino, Flabébé
+~
+U2-??: Magikarp
+
+@ tretta17 | arcade | https://bulbapedia.bulbagarden.net/wiki/Judgment!_Arceus_Advent_(Tretta) | Pokémon Tretta, Judgment! Arceus Advent,
+= product Pokémon Tretta; set_name Judgment! Arceus Advent; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+U3-XX: Arceus
+~ marks rank Legend
+U3-00: Hoopa
+~ marks rank Master
+U3-01: Latios, Latias, Primal Groudon, Primal Kyogre, Dialga, Palkia, Giratina, Kyurem
+~ marks rank Hyper
+U3-09: Lucario, Salamence, Metagross, Aerodactyl, Beedrill, Goodra, Luxray, Ampharos
+~ marks rank Super
+U3-17: Lucario, Salamence, Metagross, Aerodactyl, Beedrill, Pikachu, Pancham, Quilladin, Braixen, Frogadier, Dedenne
+~ marks rank Normal
+U3-28: Goodra, Luxray, Meowth, Chespin, Fennekin, Froakie, Wobbuffet, Eevee, Hawlucha, Snorlax, Noibat, Bunnelby, Wailmer, Sandshrew, Jynx, Horsea, Rhyhorn, Jigglypuff
+~
+U3-??: Jirachi
+
+@ tretta18 | arcade | https://bulbapedia.bulbagarden.net/wiki/Hyperspace_Fury!_Hoopa_Transformation_(Tretta) | Pokémon Tretta, Hyperspace Fury! Hoopa Transformation,
+= product Pokémon Tretta; set_name Hyperspace Fury! Hoopa Transformation; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+U4-XX: Hoopa
+~ marks rank Legend
+U4-00: Celebi, Mew
+~ marks rank Master
+U4-02: Zapdos, Moltres, Articuno, Venusaur, Blastoise, Charizard, Charizard
+~ marks rank Hyper
+U4-09: Gengar, Gyarados, Gardevoir, Gallade, Dragonite, Haxorus, Volcarona
+~ marks rank Super
+U4-16: Venusaur, Blastoise, Charizard, Charizard, Pidgeot, Absol, Slowbro, Manectric, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon
+~ marks rank Normal
+U4-32: Croagunk, Eevee, Magnemite, Stunfisk, Scraggy, Psyduck, Emolga, Riolu, Fletchling, Cubone, Voltorb, Slowpoke, Shellder, Clefairy, Tangela
+
+@ tretta19 | arcade | https://bulbapedia.bulbagarden.net/wiki/Birth!_Z_Tretta!!_(Tretta) | Pokémon Tretta, Birth! Z Tretta!!,
+= product Pokémon Tretta; set_name Birth! Z Tretta!!; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+Z1-XX: Zygarde
+Z1-RE: Rayquaza
+~ marks rank Legend
+Z1-00: Xerneas, Yveltal
+~ marks rank Master
+Z1-02: Raikou, Entei, Suicune, Metagross, Charizard, Pikachu, Darkrai
+~ marks rank Hyper
+Z1-09: Zygarde, Tornadus, Thundurus, Landorus, Aggron, Greninja, Abomasnow
+~ marks rank Super
+Z1-16: Tornadus, Thundurus, Landorus, Aggron, Meowstic, Meowstic, Vanilluxe, Bisharp, Conkeldurr, Chandelure, Rotom, Rotom, Rotom, Rotom, Rotom
+~ marks rank Normal
+Z1-31: Rotom, Pikachu, Foongus, Pumpkaboo, Inkay, Stunfisk, Staryu, Spoink, Bellsprout, Magikarp, Farfetch'd, Rhyhorn, Goomy, Dedenne, Drifloon
+
+@ tretta20 | arcade | https://bulbapedia.bulbagarden.net/wiki/Zygarde_Super_Power_Up,_Ash-Greninja_Comes_Calling_(Tretta) | Pokémon Tretta, Zygarde Super Power Up, Ash-Greninja Comes Calling,
+= product Pokémon Tretta; set_name Zygarde Super Power Up, Ash-Greninja Comes Calling; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+Z2-XX: Zygarde
+Z2-RE: Kyurem
+~ marks rank Legend
+Z2-00: White Kyurem, Black Kyurem
+~ marks rank Master
+Z2-02: Cobalion, Terrakion, Virizion, Jirachi, Ash-Greninja, Zygarde, Sylveon
+~ marks rank Hyper
+Z2-09: Kangaskhan, Haxorus, Serperior, Emboar, Samurott, Goodra, Salamence, Metagross, Sharpedo, Mawile
+~ marks rank Super
+Z2-19: Kangaskhan, Crustle, Braviary, Excadrill, Escavalier, Golurk, Snorlax, Aegislash, Snivy, Tepig, Oshawott
+~ marks rank Normal
+Z2-30: Pikachu, Pancham, Munna, Scraggy, Pichu, Helioptile, Tyrunt, Sudowoodo, Poliwhirl, Chatot, Zangoose, Seviper, Nincada, Growlithe, Klink, Snorunt
+
+@ tretta21 | arcade | https://bulbapedia.bulbagarden.net/wiki/The_Strongest_in_History!_Mewtwo_Max_Voltage!!_(Tretta) | Pokémon Tretta, The Strongest in History! Mewtwo Max Voltage!!,
+= product Pokémon Tretta; set_name The Strongest in History! Mewtwo Max Voltage!!; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+Z3-XX: Mewtwo
+Z3-RE: Arceus
+~ marks rank Legend
+Z3-00: Rayquaza
+~ marks rank Master
+Z3-01: Xerneas, Yveltal, Reshiram, Zekrom, Dialga, Palkia, Primal Groudon, Primal Kyogre
+~ marks rank Hyper
+Z3-09: Zapdos, Moltres, Articuno, Keldeo, Meloetta, Torterra, Infernape, Empoleon, Lucario, Garchomp
+~ marks rank Super
+Z3-19: Beedrill, Pidgeot, Gengar, Aerodactyl, Gardevoir, Gallade, Scizor, Heracross, Excadrill, Vanilluxe, Stunfisk
+~ marks rank Normal
+Z3-30: Axew, Corphish, Dedenne, Darumaka, Wobbuffet, Inkay, Druddigon, Scyther, Pikachu, Koffing, Togepi, Marill, Tropius, Vulpix
+~
+Z3-??: Venusaur
+Z3-??: Charizard
+
+@ tretta22 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Gathering!_Legendary!_Mirage!_Mega_Evolution!_(Tretta) | Pokémon Tretta, Great Gathering! Legendary! Mirage! Mega Evolution!,
+= product Pokémon Tretta; set_name Great Gathering! Legendary! Mirage! Mega Evolution!; maker Takara Tomy A.R.T.S
+~ marks rank Ultimate
+Z4-XX: Mew
+Z4-RE: Hoopa
+~ marks rank Legend
+Z4-00: Mewtwo, Mewtwo
+~ marks rank Master
+Z4-02: White Kyurem, Black Kyurem, Lugia, Ho-Oh, Primal Groudon, Primal Kyogre
+~ marks rank Hyper
+Z4-08: Latias, Latios, Deoxys, Raikou, Entei, Suicune, Reshiram, Zekrom, Kyurem, Regigigas, Celebi
+~ marks rank Super
+Z4-19: Venusaur, Charizard, Charizard, Blastoise, Sceptile, Blaziken, Swampert, Tyranitar, Salamence, Metagross, Slowbro, Kangaskhan, Aggron, Banette, Abomasnow
+~ marks rank Normal
+Z4-34: Pikachu, Snivy, Tepig, Oshawott, Munna, Spoink, Psyduck, Bellsprout, Dedenne, Growlithe, Magikarp, Drilbur
+
 @ battriop | arcade | https://bulbapedia.bulbagarden.net/wiki/Special_Pucks_(Battrio) | Pokémon Battrio promo puck
 = product Pokémon Battrio; set_name promotional; maker Takara Tomy A.R.T.S
 list order
