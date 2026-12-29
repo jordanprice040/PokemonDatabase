@@ -7,7 +7,7 @@ import random, sys, time
 from pathlib import Path
 import cv2, numpy as np
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
-from finder.library import Library, UNLIKE      # noqa: E402
+from finder.library import Library      # noqa: E402
 from finder.schema import load_all      # noqa: E402
 from finder.vision import Photo         # noqa: E402
 
@@ -29,7 +29,7 @@ def main(n=120):
         for iid in ids if not held else ids[:n // 2]:
             L.skip = {iid} if held else set(); p = Photo(shoot(L.picture(iid), r)); t = time.time(); hits = L.find(p); took.append(time.time() - t)
             sole = [h for h in hits if len(h["beats"]) == len(hits) - 1]
-            if sole and sole[0]["off"] > UNLIKE: got["warned: may be another sticker"] = got.get("warned: may be another sticker", 0) + 1; continue
+            if sole and sole[0]["unlike"]: got["warned: may be another sticker"] = got.get("warned: may be another sticker", 0) + 1; continue
             k = "nothing" if not hits else ("right" if sole[0]["id"] == iid else "wrong") if sole else "undecided_with_it" if any(h["id"] == iid for h in hits) else "wrong" if len(hits) == 1 else "undecided_without_it"
             got[k] = got.get(k, 0) + 1
             if k == "right": off.append(sole[0]["off"])

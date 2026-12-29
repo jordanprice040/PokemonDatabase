@@ -10,7 +10,6 @@ from pathlib import Path
 from . import claims as C, vision as V
 from .names import characters
 from .layouts import LABEL, PATTERN_BACK, REGION_FIELD
-from .library import UNLIKE
 from .schema import Collectible, Listing
 import re
 
@@ -140,12 +139,12 @@ class Engine:
                 rivals = [o for o in hits if o is not h and o["id"] not in h["beats"]]; beaten = next((o for o in hits if h["id"] in o["beats"]), None)
                 if beaten: lost.setdefault(h["id"], (h["points"], beaten["id"]))
                 elif rivals: open_.setdefault(h["id"], (h["points"], rivals[0]["id"]))
-                else: won[h["id"]] = max(won.get(h["id"], 0), h["points"]); unlike[h["id"]] = min(unlike.get(h["id"], 1), h["off"])
+                else: won[h["id"]] = max(won.get(h["id"], 0), h["points"]); unlike[h["id"]] = unlike.get(h["id"], True) and h["unlike"]
         rows = []; mixed = {"mixed": dict(item="", fields=["artwork"], ask="photos of one card at a time")} if len(won) > 1 else {}
         for iid, n in won.items():
             c = self.items[iid]; flags = ["Matched to the maker's picture of the design, not to a printed copy. Print, foil, back and condition were not checked."]; contra = []
             need = dict(mixed)
-            if unlike[iid] > UNLIKE: need["other_version"] = dict(item="", fields=["artwork"], ask="a sharp photo without glare, and compare the background and name label with the picture"); flags.insert(0, "Parts of the photo don't look like this picture. The same drawing is often reused in another series, so this may be a different sticker.")
+            if unlike[iid]: need["other_version"] = dict(item="", fields=["artwork"], ask="a sharp photo without glare, and compare the background and name label with the picture"); flags.insert(0, "Parts of the photo don't look like this picture. The same drawing is often reused in another series, so this may be a different sticker.")
             if said["character"] and self.who[iid] and said["character"] not in self.who[iid]: flags.append(f"The text names {said['character']}, but the photo shows {c.get('character')}.")
             for f, x in said["fields"].items():
                 if c.get(f) and self._differs(f, c.get(f), x): contra.append(dict(field=f, text=f"The text says {x}; this item is {c.get(f)}.", source="text"))
