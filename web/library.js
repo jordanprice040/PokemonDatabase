@@ -44,22 +44,34 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   }
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
   const call = async (path, b) => live ? api(path, b) : fake(path, b)
+  // Changes are made one after another, each from what the one before it left. Otherwise a note typed while a photo is still being saved would put the old photo back.
+  let turn = Promise.resolve(); const inTurn = f => { const r = turn.then(f); turn = r.catch(() => { }); return r }
   const guard = async f => { try { return await f() } catch (e) { toast(e.message) } }
   // A modal dialog makes the rest of the page unclickable, so the message moves into the open one.
-  const T = $('toast'), quiet = () => { up = false; if (T.matches(':popover-open')) T.hidePopover() }; let hush, up = false; function toast(text, back) { const t = T; up = true; (document.querySelector('dialog[open]') || document.body).append(t); undo = back || null; t.innerHTML = `<span>${esc(text)}</span>${back ? '<button data-a="undo">Undo</button>' : '<button data-a="hush">Close</button>'}`; if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); clearTimeout(hush); hush = setTimeout(quiet, 9000) }
+  const T = $('toast'), quiet = () => { up = false; if (T.matches(':popover-open')) T.hidePopover() }; let hush, up = false; function toast(text, back) { const t = T; up = true; (document.querySelector('dialog[open]') || document.body).append(t); undo = back || null; t.innerHTML = `<span>${esc(text)}</span>${back ? '<button data-a="undo">Undo</button>' : '<button data-a="hush">Close</button>'}`; if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); clearTimeout(hush); const later = () => { hush = setTimeout(() => t.matches(':hover,:focus-within') ? later() : quiet(), 9000) }; later() }
   // Sets owned and wanted together, and offers the way back.
   async function mark(id, owned, wanted, say) {
     const was = { profile: P.id, item: id, owned: P.owned[id] || null, wanted: P.wanted[id] || null }
-    await guard(async () => { take(await call('/api/mark', { profile: P.id, item: id, owned, wanted })); draw(); if (say) toast(say, async () => { take(await call('/api/mark', was)); draw() }) })
+    await guard(() => inTurn(async () => { take(await call('/api/mark', { profile: was.profile, item: id, owned, wanted })); draw(); if (say) toast(say, () => inTurn(async () => { take(await call('/api/mark', was)); draw() })) }))
   }
+  const breath = () => new Promise(y => setTimeout(y))
   const plain = r => JSON.parse(JSON.stringify(r ?? null))
   // Many items, and any the owner describes, saved together with one way back.
   async function marks(list, say, custom = {}) {
     const back = { profile: P.id, marks: list.map(m => ({ item: m.item, owned: plain(P.owned[m.item]), wanted: plain(P.wanted[m.item]) })), custom: Object.fromEntries(Object.keys(custom).map(k => [k, plain(P.custom?.[k])])) }
-    take(await call('/api/marks', { profile: P.id, marks: list, custom })); draw(); toast(say, async () => { take(await call('/api/marks', back)); draw() })
+    await inTurn(async () => { take(await call('/api/marks', { profile: back.profile, marks: list, custom })); draw(); toast(say, () => inTurn(async () => { take(await call('/api/marks', back)); draw() })) })
   }
   const title = id => get(id)?.title || P.owned[id]?.title || P.wanted[id]?.title || id
-  const own = id => P.owned[id] ? mark(id, null, P.wanted[id], `Removed from your collection: ${title(id)}`) : mark(id, { note: P.wanted[id]?.note }, null, P.wanted[id] ? `Moved from your wishlist to your collection: ${title(id)}` : `Added to your collection: ${title(id)}`)
+  // Taking an item out also drops what was written about it, so one stray tap is not enough when there is something to lose.
+  const noted = r => !!r && (r.photo || r.note || r.condition || r.paid != null || r.value != null || r.acquired || r.qty > 1 || r.keep > 1)
+  const drop = id => mark(id, null, P.wanted[id], `Removed from your collection: ${title(id)}`)
+  function askDrop(id) {
+    const r = P.owned[id], has = [r.photo && 'your photo', r.note && 'your notes', (r.condition || r.acquired || r.paid != null || r.value != null) && 'the details you typed', r.qty > 1 && `the count of ${n(r.qty)} copies`].filter(Boolean)
+    $('dlg').innerHTML = `<div class="dlg"><div class="top"><h2>Take this out of your collection?</h2><button class="x" data-a="close" aria-label="Close">×</button></div><p><b>${esc(title(id))}</b></p><p>${has.length ? `This also removes ${has.length > 1 ? has.slice(0, -1).join(', ') + ' and ' + has[has.length - 1] : has[0]}.` : 'This also removes what you noted about it.'}</p><button class="main" data-a="close" autofocus>Keep it</button> <button data-a="drop" data-id="${esc(id)}">Take it out</button></div>`; if (!$('dlg').open) $('dlg').showModal()
+  }
+  // Ticked on the wishlist. Someone who already has one now has one more; it must never take the item out of the collection.
+  const got = id => { const r = P.owned[id], q = (r?.qty || 1) + 1; return r ? mark(id, { ...r, qty: Math.min(q, 9999) }, null, `You now have ${n(q)} copies: ${title(id)}`) : own(id) }
+  const own = id => P.owned[id] ? noted(P.owned[id]) ? askDrop(id) : drop(id) : mark(id, { note: P.wanted[id]?.note }, null, P.wanted[id] ? `Moved from your wishlist to your collection: ${title(id)}` : `Added to your collection: ${title(id)}`)
   const wish = id => P.wanted[id] ? mark(id, P.owned[id], null, `Removed from your wishlist: ${title(id)}`) : mark(id, P.owned[id], {}, `Added to your wishlist: ${title(id)}`)
   const acts = id => { if (several && view === 'search' && !$('sheet').open) return `<label class="check pickme"><input type="checkbox" data-pick="${esc(id)}"${chosen.has(id) ? ' checked' : ''}><span class="vh">Select ${esc(title(id))}</span></label>`; const o = !!P.owned[id], w = !!P.wanted[id]; return `<div class="acts"><button data-a="own" data-id="${esc(id)}" aria-pressed="${o}">${Shell.icon(o ? 'check' : 'plus')}<span>${o ? 'In collection' : 'I have this'}</span></button><button data-a="wish" data-id="${esc(id)}" aria-pressed="${w}">${Shell.icon('wish')}<span>${w ? 'On wishlist' : 'Want it'}</span></button></div>` }
 
@@ -79,18 +91,20 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   }
   const tally = (its, k) => { const m = new Map; for (const i of its) if (i[k]) m.set(i[k], (m.get(i[k]) || 0) + 1); return [...m] }
   const pick = (id, any, its, k) => { const was = $(id).value, t = tally(its, k); if (was && !t.some(x => x[0] === was)) t.push([was, 0]); $(id).innerHTML = opt('', any) + t.sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })).map(([v, c]) => opt(v, `${v} (${n(c)})`, v === was)).join('') }
-  let found = [], menus = {}
+  let found = [], menus = {}, hunted = {}
+  // Marking an item redraws the list. The search is only run again when something it depends on has changed.
+  const hunt = all => { const key = JSON.stringify(S), who = S.mine ? P : null; if (hunted.all !== all || hunted.key !== key || hunted.who !== who) hunted = { all, key, who, hits: Core.search(all, S, has) }; return hunted.hits }
   function results() {
     S.q = $('f-q').value; S.sort = $('f-sort').value; for (const k of F) S[k] = val('f-' + k); const typed = val('f-poke'); S.dex = pokemon(typed)
     const down = S.desc; $('f-desc').textContent = S.sort === 'year' ? (down ? 'Newest first' : 'Oldest first') : ['dex', 'number'].includes(S.sort) ? (down ? 'High to low' : 'Low to high') : (down ? 'Z to A' : 'A to Z'); $('f-desc').hidden = S.sort === 'best'
     const all = every(), menu = [S.scope, S.kind, S.line, S.set, all.length].join('|'), scoped = all.filter(i => !S.scope || (S.scope === 'tcg') === (i.kind === 'TCG cards'))
     document.querySelectorAll('#scope button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S.scope))
     if (menus.of !== all || menus.key !== menu) { menus = { of: all, key: menu }; pick('f-kind', 'Any', scoped, 'kind'); pick('f-line', 'Any', scoped.filter(i => !S.kind || i.kind === S.kind), 'line'); pick('f-set', 'Any', scoped.filter(i => (!S.kind || i.kind === S.kind) && (!S.line || i.line === S.line)), 'set') }
-    const bad = typed && !S.dex, x = found = bad ? [] : Core.search(all, S, has), last = S.q.trim().split(/\s+/).pop() || '', q = Core.norm(last), sug = !S.dex && q.length > 1 && !/\d/.test(q) ? names.map((m, i) => [m, i + 1]).filter(([m]) => Core.norm(m).startsWith(q)).sort((a, b) => a[0].length - b[0].length).slice(0, 5) : []
+    const bad = typed && !S.dex, x = found = bad ? [] : hunt(all), last = S.q.trim().split(/\s+/).pop() || '', q = Core.norm(last), sug = !S.dex && q.length > 1 && !/\d/.test(q) ? names.map((m, i) => [m, i + 1]).filter(([m]) => Core.norm(m).startsWith(q)).sort((a, b) => a[0].length - b[0].length).slice(0, 5) : []
     $('hints').innerHTML = (S.dex ? `<button data-a="unpoke" aria-pressed="true">Only ${esc(names[S.dex - 1])} #${S.dex} ✕</button>` : '') + sug.map(([m, d]) => `<button data-a="only" data-id="${d}">Only ${esc(m)} #${d}</button>`).join('')
     const unknown = S.sort === 'year' ? x.filter(i => !i.year).length : 0, st = S.set && sets.find(s => s.name === S.set)
     $('count').innerHTML = bad ? `No Pokémon called “${esc(typed)}”. Pick one from the list, or use its Pokédex number.` : x.length ? `<b>${many(x.length, 'item')}</b>${unknown ? `, ${n(unknown)} with no known year at the end` : ''}${S.year_from || S.year_to ? '. Items with no known year are left out' : ''}${st ? `. <a href="${esc(st.url)}" target="_blank" rel="noopener">Source for this set</a>${st.reported ? ' (a collector site)' : ''}` : ''}` : 'Nothing in the catalogue fits. Try fewer words, or clear a filter.'
-    $('hits').innerHTML = x.slice(0, shown).map(i => `<div class="hit">${tile(i, { mini: 1 })}<div><h3><button data-a="item" data-id="${esc(i.id)}">${esc(i.title)}</button></h3><p>${meta(i)}</p></div>${acts(i.id)}</div>`).join('') + (x.length > shown ? `<p style="margin-top:16px"><button data-a="more">Show ${n(Math.min(60, x.length - shown))} more</button></p>` : '') + `<p class="dim" style="margin-top:18px">Can’t find it? <button data-a="addown">Add it yourself</button></p>`
+    $('hits').innerHTML = (x.length ? '<h2 class="vh">Results</h2>' : '') + x.slice(0, shown).map(i => `<div class="hit">${tile(i, { mini: 1 })}<div><h3><button data-a="item" data-id="${esc(i.id)}">${esc(i.title)}</button></h3><p>${meta(i)}</p></div>${acts(i.id)}</div>`).join('') + (x.length > shown ? `<p style="margin-top:16px"><button data-a="more">Show ${n(Math.min(60, x.length - shown))} more</button></p>` : '') + `<p class="dim" style="margin-top:18px">Can’t find it? <button data-a="addown">Add it yourself</button></p>`
     $('severalBtn').textContent = several ? 'Done selecting' : 'Select several'; $('severalBtn').setAttribute('aria-pressed', several); picks()
   }
   function picks() {
@@ -121,7 +135,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       `<h2>${many(its.length, 'item')} on your wishlist</h2><p class="dim">Tick an item when you get it, and it moves to your collection. <button class="quiet" data-a="export" data-id="wanted">Export or print this list</button></p>${toolbar('wish', its, ['priority', 'added', 'dex', 'pokemon', 'name', 'number', 'year', 'kind', 'set'])}<div id="wish-out"></div>`
     if (its.length) wishOut()
   }
-  const wishOut = () => { const x = Core.search(wants(), V.wish); $('wish-out').innerHTML = x.map(i => { const r = P.wanted[i.id]; return `<div class="hit wish"><button class="tick" data-a="own" data-id="${esc(i.id)}" aria-label="Got it: ${esc(i.title)}" title="Got it">✓</button>${tile(i, { mini: 1 })}<div><h3><button data-a="item" data-id="${esc(i.id)}">${esc(i.title)}</button></h3><p>${r.priority === 'high' ? '<b class="probable">High priority</b> · ' : r.priority === 'low' ? 'Low priority · ' : ''}${meta(i)}${r.most != null ? ` · Up to ${money(r.most, r.currency)}` : ''}${r.note ? `<br>${esc(r.note)}` : ''}</p></div><div class="acts">${!byId.has(i.id) || host.listings === false ? '' : `<button data-want="${esc(i.id)}">Compare listings</button>`}</div></div>` }).join('') || '<p>Nothing on your wishlist fits.</p>' }
+  const wishOut = () => { const x = Core.search(wants(), V.wish); $('wish-out').innerHTML = x.map(i => { const r = P.wanted[i.id]; return `<div class="hit wish"><button class="tick" data-a="got" data-id="${esc(i.id)}" aria-label="Got it: ${esc(i.title)}" title="Got it">✓</button>${tile(i, { mini: 1 })}<div><h3><button data-a="item" data-id="${esc(i.id)}">${esc(i.title)}</button></h3><p>${r.priority === 'high' ? '<b class="probable">High priority</b> · ' : r.priority === 'low' ? 'Low priority · ' : ''}${meta(i)}${r.most != null ? ` · Up to ${money(r.most, r.currency)}` : ''}${r.note ? `<br>${esc(r.note)}` : ''}</p></div><div class="acts">${!byId.has(i.id) || host.listings === false ? '' : `<button data-want="${esc(i.id)}">Compare listings</button>`}</div></div>` }).join('') || '<p>Nothing on your wishlist fits.</p>' }
 
   // ---- stats, export and the printed list -----------------------------------------------------------
   const rows = k => Object.entries(P[k]).map(([id, rec]) => ({ item: get(id) || gone(id, rec), rec, list: k })), sums = (m, by = ' + ') => Object.entries(m).map(([c, a]) => money(a, c)).join(by)
@@ -179,23 +193,38 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     const price = (r, k, lab) => `<label>${lab}<input data-f="${k}" inputmode="decimal" value="${esc(r[k] ?? '')}"></label><label>Currency${sel('currency', CUR.map(c => [c, c]), r.currency || 'JPY')}</label>`
     $('sheet').innerHTML = `<div class="dlg"><div class="top"><h2>${esc(i.title)}</h2><button class="x" data-a="close" aria-label="Close">×</button></div><div class="sheet"><div>${tile(i)}</div><div><dl>${i.dex.length ? `<dt>Pokémon</dt><dd>${i.dex.map(d => `<button class="quiet" style="min-height:0;padding:0" data-a="poke" data-id="${d}">${esc(names[d - 1])} #${d}</button>`).join(', ')}</dd>` : ''}<dt>Type</dt><dd>${esc(i.kind)}</dd>${i.line && !i.own && also.sets ? `<dt>Line</dt><dd><button class="quiet" style="min-height:0;padding:0" data-g="line" data-id="${Core.norm(i.line).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">${esc(i.line)}</button></dd>` : ''}<dt>Set</dt><dd>${esc(i.set || 'Not known')}</dd><dt>Number</dt><dd>${esc(i.number || 'Not known')}</dd><dt>Released</dt><dd>${i.year || 'Not known'}</dd>${i.bulba == null ? '' : `<dt>Source</dt><dd>${['Doesn’t rely on Bulbapedia', 'Some details come only from Bulbapedia', 'Only Bulbapedia says what this item is'][i.bulba]}</dd>`}</dl></div></div>
     ${mineOnly ? `<p style="margin-top:14px">You added this item yourself. It isn’t in the catalogue.${mineOnly.note ? '<br>' + esc(mineOnly.note).replace(/\n/g, '<br>') : ''}</p><button data-a="editown" data-id="${esc(id)}">Edit item</button>` : ''}
-    <div style="margin-top:16px">${acts(id)}<div class="photoacts">${also.guide && kin(i) > 1 ? `<button data-g="check" data-id="${esc(id)}">Check which version I have</button>` : ''}${slot && open && fits(cur(), slot).filter(x => x.id !== id).length ? ` <button data-a="other" data-id="${slot}">Show a different ${esc(names[slot - 1])}</button>` : ''}${host.share && byId.has(id) ? ` <button data-a="share" data-id="${esc(id)}">Share this item</button>` : ''}</div></div><p class="err" id="sheet-err" role="alert"></p>
+    <div style="margin-top:16px">${acts(id)}<div class="photoacts">${also.guide && kin(i) > 1 ? `<button data-g="check" data-id="${esc(id)}">Check which version I have</button>` : ''}${slot && open && fits(cur(), slot).filter(x => x.id !== id).length ? ` <button data-a="other" data-id="${slot}">Show a different ${esc(names[slot - 1])}</button>` : ''}${host.share && byId.has(id) ? ` <button data-a="share" data-id="${esc(id)}">Share this item</button>` : ''}</div></div>${byId.has(id) && host.extra?.(id) || ''}<p class="err" id="sheet-err" role="alert"></p>
     ${o ? `<form class="form" data-k="owned"><label>Copies<input data-f="qty" inputmode="numeric" value="${esc(o.qty)}"></label><label>Copies to keep<input data-f="keep" inputmode="numeric" value="${esc(o.keep || 1)}"></label><label>Condition<input data-f="condition" value="${esc(o.condition || '')}" placeholder="e.g. Near mint, PSA 8"></label>${price(o, 'paid', 'Paid in total')}<label>Your estimate of its value<input data-f="value" inputmode="decimal" value="${esc(o.value ?? '')}"></label><label>Date you got it<input type="date" data-f="acquired" max="${today()}" value="${esc(o.acquired || '')}"></label><label>Your photo<input type="file" id="own-photo" accept="image/*,.heic,.heif"></label><label class="wide">Notes<textarea data-f="note" rows="2">${esc(o.note || '')}</textarea></label>${o.photo ? '<button type="button" data-a="nophoto">Remove photo</button>' : ''}</form>${hand.length ? `<h3 style="margin-top:14px">Binders you fill by hand</h3>${hand.map(b => `<label class="check"><input type="checkbox" data-binder="${esc(b.id)}"${b.slots.includes(id) ? ' checked' : ''}>${esc(b.name)}</label>`).join('')}` : ''}` : w ? `<form class="form" data-k="wanted"><label>Priority${sel('priority', [['high', 'High'], ['normal', 'Normal'], ['low', 'Low']], w.priority)}</label><span></span>${price(w, 'most', 'Most you’d pay')}<label class="wide">Notes<textarea data-f="note" rows="2">${esc(w.note || '')}</textarea></label></form>` : ''}
     ${byId.has(id) && host.listings !== false ? `<p style="margin:14px 0 0"><button data-want="${esc(id)}">Compare listings for this</button></p>` : ''}<div id="sheet-facts" style="margin-top:10px">${sheetFacts || (s ? `<p class="dim">${esc(s.notes)} <a href="${esc(s.url)}" target="_blank" rel="noopener">Source</a></p>` : '')}</div></div>`
   }
   async function sheetSave(e) {
     const t = e.target, id = sheetId; $('sheet-err').textContent = ''
     try {
-      if (t.id === 'own-photo') { if (!t.files[0]) return; const img = await new Promise((y, x) => { const r = new FileReader; r.onload = () => y(r.result); r.onerror = x; r.readAsDataURL(t.files[0]) }); take(await call('/api/photo', { profile: P.id, item: id, images: [img] })); sheetDraw(); return draw() }
-      if (t.dataset.binder) { const b = P.binders.find(x => x.id === t.dataset.binder), slots = t.checked ? [...b.slots, id] : b.slots.map(x => x === id ? null : x); take(await call('/api/binder', { profile: P.id, binder: { ...b, slots } })); return draw() }
-      const form = t.closest('form'); if (!form) return; const k = form.dataset.k, r = { ...P[k][id] }; form.querySelectorAll('[data-f]').forEach(x => r[x.dataset.f] = x.value.trim())
-      take(await call('/api/mark', { profile: P.id, item: id, owned: P.owned[id] || null, wanted: P.wanted[id] || null, [k]: r })); draw()
-    } catch (x) { $('sheet-err').textContent = x.message }
+      if (t.id === 'own-photo') { if (!t.files[0]) return; const img = await new Promise((y, x) => { const r = new FileReader; r.onload = () => y(r.result); r.onerror = x; r.readAsDataURL(t.files[0]) }); const pid = P.id; return await inTurn(async () => { take(await call('/api/photo', { profile: pid, item: id, images: [img] })); if (sheetId === id) sheetDraw(); draw() }) }
+      if (t.dataset.binder) { const on = t.checked, bid = t.dataset.binder; return await inTurn(async () => { const b = P.binders.find(x => x.id === bid); if (!b) return; const slots = on ? [...b.slots.filter(x => x !== id), id] : b.slots.map(x => x === id ? null : x); take(await call('/api/binder', { profile: P.id, binder: { ...b, slots } })); draw() }) }
+      const form = t.closest('form'); if (form) await keep(form, id)
+    } catch (x) { if ($('sheet-err')) $('sheet-err').textContent = x.message }
   }
+  // Saves the fields that were changed here and leaves the others as they are now, in case another window changed them.
+  const first = x => x.tagName === 'SELECT' ? ([...x.options].find(o => o.defaultSelected) || x.options[0]).value : x.defaultValue
+  const typed = v => { const p = /[a-z]/i.test(v) ? null : Core.price(v); return p ? String(p[0]) : v }       // "1,200" and "¥500" are numbers too
+  function changed(form) { return [...form.querySelectorAll('[data-f]')].filter(x => x.value !== (x.kept ?? first(x))) }
+  async function keep(form, id) {
+    const k = form.dataset.k, pid = P.id, put = changed(form).map(x => [x, x.value]); if (!put.length) return
+    await inTurn(async () => {
+      if (P.id !== pid || !P[k][id]) return; const r = { ...P[k][id] }; for (const [x, v] of put) r[x.dataset.f] = ['paid', 'value', 'most'].includes(x.dataset.f) ? typed(v.trim()) : v.trim()
+      take(await call('/api/mark', { profile: pid, item: id, owned: P.owned[id] || null, wanted: P.wanted[id] || null, [k]: r })); for (const [x, v] of put) x.kept = v; draw()
+    })
+  }
+  // A phone can close a page in the background without warning, so whatever is being typed is saved as soon as the page is left.
+  const leaving = () => { const f = $('sheet').open && document.activeElement?.closest?.('#sheet form'); if (f) keep(f, sheetId).catch(() => { }) }
 
   const dexes = t => t.split(/[,/]/).map(x => x.trim()).filter(Boolean).map(x => { const y = pokemon(x); if (!y) throw Error(`No Pokémon called “${x}”.`); return y })
   // ---- binders --------------------------------------------------------------------------------------
-  const lay = b => Core.layout(b, mine(), wants(), items, names), ids = x => x.map(i => i ? i.id : null)
+  // Laying out a binder with thousands of missing items is slow, so it is done once for each change to the collection, the catalogue or the binder's rules.
+  let laid = {}
+  const lay = b => { if (laid.P !== P || laid.items !== items) laid = { P, items, by: new Map }; const key = JSON.stringify({ ...b, id: 0, name: 0, colour: 0, look: 0 }); let x = laid.by.get(key); if (!x) { if (laid.by.size > 60) laid.by.clear(); laid.by.set(key, x = Core.layout(b, mine(), wants(), items, names)) } return x }
+  const ids = x => x.map(i => i ? i.id : null)
   const blank = { name: '', colour: 'blue', pockets: 9, cols: 3, missing: false, picks: {}, fill: 'auto', sort: 'dex', desc: false, breaks: false, wanted: false, rule: {}, slots: [] }
   const lines = () => lines.all ||= new Map(tally(items, 'line'))
   const product = (name, line, colour, o = {}) => ({ name, colour, sort: 'set', breaks: true, missing: [].concat(line).reduce((a, l) => a + (lines().get(l) || 0), 0) <= 1000, rule: { line: [].concat(line) }, ...o })
@@ -252,7 +281,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     <div class="${pageClass(b)}" style="--n:${step}">${Array.from({ length: step }, (_, k) => leaf(page + k)).join('')}</div><div class="turn"><button data-a="turn" data-id="-${step}"${page ? '' : ' disabled'}>Previous</button><span>${step === 2 && page + 2 <= pages ? `Pages ${page + 1} and ${page + 2}` : `Page ${page + 1}`} of ${n(pages)}</span><button data-a="turn" data-id="${step}"${page + step < pages ? '' : ' disabled'}>Next</button></div>`
   }
   const cur = () => P.binders.find(b => b.id === open)
-  const put = (b, say, was) => guard(async () => { take(await call('/api/binder', { profile: P.id, binder: b })); draw(); if (say) toast(say, async () => { take(await call('/api/binder', { profile: P.id, binder: was })); draw() }) })
+  const put = (b, say, was) => { const profile = P.id; return guard(() => inTurn(async () => { take(await call('/api/binder', { profile, binder: b })); draw(); if (say) toast(say, () => inTurn(async () => { take(await call('/api/binder', { profile, binder: was })); draw() })) })) }
   const swap = (a, z) => { const b = cur(); picked = null; return a === z ? draw() : put({ ...b, slots: Core.swap(ids(lay(b)), a, z) }) }
   // Placing in an item's slot list must start from what is on screen, or a pocket that only looks empty could be overwritten.
   function choose(at, q = '') {
@@ -318,24 +347,29 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     if (!imp) {
       $('import').innerHTML = `<button class="quiet" data-a="go" data-id="mine">My collection</button><h2>Import a list</h2><p style="max-width:68ch">Use a spreadsheet, or paste a list with one item on each line. You check every match before anything is added.</p>
       <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"><div><div class="drop"><p><b>Choose a spreadsheet</b><br><small>${live ? 'Excel (.xlsx) or CSV' : 'CSV. The app on your computer also reads Excel files.'}</small></p><input type="file" id="i-file" aria-label="Spreadsheet" accept=".csv,.tsv,.txt${live ? ',.xlsx' : ''}"></div><p class="dim">Useful columns: Name, Pokémon, Set, Number, Year, Copies, Condition, Price paid, Currency, Date and Notes. Only a name is needed. A column headed “Have or want” can hold both.</p></div>
-      <div><label>Or paste a list<textarea id="i-text" rows="7" placeholder="Topsun Charizard 6, blue back&#10;Carddass Part 1 Pikachu, green version"></textarea></label><label>These are items I<select id="i-list">${opt('owned', 'have')}${opt('wanted', 'want')}</select></label><button class="main" data-a="readlist">Read the list</button></div></div><p class="err" id="i-err" role="alert"></p>`; return
+      <div><label>Or paste a list<textarea id="i-text" rows="7" placeholder="Topsun Charizard 6, blue back&#10;Carddass Part 1 Pikachu, green version"></textarea></label><label>These are items I<select id="i-list">${opt('owned', 'have')}${opt('wanted', 'want')}</select></label><button class="main" data-a="readlist">Read the list</button></div></div><p id="i-wait" role="status"></p><p class="err" id="i-err" role="alert"></p>`; return
     }
     const r = imp.recs, un = r.filter(x => !x.pick), none = un.filter(x => x.state === 'none').length, ready = r.length - un.length, F = { all: 'All', sure: 'Matched', choose: 'Needs your choice', none: 'Not in the catalogue', have: 'Already added' }, count = k => k === 'all' ? r.length : r.filter(x => x.state === k).length, shownRows = r.map((x, i) => [x, i]).filter(([x]) => imp.f === 'all' || x.state === imp.f)
     $('import').innerHTML = `<button class="quiet" data-a="restart">Start again</button><h2>${esc(many(r.length, 'row'))} read</h2><p class="dim">${imp.note ? esc(imp.note) + ' ' : ''}Only a match that fits every word is chosen for you. The rest are left for you to pick.</p>
     ${imp.rows[0].length > 1 ? `<details${imp.head ? '' : ' open'}><summary>What each column means</summary><div class="form" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:8px 0 16px">${imp.map.map((m, i) => `<label>${esc(imp.head ? imp.rows[0][i] || `Column ${i + 1}` : imp.rows[0][i] || `Column ${i + 1}`)}<select data-col="${i}">${opt('', 'Ignore')}${Object.entries(Core.FIELDS).map(([k, v]) => opt(k, v, k === m)).join('')}</select></label>`).join('')}</div></details>` : ''}
-    <div class="chips">${Object.keys(F).filter(k => k === 'all' || count(k)).map(k => `<button data-a="ifilter" data-id="${k}" aria-pressed="${imp.f === k}">${F[k]} ${n(count(k))}</button>`).join('')}</div>${none ? `<p><button data-a="ownall">Add the ${n(none)} not in the catalogue as my own items</button></p>` : ''}
+    <p id="i-wait" role="status"></p><p class="err" id="i-err" role="alert"></p><div class="chips">${Object.keys(F).filter(k => k === 'all' || count(k)).map(k => `<button data-a="ifilter" data-id="${k}" aria-pressed="${imp.f === k}">${F[k]} ${n(count(k))}</button>`).join('')}</div>${none ? `<p><button data-a="ownall">Add the ${n(none)} not in the catalogue as my own items</button></p>` : ''}
     ${shownRows.slice(0, imp.show).map(([x, i]) => { const o = [...x.options]; if (x.extra) o.unshift(x.extra); return `<div class="irow"><div><b>${esc(x.rec.text)}</b><p class="dim">${[x.rec.list === 'wanted' ? 'Want' : 'Have', x.rec.qty > 1 ? `${x.rec.qty} copies` : '', x.rec.condition, x.rec.paid != null ? money(x.rec.paid, x.rec.currency || 'JPY') + (x.rec.currency ? '' : ' (no currency given)') : '', x.rec.acquired].filter(Boolean).map(esc).join(' · ')}${x.rec.bad.length ? `<br><span class="probable">Couldn’t read ${esc(x.rec.bad.join(', '))}. Kept in the notes.</span>` : ''}</p></div>
       <div><label><span class="vh">Match for ${esc(x.rec.text)}</span><select data-row="${i}">${opt('', x.state === 'have' ? 'Skip, it’s already added' : x.state === 'none' ? 'Nothing found. Skip' : 'Choose, or skip', !x.pick)}${o.map(y => opt(y.id, y.title + (x.state === 'have' ? ' (replace its details)' : ''), y.id === x.pick)).join('')}${opt('own', 'Add as my own item', x.pick === 'own')}</select></label>${x.more ? `<small>${n(x.more)} more could fit. </small>` : ''}<button class="quiet" data-a="ifind" data-id="${i}">Search the catalogue</button></div></div>` }).join('')}
     ${shownRows.length > imp.show ? `<p><button data-a="imore">Show ${n(Math.min(100, shownRows.length - imp.show))} more</button></p>` : ''}<div class="stick"><b>${n(ready)} of ${n(r.length)} ready</b><button class="main" data-a="iadd"${ready ? '' : ' disabled'}>Add ${many(ready, 'row')}</button></div>`
   }
-  function judge() {
-    const f = matching(), recs = Core.records(imp.head ? imp.rows.slice(1) : imp.rows, imp.map, { today: today(), list: imp.list })
-    imp.recs = recs.map(rec => { const m = f(rec), id = m.state === 'sure' && m.options[0].id, own = Object.entries(P.custom || {}).find(([, d]) => Core.norm(d.title) === Core.norm(rec.name)), dup = id && (P.owned[id] || rec.list === 'wanted' && P.wanted[id]); return own && !id ? { rec, state: 'have', options: [ownItem(...own)], pick: '' } : { rec, ...m, state: dup ? 'have' : m.state, pick: id && !dup ? id : '' } })
+  // Matches every row of m, stopping now and then so the page stays usable. False when a newer list or profile took its place.
+  let judging = null
+  async function judge(m) {
+    const me = judging = {}, who = P, wait = $('i-wait'); if (wait) wait.textContent = 'Reading the list…'; await breath()
+    const f = matching(), recs = Core.records(m.head ? m.rows.slice(1) : m.rows, m.map, { today: today(), list: m.list }), out = [], owns = new Map(Object.entries(P.custom || {}).reverse().map(x => [Core.norm(x[1].title), x])); let t = performance.now()
+    const one = rec => { const m = f(rec), id = m.state === 'sure' && m.options[0].id, own = owns.get(Core.norm(rec.name)), dup = id && (P.owned[id] || rec.list === 'wanted' && P.wanted[id]); return own && !id ? { rec, state: 'have', options: [ownItem(...own)], pick: '' } : { rec, ...m, state: dup ? 'have' : m.state, pick: id && !dup ? id : '' } }
+    for (const rec of recs) { out.push(one(rec)); if (performance.now() - t > 80) { if (wait) wait.textContent = `Matched ${n(out.length)} of ${n(recs.length)} rows…`; await breath(); if (judging !== me || P.id !== who.id) return false; t = performance.now() } }
+    if (judging !== me || P.id !== who.id) return false; m.recs = out; return true
   }
   async function readList(rows, note = '') {
     if (rows.length > 5000) throw Error('Import up to 5,000 rows at a time.'); if (!rows.length) throw Error('There is nothing to read in that list.')
     const wide = Math.max(...rows.map(r => r.length)); rows = rows.map(r => [...r, ...Array(wide - r.length).fill('')]); const c = Core.columns(rows); if (c.head && rows.length < 2) throw Error('That list has headings but no items.')
-    imp = { rows, ...c, note, list: $('i-list').value, f: 'all', show: 100, recs: [] }; judge(); draw(); scrollTo(0, 0)
+    const m = { rows, ...c, note, list: $('i-list').value, f: 'all', show: 100, recs: [] }; try { if (!await judge(m)) return } finally { if ($('i-wait')) $('i-wait').textContent = '' } imp = m; draw(); if (view === 'import') scrollTo(0, 0)
   }
   async function readFile(file) {
     if (file.size > 20e6) throw Error('That file is too large.')
@@ -362,21 +396,29 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   }
 
   // ---- profiles -----------------------------------------------------------------------------------------
-  function who(edit) {
+  function who(edit, told = '') {
     const p = edit === 'new' ? { name: '', colour: COLOURS[profs.length % COLOURS.length] } : profs.find(x => x.id === edit)
     $('dlg').innerHTML = `<div class="dlg whos"><div class="top"><h2>${p ? edit === 'new' ? 'New profile' : 'Edit profile' : 'Who’s collecting?'}</h2><button class="x" data-a="close" aria-label="Close">×</button></div>${p ? `<form id="pform"><label>Name<input name="name" maxlength="60" required value="${esc(p.name)}"></label>${swatches(p.colour)}<p class="err" id="p-err" role="alert"></p><button class="main">Save</button> ${p.id ? '<button type="button" data-a="askremove">Remove profile</button>' : ''}<div id="sure"></div></form>` :
-      profs.map(x => `<button class="p" data-a="be" data-id="${esc(x.id)}" aria-pressed="${x.id === P.id}"><span class="av c-${esc(x.colour)}">${esc([...x.name][0].toUpperCase())}</span><span><b>${esc(x.name)}</b><br><small>${many(Object.keys(x.owned).length, 'item')}, ${n(Object.keys(x.wanted).length)} wanted</small></span></button>`).join('') + `<p style="margin-top:12px"><button data-a="who" data-id="new">Add a profile</button> <button data-a="who" data-id="${esc(P.id)}">Edit ${esc(P.name)}</button></p>${host.backup ? `<p><a href="${esc(host.backup)}" download>Download a backup</a></p>` : ''}<p class="dim">${live ? esc(host.where ?? 'Profiles are saved on this computer only. They have no password, so anyone using this computer can open them.') : 'This web version is a sample. Changes last until you reload the page.'}</p>`}</div>`
+      profs.map(x => `<button class="p" data-a="be" data-id="${esc(x.id)}" aria-pressed="${x.id === P.id}"><span class="av c-${esc(x.colour)}">${esc([...x.name][0].toUpperCase())}</span><span><b>${esc(x.name)}</b><br><small>${many(Object.keys(x.owned).length, 'item')}, ${n(Object.keys(x.wanted).length)} wanted</small></span></button>`).join('') + `<p style="margin-top:12px"><button data-a="who" data-id="new">Add a profile</button> <button data-a="who" data-id="${esc(P.id)}">Edit ${esc(P.name)}</button></p>${host.backup ? `<p><a href="${esc(host.backup)}" download>Download a backup</a></p>` : ''}${host.restore ? `<p><label>Bring in a backup<input type="file" id="r-file" accept=".json,application/json"></label><small class="dim">From the website or another computer. Nothing here is replaced: a profile that differs is added beside the one you have.</small></p><p role="status"><b>${esc(told)}</b></p><p class="err" id="r-err" role="alert"></p>` : ''}<p class="dim">${live ? esc(host.where ?? 'Profiles are saved on this computer only. They have no password, so anyone using this computer can open them.') : 'This web version is a sample. Changes last until you reload the page.'}</p>`}</div>`
     if (p) $('pform').onsubmit = async e => { e.preventDefault(); const f = e.target.elements; try { const s = take(await call('/api/profile', { id: p.id, name: f.name.value.trim(), colour: f.colour.value })); be(s.id); $('dlg').close() } catch (x) { $('p-err').textContent = x.message } }
+    const f = $('r-file'); if (f) f.onchange = async () => {
+      const file = f.files[0]; if (!file) return; f.disabled = true; $('r-err').textContent = ''
+      try {
+        if (file.size > 1e9) throw Error('That file is too large to open here.'); const r = await inTurn(() => host.restore(file)), all = r.add.reduce((a, p) => a + p.items, 0); await reload(r.add[0]?.id)
+        if (document.contains(f)) who(undefined, r.add.length ? `Brought in ${r.add.map(p => p.name).join(', ')}, with ${many(all, 'item')}.` : 'Everything in that file is already here.')
+      } catch (e) { if (document.contains(f)) { $('r-err').textContent = e.message; f.disabled = false; f.value = '' } else toast(e.message) }
+    }
     if (!$('dlg').open) $('dlg').showModal()
   }
-  function be(id) { imp = null; chosen.clear(); P = profs.find(x => x.id === id) || profs[0]; remember(); open = null; page = 0; moving = picked = null; draw() }
+  async function reload(id) { if (!live) return; profs = await call('/api/profiles'); be([id, P.id].find(x => profs.some(p => p.id === x)) || profs[0].id) }
+  function be(id) { imp = judging = null; chosen.clear(); P = profs.find(x => x.id === id) || profs[0]; remember(); open = null; page = 0; moving = picked = null; draw() }
 
   // ---- drawing and events ----------------------------------------------------------------------------------
   let view = 'search'
   const also = {}, kin = i => i.line && !i.own ? items.filter(x => x.line === i.line && (i.dex.length ? x.dex.includes(i.dex[0]) : !x.dex.length)).length : 0      // also: pages another file draws, see guide.js
   function draw() {
     const a = document.activeElement, key = a?.dataset?.a && [a.dataset.a, a.dataset.id, a.dataset.at], inSheet = $('sheet').open
-    $('whoBtn').innerHTML = `<span class="av c-${esc(P.colour)}">${esc([...P.name][0].toUpperCase())}</span><span>${esc(P.name)}</span>`
+    $('whoBtn').removeAttribute('aria-label'); $('whoBtn').innerHTML = `<span class="vh">Profiles: </span><span aria-hidden="true" class="av c-${esc(P.colour)}">${esc([...P.name][0].toUpperCase())}</span><span>${esc(P.name)}</span>`
     ; ({ search: () => { welcome(); results() }, mine: collection, wish: wishlist, binders, import: importPage, find: photoActs, ...also })[view]?.(); if (inSheet && !$('sheet').contains(document.activeElement?.closest('form'))) sheetDraw()
     if (key && !document.contains(a)) [...(inSheet ? $('sheet') : document).querySelectorAll(`[data-a="${key[0]}"]`)].find(x => x.dataset.id === key[1] && x.dataset.at === key[2])?.focus({ preventScroll: true })
   }
@@ -385,14 +427,14 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     several: () => { several = !several; chosen.clear(); results() }, pickall: () => { found.forEach(i => chosen.add(i.id)); results() }, picknone: () => { chosen.clear(); results() }, pickown: () => bulk('owned'), pickwish: () => bulk('wanted'),
     addown: () => editOwn(view === 'search' ? { title: S.q.trim(), dex: S.dex ? [S.dex] : [], kind: S.kind || undefined } : {}), photoown: () => editOwn({ title: $('text').value.trim() }, '', shot()), editown: d => editOwn(P.custom[d.id], d.id), instead: d => { $('dlg').close(); if (!P.owned[d.id]) own(d.id) },
     delown: d => guard(async () => { const t = title(d.id); $('dlg').close(); $('sheet').close(); await marks([{ item: d.id, owned: null, wanted: null }], `Deleted ${t}`, { [d.id]: null }) }), usephoto: d => guard(async () => { take(await call('/api/photo', { profile: P.id, item: d.id, images: [shot()] })); draw() }),
-    readlist: () => tell(() => readList(Core.parse($('i-text').value))), restart: () => { imp = null; draw() }, ifilter: d => { imp.f = d.id; imp.show = 100; draw() }, imore: () => { imp.show += 100; draw() }, ownall: () => { imp.recs.forEach(x => { if (x.state === 'none' && !x.pick) x.pick = 'own' }); draw() }, iadd: (d, b) => { b.disabled = true; guard(addRows).finally(() => { b.disabled = false }) },
+    readlist: () => tell(() => readList(Core.parse($('i-text').value))), restart: () => { imp = judging = null; draw() }, ifilter: d => { imp.f = d.id; imp.show = 100; draw() }, imore: () => { imp.show += 100; draw() }, ownall: () => { imp.recs.forEach(x => { if (x.state === 'none' && !x.pick) x.pick = 'own' }); draw() }, iadd: (d, b) => { b.disabled = true; guard(addRows).finally(() => { b.disabled = false }) },
     ifind: d => pickFrom('Find the match', 'Search the catalogue', every(), imp.recs[d.id].rec.name || imp.recs[d.id].rec.pokemon, 'best', 'ipick', d.id, ''), ipick: d => { const x = imp.recs[d.at]; x.pick = d.id; if (!x.options.some(o => o.id === d.id)) x.extra = get(d.id); $('dlg').close(); draw() },
-    own: d => own(d.id), wish: d => wish(d.id), item: d => sheet(d.id), more: () => { shown += 60; results() }, moremine: () => { V.show = (V.show || 120) + 120; mineOut() }, desc: () => { S.desc = !S.desc; results() }, reset: () => reset(), go: d => go(d.id),
+    own: d => own(d.id), got: d => got(d.id), drop: d => { $('dlg').close(); drop(d.id) }, wish: d => wish(d.id), item: d => sheet(d.id), more: () => { shown += 60; results() }, moremine: () => { V.show = (V.show || 120) + 120; mineOut() }, desc: () => { S.desc = !S.desc; results() }, reset: () => reset(), go: d => go(d.id),
     only: d => { const q = $('f-q'); q.value = q.value.trim().split(/\s+/).slice(0, -1).join(' '); $('f-poke').value = names[d.id - 1]; shown = 60; results(); q.focus() }, unpoke: () => { $('f-poke').value = ''; results() }, poke: d => { $('sheet').close(); go('search'); reset({ poke: names[d.id - 1] }) },
     mtab: d => { V.mine.stats = !!d.id; draw() }, export: d => exportBox(d.id), paperclose: paperClose, printnow: () => guard(async () => { if (!live && window.claude?.use) throw Error('This sample page can’t print. The app can.'); await Promise.all([...papers.querySelectorAll('img')].map(i => i.decode().catch(() => { }))); print() }),
     design: () => editLook(cur()), plainlook: () => editLook({ ...editLook.draft, look: {} }), pickfront: () => { const b = editLook.draft; pickFrom('Choose the cover item', 'Search this binder', lay(b).filter(i => i?.id && !i.ghost), '', '', 'front', 0, 'This binder has none of your items yet.') }, front: d => { const b = editLook.draft; editLook({ ...b, look: { ...b.look, front: d.id } }) },
     kind: d => { V[d.v].kind = d.id; draw() }, flip: d => { V[d.v].desc = !V[d.v].desc; draw() }, allsets: () => { V.all = true; draw() }, missing: d => { go('search'); reset({ set: d.id, mine: 'missing', sort: 'number' }) },
-    close: (d, b) => b.closest('dialog').close(), hush: quiet, undo: () => { quiet(); const f = undo; undo = null; if (f) guard(f) }, nophoto: () => guard(async () => { take(await call('/api/photo', { profile: P.id, item: sheetId, images: [] })); sheetDraw(); draw() }),
+    close: (d, b) => b.closest('dialog').close(), hush: quiet, undo: () => { quiet(); const f = undo; undo = null; if (f) guard(f) }, nophoto: () => guard(() => inTurn(async () => { take(await call('/api/photo', { profile: P.id, item: sheetId, images: [] })); sheetDraw(); draw() })),
     who: d => who(d.id), be: d => { be(d.id); $('dlg').close() }, askremove: () => { const x = profs.find(p => p.id === P.id); $('sure').innerHTML = `<p style="margin-top:14px">Remove ${esc(x.name)}, with ${many(Object.keys(x.owned).length, 'item')}, ${n(Object.keys(x.wanted).length)} wanted and ${many(x.binders.length, 'binder')}?${live ? esc(host.removed == null ? ' The file is kept in private/profiles/removed.' : host.removed && ' ' + host.removed) : ''}</p><button type="button" data-a="remove">Yes, remove it</button>` },
     remove: () => guard(async () => { profs = await call('/api/profile/remove', { id: P.id }); be(profs[0].id); $('dlg').close() }),
     wpick: (d, b) => { const on = !W.picks.has(d.id); W.picks[on ? 'add' : 'delete'](d.id); b.setAttribute('aria-pressed', on) }, wgo: () => guard(setUp), wskip: () => { welcomed(); welcome(); $('f-q').focus() },
@@ -409,9 +451,9 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset, b); else if (e.target.closest('[data-want]')) $('sheet').close(); else if (e.target.tagName === 'DIALOG') e.target.close() })
   for (const d of ['sheet', 'dlg']) $(d).addEventListener('close', () => { if (up && $(d).contains(T)) { (document.querySelector('dialog[open]') || document.body).append(T); T.showPopover() } })      // keep the way back after the dialog it appeared in
   $('sheet').addEventListener('close', () => host.sheet?.(null))
-  const tell = async f => { $('i-err').textContent = ''; try { await f() } catch (e) { $('i-err') ? $('i-err').textContent = e.message : toast(e.message) } }
+  const tell = async f => { if ($('i-err')) $('i-err').textContent = ''; try { await f() } catch (e) { $('i-err') ? $('i-err').textContent = e.message : toast(e.message) } }
   $('search').addEventListener('change', e => { const id = e.target.dataset.pick; if (id) { e.target.checked ? chosen.add(id) : chosen.delete(id); picks() } })
-  $('import').addEventListener('change', e => { const t = e.target; if (t.id === 'i-file' && t.files[0]) tell(() => readFile(t.files[0])); if (t.dataset.row) { imp.recs[t.dataset.row].pick = t.value; const y = scrollY; draw(); scrollTo(0, y); $('import').querySelector(`[data-row="${t.dataset.row}"]`)?.focus({ preventScroll: true }) } if (t.dataset.col) { imp.map = imp.map.map((m, i) => i === +t.dataset.col ? t.value : t.value && m === t.value ? '' : m); judge(); draw() } })
+  $('import').addEventListener('change', e => { const t = e.target; if (t.id === 'i-file' && t.files[0]) tell(() => readFile(t.files[0])); if (t.dataset.row) { imp.recs[t.dataset.row].pick = t.value; const y = scrollY; draw(); scrollTo(0, y); $('import').querySelector(`[data-row="${t.dataset.row}"]`)?.focus({ preventScroll: true }) } if (t.dataset.col) { imp.map = imp.map.map((m, i) => i === +t.dataset.col ? t.value : t.value && m === t.value ? '' : m); const m = { ...imp }; tell(async () => { if (await judge(m)) { imp = m; draw() } }) } })
   $('sheet').addEventListener('change', sheetSave); $('sheet').addEventListener('submit', e => e.preventDefault())
   for (const v of ['mine', 'wish']) $(v).addEventListener('input', e => { if (e.target.id === v + '-q') { V[v].q = e.target.value; v === 'mine' ? mineOut() : wishOut() } if (e.target.id === v + '-sort') { V[v].sort = e.target.value; V[v].desc = e.target.value === 'added'; draw() } })
   $('binders').addEventListener('change', e => { if (e.target.id !== 'b-sort') return; const b = cur(), to = e.target.value; moving = picked = null; page = 0; put({ ...b, sort: to, desc: false, slots: to === 'hand' ? ids(lay(b)) : b.slots }) })
@@ -421,6 +463,12 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   // Firefox can't drag a button, so pockets that move are divs and need their own key handling.
   bd.addEventListener('keydown', e => { if (e.target.matches('div.pocket') && ['Enter', ' '].includes(e.key)) { e.preventDefault(); e.target.click() } })
   document.addEventListener('keydown', e => { if (papers && e.key === 'Escape') paperClose(); if (view === 'binders' && open && !document.querySelector('dialog[open]') && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { const b = $('binders').querySelector(`.turn button:${e.key === 'ArrowLeft' ? 'first' : 'last'}-child`); if (!b.disabled) b.click() } })
+  // Another window may have changed the same collection, so it is read again when this one is looked at.
+  const sync = () => inTurn(async () => {
+    const now = await call('/api/profiles'); if (JSON.stringify(now) === JSON.stringify(profs)) return; const id = P.id; profs = now; P = now.find(p => p.id === id)
+    if (!P) { if ($('sheet').open) $('sheet').close(); if ($('dlg').open) $('dlg').close(); return be(now[0].id) } if (!$('dlg').open) draw()
+  }).catch(() => { })
+  if (live) { document.addEventListener('visibilitychange', () => { if (!P) return; if (document.hidden) leaving(); else sync() }); addEventListener('pagehide', () => P && leaving()) }
   wide.addEventListener('change', () => view === 'binders' && draw())
 
   return {
@@ -429,13 +477,14 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; try { S.scope = ['tcg', 'non'].find(x => x === localStorage.getItem('scope')) || '' } catch { } searchPage(); return items
     },
     show(v) { paperClose(); view = v; if (v !== 'binders') { open = null; moving = picked = null } draw() },
-    also: (v, f) => { also[v] = f }, items: () => items, names: () => names, pokemon, has, tile, meta, acts, filter: reset,
-    find: q => Core.search(items, { q }), photo: photoActs, open: id => { if (get(id)) sheet(id) },
+    sync, also: (v, f) => { also[v] = f }, items: () => items, names: () => names, pokemon, has, tile, meta, acts, filter: reset,
+    find: q => Core.search(items, { q }), photo: photoActs, me: () => P, redraw: () => { if ($('sheet').open) sheetDraw() }, open: id => { if (get(id)) sheet(id) },
     // More of the catalogue, loaded after the page opened. c is what start() got, with the new entries at the end of items and sets.
-    add(c) {
-      sets = c.sets; C = c; const more = Core.unpack({ ...c, items: c.items.slice(items.length) }); items = items.concat(more); for (const i of more) byId.set(i.id, i); match = lines.all = PRESETS.all = null
+    async add(c) {
+      const more = [], from = items.length; for (let at = from; at < c.items.length; at += 4000) { more.push(...Core.unpack({ ...c, items: c.items.slice(at, at + 4000) })); await breath() }
+      sets = c.sets; C = c; items = items.concat(more); for (const i of more) byId.set(i.id, i); match = lines.all = PRESETS.all = null
       if (view === 'search') results(); else if (!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) draw()
     },
-    async reload(id) { if (!live) return; profs = await call('/api/profiles'); be([id, P.id].find(x => profs.some(p => p.id === x)) || profs[0].id) }
+    reload
   }
 }

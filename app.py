@@ -7,15 +7,18 @@ from urllib.parse import unquote
 from zipfile import BadZipFile
 from finder import backup, sheets
 from finder.service import ROOT, Service, unpack
-WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8"}
-PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
-PORT = 8765; LOCK, BOOK = threading.Lock(), threading.Lock(); S: Service
+WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8", "/contribute.js": "text/javascript; charset=utf-8"}
+PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove", "/api/restore"}
+# The page may only load from and talk to this server, so nothing on it could send a collection elsewhere, and no other site can show it in a frame.
+POLICY = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+PORT = 8765; LOCK, BOOK, OFFERED = threading.Lock(), threading.Lock(), threading.Lock(); S: Service
 
 
 class H(BaseHTTPRequestHandler):
     def _out(self, body, kind="application/json", code=200, name=None):
         b = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
         self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(b))); self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("Cache-Control", "no-store")
+        for k, v in (("Cross-Origin-Resource-Policy", "same-origin"), ("Referrer-Policy", "no-referrer"), ("Content-Security-Policy", POLICY)): self.send_header(k, v)
         if name: self.send_header("Content-Disposition", f'attachment; filename="{name}"')
         self.end_headers(); self.wfile.write(b)
 
@@ -25,6 +28,12 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if not self._local(): return self._out(dict(error="local use only"), code=403)
+        try: self._get()
+        except ConnectionError: pass            # the browser closed the page before the answer was sent
+        except (ValueError, OSError) as e: self._out(dict(error=str(e) or "Bad request"), code=400)
+        except Exception: traceback.print_exc(); self._out(dict(error="Something went wrong. Details are in the terminal window."), code=500)
+
+    def _get(self):
         p = self.path.split("?")[0]
         if p == "/": return self._out((ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
         if p in WEB: return self._out((ROOT / "web" / p[1:]).read_bytes(), WEB[p])
@@ -41,6 +50,11 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/guides": return self._out((ROOT / "data/guides.json").read_bytes())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())
+        if p == "/api/contributions":
+            with OFFERED: return self._out(S.contributions.all())
+        if p.startswith("/contributed/"):
+            try: return self._out(S.contributions.picture(*p.split("/")[2:4]), "image/jpeg")
+            except (TypeError, ValueError, OSError): return self._out(dict(error="not found"), code=404)
         if p == "/api/corrections": return self._out(S.corrections.all())
         for pre, folder, kind in (("/data/refs/", ROOT / "data/refs", "image/png"), ("/mine/", S.dir / "collection-photos", "image/jpeg"), ("/photos/", S.dir / "photos", "application/octet-stream")):
             f = folder / Path(p).name
@@ -49,12 +63,15 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self._local() or "application/json" not in self.headers.get("Content-Type", ""): return self._out(dict(error="local use only"), code=403)
-        n = int(self.headers.get("Content-Length", 0))
-        if n > 130_000_000: return self._out(dict(error="Those photos are too large."), code=413)
+        n = self.headers.get("Content-Length", "0"); n = int(n) if n.isdigit() else -1
+        if n < 0: return self._out(dict(error="Bad request"), code=400)
+        if n > (1_000_000_000 if self.path == "/api/restore" else 130_000_000): return self._out(dict(error="That file is too large."), code=413)
         try:
-            d = json.loads(self.rfile.read(n) or b"{}")
-            with BOOK if self.path in PROFILE else LOCK: r = self._do(self.path, d)     # saving to a collection must not wait for a photo search
+            try: d = json.loads(self.rfile.read(n) or b"{}")
+            except (ValueError, RecursionError): raise ValueError("That file is not a backup from this app." if self.path == "/api/restore" else "Bad request") from None
+            with BOOK if self.path in PROFILE else OFFERED if self.path.startswith("/api/contribut") else LOCK: r = self._do(self.path, d)     # saving to a collection must not wait for a photo search
             self._out(r)
+        except ConnectionError: pass
         except (ValueError, KeyError, OSError) as e: self._out(dict(error=str(e) or "Bad request"), code=400)
         except Exception: traceback.print_exc(); self._out(dict(error="Something went wrong. Details are in the terminal window."), code=500)
 
@@ -73,8 +90,15 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/photo": return S.profiles.photo(d, unpack(d.get("images")))
         if p == "/api/binder": return S.profiles.binder(d)
         if p == "/api/binder/remove": return S.profiles.remove_binder(d)
+        if p == "/api/restore": return backup.restore(S.profiles, d)
         if p == "/api/profile": return S.profiles.save(d)
         if p == "/api/profile/remove": return S.profiles.remove(d["id"])
+        if p == "/api/contribute/plan": return S.contributions.plan(d["item"])
+        if p == "/api/contribute/check": return S.contributions.check(d, unpack(d.get("images")))
+        if p == "/api/contribute": return S.contributions.submit(d, unpack(d.get("images")))
+        if p == "/api/contribution": return S.contributions.open(d["id"])
+        if p == "/api/contribution/review": return S.contributions.review(d)
+        if p == "/api/contribution/withdraw": return S.contributions.withdraw(d)
         raise ValueError("Unknown request")
 
     def log_message(self, *a): pass
