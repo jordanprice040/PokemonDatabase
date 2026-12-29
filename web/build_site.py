@@ -1,0 +1,98 @@
+"""Builds the website into dist/: plain files that any static host can serve.
+
+python web/build_site.py                      a test build, which asks search engines not to list it
+python web/build_site.py --serve              the same, then opens it at http://localhost:8770
+python web/build_site.py --public             a build that search engines may list
+python web/build_site.py --without bulbapedia,stickerpedia
+"""
+from __future__ import annotations
+import argparse, functools, hashlib, http.server, io, json, shutil, sys, webbrowser
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
+from finder.browse import rows
+from finder.names import EN, JA
+from finder.schema import load_all
+
+NAME = "Oddbinder"
+CHUNK = 1000
+# An entry goes with the first source here that any of its facts came from, so leaving a source out leaves out everything that relied on it.
+# An entry first taken from Bulbapedia stays in its file even when another source now says the same (Collectible.bulbapedia() is "none"): the wording came from there.
+SOURCES = [
+    dict(key="bulbapedia", hosts=("bulbagarden.net",), name="Bulbapedia", url="https://bulbapedia.bulbagarden.net/", licence="https://creativecommons.org/licenses/by-nc-sa/2.5/", licence_name="CC BY-NC-SA 2.5",
+         note="Facts gathered from articles by Bulbapedia's contributors, rearranged into short entries. This file is shared under the same licence, for non-commercial use only:"),
+    dict(key="stickerpedia", hosts=("pokemonstickerpedia.com",), name="Pokémon Stickerpedia", url="https://www.pokemonstickerpedia.com/", note="Checklist facts, with thanks to its author."),
+    dict(key="daiichi", hosts=("daiichipan.co.jp",), name="Daiichi Pan", url="https://www.daiichipan.co.jp/", note="Sticker names and numbers from the maker's own lists."),
+    # late: the page opens without waiting for this file, and its facts are only kept offline once someone has looked at them.
+    dict(key="tcgdex", hosts=("github.com",), path="/tcgdex/cards-database", late=True, name="TCGdex", url="https://github.com/tcgdex/cards-database", licence="data/tcg-LICENSE.txt", licence_name="MIT licence",
+         note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
+    dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source."),
+]
+
+
+def source_of(c) -> str:
+    links = {(u.hostname or "", u.path + "/") for u in (urlparse(f.source) for f in c.facts.values())}
+    return next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(s.get("path", "") + "/") for h, p in links for x in s["hosts"]))
+
+
+def facts_file(items) -> dict:
+    """The facts of some entries, with repeated links, notes and field names stored once."""
+    out = dict(fields=[], urls=[], notes=[], items={}); at = {k: {} for k in ("fields", "urls", "notes")}
+    def ix(k, v):
+        if v not in at[k]: at[k][v] = len(out[k]); out[k].append(v)
+        return at[k][v]
+    for c in items: out["items"][c.id] = [ix("notes", c.notes), [[ix("fields", k), f.value, ["documented", "reported", "hand_checked"].index(f.status), ix("urls", f.source), *([[ix("urls", u) for u in f.also]] if f.also else [])] for k, f in c.facts.items()]]
+    return out
+
+
+def icon(size: int) -> bytes:
+    """Nine binder pockets, one of them the odd one out. The same mark as in shell.js."""
+    from PIL import Image, ImageDraw
+    n = 1024; im = Image.new("RGB", (n, n), "#1b1d23"); d = ImageDraw.Draw(im); w, g = 158, 40; at = (n - 3 * w - 2 * g) // 2
+    for i in range(9):
+        x, y = at + i % 3 * (w + g), at + i // 3 * (w + g)
+        if i != 5: d.rounded_rectangle((x, y, x + w, y + w), 32, fill="#ffffff")
+        else:
+            t = Image.new("RGBA", (w * 2, w * 2)); ImageDraw.Draw(t).rounded_rectangle((w // 2, w // 2, w * 3 // 2, w * 3 // 2), 32, fill="#ff8a1f"); t = t.rotate(-18, Image.BICUBIC); im.paste(t, (x - w // 2, y - w // 2), t)
+    b = io.BytesIO(); im.resize((size, size), Image.LANCZOS).save(b, "PNG", optimize=True); return b.getvalue()
+
+
+def build(out: Path, public=False, without=()) -> dict:
+    unknown = set(without) - {s["key"] for s in SOURCES}
+    if unknown: raise SystemExit(f"Unknown source: {', '.join(sorted(unknown))}. Choose from {', '.join(s['key'] for s in SOURCES)}.")
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(); web = lambda n: (ROOT / "web" / n).read_text(encoding="utf-8")
+    files: dict[str, bytes] = {}; groups = {s["key"]: [] for s in SOURCES}; sources = []; kinds = []
+    for c in load_all(ROOT / "data"): groups[source_of(c)].append(c)
+    for s in SOURCES:
+        items = groups[s["key"]]
+        if s["key"] in without or not items: continue
+        r = rows(items); kinds = r["kinds"]; credit = {k: s[k] for k in ("key", "name", "url", "note", "licence", "licence_name", "late") if k in s}
+        files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages")})); sources.append(credit | dict(count=len(items)))
+        if s.get("licence", "").startswith("data/"): files[s["licence"]] = (ROOT / s["licence"]).read_bytes()
+        for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
+    for n in ("shell.js", "core.js", "library.js", "look.css", "library.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    for n in ("gabarito.woff2", "gabarito-LICENSE.txt"): files[f"fonts/{n}"] = (ROOT / "web/fonts" / n).read_bytes()
+    page = web("site.html").replace("{{NAME}}", NAME).replace("{{ROBOTS}}", "" if public else '\n<meta name="robots" content="noindex">')
+    files["index.html"] = page.encode()
+    for n in (180, 192, 512): files[f"icon-{n}.png"] = icon(n)
+    files["manifest.webmanifest"] = js(dict(name=NAME, short_name=NAME, id="./", start_url="./", scope="./", display="standalone", background_color="#ffffff", theme_color="#ffffff",
+                                            icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png", purpose=p) for n in (192, 512) for p in ("any", "maskable")]))
+    version = hashlib.sha256(b"".join(k.encode() + hashlib.sha256(v).digest() for k, v in sorted(files.items()))).hexdigest()[:12]
+    files["data/index.json"] = js(dict(version=version, made=date.today().isoformat(), kinds=kinds, names=EN, names_ja=JA, sources=sources))
+    late = tuple(f"data/facts-{s['key']}-" for s in SOURCES if s.get("late")); offline = ["./"] + sorted(f for f in files if f != "index.html" and not f.startswith(late))
+    files["sw.js"] = web("sw.js").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(offline)).replace("{{LATER}}", json.dumps(late)).encode()
+    files["_headers"] = b"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors 'none'\n/sw.js\n  Cache-Control: no-cache\n"
+    if out.exists():
+        if any(out.iterdir()) and not (out / "sw.js").exists(): raise SystemExit(f"{out} holds something else, so it was left alone.")
+        shutil.rmtree(out)
+    for n, b in files.items(): f = out / n; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b)
+    return dict(version=version, entries=sum(s["count"] for s in sources), sources={s["key"]: s["count"] for s in sources}, files=len(files), size=sum(map(len, files.values())))
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("--out", type=Path, default=ROOT / "dist"); a.add_argument("--public", action="store_true"); a.add_argument("--serve", action="store_true"); a.add_argument("--without", default="")
+    a = a.parse_args(); r = build(a.out, a.public, [x.strip() for x in a.without.split(",") if x.strip()])
+    print(f"{r['entries']:,} entries in {r['files']} files, {r['size'] / 1e6:.1f} MB, version {r['version']}, in {a.out}"); print(", ".join(f"{k} {v:,}" for k, v in r["sources"].items()))
+    if a.serve:
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8770), functools.partial(http.server.SimpleHTTPRequestHandler, directory=a.out)); print("Open http://localhost:8770  (Ctrl+C to stop)"); webbrowser.open("http://localhost:8770"); srv.serve_forever()

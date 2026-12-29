@@ -33,6 +33,21 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 
 Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. Location and camera details are removed from your photos.
 
+## The website
+
+`web/build_site.py` turns the catalogue, search, collection, wishlist and binders into a website: plain files in `dist/` that any static host can serve. It isn't published anywhere yet. To try it:
+
+```
+& "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" web/build_site.py --serve
+```
+
+- **It saves on the visitor's own device**, in the browser, with no account. `web/store.js` makes the same checks as `finder/profiles.py`, and `tests/test_site.py` runs both side by side.
+- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced.
+- **Offline**: after the first visit the whole site works without a connection, and it can be installed on a phone or computer. That needs https, or localhost.
+- **Item addresses**: `?item=<id>` opens one item. Shared links and saved collections both depend on the ids, so an id must never change once the site is public.
+- **Sources stay apart**: each source has its own catalogue file with its credit, and Bulbapedia's carries its CC BY-NC-SA licence. `--without bulbapedia` leaves one out.
+- **Not included**: photo matching, marketplace listings, and any picture. A test build asks search engines not to list it; `--public` removes that.
+
 ## The four answers
 
 | Answer | Meaning |
