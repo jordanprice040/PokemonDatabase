@@ -21,7 +21,7 @@
   let waiting = false
   async function more(m, titles) {
     const l = $('loading'); l.textContent = 'Loading the official card list…'; l.hidden = false
-    try { const at = m.catalog.items.length; Catalogue.merge(await part(true), info, m); for (const i of m.catalog.items.slice(at)) titles.set(i[0], i[1]); lib.add(m.catalog); waiting = false; l.remove(); if (itemNow() !== shown) route() }
+    try { const at = m.catalog.items.length; Catalogue.merge(await part(true), info, m); for (const i of m.catalog.items.slice(at)) titles.set(i[0], i[1]); await lib.add(m.catalog); waiting = false; l.remove(); if (itemNow() !== shown) route() }
     catch (e) { console.error(e); waiting = false; l.innerHTML = 'The official card list didn’t load. <button>Try again</button>'; l.querySelector('button').onclick = () => { waiting = true; more(m, titles) }; if (itemNow() !== shown) route() }
   }
   function route() {
@@ -72,7 +72,7 @@
   const part = late => Promise.all(info.sources.filter(s => !!s.late === late).map(s => get(`data/${s.key}.json`)))
   try {
     info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; const late = info.sources.some(s => s.late)
-    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge)
+    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge, () => lib?.sync())
     lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
     if (late) more(m, titles); addEventListener('popstate', route); nudge(await store.status())

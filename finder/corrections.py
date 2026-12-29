@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib, json, uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from . import files
 from .engine import EXACT, ORDER, PROBABLE, name
 
 REASONS = ["back", "border", "card_number", "printing", "marks", "finish", "language", "artwork", "cut", "condition", "other"]
@@ -24,8 +25,7 @@ class Corrections:
         return [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
     def _save(self, rows):
-        self.path.parent.mkdir(parents=True, exist_ok=True); tmp = self.path.with_suffix(".tmp")
-        tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8"); tmp.replace(self.path)
+        files.write(self.path, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 
     def reject(self, item_id: str, reason: str, photos: list[str], note="", verdict="") -> dict:
         if reason not in REASONS: raise ValueError(f"unknown reason {reason!r}")

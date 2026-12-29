@@ -45,7 +45,7 @@ A trial of how people could offer photos later. There are no accounts, nothing i
 - **Taking photos back** deletes them and keeps only the record of what was agreed.
 - **Not connected to matching yet.** Photos are marked as test copies unless you untick that.
 
-Files are in `private/contributions`, which Git ignores and the backup file does not include. The size, blur and glare limits in `finder/contributions.py` are judgement and have only been tried on drawn cards.
+A contributor can take their photos back at any time; once their profile has been removed, anyone using the app can. Files are in `private/contributions`, which Git ignores and the backup file does not include. The size, blur and glare limits in `finder/contributions.py` are judgement and have only been tried on drawn cards.
 
 ## Sets and the version guide
 
@@ -62,7 +62,7 @@ Files are in `private/contributions`, which Git ignores and the backup file does
 ```
 
 - **It saves on the visitor's own device**, in the browser, with no account. `web/store.js` makes the same checks as `finder/profiles.py`, and `tests/test_site.py` runs both side by side.
-- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced.
+- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced. It works the other way too: save a backup on the website, then choose it under Bring in a backup in the PC app's profile window (files up to 1 GB).
 - **Offline**: after the first visit the whole site works without a connection, and it can be installed on a phone or computer. That needs https, or localhost.
 - **Item addresses**: `?item=<id>` opens one item. Shared links and saved collections both depend on the ids, so an id must never change once the site is public.
 - **Sources stay apart**: each source has its own catalogue file with its credit, and Bulbapedia's carries its CC BY-NC-SA licence. `--without bulbapedia` leaves one out.
@@ -116,7 +116,7 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
-- `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders. `finder/sheets.py`: reads Excel files.
+- `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders. `finder/sheets.py`: reads Excel files. `finder/files.py`: how saved files are written. Each profile keeps the version before its last save as `<id>.bak`, which is used if the main file is ever damaged; removed profiles go to `private/profiles/removed`.
 - `web/`: the page. `core.js` holds the search, sorting and binder rules, and `library.js` draws those pages. `web/build_demo.py` rebuilds the examples, and `--page` rebuilds only the web demo.
 - `finder/contributions.py` and `web/contribute.js`: photos offered to the catalogue, their checks and their review. The website doesn't include them.
 - `private/`: your listings, photos and corrections. Git ignores it, and `photos/`.

@@ -7,6 +7,7 @@
 --blue:var(--main);--red:light-dark(#bb2424,#ff8a86);--ok:var(--have);--warn:light-dark(#8a5200,#f3bd62);--r:12px;--r-s:8px;--num:Gabarito,"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;--tabs:0px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:calc(var(--tabs) + 12px)}      /* keeps a focused control clear of the phone's bottom menu */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;overflow-x:clip}
 .band{padding-inline:max(4vw,16px)}.in{max-width:1240px;margin:auto}
 h1,h2,h3,.num{font-family:var(--num);font-weight:700;letter-spacing:-.005em}

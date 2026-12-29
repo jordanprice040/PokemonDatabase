@@ -117,6 +117,11 @@ def test_the_same_photo_twice_is_pointed_out(k):
     with pytest.raises(ValueError, match="twice"): k.submit(dict(item=BLUE, profile=k.me, version=K.TERMS, boxes=YES, photos=[dict(face="front", corners=(QUAD / [1900, 2200]).tolist()), dict(face="closeup")]), [shot(), shot()])
 
 
+def test_photos_can_be_deleted_after_their_profile_is_gone(k):
+    sid = send(k)["id"]; k.profiles.remove(k.me); assert next(r for r in k.all() if r["id"] == sid)["orphan"]
+    assert k.withdraw(dict(id=sid, profile=k.other))["photos"] == [] and [f.name for f in (k.dir / sid).iterdir()] == ["record.json"]
+
+
 def test_only_its_own_pictures_can_be_read(k):
     sid = send(k)["id"]; n = k.get(sid)["photos"][0]["name"]; assert k.picture(sid, n + "-show.jpg")[:2] == b"\xff\xd8"
     for a, b in ((sid, "record.json"), ("..", n + ".jpg"), (sid, "../record.json")):
@@ -139,6 +144,8 @@ def test_in_a_browser(tmp_path):
     import app
     from finder.service import Service
     (tmp_path / "f.jpg").write_bytes(shot()); (tmp_path / "b.jpg").write_bytes(shot("back")); srv = ThreadingHTTPServer(("127.0.0.1", 0), app.H); app.S, app.PORT = Service(tmp_path / "private"), srv.server_port
+    from finder import backup
+    other = Profiles(tmp_path / "other", ITEMS); other.mark(dict(profile=other.all()[0]["id"], item=BLUE, owned={})); (tmp_path / "bk.json").write_bytes(backup.make(other)); (tmp_path / "bad.json").write_text("nonsense")
     app.S.profiles.all(); threading.Thread(target=srv.serve_forever, daemon=True).start()
     try: r = subprocess.run(["node", str(ROOT / "tests/contribute_browser.js"), f"http://127.0.0.1:{srv.server_port}/", str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=180)
     finally: srv.shutdown()

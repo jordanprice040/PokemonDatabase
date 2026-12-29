@@ -11,6 +11,7 @@ import base64, json, re, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 import cv2, numpy as np
+from . import files
 from .browse import ARCADE, CARD, DISC, STICKER, kind
 from .names import characters
 from .schema import Collectible
@@ -242,7 +243,7 @@ class Contributions:
     def withdraw(self, d) -> dict:
         """Deletes the pictures. What was agreed, and that it ended, stays on record without them."""
         r = self.get(d["id"]); me = self._who(d.get("profile"))
-        if r["by"]["id"] != me["id"]: raise ValueError("Only the person who sent these photos can take them back.")
+        if r["by"]["id"] != me["id"] and self.profiles.has(r["by"]["id"]): raise ValueError("Only the person who sent these photos can take them back.")       # once that profile is removed, anyone here can, or the photos could never be deleted
         if r["status"] == WITHDRAWN: return self.view(r)
         r = {k: r[k] for k in ("id", "item", "title", "by", "sent", "agreed", "ai")} | dict(status=WITHDRAWN, withdrawn=now(), photos=[], reviews=[], history=[], credit="", note="", reason="", test=False)
         self._write(r)
@@ -255,7 +256,7 @@ class Contributions:
     def view(self, r) -> dict:
         n = len({x["who"]["id"] for x in r["reviews"]}); alone = n == 1 and r["reviews"][0]["who"]["id"] == r["by"]["id"]
         label = "" if r["status"] != SHOWN else "Checked by its owner only" if alone else "Checked by one person" if n == 1 else "Checked by two people" if n == 2 else f"Checked by {n} people"
-        return {k: v for k, v in r.items() if k != "photos"} | dict(checked=n, label=label, matching=r["status"] == SHOWN and n > 1 and not r["test"], photos=[{k: v for k, v in p.items() if k != "hash"} | dict(label=FACES[p["face"]]) for p in r["photos"]])
+        return {k: v for k, v in r.items() if k != "photos"} | dict(checked=n, label=label, matching=r["status"] == SHOWN and n > 1 and not r["test"], orphan=not self.profiles.has(r["by"]["id"]), photos=[{k: v for k, v in p.items() if k != "hash"} | dict(label=FACES[p["face"]]) for p in r["photos"]])
 
     def picture(self, sid, name) -> bytes:
         if not ID.fullmatch(sid) or not re.fullmatch(r"[0-9a-f]{32}(-show|-flat)?\.jpg", name): raise ValueError("not found")
@@ -274,7 +275,7 @@ class Contributions:
         p = self.profiles.get(pid); return dict(id=p["id"], name=p["name"])
 
     def _write(self, r):
-        f = self.dir / r["id"] / "record.json"; tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(f); return r
+        files.write(self.dir / r["id"] / "record.json", json.dumps(r, ensure_ascii=False, indent=1)); return r
 
     def _erase(self, sid, p):
         for s in ("", "-show", "-flat"): (self.dir / sid / f"{p['name']}{s}.jpg").unlink(missing_ok=True)

@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64, json, threading, uuid
 from datetime import date
 from pathlib import Path
+from . import files
 from .browse import rows
 from .contributions import Contributions
 from .corrections import Corrections, fingerprint
@@ -51,8 +52,7 @@ class Service:
     def _rows(self): return json.loads(self.book.read_text(encoding="utf-8")) if self.book.exists() else []
 
     def _write(self, rows):
-        self.dir.mkdir(parents=True, exist_ok=True); tmp = self.book.with_suffix(".tmp")
-        tmp.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(self.book)
+        files.write(self.book, json.dumps(rows, ensure_ascii=False, indent=1))
 
     def add_listing(self, d: dict, images: list[bytes]) -> dict:
         url = (d.get("url") or "").strip()
