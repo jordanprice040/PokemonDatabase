@@ -1,12 +1,14 @@
 """python app.py  ->  http://127.0.0.1:8765   Runs on this computer only. Photos are never sent anywhere."""
 import json, sys, threading, traceback, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from base64 import b64decode
 from pathlib import Path
 from urllib.parse import unquote
 from zipfile import BadZipFile
+from finder import sheets
 from finder.service import ROOT, Service, unpack
 WEB = {"/library.css": "text/css; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8"}
-PROFILE = {"/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
+PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
 PORT = 8765; LOCK, BOOK = threading.Lock(), threading.Lock(); S: Service
 
 
@@ -60,6 +62,8 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/always-check": return S.corrections.set_always_check(d["id"], d["on"])
         if p == "/api/undo": S.corrections.undo(d["id"]); return {}
         if p == "/api/mark": return S.profiles.mark(d)
+        if p == "/api/marks": return S.profiles.marks(d)
+        if p == "/api/sheet": return sheets.read(b64decode(d["file"].split(",", 1)[-1], validate=True))
         if p == "/api/photo": return S.profiles.photo(d, unpack(d.get("images")))
         if p == "/api/binder": return S.profiles.binder(d)
         if p == "/api/binder/remove": return S.profiles.remove_binder(d)

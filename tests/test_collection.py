@@ -90,3 +90,33 @@ def test_server_keeps_private_pictures_and_other_sites_apart(tmp_path):
         pid = json.loads(go("/api/profiles")[1])[0]["id"]; mark = dict(profile=pid, item=A, owned={}); assert go("/api/mark", mark, Origin="https://evil.example")[0] == 403 and go("/api/mark", mark)[0] == 200 and go("/api/mark", dict(profile="../x", item=A))[0] == 400
         assert go("/mine/..%2f..%2fapp.py")[0] == 404 and go("/core.js")[0] == 200
     finally: srv.shutdown(); app.PORT = old
+
+
+OWN = "own-0123456789"
+def test_many_at_once_is_all_or_nothing(pr):
+    pid = pr.all()[0]["id"]; go = lambda **k: pr.marks(dict(profile=pid, **k)); item = dict(title="Shop display Pikachu", dex=[25], kind="Other items", year="1999")
+    p = go(custom={OWN: item}, marks=[dict(item=A, owned={}), dict(item=OWN, owned=dict(qty=2)), dict(item=B, wanted={})]); assert set(p["owned"]) == {A, OWN} and p["owned"][OWN]["title"] == item["title"] and p["custom"][OWN]["year"] == 1999 and B in p["wanted"]
+    for bad in (dict(marks=[dict(item=A), dict(item="nope", owned={})]), dict(marks=[dict(item=A)], custom={OWN: dict(title="")}), dict(marks=[dict(item=A)], custom={"../x": item}), dict(custom={OWN: item | dict(dex=[9999])}), dict(custom={OWN: item | dict(kind="Boats")})):
+        with pytest.raises(ValueError): go(**bad)
+    assert pr.get(pid) == p
+    p = go(custom={OWN: None}); assert OWN not in p["custom"] and OWN not in p["owned"] and A in p["owned"]
+
+
+def test_profiles_made_before_own_items_still_work(pr):
+    p = pr.all()[0]; del p["custom"]; pr._write(p); assert A in pr.mark(dict(profile=p["id"], item=A, owned={}))["owned"]
+
+
+def test_xlsx():
+    import zipfile
+    from finder import sheets
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    def book(row, **more):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("xl/workbook.xml", f'<workbook {ns} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Cards" r:id="r1"/></sheets></workbook>')
+            z.writestr("xl/_rels/workbook.xml.rels", '<Relationships><Relationship Id="r1" Target="worksheets/sheet7.xml"/></Relationships>'); z.writestr("xl/worksheets/sheet7.xml", f"<worksheet {ns}><sheetData>{row}</sheetData></worksheet>")
+            z.writestr("xl/sharedStrings.xml", f"<sst {ns}><si><t>Name</t></si><si><r><t>漢</t></r><r><t>字</t></r><rPh><t>かんじ</t></rPh></si></sst>")
+        return b.getvalue()
+    r = sheets.read(book('<row><c r="A1" t="s"><v>0</v></c><c r="C1" t="inlineStr"><is><t>Qty</t></is></c></row><row/><row><c r="A3" t="s"><v>1</v></c><c r="C3"><v>2</v></c></row>')); assert r == dict(sheet="Cards", rows=[["Name", "", "Qty"], ["漢字", "", "2"]])
+    for bad in (b"no", book('<row><c r="A1" t="s"><v>9</v></c></row>'), book("<row>")):
+        with pytest.raises(ValueError): sheets.read(bad)

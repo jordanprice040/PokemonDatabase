@@ -20,6 +20,9 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 
 - **Search** by Pokémon (English or Japanese name), item, set or number, and narrow it by Pokédex number, product type, brand, set, item number, year and language. `#25` means Pokédex number 25. A plain `25` also finds items numbered 25. Sort by any of these. Items with no known year or number are listed last and counted, never guessed.
 - **Profiles** keep separate collections on one computer. There are no passwords or online accounts.
+- **Adding many items**: press "Select several" in the search results, or import a list from Excel (`.xlsx`, first sheet), CSV or pasted text. Only a match that fits every word is chosen for you. The other rows wait for your choice, and a batch can be undone.
+- **Your own items**: add anything the catalogue lacks, with only the details you know. Those items work in search, the collection, the wishlist and binders, and stay in your profile.
+- **From a photo**: a match under "Identify a photo" can go straight to the collection or wishlist, with your photo as its picture.
 - **Collection**: copies, condition, price paid, date, notes and your own photo for each item, and how much of each set you have. Prices are only the ones you type.
 - **Wishlist**: priority and the most you'd pay. Tick an item to move it to the collection.
 - **Binders** fill and sort themselves from the collection, or hold only what you place. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets.
@@ -72,7 +75,7 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
-- `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders.
+- `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders. `finder/sheets.py`: reads Excel files.
 - `web/`: the page. `core.js` holds the search, sorting and binder rules, and `library.js` draws those pages. `web/build_demo.py` rebuilds the examples, and `--page` rebuilds only the web demo.
 - `private/`: your listings, photos and corrections. Git ignores it, and `photos/`.
 

@@ -34,4 +34,20 @@ assert.equal(L({ wanted: true }, 'a', 'cb'), 'bca'); assert.equal(L({}, 'a', 'cb
 assert(C.layout(B({ wanted: true }), by('a'), by('ca')).filter(i => i.ghost).map(i => i.id).join('') === 'c')
 assert.deepEqual(C.swap(['a', 'b'], 0, 3), [null, 'b', null, 'a']); assert.deepEqual(C.swap(['a', 'b'], 0, 1), ['b', 'a'])
 assert.equal(C.label(B({ sort: 'dex' }), by('ade')), 'Kanto')
+
+// importing
+const rec = (t, o) => { const r = C.parse(t), c = C.columns(r); return C.records(c.head ? r.slice(1) : r, c.map, o) }, M = C.matcher(I, names), hit = (t, o) => rec(t, o).map(x => { const m = M(x); return m.state + ':' + m.options.map(i => i.id).join('') }).join(' ')
+assert.deepEqual(C.parse('Name;Notes\n"a; ""b""\nc";2\n\n'), [['Name', 'Notes'], ['a; "b"\nc', '2']])
+assert.deepEqual(C.parse('Topsun Pikachu, blue\nSeal Mew'), [['Topsun Pikachu, blue'], ['Seal Mew']])      // a plain list keeps its commas
+assert.equal(hit('Topsun Pikachu 25\nSeal Mew\nPikachu\nBogus thing'), 'sure:a sure:e choose:ac none:')
+assert.equal(hit('Pokémon,Number\nPikachu,3\nPikachu,99\nCharizard,25'), 'sure:c none: sure:b')          // a number that differs rules an entry out
+assert.equal(hit('Name,Year\nSeal Pikachu,1999\nSeal Charizard,1999'), 'none: sure:b')                    // an unknown year is no contradiction
+assert.equal(hit('Name,Number\nSeal Mewtwo,7'), 'choose:d')                                                // but an unknown number is never "sure"
+assert.equal(hit('ピカチュウ'), 'choose:ac')
+const v = rec('Item,Qty,Price,Date,Status\nx,2,"¥1,500",25/12/2024,want\ny,two,"12,50",3/4/2024,own\nz,1,$8,2999-01-01,', { today: '2026-12-29' })
+assert.deepEqual([v[0].qty, v[0].paid, v[0].currency, v[0].acquired, v[0].list], [2, 1500, 'JPY', '2024-12-25', 'wanted']); assert.deepEqual([v[1].qty, v[1].paid, v[1].acquired, v[1].note], [null, 12.5, '2024-04-03', 'Copies: two'])
+assert.deepEqual([v[2].currency, v[2].acquired, v[2].bad.length], ['USD', null, 1])
+assert.equal(C.records([['45000']], ['acquired'])[0].acquired, '2023-03-15')
+assert.deepEqual(C.dexIn('Mewtwo and Mew with Pikachu', names), [150, 151, 25])
+const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other items', own: true }, cat); assert.equal(S({ mine: 'own' }), ''); assert.equal(C.search([...I, mineOwn], { mine: 'own' })[0].id, 'own-1'); C.sort([...I, mineOwn], 'set')
 console.log('ok')

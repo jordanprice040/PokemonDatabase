@@ -7,13 +7,16 @@ import io, json, math, re, uuid
 from datetime import date
 from pathlib import Path
 from PIL import Image
+from .browse import KINDS
+from .names import EN
 from .vision import decode
 
 COLOURS = ["blue", "red", "green", "gold", "violet", "slate"]
 SORTS = ["hand", "dex", "pokemon", "name", "number", "year", "kind", "set", "added"]
 CURRENCIES = ["JPY", "USD", "EUR", "GBP"]
 POCKETS = [4, 9, 12]
-ID = re.compile(r"[0-9a-f]{10}")
+ID, OWN_ID = re.compile(r"[0-9a-f]{10}"), re.compile(r"own-[0-9a-f]{10}")
+MAX_MARKS = 10_000
 
 
 def _text(d, k, n): return str(d.get(k) or "").strip()[:n]
@@ -64,7 +67,7 @@ class Profiles:
     def save(self, d: dict) -> dict:
         name = _text(d, "name", 60); colour = _pick(d.get("colour") or COLOURS[0], COLOURS, "colour")
         if not name: raise ValueError("Give the profile a name.")
-        p = self.get(d["id"]) if d.get("id") else dict(id=uuid.uuid4().hex[:10], created=date.today().isoformat(), owned={}, wanted={}, binders=[])
+        p = self.get(d["id"]) if d.get("id") else dict(id=uuid.uuid4().hex[:10], created=date.today().isoformat(), owned={}, wanted={}, custom={}, binders=[])
         return self._write(p | dict(name=name, colour=colour))
 
     def remove(self, pid) -> list[dict]:
@@ -73,13 +76,38 @@ class Profiles:
 
     def mark(self, d: dict) -> dict:
         """Sets whether one item is owned and whether it is wanted, together, so moving it from the wishlist to the collection can't half happen."""
-        p = self.get(d["profile"]); iid = str(d["item"]); old = {**p["wanted"].get(iid, {}), **p["owned"].get(iid, {})}
-        if iid not in self.items and not old and (d.get("owned") is not None or d.get("wanted") is not None): raise ValueError("Unknown item.")
-        base = dict(title=self.items[iid].title if iid in self.items else str(old.get("title", iid))[:300])       # still readable if the entry ever leaves the catalogue
+        return self.marks(dict(profile=d["profile"], marks=[d]))
+
+    def marks(self, d: dict) -> dict:
+        """The same for many items at once, along with items the owner describes. All of it is saved or none of it.
+
+        custom maps an id to a description, or to None to delete that item everywhere.
+        """
+        p = self.get(d["profile"]); mine = p.setdefault("custom", {}); marks, custom = d.get("marks") or [], d.get("custom") or {}
+        if len(marks) > MAX_MARKS or len(mine) + len(custom) > MAX_MARKS: raise ValueError(f"Add up to {MAX_MARKS:,} items at a time.")
+        for iid, c in custom.items():
+            if not OWN_ID.fullmatch(iid): raise ValueError("Unknown item.")
+            if c is not None: mine[iid] = self._custom(c)
+        for m in marks: self._mark(p, m)
+        for iid, c in custom.items():
+            if c is None:
+                for k in ("custom", "owned", "wanted"): p[k].pop(iid, None)
+        return self._write(p)
+
+    def _mark(self, p, d):
+        iid = str(d["item"]); old = {**p["wanted"].get(iid, {}), **p["owned"].get(iid, {})}; own = p["custom"].get(iid)
+        if iid not in self.items and not own and not old and (d.get("owned") is not None or d.get("wanted") is not None): raise ValueError("Unknown item.")
+        base = dict(title=self.items[iid].title if iid in self.items else own["title"] if own else str(old.get("title", iid))[:300])       # still readable if the entry ever leaves the catalogue
         for k, clean in (("owned", self._owned), ("wanted", self._wanted)):
             if d.get(k) is not None: p[k][iid] = base | dict(added=_day(d[k], "added") or date.today().isoformat()) | clean(d[k])
             else: p[k].pop(iid, None)
-        return self._write(p)
+
+    def _custom(self, d):
+        """An item that isn't in the catalogue, as its owner describes it. It stays in their profile and is never treated as a checked fact."""
+        r = dict(title=_text(d, "title", 300), kind=_pick(d.get("kind") or KINDS[-1], KINDS, "product type"), line=_text(d, "line", 60), set=_text(d, "set", 200), number=_text(d, "number", 60), year=_int(d.get("year"), 1990, date.today().year + 1, "year"),
+                 lang=_text(d, "lang", 40), note=_text(d, "note", 1000), dex=[_int(x, 1, len(EN), "Pokédex number") for x in list(d.get("dex") or [])[:20]])
+        if not r["title"]: raise ValueError("Give the item a name.")
+        return r
 
     def _owned(self, d):
         ph = d.get("photo")
