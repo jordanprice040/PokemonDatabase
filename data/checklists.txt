@@ -609,8 +609,6 @@ HV6: Butch, Tracey Sketchit, Professor Oak, Marill, Nurse Joy, Officer Jenny
 
 @ toppsjlc | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Johto_League_Champions_Trading_Cards | Topps Johto League Champions
 = product Topps Pokémon trading cards; set_name Topps Johto League Champions; year 2001; maker Topps
-& https://www.digitaltq.com/pokemontopps/johto-league-champions | name; product; set_name; maker
-& https://www.digitaltq.com/pokemontopps/johto-league-champions | card_number | 1-37
 + finish no foil | finish foil
 1=169; 2-4=172-174; 5=186; 6-7=196-197; 8-10=199-201; 11-12=205-206; 13-14=211-212; 15=215; 16-17=218-219; 18-21=222-225; 22-24=227-229; 25=230; 26=233; 27-29=236-238; 30=240; 31-36=243-248; 37=250
 Snap1: Got Miltank?|Electric Victory!|Brave Prince Ash!|Home Run Pokémon!|Hold On Brock!|Fossil Friends|The Messenger Pidgey|Zubat Times Two!|Chigusa's Hitmontop|Jungle Hijinks!|The Fishing Battle|The Most Beautiful Pokémon!
@@ -762,16 +760,23 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 
 @ lamrain1 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Series_1 | Rainbow Lamincard series 1
 = product Pokémon Lamincards; set_name Rainbow Lamincards Series 1; year 2005; maker Edibas
+& https://www.pokecardex.com/en/series/LMN5 | name; card_number; product; year 2005
 & https://dittodan.neocities.org/lamincard | year
 ? The list was read up to 130, in Pokédex order. The page says the set covers 1 to 150.
 1-150=1-150
 
 @ lamrainadv | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Advanced | Rainbow Lamincard Advanced
 = product Pokémon Lamincards; set_name Rainbow Lamincards Advanced; year 2005; maker Edibas
+& https://www.pokecardex.com/en/series/LMN6 | name; card_number; product | 2-130
 ? A second site gives 2006 for this set: https://dittodan.neocities.org/lamincard.
-? The set has 150 cards. The list was read up to 130.
+? Another list (https://www.pokecardex.com/en/series/LMN6) gives Ash, Brock and May as card 1 instead of Bulbasaur.
 1: Bulbasaur, Ash, Brock, Professor Birch, May, Max, Team Magma, Team Rocket, Team Aqua, Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Azurill, Marill, Azumarill, Nosepass, Skitty, Delcatty, Sableye, Mawile, Aron, Lairon, Aggron, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Volbeat, Illumise, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord, Numel, Camerupt, Magcargo, Torkoal, Spoink, Grumpig, Spinda, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach
 101: Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Pichu, Pikachu, Raichu, Wynaut, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl
+
+@ lamrainadv | lamincard | https://www.pokecardex.com/en/series/LMN6 | Rainbow Lamincard Advanced
+= product Pokémon Lamincards; set_name Rainbow Lamincards Advanced; maker Edibas
+? The source calls the set Lamincards 2006; the first 130 cards match Bulbapedia's list of Rainbow Lamincards Advanced, except card 1.
+131: Huntail, Gorebyss, Relicanth, Luvdisc, Bagon, Shelgon, Salamence, Beldum, Metang, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza, Meowth, Pokédex
 
 @ lamrain2 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Series_2 | Rainbow Lamincard series 2
 = product Pokémon Lamincards; set_name Rainbow Lamincards Series 2; maker Edibas
@@ -2758,3 +2763,57 @@ list order
 1: Lugia (Spinning Ship)
 2: Pikachu (crowd scene)
 3: Lucario (movie design)
+
+@ tazoes1 | tazo | https://legado.pkmnstats.com/viewtopic_f-7_t-30740 | Spanish Matutano Tazo 1
+= product Pokémon Tazos; set_name Pokémon Tazos 1 (Spain); maker Matutano; language Spanish
+& https://pokemania.es/item/checklist-pokemon-tazos-1 | product; set_name; maker; language; year 2000
+? Spanish edition. The number is on the back, in a small circle ("Tazo Nº"). The names come from one collector list. Another site gives the period as 1999 to 2000 and the same total, 51.
+1: Bulbasaur, Charmander, Squirtle, Caterpie, Weedle, Pidgey, Rattata, Spearow, Ekans, Pikachu, Sandshrew, Nidoran♀, Nidoran♂, Vulpix, Jigglypuff, Zubat, Oddish, Paras, Venonat, Diglett, Meowth, Psyduck, Mankey, Growlithe, Poliwag, Abra, Machop, Bellsprout, Tentacool, Geodude, Ponyta, Slowpoke, Magnemite, Grimer, Gastly, Drowzee, Krabby, Voltorb, Exeggcute, Cubone, Koffing, Rhyhorn, Horsea, Goldeen, Staryu, Magikarp, Eevee, Omanyte, Kabuto, Dratini, Ash
+
+@ tazoes2 | tazo | https://legado.pkmnstats.com/viewtopic_f-7_t-30740 | Spanish Matutano Tazo 2
+= product Pokémon Tazos; set_name Pokémon Tazos 2 (Spain); maker Matutano; language Spanish
+& https://draco-collectors.blogspot.com/2020/09/coleccion-tazos-matutano-pokemon-tazo_30.html | product; set_name; maker; language; year 2000
+? Spanish edition. The number is on the back, in a small circle ("Tazo Nº"). The names come from one collector list. A 2001 edition also exists, in which two tazos have a different picture.
+52: Ivysaur, Venusaur, Charmeleon, Charizard, Wartortle, Blastoise, Metapod, Butterfree, Kakuna, Beedrill, Pidgeotto, Pidgeot, Raticate, Fearow, Arbok, Raichu, Sandslash, Nidorina, Nidoqueen, Nidorino, Nidoking, Clefairy, Clefable, Ninetales, Wigglytuff, Golbat, Gloom, Vileplume, Parasect, Venomoth, Dugtrio, Persian, Golduck, Primeape, Arcanine, Poliwhirl, Poliwrath, Kadabra, Alakazam, Machoke, Machamp, Weepinbell, Victreebel, Tentacruel, Graveler, Golem, Rapidash, Slowbro, Magneton, Farfetch'd, Doduo, Dodrio, Seel, Dewgong, Muk, Shellder, Cloyster, Haunter, Gengar, Onix, Hypno, Kingler, Electrode, Exeggutor, Marowak, Hitmonlee, Hitmonchan, Lickitung, Weezing, Rhydon, Chansey, Tangela, Kangaskhan, Seadra, Seaking, Starmie, Mr. Mime, Scyther, Jynx, Electabuzz, Magmar, Pinsir, Tauros, Gyarados, Lapras, Ditto, Vaporeon, Jolteon, Flareon, Porygon, Omastar, Kabutops, Aerodactyl, Snorlax, Articuno, Zapdos, Moltres, Dragonair, Dragonite, Mewtwo
+
+@ tazoes3 | tazo | https://legado.pkmnstats.com/viewtopic_f-7_t-30740 | Spanish Matutano Tazo 3
+= product Pokémon Tazos; set_name Pokémon Tazos 3 (Spain); maker Matutano; language Spanish
+& https://www.milkcapmania.co.uk/Tazos/1002-Pokémon-Tazo-3.html | name; card_number; product; set_name; maker | 152, 159, 162, 168
+? Spanish edition. The number is on the back, in a small circle ("Tazo Nº"). The names come from one collector list. Numbers 177 and 210 are not known, so they are left out.
+152: Elekid, Marill, Bellossom, Hoothoot, Togepi, Slowking, Ledyba, Lugia, Ho-Oh, Mareep, Totodile, Cyndaquil, Sudowoodo, Hoppip, Sunflora, Wooper, Quagsire, Noctowl, Wobbuffet, Girafarig, Pineco, Gligar, Snubbull, Heracross, Ursaring
+178: Stantler, Chikorita, Miltank, Blissey, Spinarak, Sentret, Bayleef, Meganium, Skiploom, Jumpluff, Sunkern, Quilava, Typhlosion, Entei, Ledian, Ariados, Yanma, Shuckle, Feraligatr, Croconaw, Chinchou, Lanturn, Azumarill, Mantine, Pichu, Flaaffy, Ampharos, Furret, Cleffa, Igglybuff, Togetic, Aipom
+211: Teddiursa, Smeargle, Natu, Xatu, Unown, Swinub, Piloswine, Murkrow, Steelix, Phanpy, Hitmontop
+
+@ tasotr | tazo | https://www.milkcapmania.co.uk/Taso/478-Pok%C3%A9mon.html | Turkish Lay's Taso
+= product Pokémon Taso; set_name Pokémon Taso (Turkey); maker Frito-Lay
+? Given away in Lay's crisps in Turkey. The same 51 Pokémon in the same order as Spain's Tazos 1. The source gives each place in the set; it does not say whether that number is printed. It gives no year.
+1: Bulbasaur, Charmander, Squirtle, Caterpie, Weedle, Pidgey, Rattata, Spearow, Ekans, Pikachu, Sandshrew, Nidoran♀, Nidoran♂, Vulpix, Jigglypuff, Zubat, Oddish, Paras, Venonat, Diglett, Meowth, Psyduck, Mankey, Growlithe, Poliwag, Abra, Machop, Bellsprout, Tentacool, Geodude, Ponyta, Slowpoke, Magnemite, Grimer, Gastly, Drowzee, Krabby, Voltorb, Exeggcute, Cubone, Koffing, Rhyhorn, Horsea, Goldeen, Staryu, Magikarp, Eevee, Omanyte, Kabuto, Dratini, Ash
+
+@ tazowalkers | tazo | https://www.milkcapmania.co.uk/Tazos/Walkers/310-Pokémon.html | Walkers Tazo
+= product Pokémon Tazos; set_name Walkers Pokémon Tazos (UK); maker Walkers; year 2001; language English; finish lenticular
+? The set has 35. The back gives the Pokémon's type, height and weight.
+1: Ash, Raichu, Elekid, Chikorita, Bellossom, Sunflora, Cyndaquil, Totodile, Marill, Wooper, Slowking, Sentret, Noctowl, Togepi, Snubbull, Quagsire, Blissey, Ledyba, Heracross, Hoppip, Sudowoodo, Wobbuffet, Lugia, Gligar, Donphan, Meganium, Typhlosion, Feraligatr, Pichu, Ampharos, Jumpluff, Cleffa, Igglybuff, Hitmontop, Ho-Oh
+
+@ captaiwan | tazo | https://www.milkcapmania.co.uk/379-Pok%C3%A9mon-Advanced-Generation.html | Taiwanese Advanced Generation cap
+= product Pokémon Advanced Generation caps (神奇寶貝 超世代); maker 士耘企業有限公司
+? The set has 48, sold in Taiwan. The source gives no year.
+1: Mudkip, Marill, Combusken, Bagon, Vulpix, Linoone, Slakoth, Illumise, Aggron, Ninjask, Golbat, Whismur, Jirachi, Lombre, Gardevoir, Sandshrew, Graveler, Makuhita, Breloom, Tentacool, Meditite, Surskit, Manectric, Magnemite, Blaziken, Rayquaza, Minun, Sealeo, Machop, Koffing, Metang, Golem, Grumpig, Feebas, Heracross, Magikarp, Wingull, Goldeen, Delcatty, Zangoose, Shiftry, Slugma, Cacturne, Gloom, Shelgon, Banette, Vibrava, Dustox
+
+@ capkorea | tazo | https://www.milkcapmania.co.uk/364-Pok%C3%A9mon-Ranger-and-the-Prince-of-the-Sea-Manaphy.html | Korean Pokémon Ranger and the Prince of the Sea cap
+= product Pokémon Ranger and the Prince of the Sea: Manaphy caps
+? The set has 9, from South Korea. The source gives 1996 as the year, but the film came out in 2006, so no year is entered.
+1: Jack Walker|Ash and Pikachu|Max|Lizabeth|Captain Phantom|May|Ash|Team Rocket|Max, May and Pikachu
+
+@ mtchips | tazo | https://www.milkcapmania.co.uk/367-Pok%C3%A9mon-Master-Trainer.html | Pokémon Master Trainer chip
+= product Pokémon Master Trainer chips; maker Milton Bradley; year 1999
+? The set has 150, numbered like the Pokédex. The source lists the Dutch release.
+001-150=1-150
+
+@ triohu | tazo | https://www.milkcapmania.co.uk/Tazos/1254-Pokemon-Trio.html | Hungarian Pokémon Trio Tazo
+= product Pokémon Trio Tazos; set_name Pokémon Trio (Hungary); maker Lay's
+? Numbers 01, 05, 14, 18 and 22 are missing from the source, and it gives neither the year nor the size of the set.
+02: Beedrill, Paras, Venonat
+06: Spearow, Clefable, Jigglypuff, Persian, Dodrio, Rattata, Drowzee, Nidoqueen
+15: Ekans, Golbat, Muk
+19: Dugtrio, Marowak, Rhyhorn
+23: Vulpix, Growlithe, Rapidash
