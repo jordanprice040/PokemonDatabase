@@ -17,7 +17,7 @@ COL = {"red": (196, 44, 48), "green": (46, 140, 76), "blue": (44, 82, 170), "whi
        "gold": (190, 150, 60), "grey": (120, 122, 128)}
 
 
-def font(px): return ImageFont.truetype(str(ROOT / "assets/ipag.ttf"), px)      # bundled, so cards come out the same on every computer
+def font(px): return ImageFont.truetype(str(ROOT / "assets/ipag.ttf"), px, layout_engine=ImageFont.Layout.BASIC)   # bundled font and plain spacing, so cards come out the same on every computer
 
 
 def seed(s): return zlib.crc32(s.encode())

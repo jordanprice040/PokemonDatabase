@@ -1,0 +1,90 @@
+# Plush and larger toys. Read from Bulbapedia on 2026-12-29. Same format as checklists.txt.
+
+@ pokedoll | plush | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Dolls_(plush) | Pokémon Dolls plush
+= product Pokémon Dolls (plush); maker The Pokémon Company
+? The source lists which Pokémon exist in this line, not the sizes, years or tag versions, so one entry can cover several releases.
+list order
+1: Bulbasaur, Venusaur, Charmander, Charizard, Squirtle, Blastoise, Butterfree, Pikachu, Raichu, Alolan Raichu, Clefairy, Alolan Vulpix, Jigglypuff, Oddish, Meowth, Galarian Meowth, Psyduck, Poliwhirl, Slowpoke, Grimer, Gengar, Magikarp, Shiny Magikarp, Lapras, Ditto, Eevee, Vaporeon, Jolteon, Flareon, Snorlax, Dragonite, Mewtwo, Mew, Chikorita, Cyndaquil, Totodile, Noctowl, Pichu, Tufty Hair Pichu, Spiky-eared Pichu, Cleffa, Igglybuff, Togepi, Natu, Marill, Aipom, Wooper, Espeon, Umbreon, Wobbuffet, Teddiursa, Corsola, Delibird, Houndour, Phanpy, Porygon2, Smoochum, Elekid, Magby, Raikou, Shiny Raikou, Entei, Shiny Entei, Suicune, Shiny Suicune, Larvitar, Tyranitar, Lugia, Shadow Lugia, Ho-Oh, Celebi, Treecko, Sceptile, Torchic, Blaziken, Mudkip, Swampert, Lotad, Skitty, Plusle, Minun, Wailord, Spinda, Altaria, Corphish, Duskull, Absol, Spheal, Salamence, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza, Jirachi, Deoxys (Normal Forme), Deoxys (Attack Forme), Deoxys (Defense Forme), Deoxys (Speed Forme), Turtwig, Chimchar, Piplup, Bidoof, Shinx, Budew, Pachirisu, Buizel, Cherrim, Ambipom, Buneary, Mismagius, Glameow, Bonsly, Mime Jr., Happiny, Chatot, Spiritomb, Garchomp, Munchlax, Riolu, Lucario, Croagunk, Mantyke, Snover, Weavile, Lickilicky, Togekiss, Leafeon, Glaceon, Rotom, Fan Rotom, Frost Rotom, Heat Rotom, Mow Rotom, Wash Rotom, Dialga, Palkia, Heatran, Regigigas, Giratina (Altered Forme), Giratina (Origin Forme), Cresselia, Manaphy, Darkrai, Shaymin (Land Forme), Shaymin (Sky Forme), Arceus, Victini, Snivy, Serperior, Tepig, Emboar, Oshawott, Dewott, Samurott, Pansage, Pansear, Panpour, Munna, Blitzle, Woobat, Drilbur, Audino, Timburr, Tympole, Throh, Sawk, Scolipede, Cottonee, Whimsicott, Scraggy, Zorua, Zoroark, Minccino, Cinccino, Gothita, Ducklett, Vanillite, Emolga, Foongus, Litwick, Axew, Cubchoo, Mienfoo, Bisharp, Cobalion, Terrakion, Virizion, Reshiram, Zekrom, White Kyurem, Black Kyurem, Keldeo (Ordinary Forme), Keldeo (Resolute Forme), Meloetta (Aria Forme), Meloetta (Pirouette Forme), Genesect, Shiny Genesect, Chespin, Chesnaught, Fennekin, Delphox, Froakie, Greninja, Bunnelby, Fletchling, Litleo, Gogoat, Pancham, Espurr, Meowstic (female), Meowstic (male), Swirlix, Inkay, Clauncher, Helioptile, Tyrunt, Amaura, Sylveon, Dedenne, Xerneas, Yveltal, Diancie, Rowlet, Litten, Popplio, Oricorio (Baile Style), Oricorio (Pa'u Style), Oricorio (Pom-Pom Style), Oricorio (Sensu Style), Rockruff, Lycanroc (Midday Form), Lycanroc (Midnight Form), Lycanroc (Dusk Form), Bewear, Mimikyu, Zeraora, Grookey, Scorbunny, Sobble, Corviknight, Yamper, Centiskorch, Clobbopus, Impidimp, Pincurchin, Dracozolt, Arctozolt, Dracovish, Arctovish, Duraludon, Dreepy, Zarude, Regieleki, Regidrago, Glastrier, Spectrier, Sprigatito
+
+@ playbyplay | plush | https://bulbapedia.bulbagarden.net/wiki/Play_by_Play | Play by Play plush
+= product Play by Play plush; maker Play by Play; set_name original series
+? The source gives no sizes or years.
+list order
+1: Bulbasaur, Charmander, Charizard, Squirtle, Wartortle, Blastoise, Butterfree, Pidgeotto, Pikachu, Sandshrew, Clefairy, Jigglypuff, Zubat, Meowth, Psyduck, Poliwhirl, Machop, Geodude, Gengar, Hitmonchan, Chansey, Horsea, Goldeen, Magmar, Eevee, Snorlax, Mewtwo, Mew, Togepi, Poké Ball
+
+@ playbyplaymq | plush | https://bulbapedia.bulbagarden.net/wiki/Play_by_Play | Play by Play plush, Pokémon Master Quest,
+= product Play by Play plush; maker Play by Play; set_name Pokémon Master Quest series
+? The source gives no sizes or years.
+list order
+1: Pikachu, Pichu, Lugia, Celebi, Ash Ketchum
+
+@ applausebp | plush | https://bulbapedia.bulbagarden.net/wiki/Applause_Inc._plush_toys | Applause Battle Playset plush
+= product Applause plush toys; maker Applause Inc.; set_name Battle Playset
+? Dated 1999 to 2000 by the source.
+list order
+1: Charmander, Chansey, Ivysaur, Jigglypuff, Charmeleon, Paras
+
+@ hasbroplush | plush | https://bulbapedia.bulbagarden.net/wiki/Hasbro_plush_figures | Hasbro Jumbo plush
+= product Hasbro plush figures; maker Hasbro; set_name Jumbo; size about 5 to 7 in; language English
+list order
+~ year 1999
+1: Pikachu
+~ year 2000
+2: Meowth, Psyduck, Gengar, Poliwhirl
+~
+6: Jigglypuff, Togepi, Pichu, Bellossom, Marill, Hoothoot, Slowking, Elekid, Grovyle, Blaziken, Treecko, Torchic, Mudkip
+~ printing Advanced Generation release
+19: Pikachu
+~
+20: Flygon
+
+@ hasbroeplush | plush | https://bulbapedia.bulbagarden.net/wiki/Hasbro_plush_figures | Hasbro electronic plush
+= product Hasbro plush figures; maker Hasbro; set_name Electronic; size about 10 in; language English
+list order
+~ year 1999; artwork I Choose You Pikachu
+1: Pikachu
+~
+2: Mew, Togepi
+~ year 2001
+4: Pichu
+~ artwork Marill Talking Plush
+5: Marill
+~ artwork I Choose You Pikachu; printing Advanced Generation re-release
+6: Pikachu
+
+@ sitcute | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Kanto | Sitting Cuties plush
+= product Sitting Cuties plush; set_name Kanto; year 2018; maker The Pokémon Company
+? Released July 13 and November 16, 2018. The source does not say which Pokémon came out on which date.
+list index
+1-151=1-151
+
+@ clipon99 | plush | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_plush_clip-on | Pokémon plush clip-on
+= product Pokémon plush clip-on; year 1999
+list order
+1: Pikachu, Togepi
+
+@ buildabear | plush | https://bulbapedia.bulbagarden.net/wiki/Build-A-Bear_Workshop_collection | Build-A-Bear plush
+= product Build-A-Bear Workshop plush; maker Build-A-Bear Workshop
+list order
+~ year 2015
+1: Pikachu
+~ year 2016
+2: Eevee, Charmander
+~ year 2017
+4: Squirtle, Meowth, Vulpix, Bulbasaur
+~ year 2018
+8: Jigglypuff, Alolan Vulpix, Piplup
+~ year 2019
+11: Psyduck, Snubbull
+~ year 2019; size regular
+13: Snorlax
+~ year 2019; size jumbo
+14: Snorlax
+~ year 2019
+15: Pichu
+~ year 2020
+16: Flareon, Jolteon, Vaporeon
+~ year 2023
+19: Mimikyu
+~ year 2024
+20: Dragonite

@@ -1,0 +1,3059 @@
+# Arcade game pieces: Mezastar tags, Ga-Olé disks, Battrio pucks and Tretta. Read from Bulbapedia on 2026-12-29. Same format as checklists.txt.
+# Some pages were cut off when read, so a block can stop before the end of its set. The gaps are listed in unsure.json.
+
+@ mezastar1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Mezastar) | Pokémon Mezastar tag, set 1,
+= product Pokémon Mezastar; set_name set 1; maker Takara Tomy A.R.T.S
+~ marks grade 6
+1-001: Zacian, Zamazenta, Kyogre, Groudon, Rayquaza, Venusaur, Charizard, Blastoise, Alolan Ninetales, Pikachu
+~ marks grade 5
+1-011: Rillaboom, Cinderace, Inteleon, Sirfetch'd, Duraludon, Pidgeot, Aerodactyl, Arcanine, Rhyperior, Lapras, Magnezone, Vaporeon, Jolteon, Flareon, Celebi
+~ marks grade 2
+1-026: Grookey
+~ marks grade 3
+1-027: Thwackey
+~ marks grade 4
+1-028: Rillaboom
+~ marks grade 2
+1-029: Scorbunny
+~ marks grade 3
+1-030: Raboot
+~ marks grade 4
+1-031: Cinderace
+~ marks grade 2
+1-032: Sobble
+~ marks grade 3
+1-033: Drizzile
+~ marks grade 4
+1-034: Inteleon
+~ marks grade 2
+1-035: Chespin
+~ marks grade 3
+1-036: Quilladin
+~ marks grade 4
+1-037: Chesnaught
+~ marks grade 2
+1-038: Fennekin
+~ marks grade 3
+1-039: Braixen
+~ marks grade 4
+1-040: Delphox
+~ marks grade 2
+1-041: Froakie
+~ marks grade 3
+1-042: Frogadier
+~ marks grade 4
+1-043: Greninja
+~ marks grade 2
+1-044: Wooloo
+~ marks grade 3
+1-045: Dubwool
+~ marks grade 2
+1-046: Yamper
+~ marks grade 4
+1-047: Boltund
+~ marks grade 2
+1-048: Gossifleur
+~ marks grade 4
+1-049: Eldegoss
+~ marks grade 3
+1-050: Cramorant
+~ marks grade 2
+1-051: Pidgey
+~ marks grade 3
+1-052: Pidgeotto
+~ marks grade 4
+1-053: Pidgeot
+~ marks grade 2
+1-054: Slowpoke
+~ marks grade 4
+1-055: Slowbro
+~ marks grade 3
+1-056: Pikachu
+~ marks grade 4
+1-057: Raichu
+~ marks grade 2
+1-058: Alolan Sandshrew
+~ marks grade 4
+1-059: Alolan Sandslash
+~ marks grade 3
+1-060: Eevee
+~ marks grade 4
+1-061: Vaporeon, Jolteon, Flareon
+~ marks grade 2
+1-064: Doduo
+~ marks grade 4
+1-065: Dodrio
+~ marks grade 2
+1-066: Dedenne
+~ marks grade 3
+1-067: Jynx, Dhelmise, Onix
+~ marks grade 4
+1-070: Turtonator
+
+@ mezastar2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Mezastar) | Pokémon Mezastar tag, set 2,
+= product Pokémon Mezastar; set_name set 2; maker Takara Tomy A.R.T.S
+~ marks grade 6
+2-001: Mewtwo, Mew, Zygarde, Darkrai, Keldeo, Mimikyu, Hydreigon, Lucario, Gardevoir, Scizor
+~ marks grade 5
+2-011: Torterra, Infernape, Empoleon, Drednaw, Obstagoon, Runerigus, Galarian Rapidash, Gengar, Slowbro, Tyranitar, Pikachu, Golisopod, Espeon, Umbreon, Keldeo
+~ marks grade 2
+2-026: Turtwig
+~ marks grade 3
+2-027: Grotle
+~ marks grade 4
+2-028: Torterra
+~ marks grade 2
+2-029: Chimchar
+~ marks grade 3
+2-030: Monferno
+~ marks grade 4
+2-031: Infernape
+~ marks grade 2
+2-032: Piplup
+~ marks grade 3
+2-033: Prinplup
+~ marks grade 4
+2-034: Empoleon
+~ marks grade 2
+2-035: Galarian Zigzagoon
+~ marks grade 3
+2-036: Galarian Linoone
+~ marks grade 4
+2-037: Obstagoon
+~ marks grade 3
+2-038: Falinks
+~ marks grade 2
+2-039: Galarian Farfetch'd
+~ marks grade 4
+2-040: Sirfetch'd
+~ marks grade 3
+2-041: Galarian Ponyta
+~ marks grade 4
+2-042: Galarian Rapidash
+~ marks grade 2
+2-043: Chewtle
+~ marks grade 4
+2-044: Drednaw
+~ marks grade 2
+2-045: Grubbin
+~ marks grade 3
+2-046: Charjabug
+~ marks grade 4
+2-047: Vikavolt
+~ marks grade 2
+2-048: Machop
+~ marks grade 3
+2-049: Machoke
+~ marks grade 4
+2-050: Machamp
+~ marks grade 2
+2-051: Abra
+~ marks grade 3
+2-052: Kadabra
+~ marks grade 4
+2-053: Alakazam
+~ marks grade 2
+2-054: Pancham
+~ marks grade 4
+2-055: Pangoro
+~ marks grade 3
+2-056: Sneasel
+~ marks grade 4
+2-057: Weavile
+~ marks grade 3
+2-058: Drifloon
+~ marks grade 4
+2-059: Drifblim
+~ marks grade 2
+2-060: Bronzor
+~ marks grade 3
+2-061: Bronzong
+~ marks grade 2
+2-062: Golett
+~ marks grade 3
+2-063: Golurk
+~ marks grade 2
+2-064: Wimpod
+~ marks grade 4
+2-065: Golisopod, Pikachu, Espeon, Umbreon
+~ marks grade 3
+2-069: Mr. Mime
+~ marks grade 2
+2-070: Dunsparce
+
+@ mezastar4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Mezastar) | Pokémon Mezastar tag, set 4,
+= product Pokémon Mezastar; set_name set 4; maker Takara Tomy A.R.T.S
+~ marks grade 6
+4-001: Eternatus, Eternatus, Xerneas, Yveltal, Giratina, Calyrex, Calyrex, Grimmsnarl, Dragapult, Lycanroc
+~ marks grade 5
+4-011: Tyranitar, Metagross, Venusaur, Charizard, Blastoise, Lucario, Gardevoir, Alcremie, Flapple, Appletun, Gengar, Krookodile, Sylveon, Mamoswine, Marshadow
+~ marks grade 2
+4-026: Rowlet
+~ marks grade 3
+4-027: Dartrix
+~ marks grade 4
+4-028: Decidueye
+~ marks grade 2
+4-029: Litten
+~ marks grade 3
+4-030: Torracat
+~ marks grade 4
+4-031: Incineroar
+~ marks grade 2
+4-032: Popplio
+~ marks grade 3
+4-033: Brionne
+~ marks grade 4
+4-034: Primarina
+~ marks grade 2
+4-035: Koffing
+~ marks grade 3
+4-036: Galarian Weezing
+~ marks grade 2
+4-037: Galarian Meowth
+~ marks grade 3
+4-038: Perrserker
+~ marks grade 2
+4-039: Milcery
+~ marks grade 4
+4-040: Alcremie
+~ marks grade 2
+4-041: Applin
+~ marks grade 4
+4-042: Flapple, Appletun
+~ marks grade 2
+4-044: Silicobra
+~ marks grade 4
+4-045: Sandaconda, Stonjourner
+~ marks grade 2
+4-047: Ralts
+~ marks grade 3
+4-048: Kirlia
+~ marks grade 4
+4-049: Gardevoir
+~ marks grade 2
+4-050: Trapinch
+~ marks grade 3
+4-051: Vibrava
+~ marks grade 4
+4-052: Flygon
+~ marks grade 2
+4-053: Gastly
+~ marks grade 3
+4-054: Haunter
+~ marks grade 4
+4-055: Gengar
+~ marks grade 2
+4-056: Rhyhorn
+~ marks grade 3
+4-057: Rhydon
+~ marks grade 4
+4-058: Rhyperior
+~ marks grade 2
+4-059: Alolan Grimer
+~ marks grade 4
+4-060: Alolan Muk
+~ marks grade 3
+4-061: Riolu
+~ marks grade 4
+4-062: Lucario
+~ marks grade 3
+4-063: Stufful
+~ marks grade 4
+4-064: Bewear
+~ marks grade 2
+4-065: Alolan Diglett
+~ marks grade 3
+4-066: Alolan Dugtrio, Mareanie
+~ marks grade 4
+4-068: Toxapex, Sylveon
+~ marks grade 3
+4-070: Onix
+
+@ mezastar2-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_1_(Mezastar) | Pokémon Mezastar tag, Super Tag set 1,
+= product Pokémon Mezastar; set_name Super Tag set 1; maker Takara Tomy A.R.T.S
+~ marks grade 6
+2-1-001: Solgaleo, Lunala, Urshifu, Urshifu, Ho-Oh, Rillaboom, Cinderace, Inteleon, Dragonite, Salamence
+~ marks grade 5
+2-1-011: Lucario, Cinderace, Meganium, Typhlosion, Feraligatr, Pikachu, Gyarados, Dracozolt, Dracovish, Copperajah, Haxorus, Cobalion, Terrakion, Virizion, Jirachi
+~ marks grade 2
+2-1-026: Bulbasaur
+~ marks grade 3
+2-1-027: Ivysaur
+~ marks grade 4
+2-1-028: Venusaur
+~ marks grade 2
+2-1-029: Charmander
+~ marks grade 3
+2-1-030: Charmeleon
+~ marks grade 4
+2-1-031: Charizard
+~ marks grade 2
+2-1-032: Squirtle
+~ marks grade 3
+2-1-033: Wartortle
+~ marks grade 4
+2-1-034: Blastoise
+~ marks grade 2
+2-1-035: Chikorita
+~ marks grade 3
+2-1-036: Bayleef
+~ marks grade 4
+2-1-037: Meganium
+~ marks grade 2
+2-1-038: Cyndaquil
+~ marks grade 3
+2-1-039: Quilava
+~ marks grade 4
+2-1-040: Typhlosion
+~ marks grade 2
+2-1-041: Totodile
+~ marks grade 3
+2-1-042: Croconaw
+~ marks grade 4
+2-1-043: Feraligatr
+~ marks grade 2
+2-1-044: Wooloo
+~ marks grade 4
+2-1-045: Dubwool
+~ marks grade 2
+2-1-046: Chewtle
+~ marks grade 4
+2-1-047: Drednaw
+~ marks grade 2
+2-1-048: Yamper
+~ marks grade 4
+2-1-049: Boltund
+~ marks grade 2
+2-1-050: Arrokuda
+~ marks grade 4
+2-1-051: Barraskewda
+~ marks grade 2
+2-1-052: Sinistea
+~ marks grade 4
+2-1-053: Polteageist
+~ marks grade 3
+2-1-054: Cufant
+~ marks grade 4
+2-1-055: Copperajah
+~ marks grade 3
+2-1-056: Pincurchin, Galarian Stunfisk
+~ marks grade 2
+2-1-058: Axew
+~ marks grade 3
+2-1-059: Fraxure
+~ marks grade 4
+2-1-060: Haxorus
+~ marks grade 2
+2-1-061: Magby
+~ marks grade 3
+2-1-062: Magmar
+~ marks grade 4
+2-1-063: Magmortar
+~ marks grade 2
+2-1-064: Noibat
+~ marks grade 4
+2-1-065: Noivern
+~ marks grade 3
+2-1-066: Exeggcute
+~ marks grade 4
+2-1-067: Alolan Exeggutor
+~ marks grade 3
+2-1-068: Scyther, Drampa
+~ marks grade 4
+2-1-070: Meowth
+
+@ mezastar2-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_2_(Mezastar) | Pokémon Mezastar tag, Super Tag set 2,
+= product Pokémon Mezastar; set_name Super Tag set 2; maker Takara Tomy A.R.T.S
+~ marks grade 6
+2-2-001: Kyurem, Kyurem, Galarian Articuno, Galarian Zapdos, Galarian Moltres, Kommo-o, Snorlax, Greninja, Zeraora, Kangaskhan
+~ marks grade 5
+2-2-011: Sceptile, Blaziken, Swampert, Machamp, Alakazam, Obstagoon, Grimmsnarl, Nidoqueen, Alolan Ninetales, Orbeetle, Galarian Slowbro, Galarian Slowking, Togekiss, Dusknoir, Talonflame
+~ marks grade 2
+2-2-026: Treecko
+~ marks grade 3
+2-2-027: Grovyle
+~ marks grade 4
+2-2-028: Sceptile
+~ marks grade 2
+2-2-029: Torchic
+~ marks grade 3
+2-2-030: Combusken
+~ marks grade 4
+2-2-031: Blaziken
+~ marks grade 2
+2-2-032: Mudkip
+~ marks grade 3
+2-2-033: Marshtomp
+~ marks grade 4
+2-2-034: Swampert
+~ marks grade 2
+2-2-035: Blipbug
+~ marks grade 3
+2-2-036: Dottler
+~ marks grade 4
+2-2-037: Orbeetle
+~ marks grade 2
+2-2-038: Clobbopus
+~ marks grade 4
+2-2-039: Grapploct
+~ marks grade 2
+2-2-040: Impidimp
+~ marks grade 3
+2-2-041: Morgrem
+~ marks grade 4
+2-2-042: Grimmsnarl
+~ marks grade 2
+2-2-043: Galarian Slowpoke
+~ marks grade 4
+2-2-044: Galarian Slowbro, Galarian Slowking
+~ marks grade 2
+2-2-046: Rolycoly
+~ marks grade 3
+2-2-047: Carkol
+~ marks grade 4
+2-2-048: Coalossal
+~ marks grade 3
+2-2-049: Murkrow
+~ marks grade 4
+2-2-050: Honchkrow
+~ marks grade 3
+2-2-051: Alolan Vulpix
+~ marks grade 4
+2-2-052: Alolan Ninetales
+~ marks grade 2
+2-2-053: Machop
+~ marks grade 3
+2-2-054: Machoke
+~ marks grade 4
+2-2-055: Machamp
+~ marks grade 2
+2-2-056: Woobat
+~ marks grade 3
+2-2-057: Swoobat
+~ marks grade 4
+2-2-058: Eevee
+~ marks grade 2
+2-2-059: Wooper
+~ marks grade 3
+2-2-060: Quagsire
+~ marks grade 2
+2-2-061: Fletchling
+~ marks grade 3
+2-2-062: Fletchinder
+~ marks grade 4
+2-2-063: Talonflame
+~ marks grade 2
+2-2-064: Togepi
+~ marks grade 3
+2-2-065: Togetic
+~ marks grade 4
+2-2-066: Togekiss
+~ marks grade 2
+2-2-067: Duskull
+~ marks grade 3
+2-2-068: Dusclops
+
+@ mezastar2-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_3_(Mezastar) | Pokémon Mezastar tag, Super Tag set 3,
+= product Pokémon Mezastar; set_name Super Tag set 3; maker Takara Tomy A.R.T.S
+~ marks grade 6
+2-3-001: Dialga, Palkia, Regigigas, Xerneas, Yveltal, Torterra, Infernape, Empoleon, Gengar, Mimikyu
+~ marks grade 5
+2-3-011: Regirock, Regice, Registeel, Gyarados, Magnezone, Arcanine, Pidgeot, Runerigus, Cursola, Arctozolt, Arctovish, Haxorus, Alcremie, Duraludon, Metagross
+~ marks grade 2
+2-3-026: Turtwig
+~ marks grade 3
+2-3-027: Grotle
+~ marks grade 4
+2-3-028: Torterra
+~ marks grade 2
+2-3-029: Chimchar
+~ marks grade 3
+2-3-030: Monferno
+~ marks grade 4
+2-3-031: Infernape
+~ marks grade 2
+2-3-032: Piplup
+~ marks grade 3
+2-3-033: Prinplup
+~ marks grade 4
+2-3-034: Empoleon
+~ marks grade 3
+2-3-035: Milcery
+~
+2-3-036: Alcremie
+~ marks grade 2
+2-3-037: Nickit
+~ marks grade 4
+2-3-038: Thievul
+~ marks grade 2
+2-3-039: Dreepy
+~ marks grade 3
+2-3-040: Drakloak
+~ marks grade 4
+2-3-041: Dragapult
+~ marks grade 2
+2-3-042: Snom
+~ marks grade 4
+2-3-043: Frosmoth
+~ marks grade 2
+2-3-044: Koffing
+~ marks grade 4
+2-3-045: Galarian Weezing
+~ marks grade 2
+2-3-046: Elekid
+~ marks grade 3
+2-3-047: Electabuzz
+~ marks grade 4
+2-3-048: Electivire
+~ marks grade 2
+2-3-049: Beldum
+~ marks grade 3
+2-3-050: Metang
+~ marks grade 4
+2-3-051: Metagross
+~ marks grade 2
+2-3-052: Shinx
+~ marks grade 3
+2-3-053: Luxio
+~ marks grade 4
+2-3-054: Luxray
+~ marks grade 2
+2-3-055: Combee
+~ marks grade 3
+2-3-056: Vespiquen
+~ marks grade 2
+2-3-057: Deino
+~ marks grade 3
+2-3-058: Zweilous
+~ marks grade 4
+2-3-059: Hydreigon
+~ marks grade 3
+2-3-060: Mareanie
+~ marks grade 4
+2-3-061: Toxapex
+~ marks grade 3
+2-3-062: Alolan Sandshrew
+~ marks grade 4
+2-3-063: Alolan Sandslash, Turtonator
+~ marks grade 2
+2-3-065: Sandile
+~
+2-3-066: Krokorok
+
+@ mezastar2-4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_4_(Mezastar) | Pokémon Mezastar tag, Super Tag set 4,
+= product Pokémon Mezastar; set_name Super Tag set 4; maker Takara Tomy A.R.T.S
+~ marks grade 6
+2-4-001: Arceus, Giratina, Calyrex, Calyrex, Zygarde, Latias, Latios, Darkrai, Lugia, Keldeo
+~ marks grade 5
+2-4-011: Keldeo, Regieleki, Regidrago, Cresselia, Lapras, Coalossal, Golisopod, Hatterene, Aerodactyl, Chandelure, Weavile, Goodra, Tangrowth, Pinsir, Heracross
+~ marks grade 2
+2-4-026: Snivy
+~ marks grade 3
+2-4-027: Servine
+~
+2-4-028: Serperior
+~ marks grade 2
+2-4-029: Tepig
+~ marks grade 3
+2-4-030: Pignite
+~ marks grade 4
+2-4-031: Emboar
+~ marks grade 2
+2-4-032: Oshawott
+~ marks grade 3
+2-4-033: Dewott
+~ marks grade 4
+2-4-034: Samurott
+~ marks grade 2
+2-4-035: Silicobra
+~ marks grade 4
+2-4-036: Sandaconda
+~ marks grade 2
+2-4-037: Hatenna
+~ marks grade 3
+2-4-038: Hattrem
+~ marks grade 4
+2-4-039: Hatterene
+~ marks grade 2
+2-4-040: Galarian Meowth
+~ marks grade 4
+2-4-041: Perrserker
+~ marks grade 3
+2-4-042: Drifloon
+~ marks grade 4
+2-4-043: Drifblim
+~ marks grade 2
+2-4-044: Hippopotas
+~ marks grade 4
+2-4-045: Hippowdon
+~ marks grade 2
+2-4-046: Bronzor
+~ marks grade 4
+2-4-047: Bronzong
+~ marks grade 2
+2-4-048: Swinub
+~ marks grade 3
+2-4-049: Piloswine
+~ marks grade 4
+2-4-050: Mamoswine
+~ marks grade 2
+2-4-051: Porygon
+~ marks grade 3
+2-4-052: Porygon2
+~ marks grade 4
+2-4-053: Porygon-Z
+~ marks grade 3
+2-4-054: Sneasel
+~ marks grade 4
+2-4-055: Weavile
+~ marks grade 3
+2-4-056: Tangela
+~ marks grade 4
+2-4-057: Tangrowth
+~ marks grade 2
+2-4-058: Venipede
+~ marks grade 3
+2-4-059: Whirlipede
+~ marks grade 4
+2-4-060: Scolipede
+
+@ mezastar2-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_5_(Mezastar) | Pokémon Mezastar tag, Super Tag set 5,
+= product Pokémon Mezastar; set_name Super Tag set 5; maker Takara Tomy A.R.T.S
+~ marks grade 6
+2-5-001: Rayquaza, Mewtwo, Eternatus, Naganadel, Zarude, Decidueye, Incineroar, Primarina, Lucario, Garchomp
+~ marks grade 5
+2-5-011: Poipole, Chesnaught, Delphox, Greninja, Gardevoir, Toxtricity, Toxtricity, Aggron, Abomasnow, Lycanroc, Lycanroc, Vikavolt, Nidoking, Alakazam, Corviknight
+~ marks grade 2
+2-5-026: Chespin
+~ marks grade 3
+2-5-027: Quilladin
+~ marks grade 4
+2-5-028: Chesnaught
+~ marks grade 2
+2-5-029: Fennekin
+~ marks grade 3
+2-5-030: Braixen
+~ marks grade 4
+2-5-031: Delphox
+~ marks grade 2
+2-5-032: Froakie
+~ marks grade 3
+2-5-033: Frogadier
+~ marks grade 4
+2-5-034: Greninja
+~ marks grade 2
+2-5-035: Rookidee
+~ marks grade 3
+2-5-036: Corvisquire
+~ marks grade 4
+2-5-037: Corviknight
+~ marks grade 3
+2-5-038: Gossifleur
+~ marks grade 4
+2-5-039: Eldegoss
+~ marks grade 2
+2-5-040: Skwovet
+~ marks grade 4
+2-5-041: Greedent, Stonjourner
+~ marks grade 2
+2-5-043: Cleffa
+~ marks grade 3
+2-5-044: Clefairy
+~ marks grade 4
+2-5-045: Clefable
+~ marks grade 2
+2-5-046: Zubat
+~ marks grade 3
+2-5-047: Golbat
+~ marks grade 4
+2-5-048: Crobat
+~ marks grade 2
+2-5-049: Poliwag
+~ marks grade 3
+2-5-050: Poliwhirl
+~ marks grade 4
+2-5-051: Poliwrath
+~ marks grade 2
+2-5-052: Budew
+~ marks grade 3
+2-5-053: Roselia
+~ marks grade 4
+2-5-054: Roserade
+~ marks grade 2
+2-5-055: Feebas
+~ marks grade 4
+2-5-056: Milotic
+~ marks grade 3
+2-5-057: Snover
+~ marks grade 4
+2-5-058: Abomasnow
+~ marks grade 2
+2-5-059: Vanillite
+~ marks grade 3
+2-5-060: Vanillish
+~ marks grade 4
+2-5-061: Vanilluxe
+~ marks grade 2
+2-5-062: Klink
+~ marks grade 3
+2-5-063: Klang
+~ marks grade 4
+2-5-064: Klinklang
+~ marks grade 2
+2-5-065: Pancham
+~ marks grade 3
+2-5-066: Pangoro, Hawlucha
+~ marks grade 2
+2-5-068: Rockruff
+~ marks grade 4
+2-5-069: Lycanroc, Lycanroc
+~ marks grade 6
+L: Reshiram
+L: Zekrom
+L: Diancie
+
+@ mezastar3-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_3_(Mezastar) | Pokémon Mezastar tag, Double Chain set 3,
+= product Pokémon Mezastar; set_name Double Chain set 3; maker Takara Tomy A.R.T.S
+~ marks grade 6
+3-3-001: Venusaur, Charizard, Blastoise, Orbeetle, Xerneas, Yveltal, Regigigas, Eternatus, Marshadow, Melmetal
+~ marks grade 5
+3-3-011: Regieleki, Regidrago, Uxie, Mesprit, Azelf, Flygon, Tangrowth, Vikavolt, Abomasnow
+~
+3-3-020: Steelix
+~ marks grade 5
+3-3-021: Ludicolo, Mawile, Banette, Absol, Vanilluxe
+~ marks grade 2
+3-3-026: Bulbasaur
+~ marks grade 3
+3-3-027: Ivysaur
+~ marks grade 4
+3-3-028: Venusaur
+~ marks grade 2
+3-3-029: Charmander
+~ marks grade 3
+3-3-030: Charmeleon
+~ marks grade 4
+3-3-031: Charizard
+~ marks grade 2
+3-3-032: Squirtle
+~ marks grade 3
+3-3-033: Wartortle
+~ marks grade 4
+3-3-034: Blastoise
+~ marks grade 2
+3-3-035: Blipbug
+~ marks grade 3
+3-3-036: Dottler
+~ marks grade 4
+3-3-037: Orbeetle
+~ marks grade 2
+3-3-038: Meltan
+~ marks grade 4
+3-3-039: Melmetal
+~ marks grade 2
+3-3-040: Snover
+~ marks grade 4
+3-3-041: Abomasnow
+~ marks grade 3
+3-3-042: Onix
+~ marks grade 4
+3-3-043: Steelix
+~ marks grade 2
+3-3-044: Lotad
+~ marks grade 3
+3-3-045: Lombre
+~ marks grade 4
+3-3-046: Ludicolo
+~ marks grade 2
+3-3-047: Shuppet
+~ marks grade 4
+3-3-048: Banette, Absol
+~ marks grade 2
+3-3-050: Vanillite
+~ marks grade 3
+3-3-051: Vanillish
+~
+3-3-052: Vanilluxe
+
+@ mezastar3-4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_4_(Mezastar) | Pokémon Mezastar tag, Double Chain set 4,
+= product Pokémon Mezastar; set_name Double Chain set 4; maker Takara Tomy A.R.T.S
+~ marks grade 6
+3-4-001: Dialga, Palkia, Kleavor, Corviknight, Machamp, Reshiram, Zekrom, Latias, Latios, Salamence
+~ marks grade 5
+3-4-011: Tornadus, Thundurus, Landorus, Chesnaught, Delphox, Greninja, Dusknoir, Haxorus, Aerodactyl, Cursola, Gallade, Altaria, Roserade, Gothitelle, Volcarona
+~ marks grade 2
+3-4-026: Chespin
+~ marks grade 3
+3-4-027: Quilladin
+~ marks grade 4
+3-4-028: Chesnaught
+~ marks grade 2
+3-4-029: Fennekin
+~ marks grade 3
+3-4-030: Braixen
+~ marks grade 4
+3-4-031: Delphox
+~ marks grade 2
+3-4-032: Froakie
+~ marks grade 3
+3-4-033: Frogadier
+~ marks grade 4
+3-4-034: Greninja
+~ marks grade 2
+3-4-035: Scyther
+~ marks grade 3
+3-4-036: Scizor
+~ marks grade 4
+3-4-037: Kleavor
+
+@ mezastar3-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_5_(Mezastar) | Pokémon Mezastar tag, Double Chain set 5,
+= product Pokémon Mezastar; set_name Double Chain set 5; maker Takara Tomy A.R.T.S
+~ marks grade 6
+3-5-001: Rayquaza, Deoxys, Giratina, Giratina, Lapras, Grimmsnarl, Galarian Articuno, Galarian Zapdos, Galarian Moltres, Hisuian Goodra
+~ marks grade 5
+3-5-011: Cobalion, Terrakion, Virizion, Enamorus, Alakazam, Lycanroc, Lycanroc, Torterra, Infernape, Empoleon, Dragapult, Wigglytuff, Walrein, Tsareena, Basculegion
+~ marks grade 2
+3-5-026: Turtwig
+~ marks grade 3
+3-5-027: Grotle
+~ marks grade 4
+3-5-028: Torterra
+~ marks grade 2
+3-5-029: Chimchar
+~ marks grade 3
+3-5-030: Monferno
+~ marks grade 4
+3-5-031: Infernape
+~ marks grade 2
+3-5-032: Piplup
+~ marks grade 3
+3-5-033: Prinplup
+~ marks grade 4
+3-5-034: Empoleon
+~ marks grade 2
+3-5-035: Impidimp
+~ marks grade 3
+3-5-036: Morgrem
+~ marks grade 4
+3-5-037: Grimmsnarl
+~ marks grade 2
+3-5-038: Goomy
+~ marks grade 3
+3-5-039: Hisuian Sliggoo
+~ marks grade 4
+3-5-040: Hisuian Goodra
+~ marks grade 2
+3-5-041: Abra
+~ marks grade 3
+3-5-042: Kadabra
+~ marks grade 4
+3-5-043: Alakazam
+~ marks grade 2
+3-5-044: Rockruff
+~ marks grade 4
+3-5-045: Lycanroc, Lycanroc
+~ marks grade 2
+3-5-047: Igglybuff
+~ marks grade 3
+3-5-048: Jigglypuff
+~ marks grade 4
+3-5-049: Wigglytuff
+~ marks grade 2
+3-5-050: Bounsweet
+~ marks grade 3
+3-5-051: Steenee
+~ marks grade 4
+3-5-052: Tsareena
+~ marks grade 3
+3-5-053: Basculin
+~ marks grade 4
+3-5-054: Basculegion
+~ marks grade 2
+3-5-055: Geodude
+~ marks grade 3
+3-5-056: Graveler
+~ marks grade 4
+3-5-057: Golem
+~ marks grade 2
+3-5-058: Happiny
+~ marks grade 3
+3-5-059: Chansey
+~ marks grade 4
+3-5-060: Blissey
+~ marks grade 2
+3-5-061: Trapinch
+
+@ mezastar4-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_2_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 2,
+= product Pokémon Mezastar; set_name Gorgeous Star set 2; maker Takara Tomy A.R.T.S
+~ marks grade 6
+4-2-001: Armarouge, Ceruledge, Baxcalibur, Lucario, Raikou, Entei, Suicune, Primal Kyogre, Primal Groudon, Zarude
+~ marks grade 5
+4-2-011: Great Tusk, Iron Treads
+~
+4-2-013: Gyarados
+~ marks grade 5
+4-2-014: Gardevoir, Sceptile, Blaziken, Swampert, Gothitelle, Obstagoon, Cursola, Walrein, Rhyperior, Roserade, Haxorus, Ampharos
+~ marks grade 2
+4-2-026: Treecko
+~ marks grade 3
+4-2-027: Grovyle
+~ marks grade 4
+4-2-028: Sceptile
+~ marks grade 2
+4-2-029: Torchic
+~ marks grade 3
+4-2-030: Combusken
+~ marks grade 4
+4-2-031: Blaziken
+~ marks grade 2
+4-2-032: Mudkip
+~ marks grade 3
+4-2-033: Marshtomp
+~ marks grade 4
+4-2-034: Swampert
+~ marks grade 2
+4-2-035: Charcadet
+~ marks grade 4
+4-2-036: Armarouge, Ceruledge
+~ marks grade 2
+4-2-038: Frigibax
+~ marks grade 3
+4-2-039: Arctibax
+~ marks grade 4
+4-2-040: Baxcalibur
+~ marks grade 3
+4-2-041: Riolu
+~ marks grade 4
+4-2-042: Lucario
+~ marks grade 2
+4-2-043: Ralts
+
+@ mezastar4-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_3_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 3,
+= product Pokémon Mezastar; set_name Gorgeous Star set 3; maker Takara Tomy A.R.T.S
+~ marks grade 6
+4-3-001: Necrozma, Necrozma, Dialga, Palkia, Urshifu, Urshifu, Darkrai, Tyranitar
+~
+4-3-009: Pawmot
+~ marks grade 6
+4-3-010: Annihilape
+~ marks grade 5
+4-3-011: Scream Tail, Iron Bundle, Wigglytuff, Krookodile, Galarian Slowbro, Galarian Slowking, Electivire, Magmortar, Decidueye, Incineroar, Primarina, Machamp, Hisuian Zoroark, Eelektross, Altaria
+~ marks grade 2
+4-3-026: Rowlet
+~ marks grade 3
+4-3-027: Dartrix
+~ marks grade 4
+4-3-028: Decidueye
+~ marks grade 2
+4-3-029: Litten
+~ marks grade 3
+4-3-030: Torracat
+~ marks grade 4
+4-3-031: Incineroar
+~ marks grade 2
+4-3-032: Popplio
+~ marks grade 3
+4-3-033: Brionne
+~ marks grade 4
+4-3-034: Primarina
+~ marks grade 2
+4-3-035: Larvitar
+~ marks grade 3
+4-3-036: Pupitar
+~ marks grade 4
+4-3-037: Tyranitar
+~ marks grade 2
+4-3-038: Pawmi
+
+@ mezastar4-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_5_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 5,
+= product Pokémon Mezastar; set_name Gorgeous Star set 5; maker Takara Tomy A.R.T.S
+~ marks grade 6
+4-5-001: Calyrex, Calyrex, Zacian, Zamazenta, Mewtwo, Mewtwo, Mew, Giratina, Giratina, Rayquaza
+~ marks grade 5
+4-5-011: Slither Wing
+~
+4-5-012: Sandy Shocks
+~ marks grade 5
+4-5-013: Roaring Moon, Iron Moth, Iron Thorns, Iron Valiant, Diancie, Shaymin, Shaymin, Jirachi, Cresselia, Keldeo, Marshadow, Latias, Latios
+~ marks grade 2
+4-5-026: Grookey
+~ marks grade 3
+4-5-027: Thwackey
+~ marks grade 4
+4-5-028: Rillaboom
+~ marks grade 2
+4-5-029: Scorbunny
+~ marks grade 3
+4-5-030: Raboot
+~ marks grade 4
+4-5-031: Cinderace
+~ marks grade 2
+4-5-032: Sobble
+~ marks grade 3
+4-5-033: Drizzile
+~ marks grade 4
+4-5-034: Inteleon
+~ marks grade 2
+4-5-035: Zubat
+~ marks grade 3
+4-5-036: Golbat
+~ marks grade 4
+4-5-037: Crobat
+~ marks grade 2
+4-5-038: Poliwag
+~ marks grade 3
+4-5-039: Poliwhirl
+~ marks grade 4
+4-5-040: Poliwrath, Politoed
+~ marks grade 2
+4-5-042: Porygon
+~
+4-5-043: Porygon2
+
+@ ga-ole01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 1,
+= product Pokémon Ga-Olé; set_name set 1; maker Takara Tomy A.R.T.S
+~ marks grade 1
+01-001: Bulbasaur
+~ marks grade 2
+01-002: Ivysaur
+~ marks grade 3
+01-003: Venusaur
+~ marks grade 4
+01-004: Venusaur
+~ marks grade 1
+01-005: Charmander
+~ marks grade 2
+01-006: Charmeleon
+~ marks grade 3
+01-007: Charizard
+~ marks grade 4
+01-008: Charizard
+~ marks grade 1
+01-009: Squirtle
+~ marks grade 2
+01-010: Wartortle
+~ marks grade 3
+01-011: Blastoise
+~ marks grade 4
+01-012: Blastoise
+~ marks grade 1
+01-013: Chespin
+~ marks grade 2
+01-014: Quilladin
+~ marks grade 3
+01-015: Chesnaught
+~ marks grade 4
+01-016: Chesnaught
+~ marks grade 1
+01-017: Fennekin
+~ marks grade 2
+01-018: Braixen
+~ marks grade 3
+01-019: Delphox
+~ marks grade 4
+01-020: Delphox
+~ marks grade 1
+01-021: Froakie
+~ marks grade 2
+01-022: Frogadier
+~ marks grade 3
+01-023: Greninja
+~ marks grade 4
+01-024: Greninja
+~ marks grade 1
+01-025: Dunsparce, Pachirisu, Stunfisk, Farfetch'd, Dedenne
+~ marks grade 2
+01-030: Dedenne
+~ marks grade 1
+01-031: Hawlucha
+~ marks grade 2
+01-032: Hawlucha
+~ marks grade 1
+01-033: Girafarig, Klefki, Pancham
+~ marks grade 2
+01-036: Pangoro
+~ marks grade 1
+01-037: Noibat
+~ marks grade 2
+01-038: Noivern
+~ marks grade 3
+01-039: Noivern
+~ marks grade 2
+01-040: Pikachu
+~ marks grade 3
+01-041: Pikachu
+~ marks grade 1
+01-042: Magikarp
+~ marks grade 2
+01-043: Gyarados
+~ marks grade 3
+01-044: Gyarados
+~ marks grade 1
+01-045: Riolu
+~ marks grade 2
+01-046: Lucario
+~ marks grade 3
+01-047: Lucario
+~ marks grade 4
+01-048: Lucario
+~ marks grade 3
+01-049: Gengar
+~ marks grade 4
+01-050: Gengar
+~ marks grade 1
+01-051: Ralts
+~ marks grade 2
+01-052: Kirlia
+~ marks grade 3
+01-053: Gardevoir
+~ marks grade 4
+01-054: Gardevoir
+~ marks grade 5
+01-055: Volcanion, Xerneas, Yveltal
+~ marks grade 4
+01-058: Zygarde
+~ marks grade 5
+01-059: Zygarde
+~ marks grade 2
+01-040★: Pikachu
+~ marks grade 3
+01-041★: Pikachu
+~ marks grade 4
+01-050★: Gengar
+01-054★: Gardevoir
+
+@ ga-ole02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 2,
+= product Pokémon Ga-Olé; set_name set 2; maker Takara Tomy A.R.T.S
+~ marks grade 1
+02-001: Turtwig
+~ marks grade 2
+02-002: Grotle
+~ marks grade 3
+02-003: Torterra
+~ marks grade 1
+02-004: Chimchar
+~ marks grade 2
+02-005: Monferno
+~ marks grade 3
+02-006: Infernape
+~ marks grade 1
+02-007: Piplup
+~ marks grade 2
+02-008: Prinplup
+~ marks grade 3
+02-009: Empoleon
+~ marks grade 2
+02-010: Lunatone, Solrock
+~ marks grade 1
+02-012: Paras
+~ marks grade 2
+02-013: Parasect
+~ marks grade 1
+02-014: Koffing
+~ marks grade 2
+02-015: Weezing
+~ marks grade 1
+02-016: Dratini
+~ marks grade 2
+02-017: Dragonair
+~ marks grade 3
+02-018: Dragonite
+~ marks grade 4
+02-019: Dragonite
+~ marks grade 1
+02-020: Fletchling
+~ marks grade 2
+02-021: Fletchinder
+~ marks grade 3
+02-022: Talonflame
+~ marks grade 1
+02-023: Goomy
+~ marks grade 2
+02-024: Sliggoo
+~ marks grade 3
+02-025: Goodra
+~ marks grade 4
+02-026: Goodra
+~ marks grade 3
+02-027: Kangaskhan
+~ marks grade 4
+02-028: Kangaskhan
+~ marks grade 1
+02-029: Slowpoke
+~ marks grade 2
+02-030: Slowbro
+~ marks grade 3
+02-031: Slowbro
+~ marks grade 1
+02-032: Gible
+~ marks grade 2
+02-033: Gabite
+~ marks grade 3
+02-034: Garchomp
+~ marks grade 4
+02-035: Garchomp
+~ marks grade 5
+02-036: Mewtwo
+~ marks grade 4
+02-037: Xerneas, Yveltal, Zygarde
+~ marks grade 5
+02-040: Zygarde, Kyurem, Greninja
+02-XXX: Mew
+~ marks grade 4
+02-019★: Dragonite
+02-026★: Goodra
+
+@ ga-ole03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 3,
+= product Pokémon Ga-Olé; set_name set 3; maker Takara Tomy A.R.T.S
+~ marks grade 1
+03-001: Rowlet
+~ marks grade 2
+03-002: Dartrix
+~ marks grade 3
+03-003: Decidueye
+~ marks grade 4
+03-004: Decidueye
+~ marks grade 1
+03-005: Litten
+~ marks grade 2
+03-006: Torracat
+~ marks grade 3
+03-007: Incineroar
+~ marks grade 4
+03-008: Incineroar
+~ marks grade 1
+03-009: Popplio
+~ marks grade 2
+03-010: Brionne
+~ marks grade 3
+03-011: Primarina
+~ marks grade 4
+03-012: Primarina
+~ marks grade 1
+03-013: Grubbin
+~ marks grade 2
+03-014: Charjabug
+~ marks grade 3
+03-015: Vikavolt
+~ marks grade 4
+03-016: Vikavolt
+~ marks grade 2
+03-017: Lapras
+~ marks grade 3
+03-018: Lapras
+~ marks grade 1
+03-019: Sneasel
+~ marks grade 2
+03-020: Weavile
+~ marks grade 3
+03-021: Weavile
+~ marks grade 1
+03-022: Cubone
+~ marks grade 2
+03-023: Alolan Marowak
+~ marks grade 3
+03-024: Alolan Marowak
+~ marks grade 2
+03-025: Delibird
+~ marks grade 1
+03-026: Alolan Vulpix, Psyduck
+~ marks grade 2
+03-028: Golduck
+~ marks grade 3
+03-029: Golduck
+~ marks grade 1
+03-030: Munchlax
+~ marks grade 2
+03-031: Munchlax
+~ marks grade 3
+03-032: Snorlax
+~ marks grade 4
+03-033: Snorlax
+~ marks grade 3
+03-034: Pikachu
+~ marks grade 4
+03-035: Pikachu
+~ marks grade 5
+03-036: Solgaleo, Lunala, Tapu Koko
+~ marks grade 1
+03-009★: Popplio
+~ marks grade 3
+03-018★: Lapras
+03-021★: Weavile
+~ marks grade 1
+03-026★: Alolan Vulpix
+
+@ ga-ole04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 4,
+= product Pokémon Ga-Olé; set_name set 4; maker Takara Tomy A.R.T.S
+~ marks grade 1
+04-001: Fomantis
+~ marks grade 2
+04-002: Lurantis
+~ marks grade 3
+04-003: Lurantis
+~ marks grade 1
+04-004: Stufful
+~ marks grade 2
+04-005: Bewear
+~ marks grade 3
+04-006: Bewear
+~ marks grade 1
+04-007: Yungoos
+~ marks grade 2
+04-008: Gumshoos
+~ marks grade 3
+04-009: Gumshoos
+~ marks grade 1
+04-010: Salandit
+~ marks grade 2
+04-011: Salazzle
+~ marks grade 3
+04-012: Salazzle
+~ marks grade 2
+04-013: Togedemaru
+~ marks grade 3
+04-014: Togedemaru
+~ marks grade 1
+04-015: Alolan Diglett
+~ marks grade 2
+04-016: Alolan Dugtrio
+~ marks grade 3
+04-017: Alolan Dugtrio
+~ marks grade 1
+04-018: Rockruff
+~ marks grade 2
+04-019: Lycanroc
+~ marks grade 3
+04-020: Lycanroc
+~ marks grade 4
+04-021: Lycanroc
+~ marks grade 1
+04-022: Rockruff
+~ marks grade 2
+04-023: Lycanroc
+~ marks grade 3
+04-024: Lycanroc
+~ marks grade 4
+04-025: Lycanroc
+~ marks grade 1
+04-026: Jangmo-o
+~ marks grade 2
+04-027: Hakamo-o
+~ marks grade 3
+04-028: Kommo-o
+~ marks grade 4
+04-029: Kommo-o, Torterra, Infernape, Empoleon
+~ marks grade 5
+04-033: Tapu Koko, Necrozma
+~ marks grade 3
+04-035: Type: Null
+~ marks grade 4
+04-036: Type: Null
+~ marks grade 5
+04-037NM: Silvally
+04-037GR: Silvally
+04-037FR: Silvally
+04-037WT: Silvally
+~ marks grade 4
+04-029★: Kommo-o
+
+@ ga-ole05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 5,
+= product Pokémon Ga-Olé; set_name set 5; maker Takara Tomy A.R.T.S
+~ marks grade 1
+05-001: Eevee
+~ marks grade 2
+05-002: Eevee
+~ marks grade 3
+05-003: Eevee
+~ marks grade 1
+05-004: Eevee
+~ marks grade 2
+05-005: Vaporeon
+~ marks grade 3
+05-006: Vaporeon
+~ marks grade 1
+05-007: Eevee
+~ marks grade 2
+05-008: Jolteon
+~ marks grade 3
+05-009: Jolteon
+~ marks grade 1
+05-010: Eevee
+~ marks grade 2
+05-011: Flareon
+~ marks grade 3
+05-012: Flareon
+~ marks grade 1
+05-013: Growlithe
+~ marks grade 2
+05-014: Arcanine
+~ marks grade 3
+05-015: Arcanine
+~ marks grade 1
+05-016: Poliwag
+~ marks grade 2
+05-017: Poliwhirl
+~ marks grade 3
+05-018: Poliwrath
+~ marks grade 1
+05-019: Exeggcute
+~ marks grade 2
+05-020: Alolan Exeggutor
+~ marks grade 3
+05-021: Alolan Exeggutor
+~ marks grade 1
+05-022: Alolan Sandshrew
+~ marks grade 2
+05-023: Alolan Sandslash
+~ marks grade 3
+05-024: Alolan Sandslash
+~ marks grade 1
+05-025: Alolan Vulpix
+~ marks grade 2
+05-026: Alolan Ninetales
+~ marks grade 3
+05-027: Alolan Ninetales, Pikachu
+~ marks grade 4
+05-029: Alolan Raichu, Tapu Lele
+~ marks grade 5
+05-031: Tapu Lele
+~ marks grade 4
+05-032: Tapu Bulu
+~ marks grade 5
+05-033: Tapu Bulu
+~ marks grade 4
+05-034: Tapu Fini
+~ marks grade 5
+05-035: Tapu Fini, Solgaleo, Lunala, Rayquaza
+~ marks grade 3
+05-018★: Poliwrath
+~ marks grade 5
+05-038★: Rayquaza
+
+@ ga-oled1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 1,
+= product Pokémon Ga-Olé; set_name Dash set 1; maker Takara Tomy A.R.T.S
+~ marks grade 1
+D1-001: Bulbasaur
+~ marks grade 2
+D1-002: Ivysaur
+~ marks grade 3
+D1-003: Venusaur
+~ marks grade 4
+D1-004: Venusaur
+~ marks grade 1
+D1-005: Charmander
+~ marks grade 2
+D1-006: Charmeleon
+~ marks grade 3
+D1-007: Charizard
+~ marks grade 4
+D1-008: Charizard
+~ marks grade 1
+D1-009: Squirtle
+~ marks grade 2
+D1-010: Wartortle
+~ marks grade 3
+D1-011: Blastoise
+~ marks grade 4
+D1-012: Blastoise
+~ marks grade 1
+D1-013: Rowlet
+~ marks grade 2
+D1-014: Dartrix
+~ marks grade 3
+D1-015: Decidueye
+~ marks grade 4
+D1-016: Decidueye
+~ marks grade 1
+D1-017: Litten
+~ marks grade 2
+D1-018: Torracat
+~ marks grade 3
+D1-019: Incineroar
+~ marks grade 4
+D1-020: Incineroar
+~ marks grade 1
+D1-021: Popplio
+~ marks grade 2
+D1-022: Brionne
+~ marks grade 3
+D1-023: Primarina
+~ marks grade 4
+D1-024: Primarina
+~ marks grade 1
+D1-025: Caterpie
+~ marks grade 2
+D1-026: Metapod
+~ marks grade 3
+D1-027: Butterfree
+~ marks grade 1
+D1-028: Rotom
+~ marks grade 2
+D1-029: Rotom
+~ marks grade 3
+D1-030: Rotom
+~ marks grade 1
+D1-031: Mudbray
+~ marks grade 2
+D1-032: Mudsdale
+~ marks grade 3
+D1-033: Mudsdale
+~ marks grade 2
+D1-034: Tauros
+~ marks grade 3
+D1-035: Tauros
+~ marks grade 2
+D1-036: Miltank
+~ marks grade 3
+D1-037: Miltank
+~ marks grade 2
+D1-038: Koffing
+~ marks grade 3
+D1-039: Weezing
+~ marks grade 1
+D1-040: Misdreavus
+~ marks grade 2
+D1-041: Mismagius
+~ marks grade 3
+D1-042: Mismagius
+~ marks grade 1
+D1-043: Stufful
+~ marks grade 2
+D1-044: Bewear
+~ marks grade 3
+D1-045: Bewear
+~ marks grade 1
+D1-046: Shinx
+~ marks grade 2
+D1-047: Luxio
+~ marks grade 3
+D1-048: Luxray
+~ marks grade 4
+D1-049: Luxray
+~ marks grade 1
+D1-050: Bagon
+~ marks grade 2
+D1-051: Shelgon
+~ marks grade 3
+D1-052: Salamence
+~ marks grade 4
+D1-053: Salamence
+~ marks grade 1
+D1-054: Beldum
+~ marks grade 2
+D1-055: Metang
+~ marks grade 3
+D1-056: Metagross
+~ marks grade 4
+D1-057: Metagross
+~ marks grade 1
+D1-058: Riolu
+~ marks grade 2
+D1-059: Lucario
+~ marks grade 3
+D1-060: Lucario
+~ marks grade 4
+D1-061: Lucario
+~ marks grade 2
+D1-062: Pikachu
+~ marks grade 3
+D1-063: Pikachu
+~ marks grade 4
+D1-064: Pikachu, Raikou
+~ marks grade 5
+D1-066: Raikou
+~ marks grade 4
+D1-067: Entei
+~ marks grade 5
+D1-068: Entei
+~ marks grade 4
+D1-069: Suicune
+~ marks grade 5
+D1-070: Suicune, Ho-Oh, Lugia, Marshadow
+~ marks grade 3
+D1-042★: Mismagius
+~ marks grade 4
+D1-049★: Luxray
+
+@ ga-oled2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 2,
+= product Pokémon Ga-Olé; set_name Dash set 2; maker Takara Tomy A.R.T.S
+~ marks grade 1
+D2-001: Bulbasaur
+~ marks grade 2
+D2-002: Ivysaur
+~ marks grade 3
+D2-003: Venusaur
+~ marks grade 4
+D2-004: Venusaur
+~ marks grade 1
+D2-005: Charmander
+~ marks grade 2
+D2-006: Charmeleon
+~ marks grade 3
+D2-007: Charizard
+~ marks grade 4
+D2-008: Charizard
+~ marks grade 1
+D2-009: Squirtle
+~ marks grade 2
+D2-010: Wartortle
+~ marks grade 3
+D2-011: Blastoise
+~ marks grade 4
+D2-012: Blastoise
+~ marks grade 1
+D2-013: Pikipek
+~ marks grade 2
+D2-014: Trumbeak
+~ marks grade 3
+D2-015: Toucannon
+~ marks grade 1
+D2-016: Drifloon
+~ marks grade 2
+D2-017: Drifblim
+~ marks grade 3
+D2-018: Drifblim
+~ marks grade 1
+D2-019: Litwick
+~ marks grade 2
+D2-020: Lampent
+~ marks grade 3
+D2-021: Chandelure
+~ marks grade 2
+D2-022: Mareanie
+~ marks grade 3
+D2-023: Toxapex
+~ marks grade 2
+D2-024: Komala
+~ marks grade 3
+D2-025: Komala
+~ marks grade 1
+D2-026: Dratini
+~ marks grade 2
+D2-027: Dragonair
+~ marks grade 3
+D2-028: Dragonite
+~ marks grade 4
+D2-029: Dragonite
+~ marks grade 1
+D2-030: Ralts
+~ marks grade 2
+D2-031: Kirlia
+~ marks grade 3
+D2-032: Gallade
+~ marks grade 4
+D2-033: Gallade
+~ marks grade 1
+D2-034: Rockruff
+~ marks grade 2
+D2-035: Lycanroc
+~ marks grade 3
+D2-036: Lycanroc
+~ marks grade 4
+D2-037: Lycanroc
+~ marks grade 1
+D2-038: Rockruff
+~ marks grade 2
+D2-039: Lycanroc
+~ marks grade 3
+D2-040: Lycanroc
+~ marks grade 4
+D2-041: Lycanroc
+~ marks grade 3
+D2-042: Turtonator
+~ marks grade 4
+D2-043: Turtonator
+~ marks grade 1
+D2-044: Bagon
+~ marks grade 2
+D2-045: Shelgon
+~ marks grade 3
+D2-046: Salamence
+~ marks grade 4
+D2-047: Salamence
+~ marks grade 1
+D2-048: Beldum
+~ marks grade 2
+D2-049: Metang
+~ marks grade 3
+D2-050: Metagross
+~ marks grade 4
+D2-051: Metagross
+~ marks grade 1
+D2-052: Ralts
+~ marks grade 2
+D2-053: Kirlia
+~ marks grade 3
+D2-054: Gardevoir
+~
+D2-055: Gardevoir
+~ marks grade 1
+D2-056: Riolu
+~ marks grade 2
+D2-057: Lucario
+~ marks grade 3
+D2-058: Lucario
+~ marks grade 4
+D2-059: Lucario
+~ marks grade 3
+D2-060: Gengar
+~ marks grade 4
+D2-061: Gengar
+~ marks grade 3
+D2-062: Steelix
+~ marks grade 4
+D2-063: Steelix
+~ marks grade 1
+D2-064: Magikarp
+~ marks grade 2
+D2-065: Gyarados
+~ marks grade 3
+D2-066: Gyarados
+~ marks grade 5
+D2-067: Kyogre, Groudon, Darkrai, Arceus, Pikachu, Charizard, Charizard
+~ marks grade 2
+D2-074: Cosmog
+~ marks grade 3
+D2-075: Cosmoem
+~ marks grade 4
+D2-076: Solgaleo
+~ marks grade 5
+D2-077: Solgaleo
+~ marks grade 2
+D2-078: Cosmog
+~ marks grade 3
+D2-079: Cosmoem
+~ marks grade 4
+D2-080: Lunala
+~ marks grade 5
+D2-081: Lunala
+~ marks grade 3
+D2-015★: Toucannon
+D2-021★: Chandelure
+
+@ ga-oled3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 3,
+= product Pokémon Ga-Olé; set_name Dash set 3; maker Takara Tomy A.R.T.S
+~ marks grade 1
+D3-001: Snivy
+~ marks grade 2
+D3-002: Servine
+~ marks grade 3
+D3-003: Serperior
+~ marks grade 4
+D3-004: Serperior
+~ marks grade 1
+D3-005: Tepig
+~ marks grade 2
+D3-006: Pignite
+~ marks grade 3
+D3-007: Emboar
+~ marks grade 4
+D3-008: Emboar
+~ marks grade 1
+D3-009: Oshawott
+~ marks grade 2
+D3-010: Dewott
+~ marks grade 3
+D3-011: Samurott
+~ marks grade 4
+D3-012: Samurott
+~ marks grade 1
+D3-013: Sandygast
+~ marks grade 2
+D3-014: Palossand
+~ marks grade 3
+D3-015: Palossand
+~ marks grade 1
+D3-016: Crabrawler
+~ marks grade 2
+D3-017: Crabominable
+~ marks grade 3
+D3-018: Crabominable
+~ marks grade 1
+D3-019: Alolan Rattata
+~ marks grade 2
+D3-020: Alolan Raticate
+~ marks grade 3
+D3-021: Alolan Raticate
+~ marks grade 1
+D3-022: Exeggcute
+~ marks grade 2
+D3-023: Alolan Exeggutor
+~ marks grade 3
+D3-024: Alolan Exeggutor
+~ marks grade 1
+D3-025: Alolan Vulpix
+~ marks grade 2
+D3-026: Alolan Ninetales
+~ marks grade 3
+D3-027: Alolan Ninetales
+~ marks grade 1
+D3-028: Staryu
+~ marks grade 2
+D3-029: Starmie
+~ marks grade 3
+D3-030: Starmie
+~ marks grade 1
+D3-031: Grubbin
+~ marks grade 2
+D3-032: Charjabug
+~ marks grade 3
+D3-033: Vikavolt
+~ marks grade 4
+D3-034: Vikavolt
+~ marks grade 1
+D3-035: Goomy
+~ marks grade 2
+D3-036: Sliggoo
+~ marks grade 3
+D3-037: Goodra
+~ marks grade 4
+D3-038: Goodra
+~ marks grade 1
+D3-039: Larvitar
+~ marks grade 2
+D3-040: Pupitar
+~ marks grade 3
+D3-041: Tyranitar
+~ marks grade 4
+D3-042: Tyranitar
+~ marks grade 1
+D3-043: Magnemite
+~ marks grade 2
+D3-044: Magneton
+~ marks grade 3
+D3-045: Magnezone
+~ marks grade 4
+D3-046: Magnezone
+~ marks grade 1
+D3-047: Munchlax
+~ marks grade 2
+D3-048: Munchlax
+~ marks grade 3
+D3-049: Snorlax
+~ marks grade 4
+D3-050: Snorlax
+~ marks grade 1
+D3-051: Gible
+~ marks grade 2
+D3-052: Gabite
+~ marks grade 3
+D3-053: Garchomp
+~ marks grade 4
+D3-054: Garchomp
+~ marks grade 3
+D3-055: Kangaskhan
+~ marks grade 4
+D3-056: Kangaskhan, Cobalion, Terrakion, Virizion
+~ marks grade 5
+D3-060: Reshiram, Zekrom, Solgaleo, Lunala
+~ marks grade 2
+D3-064: Rockruff
+~ marks grade 3
+D3-065: Lycanroc
+~ marks grade 4
+D3-066: Lycanroc
+~ marks grade 5
+D3-067: Lycanroc, Silvally
+~ marks grade 3
+D3-015★: Palossand
+D3-030★: Starmie
+~ marks grade 5
+D3-067★: Lycanroc
+
+@ ga-oled4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 4,
+= product Pokémon Ga-Olé; set_name Dash set 4; maker Takara Tomy A.R.T.S
+~ marks grade 3
+D4-001: Dhelmise, Oricorio, Oricorio, Oricorio, Oricorio
+~ marks grade 1
+D4-006: Fomantis
+~ marks grade 2
+D4-007: Lurantis
+~ marks grade 3
+D4-008: Lurantis
+~ marks grade 1
+D4-009: Wingull
+~ marks grade 2
+D4-010: Pelipper
+~ marks grade 3
+D4-011: Pelipper
+~ marks grade 1
+D4-012: Lillipup
+~ marks grade 2
+D4-013: Herdier
+~ marks grade 3
+D4-014: Stoutland
+~ marks grade 1
+D4-015: Cubone
+~ marks grade 2
+D4-016: Alolan Marowak
+~ marks grade 3
+D4-017: Alolan Marowak
+~ marks grade 1
+D4-018: Psyduck
+~ marks grade 2
+D4-019: Golduck
+~ marks grade 3
+D4-020: Golduck
+~ marks grade 1
+D4-021: Noibat
+~ marks grade 2
+D4-022: Noibat
+~ marks grade 3
+D4-023: Noivern
+~ marks grade 4
+D4-024: Noivern
+~ marks grade 1
+D4-025: Fletchling
+~ marks grade 2
+D4-026: Fletchinder
+~ marks grade 3
+D4-027: Talonflame
+~ marks grade 4
+D4-028: Talonflame
+~ marks grade 1
+D4-029: Sandile
+~ marks grade 2
+D4-030: Krokorok
+~ marks grade 3
+D4-031: Krookodile
+~ marks grade 4
+D4-032: Krookodile
+~ marks grade 1
+D4-033: Bounsweet
+~ marks grade 2
+D4-034: Steenee
+~ marks grade 3
+D4-035: Tsareena
+~ marks grade 4
+D4-036: Tsareena
+~ marks grade 1
+D4-037: Aron
+~ marks grade 2
+D4-038: Lairon
+~ marks grade 3
+D4-039: Aggron
+~ marks grade 4
+D4-040: Aggron
+~ marks grade 1
+D4-041: Tynamo
+~ marks grade 2
+D4-042: Eelektrik
+~ marks grade 3
+D4-043: Eelektross
+~ marks grade 4
+D4-044: Eelektross, Regirock, Regice, Registeel
+~ marks grade 5
+D4-048: Regigigas, Necrozma, Kyurem
+~ marks grade 3
+D4-051: Poipole
+~ marks grade 4
+D4-052: Poipole
+~ marks grade 5
+D4-053: Naganadel
+~ marks grade 2
+D4-054: Rockruff
+~ marks grade 3
+D4-055: Lycanroc
+~ marks grade 4
+D4-056: Lycanroc
+~ marks grade 5
+D4-057: Lycanroc
+~ marks grade 2
+D4-058: Rockruff
+~ marks grade 3
+D4-059: Lycanroc
+~ marks grade 4
+D4-060: Lycanroc
+~ marks grade 5
+D4-061: Lycanroc, Silvally
+~ marks grade 3
+D4-001★: Dhelmise
+~ marks grade 4
+D4-032★: Krookodile
+
+@ ga-oled5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 5,
+= product Pokémon Ga-Olé; set_name Dash set 5; maker Takara Tomy A.R.T.S
+~ marks grade 1
+D5-001: Alolan Grimer
+~ marks grade 2
+D5-002: Alolan Muk
+~ marks grade 3
+D5-003: Alolan Muk
+~ marks grade 1
+D5-004: Alolan Sandshrew
+~ marks grade 2
+D5-005: Alolan Sandslash
+~ marks grade 3
+D5-006: Alolan Sandslash
+~ marks grade 1
+D5-007: Yungoos
+~ marks grade 2
+D5-008: Gumshoos
+~ marks grade 3
+D5-009: Gumshoos
+~ marks grade 1
+D5-010: Bellsprout
+~ marks grade 2
+D5-011: Weepinbell
+~ marks grade 3
+D5-012: Victreebel
+~ marks grade 1
+D5-013: Zubat
+~ marks grade 2
+D5-014: Golbat
+~ marks grade 3
+D5-015: Crobat
+~ marks grade 1
+D5-016: Poliwag
+~ marks grade 2
+D5-017: Poliwhirl
+~ marks grade 3
+D5-018: Poliwrath
+~ marks grade 1
+D5-019: Sneasel
+~ marks grade 2
+D5-020: Weavile
+~ marks grade 3
+D5-021: Weavile
+~ marks grade 1
+D5-022: Chinchou
+~ marks grade 2
+D5-023: Lanturn
+~ marks grade 3
+D5-024: Lanturn
+~ marks grade 1
+D5-025: Makuhita
+~ marks grade 2
+D5-026: Makuhita
+~ marks grade 3
+D5-027: Hariyama
+~ marks grade 2
+D5-028: Skarmory
+~ marks grade 3
+D5-029: Skarmory
+~ marks grade 2
+D5-030: Lapras
+~ marks grade 3
+D5-031: Lapras
+~ marks grade 2
+D5-032: Wimpod
+~ marks grade 3
+D5-033: Golisopod
+~ marks grade 4
+D5-034: Golisopod
+~ marks grade 1
+D5-035: Deino
+~ marks grade 2
+D5-036: Zweilous
+~ marks grade 3
+D5-037: Hydreigon
+~ marks grade 4
+D5-038: Hydreigon
+~ marks grade 1
+D5-039: Stufful
+~ marks grade 2
+D5-040: Bewear
+~ marks grade 3
+D5-041: Bewear
+~ marks grade 4
+D5-042: Bewear
+~ marks grade 1
+D5-043: Jangmo-o
+~ marks grade 2
+D5-044: Hakamo-o
+~ marks grade 3
+D5-045: Kommo-o
+~ marks grade 4
+D5-046: Kommo-o
+~ marks grade 3
+D5-047: Keldeo
+~ marks grade 4
+D5-048: Keldeo, Genesect, Diancie, Hoopa
+~ marks grade 5
+D5-052: Hoopa, Volcanion
+~ marks grade 4
+D5-054: Jirachi
+~ marks grade 5
+D5-055: Dialga, Palkia, Giratina, Giratina
+~ marks grade 4
+D5-059: Pikachu
+~ marks grade 3
+D5-060: Mimikyu
+~ marks grade 4
+D5-061: Mimikyu
+~ marks grade 5
+D5-062: Mimikyu, Silvally
+~ marks grade 3
+D5-015★: Crobat
+D5-029★: Skarmory
+
+@ battrio01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dialga_and_Palkia_Clash_(Battrio) | Pokémon Battrio puck, Dialga and Palkia Clash,
+= product Pokémon Battrio; set_name Dialga and Palkia Clash; maker Takara Tomy A.R.T.S
+~ marks rank Master
+01-001: Dialga, Palkia
+~ marks rank Hyper
+01-003: Infernape, Empoleon, Regigigas, Venusaur, Blastoise
+~ marks rank Super
+01-008: Grotle, Monferno, Tangrowth, Electivire, Rhyperior, Charmeleon, Wartortle, Pikachu
+~ marks rank Normal
+01-016: Turtwig, Piplup, Cherrim, Magmar, Buizel, Pachirisu, Hippopotas, Glameow, Carnivine, Slugma, Mantyke, Shinx, Buneary, Gligar, Bulbasaur, Charmander, Eevee, Jolteon, Vaporeon, Meowth, Pichu
+
+@ tretta1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tretta_League_Opening!_(Tretta) | Pokémon Tretta, Pokémon Tretta League Opening!,
+= product Pokémon Tretta; set_name Pokémon Tretta League Opening!; maker Takara Tomy A.R.T.S
+~ marks rank Master
+1-01: Keldeo, Kyurem
+~ marks rank Hyper
+1-03: Meloetta, Meloetta, Cobalion, Terrakion, Virizion, Servine, Pignite, Dewott, Pikachu, Lucario
+~ marks rank Super
+1-13: Keldeo, Kyurem, Meloetta, Meloetta, Pikachu, Servine, Pignite, Dewott, Snivy, Tepig, Oshawott, Axew, Munna, Sandile, Psyduck, Sudowoodo, Scraggy
+~ marks rank Normal
+1-30: Meloetta, Meloetta, Pikachu, Lucario, Cobalion, Terrakion, Virizion, Servine, Pignite, Dewott, Snivy, Tepig, Oshawott, Axew, Munna, Sandile, Psyduck, Sudowoodo, Scraggy
+
+@ mezastar3-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_1_(Mezastar) | Pokémon Mezastar tag, Double Chain set 1,
+= product Pokémon Mezastar; set_name Double Chain set 1; maker Takara Tomy A.R.T.S
+~ marks grade 6
+3-1-001: Rillaboom, Cinderace, Inteleon, Pikachu, Zacian, Zamazenta, Solgaleo, Lunala, Obstagoon, Hisuian Zoroark
+~ marks grade 5
+3-1-011: Shaymin, Shaymin, Electivire, Magmortar, Toxtricity, Toxtricity, Arctozolt, Arctovish, Sirfetch'd, Eelektross, Turtonator
+
+@ mezastar3-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_2_(Mezastar) | Pokémon Mezastar tag, Double Chain set 2,
+= product Pokémon Mezastar; set_name Double Chain set 2; maker Takara Tomy A.R.T.S
+~ marks grade 6
+3-2-001: Duraludon, Alcremie, Lugia, Ho-Oh
+~
+3-2-005: Primal Kyogre
+
+@ mezastar4-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_1_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 1,
+= product Pokémon Mezastar; set_name Gorgeous Star set 1; maker Takara Tomy A.R.T.S
+~ marks grade 6
+4-1-001: Koraidon, Miraidon, Lugia, Ho-Oh, Reshiram, Zekrom, Charizard, Meowscarada, Skeledirge, Quaquaval
+~ marks grade 5
+4-1-011: Pikachu, Celebi, Pinsir, Heracross, Flapple, Appletun, Blissey, Ludicolo, Mr. Rime, Togekiss, Salamence, Vanilluxe
+~
+4-1-023: Absol
+
+@ battrio02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Darkrai_Invasion_(Battrio) | Pokémon Battrio puck, Darkrai Invasion,
+= product Pokémon Battrio; set_name Darkrai Invasion; maker Takara Tomy A.R.T.S
+~ marks rank Master
+02-001: Dialga, Palkia, Darkrai
+~ marks rank Hyper
+02-004: Torterra, Empoleon, Regigigas, Uxie, Venusaur, Charizard
+~ marks rank Super
+02-010: Monferno, Prinplup, Tangrowth, Electivire, Rhyperior, Gallade, Dusknoir, Porygon-Z, Ivysaur, Wartortle, Pikachu, Dugtrio
+~ marks rank Normal
+02-022: Turtwig, Chimchar, Cherrim, Magmar, Buizel, Pachirisu, Hippopotas, Glameow, Buneary, Gligar, Vespiquen, Staravia, Sneasel, Snover, Charmander, Squirtle, Eevee, Flareon, Vaporeon, Onix, Dragonair
+
+@ battrio03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Mewtwo's_Challenge_(Battrio) | Pokémon Battrio puck, Mewtwo's Challenge,
+= product Pokémon Battrio; set_name Mewtwo's Challenge; maker Takara Tomy A.R.T.S
+~ marks rank Master
+03-001: Mewtwo, Darkrai
+~ marks rank Hyper
+03-003: Torterra, Infernape, Mesprit, Lucario, Charizard, Blastoise
+~ marks rank Super
+03-009: Grotle, Prinplup, Magmortar, Mamoswine, Bronzong, Yanmega, Staraptor, Weavile, Drapion, Ivysaur, Charmeleon, Dragonite, Gallade, Dusknoir
+~ marks rank Normal
+03-023: Chimchar, Piplup, Shinx, Bronzor, Staravia, Budew, Riolu, Bulbasaur, Squirtle, Eevee, Flareon, Jolteon, Tangela, Ponyta, Pichu, Rhyhorn, Meowth, Porygon, Haunter, Scyther, Kadabra, Onix, Pidgeotto, Snover, Sneasel, Mantyke
+
+@ battrio04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Mysterious_Mew_(Battrio) | Pokémon Battrio puck, Mysterious Mew,
+= product Pokémon Battrio; set_name Mysterious Mew; maker Takara Tomy A.R.T.S
+~ marks rank Master
+04-001: Mew, Mewtwo
+~ marks rank Hyper
+04-003: Torterra, Infernape, Empoleon, Azelf, Venusaur, Charizard, Blastoise, Articuno, Zapdos, Moltres
+~ marks rank Super
+04-013: Grotle, Monferno, Prinplup, Magmortar, Porygon-Z, Ivysaur, Charmeleon, Wartortle, Pikachu, Dugtrio, Gyarados, Arcanine, Snorlax, Steelix, Machamp
+~ marks rank Normal
+04-028: Turtwig, Chimchar, Piplup, Vespiquen, Bronzor, Croagunk, Bulbasaur, Charmander, Squirtle, Flareon, Jolteon, Vaporeon, Onix, Dragonair, Psyduck, Haunter, Scyther, Murkrow, Electabuzz, Diglett, Pidgeotto
+04-★: Munchlax
+
+@ battrio05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Giratina_Tremor_(Battrio) | Pokémon Battrio puck, Giratina Tremor,
+= product Pokémon Battrio; set_name Giratina Tremor; maker Takara Tomy A.R.T.S
+~ marks rank Master
+05-001: Giratina, Dialga, Celebi
+~ marks rank Hyper
+05-004: Raikou, Regirock, Regice, Meganium, Blaziken, Swampert, Regigigas, Articuno
+~ marks rank Super
+05-012: Bayleef, Marshtomp, Aggron, Milotic, Abomasnow, Bronzong, Magnezone, Dragonite, Rapidash, Roserade, Marowak, Pikachu, Drapion, Gengar
+~ marks rank Normal
+05-026: Cyndaquil, Totodile, Treecko, Torchic, Piloswine, Magby, Swellow, Elekid, Sudowoodo, Scizor, Budew, Piplup, Gible, Stunky, Cubone, Shinx, Riolu, Growlithe, Poliwhirl, Tangela, Buneary, Bronzor, Starly
+
+@ battrio06 | arcade | https://bulbapedia.bulbagarden.net/wiki/Encounter_with_Shaymin_(Battrio) | Pokémon Battrio puck, Encounter with Shaymin,
+= product Pokémon Battrio; set_name Encounter with Shaymin; maker Takara Tomy A.R.T.S
+~ marks rank Master
+06-001: Giratina, Shaymin, Lugia
+~ marks rank Hyper
+06-004: Raikou, Entei, Regice, Registeel, Meganium, Typhlosion, Swampert, Torterra
+~ marks rank Super
+06-012: Bayleef, Quilava, Combusken, Marshtomp, Tyranitar, Torkoal, Abomasnow, Bronzong, Dragonite, Toxicroak, Roserade, Lapras, Marowak, Pikachu
+~ marks rank Normal
+06-026: Totodile, Treecko, Magby, Skitty, Poochyena, Elekid, Sudowoodo, Scizor, Duskull, Budew, Snover, Chimchar, Piplup, Gible, Stunky, Cubone, Meowth, Magneton, Poliwhirl, Diglett, Cherrim, Bronzor, Kricketune
+
+@ battrio07 | arcade | https://bulbapedia.bulbagarden.net/wiki/Deoxys_Assault_(Battrio) | Pokémon Battrio puck, Deoxys Assault,
+= product Pokémon Battrio; set_name Deoxys Assault; maker Takara Tomy A.R.T.S
+~ marks rank Master
+07-001: Shaymin, Palkia, Deoxys
+~ marks rank Hyper
+07-004: Entei, Suicune, Registeel, Typhlosion, Feraligatr, Sceptile, Regigigas, Zapdos
+~ marks rank Super
+07-012: Quilava, Croconaw, Grovyle, Combusken, Tyranitar, Torkoal, Gliscor, Yanmega, Lickilicky, Toxicroak, Luxray, Lapras, Drapion, Gengar
+~ marks rank Normal
+07-026: Chikorita, Mudkip, Skitty, Togepi, Lairon, Octillery, Poochyena, Wingull, Makuhita, Duskull, Snover, Drifloon, Turtwig, Chimchar, Mime Jr., Cubone, Shinx, Magneton, Growlithe, Diglett, Cherrim, Buneary, Kricketune
+~ marks rank Special
+07-★: Treecko
+07-★: Piplup
+
+@ battrio08 | arcade | https://bulbapedia.bulbagarden.net/wiki/Jirachi's_Wish_(Battrio) | Pokémon Battrio puck, Jirachi's Wish,
+= product Pokémon Battrio; set_name Jirachi's Wish; maker Takara Tomy A.R.T.S
+~ marks rank Master
+08-001: Giratina, Shaymin, Jirachi
+~ marks rank Hyper
+08-004: Suicune, Regirock, Feraligatr, Sceptile, Blaziken, Infernape, Empoleon, Moltres
+~ marks rank Super
+08-012: Croconaw, Grovyle, Aggron, Blissey, Milotic, Gardevoir, Gliscor, Yanmega, Garchomp, Weavile, Lickilicky, Magnezone, Luxray, Rapidash
+~ marks rank Normal
+08-026: Chikorita, Cyndaquil, Torchic, Mudkip, Piloswine, Swellow, Murkrow, Lairon, Bagon, Yanma, Gulpin, Wooper, Baltoy, Electrike, Porygon2, Drifloon, Turtwig, Mime Jr., Combee, Onix, Chansey, Skorupi, Floatzel
+~ marks rank Special
+08-★: Cherrim
+08-★: Chimchar
+
+@ battriobs | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Selection_(Battrio) | Pokémon Battrio puck, Best Selection,
+= product Pokémon Battrio; set_name Best Selection; maker Takara Tomy A.R.T.S
+~ marks rank Master
+P BS: Darkrai
+01-001 BS: Dialga
+01-002 BS: Palkia
+03-001 BS: Mewtwo
+04-001 BS: Mew
+~ marks rank Hyper
+01-003 BS: Infernape
+02-006 BS: Regigigas
+02-007 BS: Uxie
+02-009 BS: Charizard
+03-003 BS: Torterra
+03-005 BS: Mesprit
+03-006 BS: Lucario
+03-008 BS: Blastoise
+04-005 BS: Empoleon
+04-006 BS: Azelf
+04-007 BS: Venusaur
+04-010 BS: Articuno
+04-011 BS: Zapdos
+04-012 BS: Moltres
+~ marks rank Super
+P BS: Pikachu
+01-008 BS: Grotle
+01-010 BS: Tangrowth
+01-011 BS: Electivire
+02-010 BS: Monferno
+02-014 BS: Rhyperior
+02-018 BS: Ivysaur
+02-021 BS: Dugtrio
+03-011 BS: Magmortar
+03-012 BS: Mamoswine
+03-013 BS: Bronzong
+03-014 BS: Yanmega
+03-015 BS: Staraptor
+03-016 BS: Weavile
+03-017 BS: Drapion
+03-019 BS: Charmeleon
+03-020 BS: Dragonite
+03-021 BS: Gallade
+03-022 BS: Dusknoir
+04-015 BS: Prinplup
+04-017 BS: Porygon-Z
+04-020 BS: Wartortle
+04-023 BS: Gyarados
+04-024 BS: Arcanine
+04-025 BS: Snorlax
+04-026 BS: Steelix
+04-027 BS: Machamp
+~ marks rank Normal
+P BS: Espeon
+P BS: Umbreon
+P BS: Glaceon
+P BS: Leafeon
+01-024 BS: Carnivine
+01-025 BS: Slugma
+01-026 BS: Mantyke
+01-027 BS: Shinx
+01-036 BS: Pichu
+02-022 BS: Turtwig
+02-024 BS: Cherrim
+02-025 BS: Magmar
+02-026 BS: Buizel
+02-027 BS: Pachirisu
+02-028 BS: Hippopotas
+02-029 BS: Glameow
+02-030 BS: Buneary
+02-031 BS: Gligar
+02-032 BS: Vespiquen
+02-035 BS: Snover
+02-037 BS: Squirtle
+02-038 BS: Eevee
+02-039 BS: Flareon
+02-041 BS: Onix
+03-023 BS: Chimchar
+03-027 BS: Staravia
+03-028 BS: Budew
+03-029 BS: Riolu
+03-034 BS: Jolteon
+03-035 BS: Tangela
+03-036 BS: Ponyta
+03-038 BS: Rhyhorn
+03-039 BS: Meowth
+03-040 BS: Porygon
+03-042 BS: Scyther
+03-043 BS: Kadabra
+03-045 BS: Pidgeotto
+03-047 BS: Sneasel
+04-030 BS: Piplup
+04-032 BS: Bronzor
+04-033 BS: Croagunk
+04-034 BS: Bulbasaur
+04-035 BS: Charmander
+04-039 BS: Vaporeon
+04-041 BS: Dragonair
+04-042 BS: Psyduck
+04-043 BS: Haunter
+04-045 BS: Murkrow
+04-046 BS: Electabuzz
+04-047 BS: Diglett
+04-★ BS: Munchlax
+
+@ battrio09 | arcade | https://bulbapedia.bulbagarden.net/wiki/Arceus_Advent_(Battrio) | Pokémon Battrio puck, Arceus Advent,
+= product Pokémon Battrio; set_name Arceus Advent; maker Takara Tomy A.R.T.S
+~ marks rank Master
+09-001: Arceus, Dialga, Palkia
+~ marks rank Hyper
+09-004: Torterra, Infernape, Empoleon, Lucario, Azelf, Heatran
+~ marks rank Super
+09-010: Grotle, Monferno, Prinplup, Rampardos, Bastiodon, Vespiquen, Ambipom, Mismagius, Honchkrow, Skuntank, Hippowdon
+~ marks rank Normal
+09-021: Turtwig, Chimchar, Piplup, Cranidos, Shieldon, Combee, Happiny, Gible, Croagunk, Sneasel, Rotom, Makuhita, Skitty, Sableye, Electrike, Cacnea
+~ marks rank Special
+09-027★: Happiny
+
+@ battriov01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Black_Thunder_-_White_Fire_(Battrio) | Pokémon Battrio puck, Black Thunder - White Fire,
+= product Pokémon Battrio; set_name Black Thunder - White Fire; maker Takara Tomy A.R.T.S
+~ marks rarity Triple
+v01-001: Victini, Reshiram, Zekrom
+~ marks rarity Double
+v01-004: Palkia
+~ marks rarity Single
+v01-005: Emboar, Musharna, Chimchar, Snivy, Oshawott
+~ marks rarity Double
+v01-010: Regigigas
+~ marks rarity Single
+v01-011: Golurk, Serperior, Dusknoir, Snivy, Oshawott, Turtwig, Tepig
+~ marks rarity Double
+v01-018: Golurk, Samurott
+~ marks rarity Single
+v01-020: Glaceon, Axew, Pikachu, Musharna, Piplup, Tepig
+~ marks rarity Double
+v01-026: Emboar
+~ marks rarity Single
+v01-027: Golurk, Infernape, Croagunk, Axew, Tepig
+~ marks rarity Double
+v01-032: Serperior
+~ marks rarity Single
+v01-033: Staraptor, Axew, Umbreon, Torterra, Scizor, Musharna, Oshawott, Snivy
+~ marks rarity Double
+v01-041: Dialga
+~ marks rarity Single
+v01-042: Rhyperior, Samurott, Empoleon, Lapras, Oshawott, Snivy, Tepig
+v01-022★: Pikachu
+
+@ tretta2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Search_for_the_Legendary_Pok%C3%A9mon!_(Tretta) | Pokémon Tretta, Search for the Legendary Pokémon!,
+= product Pokémon Tretta; set_name Search for the Legendary Pokémon!; maker Takara Tomy A.R.T.S
+~ marks rank Legend
+2-00: Kyurem
+~ marks rank Master
+2-01: Reshiram, Zekrom, Keldeo
+~ marks rank Hyper
+2-04: Servine, Pignite, Dewott, Hydreigon, Haxorus, Chandelure, Braviary, Darmanitan, Escavalier
+~ marks rank Super
+2-13: Reshiram, Zekrom, Keldeo, Meloetta, Meloetta, Snivy, Tepig, Oshawott, Hydreigon, Haxorus, Chandelure, Axew, Munna, Sandile, Scraggy, Stunfisk
+~ marks rank Normal
+2-29: Meloetta, Meloetta, Servine, Pignite, Dewott, Hydreigon, Haxorus, Chandelure, Braviary, Darmanitan, Escavalier, Snivy, Tepig, Oshawott, Axew, Munna, Sandile, Scraggy, Stunfisk
+
+@ ga-oleul1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 1,
+= product Pokémon Ga-Olé; set_name Ultra Legend set 1; maker Takara Tomy A.R.T.S
+~ marks grade 1
+UL1-001: Chikorita
+~ marks grade 2
+UL1-002: Bayleef
+~ marks grade 3
+UL1-003: Meganium
+~ marks grade 4
+UL1-004: Meganium
+~ marks grade 1
+UL1-005: Cyndaquil
+~ marks grade 2
+UL1-006: Quilava
+~ marks grade 3
+UL1-007: Typhlosion
+~ marks grade 4
+UL1-008: Typhlosion
+~ marks grade 1
+UL1-009: Totodile
+~ marks grade 2
+UL1-010: Croconaw
+~ marks grade 3
+UL1-011: Feraligatr
+~ marks grade 4
+UL1-012: Feraligatr
+~ marks grade 1
+UL1-013: Rowlet
+~ marks grade 2
+UL1-014: Dartrix
+~ marks grade 3
+UL1-015: Decidueye
+~ marks grade 4
+UL1-016: Decidueye
+~ marks grade 1
+UL1-017: Litten
+~ marks grade 2
+UL1-018: Torracat
+~ marks grade 3
+UL1-019: Incineroar
+~ marks grade 4
+UL1-020: Incineroar
+~ marks grade 1
+UL1-021: Popplio
+~ marks grade 2
+UL1-022: Brionne
+~ marks grade 3
+UL1-023: Primarina
+~ marks grade 4
+UL1-024: Primarina
+~ marks grade 1
+UL1-025: Eevee
+~ marks grade 2
+UL1-026: Eevee
+~ marks grade 3
+UL1-027: Eevee, Vaporeon
+~ marks grade 4
+UL1-029: Vaporeon
+~ marks grade 3
+UL1-030: Jolteon
+~ marks grade 4
+UL1-031: Jolteon
+~ marks grade 3
+UL1-032: Flareon
+~ marks grade 4
+UL1-033: Flareon
+~ marks grade 1
+UL1-034: Bonsly
+~ marks grade 2
+UL1-035: Sudowoodo
+~ marks grade 3
+UL1-036: Sudowoodo
+~ marks grade 2
+UL1-037: Larvesta
+~ marks grade 3
+UL1-038: Volcarona
+~ marks grade 4
+UL1-039: Volcarona
+~ marks grade 1
+UL1-040: Trapinch
+~ marks grade 2
+UL1-041: Vibrava
+~ marks grade 3
+UL1-042: Flygon
+~ marks grade 4
+UL1-043: Flygon
+~ marks grade 1
+UL1-044: Igglybuff
+~ marks grade 2
+UL1-045: Jigglypuff
+~ marks grade 3
+UL1-046: Wigglytuff
+~ marks grade 4
+UL1-047: Wigglytuff
+~ marks grade 2
+UL1-048: Pikachu
+~ marks grade 3
+UL1-049: Pikachu
+~ marks grade 4
+UL1-050: Pikachu
+~ marks grade 3
+UL1-051: Turtonator
+~ marks grade 4
+UL1-052: Turtonator
+~ marks grade 1
+UL1-053: Gible
+~ marks grade 2
+UL1-054: Gabite
+~
+UL1-055: Garchomp
+~ marks grade 4
+UL1-056: Garchomp
+~ marks grade 1
+UL1-057: Riolu
+~ marks grade 2
+UL1-058: Lucario
+~ marks grade 3
+UL1-059: Lucario
+~ marks grade 4
+UL1-060: Lucario
+~ marks grade 5
+UL1-061: Lugia, Ho-Oh
+~ marks grade 4
+UL1-063: Celebi
+~ marks grade 5
+UL1-064: Latias, Latios
+~ marks grade 3
+UL1-066: Zygarde
+~ marks grade 4
+UL1-067: Zygarde
+~ marks grade 5
+UL1-068: Zygarde, Nihilego, Buzzwole
+~ marks grade 3
+UL1-036★: Sudowoodo
+~ marks grade 4
+UL1-039★: Volcarona
+~ marks grade 2
+D2-074☆: Cosmog
+~ marks grade 3
+D2-075☆: Cosmoem
+~ marks grade 4
+D2-076☆: Solgaleo
+~ marks grade 2
+D2-078☆: Cosmog
+~ marks grade 3
+D2-079☆: Cosmoem
+~ marks grade 4
+D2-080☆: Lunala
+
+@ ga-olegr1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 1,
+= product Pokémon Ga-Olé; set_name Grand Rush set 1; maker Takara Tomy A.R.T.S
+~ marks grade 1
+GR1-001: Bulbasaur
+~ marks grade 2
+GR1-002: Ivysaur
+~ marks grade 3
+GR1-003: Venusaur
+~ marks grade 4
+GR1-004: Venusaur
+~ marks grade 1
+GR1-005: Charmander
+~ marks grade 2
+GR1-006: Charmeleon
+~ marks grade 3
+GR1-007: Charizard
+~ marks grade 4
+GR1-008: Charizard
+~ marks grade 1
+GR1-009: Squirtle
+~ marks grade 2
+GR1-010: Wartortle
+~ marks grade 3
+GR1-011: Blastoise
+~ marks grade 4
+GR1-012: Blastoise
+~ marks grade 1
+GR1-013: Vulpix
+~ marks grade 2
+GR1-014: Ninetales
+~ marks grade 3
+GR1-015: Ninetales
+~ marks grade 1
+GR1-016: Phanpy
+~ marks grade 2
+GR1-017: Donphan
+~ marks grade 3
+GR1-018: Donphan
+~ marks grade 2
+GR1-019: Eevee
+~ marks grade 3
+GR1-020: Eevee
+~ marks grade 1
+GR1-021: Togepi
+~ marks grade 2
+GR1-022: Togetic
+~ marks grade 3
+GR1-023: Togekiss
+~ marks grade 4
+GR1-024: Togekiss
+~ marks grade 1
+GR1-025: Pidgey
+~ marks grade 2
+GR1-026: Pidgeotto
+~ marks grade 3
+GR1-027: Pidgeot
+~ marks grade 4
+GR1-028: Pidgeot
+~ marks grade 1
+GR1-029: Nidoran♀
+~ marks grade 2
+GR1-030: Nidorina
+~ marks grade 3
+GR1-031: Nidoqueen
+~ marks grade 4
+GR1-032: Nidoqueen
+~ marks grade 1
+GR1-033: Nidoran♂
+~ marks grade 2
+GR1-034: Nidorino
+~ marks grade 3
+GR1-035: Nidoking
+~ marks grade 4
+GR1-036: Nidoking
+~ marks grade 3
+GR1-037: Pinsir
+~ marks grade 4
+GR1-038: Pinsir
+~ marks grade 3
+GR1-039: Heracross
+~ marks grade 4
+GR1-040: Heracross
+~ marks grade 3
+GR1-041: Vaporeon
+~ marks grade 4
+GR1-042: Vaporeon
+~ marks grade 3
+GR1-043: Jolteon
+~ marks grade 4
+GR1-044: Jolteon
+~ marks grade 3
+GR1-045: Flareon
+~ marks grade 4
+GR1-046: Flareon
+~ marks grade 2
+GR1-047: Pikachu
+~ marks grade 3
+GR1-048: Pikachu
+~ marks grade 4
+GR1-049: Pikachu
+~ marks grade 1
+GR1-050: Machop
+~ marks grade 2
+GR1-051: Machoke
+~ marks grade 3
+GR1-052: Machamp
+~ marks grade 4
+GR1-053: Machamp
+~
+GR1-054: Rhyhorn
+~ marks grade 2
+GR1-055: Rhydon
+~ marks grade 3
+GR1-056: Rhyperior
+~ marks grade 4
+GR1-057: Rhyperior
+~ marks grade 2
+GR1-058: Magikarp
+~ marks grade 3
+GR1-059: Gyarados
+~ marks grade 4
+GR1-060: Gyarados
+~ marks grade 3
+GR1-061: Scyther
+~ marks grade 4
+GR1-062: Scizor
+~ marks grade 5
+GR1-063: Mewtwo, Mew, Raikou, Entei, Suicune, Lugia, Ho-Oh, Solgaleo, Lunala, Buzzwole, Pheromosa
+~ marks grade 3
+GR1-015★: Ninetales
+GR1-018★: Donphan
+UL4-063☆: Meltan
+~ marks grade 4
+UL4-064☆: Melmetal
+
+@ battrio10 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ho-Oh_and_Lugia_Soar_(Battrio) | Pokémon Battrio puck, Ho-Oh and Lugia Soar,
+= product Pokémon Battrio; set_name Ho-Oh and Lugia Soar; maker Takara Tomy A.R.T.S
+~ marks rank Master
+10-001: Ho-Oh, Lugia, Mew
+~ marks rank Hyper
+10-004: Rhyperior, Meganium, Typhlosion, Feraligatr, Raichu, Machamp
+~ marks rank Super
+10-010: Bayleef, Quilava, Croconaw, Pikachu, Machoke, Dragonair, Rhydon, Espeon, Umbreon, Glaceon, Leafeon
+~ marks rank Normal
+10-021: Mawile, Chikorita, Cyndaquil, Totodile, Zubat, Psyduck, Magnemite, Gastly, Rhyhorn, Porygon, Dratini, Pichu, Unown, Yanma, Machop, Eevee
+~ marks rank Special
+10-036★: Eevee
+
+@ battrio11 | arcade | https://bulbapedia.bulbagarden.net/wiki/Decisive_Battle!_Kyogre_and_Groudon_(Battrio) | Pokémon Battrio puck, Decisive Battle! Kyogre and Groudon,
+= product Pokémon Battrio; set_name Decisive Battle! Kyogre and Groudon; maker Takara Tomy A.R.T.S
+~ marks rank Master
+11-001: Kyogre, Groudon, Jirachi
+~ marks rank Hyper
+11-004: Raikou, Entei, Suicune, Metagross, Tyranitar, Staraptor
+~ marks rank Super
+11-010: Hariyama, Metang, Vaporeon, Jolteon, Flareon, Sudowoodo, Haunter, Staravia, Piloswine, Yanmega, Floatzel
+~ marks rank Normal
+11-021: Tropius, Bonsly, Slowpoke, Voltorb, Scyther, Togepi, Zangoose, Seviper, Beldum, Torkoal, Psyduck, Delibird, Dratini, Starly, Sableye, Cacnea
+~ marks rank Special
+11-022★: Bonsly
+
+@ battrio12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Sky-Tearing_Rayquaza_(Battrio) | Pokémon Battrio puck, Sky-Tearing Rayquaza,
+= product Pokémon Battrio; set_name Sky-Tearing Rayquaza; maker Takara Tomy A.R.T.S
+~ marks rank Master
+12-001: Rayquaza, Celebi, Deoxys
+~ marks rank Hyper
+12-004: Magmortar, Electivire, Latias, Latios, Luxray, Garchomp
+~ marks rank Super
+12-010: Slowbro, Quagsire, Honchkrow, Machoke, Electabuzz, Magmar, Luxio, Rampardos, Skuntank, Hippowdon, Gabite
+~ marks rank Normal
+12-021: Munchlax, Unown, Makuhita, Gible, Zubat, Slowpoke, Gastly, Cranidos, Shinx, Elekid, Misdreavus, Magby, Delibird, Skarmory, Mawile, Piplup
+~ marks rank Master
+12-002★: Celebi
+~ marks rank Special
+12-021★: Munchlax
+
+@ battrio13 | arcade | https://bulbapedia.bulbagarden.net/wiki/Challenging_the_Myths_(Battrio) | Pokémon Battrio puck, Challenging the Myths,
+= product Pokémon Battrio; set_name Challenging the Myths; maker Takara Tomy A.R.T.S
+~ marks rank Master
+13-001: Arceus, Dialga, Palkia, Lucario, Regigigas, Raikou, Entei, Suicune
+~ marks rank Hyper
+13-009: Gallade, Roserade, Dusknoir, Gengar, Togekiss, Cresselia, Salamence, Tyranitar
+~ marks rank Super
+13-017: Roselia, Dusclops, Togetic, Shelgon, Haunter, Scizor, Manectric, Magcargo, Lapras, Piloswine
+~ marks rank Normal
+13-027: Duskull, Togepi, Bagon, Gastly, Chatot, Phanpy, Absol, Budew, Scyther, Riolu
+~ marks rank Special
+13-028★: Togepi
+
+@ battrio14 | arcade | https://bulbapedia.bulbagarden.net/wiki/Mewtwo_Awakening_(Battrio) | Pokémon Battrio puck, Mewtwo Awakening,
+= product Pokémon Battrio; set_name Mewtwo Awakening; maker Takara Tomy A.R.T.S
+~ marks rank Master
+14-001: Mew, Mewtwo, Darkrai, Manaphy
+~ marks rank Hyper
+14-005: Metagross, Electivire, Magmortar, Flygon, Magnezone, Mamoswine
+~ marks rank Super
+14-011: Metang, Metang, Electabuzz, Electabuzz, Magmar, Magmar, Vibrava, Vibrava, Magneton, Magneton, Skuntank, Skuntank, Abomasnow, Abomasnow, Toxicroak, Toxicroak, Gyarados, Gyarados, Mismagius, Mismagius, Heracross, Heracross, Pinsir, Pinsir
+~ marks rank Normal
+14-035: Beldum, Beldum, Elekid, Elekid, Magby, Magby, Trapinch, Trapinch, Magnemite, Magnemite, Swinub, Swinub, Stunky, Stunky, Snover, Snover, Croagunk, Croagunk, Plusle, Plusle, Minun, Minun, Phione, Phione, Meowth, Meowth, Sableye, Sableye
+~ marks rank Master
+14-002★: Mewtwo
+~ marks rank Special
+14-057★: Phione
+
+@ battriov03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Fierce_Gale_-_Thundering_Thunderclaps_(Battrio) | Pokémon Battrio puck, Fierce Gale - Thundering Thunderclaps,
+= product Pokémon Battrio; set_name Fierce Gale - Thundering Thunderclaps; maker Takara Tomy A.R.T.S
+~ marks rarity Fourth
+v03-001: Reshiram, Zekrom, Kyurem
+~ marks rarity Triple
+v03-004: Tornadus, Thundurus, Landorus
+~ marks rarity Double
+v03-007: Volcarona
+~ marks rarity Single
+v03-008: Emboar, Braviary, Zoroark, Darmanitan, Espeon, Audino
+~ marks rarity Double
+v03-014: Victini
+~ marks rarity Single
+v03-015: Serperior, Accelgor, Snorlax, Pansear, Leafeon
+~ marks rarity Double
+v03-020: Celebi, Zoroark
+~ marks rarity Single
+v03-022: Samurott, Gigalith, Braviary, Milotic, Oshawott
+~ marks rarity Double
+v03-027: Groudon
+~ marks rarity Single
+v03-028: Hydreigon, Escavalier, Darmanitan, Pansage, Audino, Snivy
+~ marks rarity Double
+v03-034: Rayquaza, Manaphy
+~ marks rarity Single
+v03-036: Mandibuzz, Scraggy, Gengar, Panpour, Tepig
+~ marks rarity Double
+v03-041: Kyogre
+~ marks rarity Single
+v03-042: Scolipede, Cofagrigus, Mandibuzz, Excadrill, Escavalier, Emolga, Weavile
+v03-047★: Emolga
+
+@ battrio16 | arcade | https://bulbapedia.bulbagarden.net/wiki/Endless_Fierce_Battle_(Battrio) | Pokémon Battrio puck, Endless Fierce Battle,
+= product Pokémon Battrio; set_name Endless Fierce Battle; maker Takara Tomy A.R.T.S
+~ marks rank Master
+16-001: Arceus, Dialga
+16-002☆: Dialga
+16-003: Palkia
+16-003☆: Palkia
+16-004: Giratina
+16-004☆: Giratina
+16-005: Celebi
+~ marks rank Hyper
+16-006: Charizard, Blastoise, Venusaur, Meganium, Typhlosion, Feraligatr, Sceptile, Swampert, Blaziken, Empoleon, Infernape, Torterra
+~ marks rank Super
+16-018: Espeon, Espeon, Umbreon, Umbreon, Glaceon, Glaceon, Leafeon, Leafeon, Vaporeon, Vaporeon, Jolteon, Jolteon, Flareon, Flareon, Milotic, Milotic, Lapras, Lapras, Rotom, Rotom, Rotom, Rotom, Rotom, Rotom, Rotom, Rotom, Rotom, Rotom, Lickilicky, Lickilicky, Honchkrow, Honchkrow, Ambipom, Ambipom, Weavile, Weavile, Vespiquen, Vespiquen
+01-015: Pikachu
+~ marks rank Special
+16-★: Rotom
+
+@ battriov02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Burning_Wings_-_Cold_Fangs_(Battrio) | Pokémon Battrio puck, Burning Wings - Cold Fangs,
+= product Pokémon Battrio; set_name Burning Wings - Cold Fangs; maker Takara Tomy A.R.T.S
+~ marks rarity Triple
+v02-001: Kyurem, Volcarona, Reshiram, Zekrom
+~ marks rarity Double
+v02-005: Jirachi
+~ marks rarity Single
+v02-006: Hydreigon, Golurk, Absol, Flareon, Tepig, Pansear
+~ marks rarity Double
+v02-012: Mew, Lucario
+~ marks rarity Single
+v02-014: Samurott, Scraggy, Excadrill, Eevee, Emolga, Pansage
+~ marks rarity Double
+v02-020: Mewtwo
+~ marks rarity Single
+v02-021: Emboar, Garchomp, Excadrill, Vaporeon, Pansear, Snivy
+~ marks rarity Double
+v02-027: Darkrai, Deoxys
+~ marks rarity Single
+v02-029: Scolipede, Togekiss, Cofagrigus, Accelgor, Panpour, Oshawott
+~ marks rarity Double
+v02-035: Giratina
+~ marks rarity Single
+v02-036: Hydreigon, Cofagrigus, Scolipede, Gigalith, Jolteon, Pansage
+~ marks rarity Double
+v02-042: Victini, Hydreigon
+~ marks rarity Single
+v02-044: Serperior, Gigalith, Accelgor, Axew, Panpour
+v02-034★: Oshawott
+
+@ battrio15 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Decisive_Battle!_Legendary_Pok%C3%A9mon_(Battrio) | Pokémon Battrio puck, Great Decisive Battle! Legendary Pokémon,
+= product Pokémon Battrio; set_name Great Decisive Battle! Legendary Pokémon; maker Takara Tomy A.R.T.S
+~ marks rank Master
+15-001: Lugia, Ho-Oh, Kyogre, Groudon, Rayquaza
+15-005☆: Rayquaza
+~ marks rank Hyper
+15-☆1: Raikou, Entei, Suicune
+15-006: Latias, Latios, Heatran, Tyranitar, Cresselia, Garchomp, Dragonite, Blissey
+~ marks rank Super
+15-014: Gabite, Gabite, Dragonair, Dragonair, Chansey, Chansey, Drapion, Drapion, Snorlax, Snorlax, Drifblim, Drifblim, Dugtrio, Dugtrio, Bronzong, Bronzong, Steelix, Steelix, Yanmega, Yanmega
+~ marks rank Normal
+15-034: Gible, Gible, Dratini, Dratini, Happiny, Happiny, Skorupi, Skorupi, Munchlax, Munchlax, Drifloon, Drifloon, Diglett, Diglett, Bronzor, Bronzor, Onix, Onix, Yanma, Yanma, Lunatone, Lunatone, Solrock, Solrock, Wooper, Wooper
+~ marks rank Special
+15-058★: Wooper
+
+@ battriop | arcade | https://bulbapedia.bulbagarden.net/wiki/Special_Pucks_(Battrio) | Pokémon Battrio promo puck
+= product Pokémon Battrio; set_name promotional; maker Takara Tomy A.R.T.S
+list order
++ printing Pokémon Festa 2007; card_number P
+1: Chimchar
++ printing store campaign; card_number P
+2: Chimchar
++ printing Perfect Book; card_number P
+3: Pikachu
++ printing DX Puck File; card_number P
+4: Munchlax
++ printing Winter 2008 World Hobby Fair; card_number G
+5: Palkia
++ printing Winter 2008 World Hobby Fair; card_number G
+6: Infernape
++ printing Winter 2008 World Hobby Fair; card_number G
+7: Grotle
++ printing Winter 2008 World Hobby Fair; card_number P
+8: Espeon
++ printing Perfect Book; card_number P
+9: Umbreon
++ printing Pokémon Center Winter Festival; card_number P
+10: Piplup
++ printing 2008 Turtwig Cup; card_number P
+11: Turtwig
++ printing Spring 2008 Leafeon Cup; card_number P
+12: Leafeon
++ printing CoroCoro April 2008; card_number P
+13: Glaceon
++ printing Perfect Book; card_number P
+14: Gyarados
++ printing Summer 2008 World Hobby Fair; card_number G
+15: Dialga
++ printing Summer 2008 World Hobby Fair; card_number G
+16: Empoleon
++ printing Summer 2008 World Hobby Fair; card_number G
+17: Monferno
++ printing June 2008 Trade Campaign; card_number P
+18: Regigigas
++ printing Perfect Book; card_number P
+19: Snorlax
++ printing Movie 2008; card_number P
+20: Shaymin
++ printing August 2008 Chimchar Cup; card_number P
+21: Chimchar
++ printing August 2008 Croagunk Cup; card_number P
+22: Croagunk
++ printing Perfect Book; card_number P
+23: Magmortar
++ printing 2008 Lucario Cup; card_number P
+24: Lucario
++ printing Pokémon Fan vol. 6; card_number P
+25: Riolu
++ printing Perfect Book; card_number P
+26: Electivire
++ printing Winter 2009 World Hobby Fair; card_number G
+27: Darkrai
++ printing Winter 2009 World Hobby Fair; card_number G
+28: Blaziken
++ printing Winter 2009 World Hobby Fair; card_number G
+29: Grovyle
++ printing Champion Certification; card_number P
+30: Torchic
++ printing CoroCoro April 2009; card_number P
+31: Plusle
++ printing Spring 2009 Minun Cup; card_number P
+32: Minun
++ printing May 2009 Trade Campaign; card_number P
+33: Sceptile
++ printing CoroCoro Ichiban! issue 26; card_number P
+34: Munchlax
++ printing June 2009 Wooper Cup; card_number P
+35: Wooper
++ printing Perfect Book; card_number P
+36: Machamp
++ printing Movie 2009; card_number P
+37: Arceus
++ printing Spiky-eared Pichu Set; card_number P
+38: Pichu
++ printing Pokémon Fan vol. 8; card_number P
+39: Piplup
++ printing Perfect Book; card_number P
+40: Combusken
++ printing July 2009 Pachirisu Cup; card_number P
+41: Pachirisu
++ printing October 2009 Regigigas Cup; card_number P
+42: Regigigas
++ printing Perfect Book; card_number P
+43: Marshtomp
++ printing Perfect Book; card_number P
+44: Grovyle
++ printing CoroCoro January 2010; card_number P
+45: Rayquaza
++ printing Winter 2010 World Hobby Fair; card_number G
+46: Arceus
++ printing Winter 2010 World Hobby Fair; card_number G
+47: Heatran
++ printing Winter 2010 World Hobby Fair; card_number G
+48: Mismagius
++ printing Perfect Book; card_number P
+49: Abomasnow
++ printing McDonald's January 2010; card_number P
+50: Typhlosion
++ printing McDonald's January 2010; card_number P
+51: Feraligatr
++ printing McDonald's January 2010; card_number P
+52: Meganium
++ printing McDonald's January 2010; card_number P
+53: Pikachu
++ printing McDonald's January 2010; card_number P
+54: Piplup
++ printing McDonald's January 2010; card_number P
+55: Pichu
++ printing February 2010 Tower Mode Campaign; card_number P
+56: Pikachu
++ printing March 2010 Garchomp Cup; card_number P
+57: Garchomp
++ printing Memory Key Pikachu-color Set; card_number P
+58: Pikachu
++ printing Kanto Journey Partners Set; card_number P
+59: Pikachu
++ printing Sinnoh Journey Partners Set; card_number P
+60: Pikachu
++ printing Perfect Book; card_number P
+61: Drapion
++ printing Pokémon Fan vol. 12; card_number P
+62: Dragonite
++ printing Perfect Book; card_number P
+63: Luxray
++ printing June 2010 Red Gyarados Cup; card_number P
+64: Gyarados
++ printing June 2010 AEON Fantasy GET Tournament; card_number P
+65: Gyarados
++ printing July 2010 AEON Fantasy GET Tournament; card_number P
+66: Raichu
++ printing Mirage Celebi Set; card_number P
+67: Celebi
++ printing August 2010 Pikachu Cup; card_number P
+68: Pikachu
++ printing Pokémon Fan vol. 13; card_number P
+69: Celebi
++ printing Dengeki Nintendo DS September 2010; card_number P
+70: Empoleon
++ printing CoroCoro Ichiban! September 2010; card_number P
+71: Pikachu
++ printing October 2010 AEON Battrio GET Tournament; card_number P
+72: Rotom
++ printing January 2011 AEON Ho-Oh GET Tournament; card_number P
+73: Ho-Oh
++ printing January 2011 Mewtwo Cup; card_number P
+74: Mewtwo
++ printing Winter 2011 World Hobby Fair; card_number G
+75: Dialga
++ printing Winter 2011 World Hobby Fair; card_number G
+76: Palkia
++ printing Winter 2011 World Hobby Fair; card_number G
+77: Arceus
++ printing Trump Pack Set 12; card_number P
+78: Rayquaza
++ printing Trump Pack Set 12; card_number P
+79: Mew
++ printing April 2011 AEON Battrio GET Tournament; card_number P
+80: Lugia
++ printing April 2011 Arceus Cup; card_number P
+81: Arceus
+
+@ mezastarp | arcade | https://bulbapedia.bulbagarden.net/wiki/Promotional_tags_(Mezastar) | Pokémon Mezastar promo tag
+= product Pokémon Mezastar; set_name promotional; maker Takara Tomy A.R.T.S
+list order
++ printing Star Pokémon Set; card_number P
+1: Miraidon
++ printing Star Pokémon Set; card_number P
+2: Pikachu
++ printing Plush Toy Campaign; card_number P
+3: Mew
++ printing Fan Issue 84; card_number P
+4: Dialga
++ printing Anime Special Illustration Tag Campaign; card_number P
+5: Sprigatito
++ printing CoroCoro Ichiban! Sept 2023; card_number P
+6: Palkia
++ printing GS1 Special Tag Get Campaign; card_number P
+7: Reshiram
++ printing GS1 Special Tag Get Campaign; card_number P
+8: Zekrom
++ printing Anime Special Illustration Tag Campaign; card_number P
+9: Fuecoco
++ printing Battle Free Trial Special Edition; card_number P
+10: Charizard
++ printing Battle Free Trial Special Edition; card_number 1-056
+11: Pikachu
++ printing Battle Free Trial Special Edition; card_number 1-060
+12: Eevee
++ printing Battle Free Trial Special Edition; card_number 1-061
+13: Vaporeon
++ printing Battle Free Trial Special Edition; card_number 1-062
+14: Jolteon
++ printing Battle Free Trial Special Edition; card_number 1-063
+15: Flareon
++ printing Battle Free Trial Special Edition; card_number 2-067
+16: Espeon
++ printing Battle Free Trial Special Edition; card_number 2-068
+17: Umbreon
++ printing Battle Free Trial Special Edition; card_number 3-068
+18: Leafeon
++ printing Battle Free Trial Special Edition; card_number 3-069
+19: Glaceon
++ printing Battle Free Trial Special Edition; card_number 4-026
+20: Rowlet
++ printing Battle Free Trial Special Edition; card_number 4-030
+21: Torracat
++ printing Battle Free Trial Special Edition; card_number 4-034
+22: Primarina
++ printing Battle Free Trial Special Edition; card_number 4-069
+23: Sylveon
++ printing Battle Free Trial Special Edition; card_number 2-1-036
+24: Bayleef
++ printing Battle Free Trial Special Edition; card_number 2-1-040
+25: Typhlosion
++ printing Battle Free Trial Special Edition; card_number 2-1-041
+26: Totodile
++ printing Battle Free Trial Special Edition; card_number 2-2-028
+27: Sceptile
++ printing Battle Free Trial Special Edition; card_number 2-2-029
+28: Torchic
++ printing Battle Free Trial Special Edition; card_number 2-2-033
+29: Marshtomp
++ printing Battle Free Trial Special Edition; card_number 3-1-027
+30: Thwackey
++ printing Battle Free Trial Special Edition; card_number 3-1-029
+31: Scorbunny

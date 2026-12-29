@@ -2,14 +2,14 @@
 
 Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
 
-**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 38 of the 18,292 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 30 of the 21,605 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
 
 ## Run it (Windows)
 
 Needs Python 3.11 or 3.12 and about 340 MB. Keep the environment outside OneDrive, which would otherwise try to sync thousands of small files. In PowerShell, from this folder:
 
 ```
-py -3.11 -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
+python -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
 & "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" -m pip install -r requirements.txt
 & "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" app.py
 ```
@@ -56,8 +56,8 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 ## Layout
 
 - `finder/`: `vision.py` lines a photo up with a reference and compares it patch by patch, `engine.py` decides, `corrections.py` stores what you rejected, `schema.py` holds the records.
-- `data/build_catalog.py`: the 38 pictured items, one source link per fact. Missing facts stay missing.
-- `data/checklists.txt` and `data/daiichi.txt`: about 18,250 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
+- `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
+- `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 21,570 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.

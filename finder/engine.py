@@ -33,7 +33,7 @@ class Engine:
         self.items = {c.id: c for c in catalog}; self.refs = {}
         self.pictured = [c for c in catalog if c.images]; self.unpictured = [c for c in catalog if not c.images]
         self.who = {c.id: set(characters(c.get("character") or c.get("artwork") or "")) for c in catalog}
-        self.words = {c.id: set(WORD.findall(" ".join([c.title, *(f.value for f in c.facts.values())]).lower())) for c in self.unpictured}
+        self.words = {c.id: set(WORD.findall(" ".join([c.title, *(f.value for f in c.facts.values())]).lower())) for c in catalog}
         for c in catalog:
             for face, p in c.images.items(): self.refs[c.id, face] = V.make_ref(root / p, c.layout, face)
 
@@ -119,7 +119,10 @@ class Engine:
         near = self._neighbours(cands, fronts) if fronts else []
         cands.sort(key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"])); more = part = 0
         if not fronts and not any("ink" not in v for v in used):
-            rows, more, part = self._by_text(text, said, bool(images)); cands = [r for r in cands if r["verdict"] != LOOKALIKE] + rows + [r for r in cands if r["verdict"] == LOOKALIKE]
+            rows, more, part = self._by_text(text, said, bool(images)); words = set(WORD.findall((text or "").lower())) - FEW
+            for r in cands:          # scored like the entries without a picture, so the two kinds share one order
+                if not r["strength"]: r["strength"] = self._word_score(self.items[r["id"]], words, said)
+            cands = sorted(cands + rows, key=lambda r: (ORDER[r["verdict"]], -r["strength"]))
         shifts = [v["shift"] for v in fronts if v["shift"]]
         return dict(candidates=cands, outcome=self._outcome(cands, images, used, more, part), more=more, part=part, unpictured=near, copy=self._copy(shifts), said=said,
                     photos=[dict(face=v["face"], blur=v.get("blur"), number_read=(v.get("number") or [None])[0]) for v in views])
@@ -142,6 +145,10 @@ class Engine:
                 r["verdict"] = PROBABLE
         return near
 
+    def _word_score(self, c, words, said):
+        n = V.norm_number(said["number"])
+        return 3 * len(words & self.words[c.id]) + 3 * bool(n and V.norm_number(c.get("card_number"))) + 3 * sum(c.get(f) == v for f, v in said["fields"].items()) + 3 * (c.family == said["family"]) + (len(self.who[c.id]) == 1)
+
     def _by_text(self, text, said, had_photo):
         """Entries without a picture, ranked by how many of the typed words they contain."""
         words = set(WORD.findall((text or "").lower())) - FEW; n = V.norm_number(said["number"]); hits = []
@@ -154,7 +161,7 @@ class Engine:
             if any(c.get(f) and self._differs(f, c.get(f), v) for f, v in said["fields"].items() if f in ("back", "border", "language", "printing")): continue
             common = words & self.words[c.id]
             if not said["character"] and not said["family"] and len(common) * 2 <= len(words): continue
-            hits.append((3 * len(common) + 3 * bool(n and own) + (len(self.who[c.id]) == 1), i, c, len(common) == len(words)))
+            hits.append((self._word_score(c, words, said), i, c, len(common) == len(words)))
         full = [h for h in hits if h[3]]; part = len(hits) - len(full) if full else 0; hits = sorted(full or hits, key=lambda h: (-h[0], h[1]))
         why = {"photo": "There is no verified reference image for this item yet."}
         return [self._row(c, INSUFFICIENT, s, [], [], dict(why)) for s, _, c, _ in hits[:SHOWN]], max(0, len(hits) - SHOWN), part

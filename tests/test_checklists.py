@@ -62,3 +62,13 @@ def test_other_family_names_are_read():
 
 def test_later_pokemon_are_read_in_both_languages():
     assert names.character("ニャオハ") == "Sprigatito" and names.characters("Quaxly & Fuecoco") == ["Quaxly", "Fuecoco"] and names.character("ポリゴン2") == names.character("ポリゴン２") == "Porygon2"
+
+
+def test_arcade_plush_and_text_order():
+    from finder.engine import Engine
+    from finder.schema import load_all
+    root = Path(__file__).resolve().parent.parent; c = load_all(root / "data"); ids = {x.id: x for x in c}; e = Engine(c, root)
+    assert ids["mezastar1-1-001"].get("character") == "Zacian" and ids["mezastar1-1-001"].get("marks") == "grade 6"
+    assert ids["battrio07-07-star-treecko"].get("card_number") == "07-★" and "battrio07-07-star-piplup" in ids       # one printed mark, two pucks
+    for text, first in (("topsun charizard blue back", "topsun-charizard-blue"), ("トップサン リザードン 青裏", "topsun-charizard-blue"), ("mezastar zacian", "mezastar1-1-001"), ("play by play plush charizard", "playbyplay-3")):
+        assert e.identify([], text)["candidates"][0]["id"] == first

@@ -37,11 +37,12 @@ def _cards(line: str):
         return
     head, _, rest = line.partition(": "); names = [n.strip() for n in rest.split("|" if "|" in rest else ",")]
     m = re.fullmatch(r"(.*?)(\d+)([a-z]?)", head.strip())
+    if not m and names != [""] and len(names) == 1: yield head.strip(), names[0]; return        # a number that can't be counted up, such as 07-★
     if not m or not all(names) or (m[3] and len(names) > 1): raise ValueError(f"cannot read line {line[:60]!r}")
     for i, n in enumerate(names): yield f"{m[1]}{int(m[2]) + i:0{len(m[2])}d}{m[3]}", n
 
 
-def _slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("♀", "-f").replace("♂", "-m")).strip("-")
+def _slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("♀", "-f").replace("♂", "-m").replace("★", "-star").replace("☆", "-open-star")).strip("-")
 
 
 def load(path: str | Path) -> list[Collectible]:
@@ -80,5 +81,5 @@ def _entries(st, n, name):
         elif st["num"] == "index": notes.append(f"Number {n} in the published checklist.")
         tail = ", ".join(f[k] if k not in ("back", "border") else f"{f[k]} {k}" for k in list(v) + [k for k in st["extra"] if k in ("finish", "printing", "artwork", "marks")] if k not in ("card_number",) and not (k == "border" and "printing" in v))
         title = f"{st['title'].rstrip(',')} {shown}" + (f" {num}" if st["num"] == "card" else "") + (f" ({tail})" if tail else "")
-        yield Collectible(id="-".join(filter(None, [st["key"], _slug(n), _slug(st["extra"].get("finish", "")), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
+        yield Collectible(id="-".join(filter(None, [st["key"], _slug(n if re.search(r"\d[a-z]?$", n) else f"{n} {name}"), _slug(st["extra"].get("finish", "")), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
                           facts={k: Fact(x, st["status"], st["url"]) for k, x in f.items()}, notes=" ".join([*notes, NO_PHOTO]))
