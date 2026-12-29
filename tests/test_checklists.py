@@ -1,15 +1,16 @@
 import json
+from pathlib import Path
 from test_finder import CAT, ROOT, claims, eng, shot, svc  # noqa: F401
 from finder import names
 from finder.checklists import load
 from finder.schema import Collectible, Fact, Listing, load_all
 from finder.engine import Engine, EXACT, PROBABLE, SHOWN
 import pytest
-LIST = load(ROOT / "data/checklists.txt") + load(ROOT / "data/daiichi.txt")
+LIST = [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(ROOT / f"data/{n}.txt")]
 
 
 def test_checklists_are_sound():
-    assert len(LIST) > 18_000 and len({c.id for c in LIST}) == len(LIST)
+    assert len(LIST) > 21_000 and len({c.id for c in LIST}) == len(LIST)
     assert not any(c.images for c in LIST)                                          # facts only, so never matched to a photo
     assert all(f.source.startswith("https://") for c in LIST for f in c.facts.values())
     assert not {f.status for c in LIST for f in c.facts.values()} - {"documented", "reported"}

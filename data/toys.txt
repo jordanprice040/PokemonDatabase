@@ -58,6 +58,69 @@ list order
 list index
 1-151=1-151
 
+@ sitcutejohto | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Johto | Sitting Cuties plush
+= product Sitting Cuties plush; set_name Johto; year 2019; maker The Pokémon Company
+? Released in Japan on June 8, 2019. Unown exists in all 28 shapes, listed one by one.
+skip 201
+list index
+152-251=152-251
+~ artwork Unown A
+201a: Unown
+~ artwork Unown B
+201b: Unown
+~ artwork Unown C
+201c: Unown
+~ artwork Unown D
+201d: Unown
+~ artwork Unown E
+201e: Unown
+~ artwork Unown F
+201f: Unown
+~ artwork Unown G
+201g: Unown
+~ artwork Unown H
+201h: Unown
+~ artwork Unown I
+201i: Unown
+~ artwork Unown J
+201j: Unown
+~ artwork Unown K
+201k: Unown
+~ artwork Unown L
+201l: Unown
+~ artwork Unown M
+201m: Unown
+~ artwork Unown N
+201n: Unown
+~ artwork Unown O
+201o: Unown
+~ artwork Unown P
+201p: Unown
+~ artwork Unown Q
+201q: Unown
+~ artwork Unown R
+201r: Unown
+~ artwork Unown S
+201s: Unown
+~ artwork Unown T
+201t: Unown
+~ artwork Unown U
+201u: Unown
+~ artwork Unown V
+201v: Unown
+~ artwork Unown W
+201w: Unown
+~ artwork Unown X
+201x: Unown
+~ artwork Unown Y
+201y: Unown
+~ artwork Unown Z
+201z: Unown
+~ artwork Unown exclamation mark
+UEX1: Unown
+~ artwork Unown question mark
+UQM1: Unown
+
 @ clipon99 | plush | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_plush_clip-on | Pokémon plush clip-on
 = product Pokémon plush clip-on; year 1999
 list order
