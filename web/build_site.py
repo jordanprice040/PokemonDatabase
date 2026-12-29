@@ -27,13 +27,15 @@ SOURCES = [
     # late: the page opens without waiting for this file, and its facts are only kept offline once someone has looked at them.
     dict(key="tcgdex", hosts=("github.com",), path="/tcgdex/cards-database", late=True, name="TCGdex", url="https://github.com/tcgdex/cards-database", licence="data/tcg-LICENSE.txt", licence_name="MIT licence",
          note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
+    # Official cards TCGdex doesn't list yet (data/tcg_more.txt). Kept apart from TCGdex's, whose licence doesn't cover them.
+    dict(key="moretcg", hosts=("serebii.net", "github.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
     dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source."),
 ]
 
 
 def source_of(c) -> str:
     links = {(u.hostname or "", u.path + "/") for u in (urlparse(f.source) for f in c.facts.values())}
-    return next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(s.get("path", "") + "/") for h, p in links for x in s["hosts"]))
+    return next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(tuple(x + "/" for x in s.get("paths", [s.get("path", "")]))) for h, p in links for x in s["hosts"]))
 
 
 def facts_file(items) -> dict:

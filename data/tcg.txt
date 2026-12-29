@@ -2088,17 +2088,17 @@ DP05 | Tropical Wind |  | normal+stamp:worlds-2007, normal+stamp:worlds-2007+sta
 DP06 | Buneary | 427 | holo
 DP07 | Cranidos | 408 | holo
 DP08 | Shieldon | 410 | holo
-DP09 | Torterra | 389 | holo
-DP10 | Infernape | 392 | holo
-DP11 | Empoleon | 395 | holo
-DP12 | Lucario | 448 | holo
+DP09 | Torterra LV.X | 389 | holo
+DP10 | Infernape LV.X | 392 | holo
+DP11 | Empoleon LV.X | 395 | holo
+DP12 | Lucario LV.X | 448 | holo
 DP13 | Buizel | 418 | holo
 DP14 | Chatot | 441 | holo
 DP15 | Shinx | 403 | holo
 DP16 | Pikachu | 25 | holo+foil:cosmos, holo+stamp:countdown-calendar
-DP17 | Dialga | 483 | holo
-DP18 | Palkia | 484 | holo, holo+stamp:david-cohen
-DP19 | Darkrai | 491 | holo
+DP17 | Dialga LV.X | 483 | holo
+DP18 | Palkia LV.X | 484 | holo, holo+stamp:david-cohen
+DP19 | Darkrai LV.X | 491 | holo
 DP20 | Magmortar | 467 | holo
 DP21 | Raichu | 26 | holo
 DP22 | Mime Jr. | 439 | holo
@@ -2107,35 +2107,35 @@ DP24 | Darkrai | 491 | holo+foil:cosmos, holo+jumbo, normal
 DP25 | Tropical Wind |  | normal+stamp:worlds-2008, normal+stamp:worlds-2008+stamp:finalist, normal+stamp:worlds-2008+stamp:quarter-finalist, normal+stamp:worlds-2008+stamp:semi-finalist, normal+stamp:worlds-2008+stamp:staff, normal+stamp:worlds-2008+stamp:top-sixteen, normal+stamp:worlds-2008+stamp:top-thirty-two
 DP26 | Dialga | 483 | holo+foil:cosmos, holo+foil:cracked-ice+jumbo, holo+foil:mirror+jumbo
 DP27 | Palkia | 484 | holo+foil:cosmos, holo+foil:cracked-ice+jumbo, holo+foil:mirror+jumbo
-DP28 | Mewtwo | 150 | holo
-DP29 | Rhyperior | 464 | holo
-DP30 | Regigigas | 486 | holo
-DP31 | Heatran | 485 | holo
+DP28 | Mewtwo LV.X | 150 | holo
+DP29 | Rhyperior LV.X | 464 | holo
+DP30 | Regigigas LV.X | 486 | holo
+DP31 | Heatran LV.X | 485 | holo
 DP32 | Magnezone | 462 | holo
 DP33 | Dusknoir | 477 | holo
 DP34 | Drifblim | 426 | holo
 DP35 | Porygon-Z | 474 | holo
 DP36 | Gliscor | 472 | holo
-DP37 | Dialga | 483 | holo
-DP38 | Giratina | 487 | holo
-DP39 | Shaymin | 492 | holo
+DP37 | Dialga LV.X | 483 | holo
+DP38 | Giratina LV.X | 487 | holo
+DP39 | Shaymin LV.X | 492 | holo
 DP40 | Regigigas | 486 | holo+foil:cosmos, holo+jumbo, normal
 DP41 | Toxicroak G | 454 | holo+foil:cosmos, holo+stamp:tsubasa-nakamura
 DP42 | Carnivine G | 455 | holo
 DP43 | Probopass G | 476 | holo
 DP44 | Magnezone | 462 | holo
-DP45 | Charizard G | 6 | holo
-DP46 | Garchomp C | 445 | holo
-DP47 | Rayquaza C | 384 | holo
+DP45 | Charizard G LV.X | 6 | holo
+DP46 | Garchomp C LV.X | 445 | holo
+DP47 | Rayquaza C LV.X | 384 | holo
 DP48 | Tropical Wind |  | normal+stamp:worlds-2009, normal+stamp:worlds-2009+stamp:finalist, normal+stamp:worlds-2009+stamp:quarter-finalist, normal+stamp:worlds-2009+stamp:semi-finalist, normal+stamp:worlds-2009+stamp:staff, normal+stamp:worlds-2009+stamp:top-sixteen, normal+stamp:worlds-2009+stamp:top-thirty-two
 DP49 | Dialga | 483 | holo
 DP50 | Arceus | 493 | holo, holo+jumbo
 DP51 | Cresselia | 488 | holo
 DP52 | Darkrai | 491 | holo
-DP53 | Arceus | 493 | holo
+DP53 | Arceus LV.X | 493 | holo
 DP54 | Beginning Door |  | holo
 DP55 | Ultimate Zone |  | holo
-DP56 | Arceus | 493 | holo
+DP56 | Arceus LV.X | 493 | holo
 
 @ en | dp1 | Diamond & Pearl | 2007 | 130 | data/Diamond%20%26%20Pearl/Diamond%20%26%20Pearl
 1 | Dialga | 483 | holo, reverse
@@ -2257,9 +2257,9 @@ DP56 | Arceus | 493 | holo
 117 | Energy Search |  | normal, reverse
 118 | Potion |  | normal, reverse
 119 | Switch |  | normal, reverse
-120 | Empoleon | 395 | holo
-121 | Infernape | 392 | holo
-122 | Torterra | 389 | holo
+120 | Empoleon LV.X | 395 | holo
+121 | Infernape LV.X | 392 | holo
+122 | Torterra LV.X | 389 | holo
 123 | Grass Energy |  | normal
 124 | Fire Energy |  | normal
 125 | Water Energy |  | normal
@@ -2372,10 +2372,10 @@ DP56 | Arceus | 493 | holo
 100 | Moonlight Stadium |  | normal, reverse, normal+stamp:tsubasa-nakamura, normal+stamp:michael-pramawat
 101 | Premier Ball |  | normal, reverse
 102 | Rare Candy |  | normal, reverse, normal+stamp:dylan-lefavour, normal+stamp:jason-klaczynski, normal+stamp:stephen-silvestro, normal+stamp:jason-martinez, normal+stamp:david-cohen
-103 | Cresselia | 488 | holo
-104 | Darkrai | 491 | holo
-105 | Dialga | 483 | holo
-106 | Palkia | 484 | holo
+103 | Cresselia LV.X | 488 | holo
+104 | Darkrai LV.X | 491 | holo
+105 | Dialga LV.X | 483 | holo
+106 | Palkia LV.X | 484 | holo
 
 @ en | dp6 | Legends Awakened | 2008 | 146 | data/Diamond%20%26%20Pearl/Legends%20Awakened
 1 | Deoxys Normal Forme | 386 | holo, reverse
@@ -2517,13 +2517,13 @@ DP56 | Arceus | 493 | holo
 137 | Technical Machine TS-2 |  | normal, reverse
 138 | Claw Fossil |  | normal, reverse
 139 | Root Fossil |  | normal, reverse
-140 | Azelf | 482 | holo, holo+stamp:michael-pramawat
-141 | Gliscor | 472 | holo
-142 | Magnezone | 462 | holo
-143 | Mesprit | 481 | holo
-144 | Mewtwo | 150 | holo, holo+stamp:david-cohen
-145 | Rhyperior | 464 | holo
-146 | Uxie | 480 | holo, holo+stamp:tsubasa-nakamura, holo+stamp:yuta-komatsuda
+140 | Azelf LV.X | 482 | holo, holo+stamp:michael-pramawat
+141 | Gliscor LV.X | 472 | holo
+142 | Magnezone LV.X | 462 | holo
+143 | Mesprit LV.X | 481 | holo
+144 | Mewtwo LV.X | 150 | holo, holo+stamp:david-cohen
+145 | Rhyperior LV.X | 464 | holo
+146 | Uxie LV.X | 480 | holo, holo+stamp:tsubasa-nakamura, holo+stamp:yuta-komatsuda
 
 @ en | dp5 | Majestic Dawn | 2008 | 100 | data/Diamond%20%26%20Pearl/Majestic%20Dawn
 1 | Articuno | 144 | holo, reverse
@@ -2622,10 +2622,10 @@ DP56 | Arceus | 493 | holo
 94 | Health Energy |  | normal, reverse
 95 | Metal Energy |  | normal, reverse
 96 | Recover Energy |  | normal, reverse
-97 | Garchomp | 445 | holo
-98 | Glaceon | 471 | holo
-99 | Leafeon | 470 | holo
-100 | Porygon-Z | 474 | holo
+97 | Garchomp LV.X | 445 | holo
+98 | Glaceon LV.X | 471 | holo
+99 | Leafeon LV.X | 470 | holo
+100 | Porygon-Z LV.X | 474 | holo
 
 @ en | dp2 | Mysterious Treasures | 2007 | 123 | data/Diamond%20%26%20Pearl/Mysterious%20Treasures
 1 | Aggron | 306 | holo, reverse
@@ -2748,9 +2748,9 @@ DP56 | Arceus | 493 | holo
 118 | Multi Energy |  | normal, reverse, normal+stamp:tristan-robinson, normal+stamp:stephen-silvestro
 119 | Darkness Energy |  | normal, reverse
 120 | Metal Energy |  | normal, reverse
-121 | Electivire | 466 | holo
-122 | Lucario | 448 | holo
-123 | Magmortar | 467 | holo
+121 | Electivire LV.X | 466 | holo
+122 | Lucario LV.X | 448 | holo
+123 | Magmortar LV.X | 467 | holo
 124 | Time-Space Distortion |  | holo, normal+stamp:paul-atanassov
 
 @ en | dp3 | Secret Wonders | 2007 | 132 | data/Diamond%20%26%20Pearl/Secret%20Wonders
@@ -2884,8 +2884,8 @@ DP56 | Arceus | 493 | holo
 128 | Switch |  | normal, reverse
 129 | Darkness Energy |  | normal, reverse
 130 | Metal Energy |  | normal, reverse, normal+stamp:tristan-robinson
-131 | Gardevoir | 282 | holo, normal+stamp:jason-klaczynski, normal+stamp:michael-pramawat
-132 | Honchkrow | 430 | holo
+131 | Gardevoir LV.X | 282 | holo, normal+stamp:jason-klaczynski, normal+stamp:michael-pramawat
+132 | Honchkrow LV.X | 430 | holo
 
 @ en | dp7 | Stormfront | 2008 | 100 | data/Diamond%20%26%20Pearl/Stormfront
 1 | Dusknoir | 477 | holo, reverse
@@ -2983,11 +2983,11 @@ DP56 | Arceus | 493 | holo
 93 | Switch |  | normal, reverse
 94 | Cyclone Energy |  | normal, reverse, normal+stamp:mychael-bryan
 95 | Warp Energy |  | normal, reverse, normal+stamp:yuta-komatsuda, normal+stamp:mychael-bryan
-96 | Dusknoir | 477 | holo
-97 | Heatran | 485 | holo
-98 | Machamp | 68 | holo
-99 | Raichu | 26 | holo
-100 | Regigigas | 486 | holo
+96 | Dusknoir LV.X | 477 | holo
+97 | Heatran LV.X | 485 | holo
+98 | Machamp LV.X | 68 | holo
+99 | Raichu LV.X | 26 | holo
+100 | Regigigas LV.X | 486 | holo
 101 | Charmander | 4 | holo
 102 | Charmeleon | 5 | holo
 103 | Charizard | 6 | holo
@@ -6261,7 +6261,7 @@ TWO | Alph Lithograph |  | normal
 9 | Charmander | 4 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
 10 | Cyndaquil | 155 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
 11 | Torchic | 255 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
-12 | Chimchar | 391 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
+12 | Chimchar | 390 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
 13 | Tepig | 498 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
 14 | Fennekin | 653 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
 15 | Litten | 725 | normal+stamp:25th-celebration, holo+stamp:25th-celebration
@@ -9790,7 +9790,7 @@ SH9 | Yanma | 193 | reverse
 19 | Magnemite | 81 | normal+stamp:pikachu
 20 | Magneton | 82 | normal+stamp:pikachu
 21 | Voltorb | 100 | normal+stamp:pikachu
-22 | Electrode | 130 | normal+stamp:pikachu
+22 | Electrode | 101 | normal+stamp:pikachu
 23 | Electabuzz | 125 | normal+stamp:pikachu
 24 | Lightning Energy |  | normal+stamp:pikachu, normal+blue-border+stamp:pikachu+stamp:pokeball
 25 | Squirtle | 7 | normal+stamp:squirtle, normal+blue-border+stamp:squirtle+stamp:pokeball
@@ -9799,7 +9799,7 @@ SH9 | Yanma | 193 | reverse
 28 | Poliwhirl | 61 | normal+stamp:squirtle
 29 | Magikarp | 129 | normal+stamp:squirtle
 30 | Gyarados | 130 | normal+stamp:squirtle
-31 | Lapras | 129 | normal+stamp:squirtle
+31 | Lapras | 131 | normal+stamp:squirtle
 32 | Water Energy |  | normal+stamp:squirtle, normal+blue-border+stamp:squirtle+stamp:pokeball
 33 | Potion |  | normal+stamp:pikachu, normal+stamp:squirtle, normal+stamp:bulbasaur, normal+stamp:charmander
 34 | Switch |  | normal+stamp:pikachu, normal+stamp:squirtle, normal+stamp:bulbasaur, normal+stamp:charmander
@@ -21626,7 +21626,7 @@ XY150 | Yveltal EX | 717 |
 XY150a | Yveltal-EX | 717 |
 XY151 | Zygarde EX | 718 |
 XY152 | Zygarde | 718 |
-XY153 | Ho Oh | 250 |
+XY153 | Ho-Oh | 250 |
 XY154 | Ho-Oh BREAK | 250 |
 XY155 | Wobbuffet BREAK | 202 |
 XY156 | Lugia | 249 |
@@ -23277,7 +23277,7 @@ XY211 | Lucario Spirit Link |  |
 144 | わるいバンギラス | 248 | holo
 145 | ハッサムex | 212 | holo
 146 | メタグロス | 376 | holo
-147 | パルキア | 484 | holo
+147 | パルキア LV.X | 484 | holo
 148 | ユクシー | 480 | holo
 149 | クロバットG | 169 | holo
 150 | ゲンガー | 94 | holo
@@ -31539,7 +31539,7 @@ LIG | 基本雷エネルギー |  |
 129 | パチリス | 417 | normal
 130 | キバナ |  | normal
 131 | ソーナンス | 202 | normal
-132 | ダストダス | 659 | normal
+132 | ダストダス | 569 | normal
 133 | カプ・テテフGX | 786 | normal
 134 | カイリューEX | 149 | normal
 135 | トレーナーズポスト |  | normal
@@ -35271,7 +35271,7 @@ LIG | 基本雷エネルギー |  |
 084 | ブルーノのスチールス | 208 | holo, holo+stamp:1st-edition
 085 | ブルーノのウルサリング | 217 | normal, normal+stamp:1st-edition
 086 | ブルーノのヒットモントップ | 237 | normal, normal+stamp:1st-edition
-087 | カレンズラピダッシュ | 78 | normal, normal+stamp:1st-edition
+087 | Karen's Rapidash | 78 | normal, normal+stamp:1st-edition
 088 | カレンのマグマー | 126 | normal, normal+stamp:1st-edition
 089 | カレンのフレレオン | 136 | normal, normal+stamp:1st-edition
 090 | カレンのタイラニター | 248 | holo, holo+stamp:1st-edition
