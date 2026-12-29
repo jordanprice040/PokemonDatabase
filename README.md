@@ -27,7 +27,9 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 - **Collection**: copies, condition, price paid, date, notes and your own photo for each item, and how much of each set you have. Prices are only the ones you type.
 - **Wishlist**: priority and the most you'd pay. Tick an item to move it to the collection.
 - **Duplicates**: say how many copies of an item you mean to keep. Anything above that counts as spare and is listed under "Duplicates".
-- **Binders** fill and sort themselves from the collection, or hold only what you place. A binder can mix several brands, types, sets and Pokémon, with your own page size, and can show what you're missing as faded pockets. Presets cover products such as Topsun, Carddass and Meiji, and "One of every Pokémon" gives each Pokémon one pocket. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets.
+- **Binders** fill and sort themselves from the collection, or hold only what you place. A binder can mix several brands, types, sets and Pokémon, with your own page size, and can show what you're missing as faded pockets. Presets cover products such as Topsun, Carddass and Meiji, and "One of every Pokémon" gives each Pokémon one pocket. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets. **Design** gives each binder its own cover, colour, page and pocket style.
+- **Stats** on the collection page show totals, what you paid, your own estimates, and progress by region and set. Currencies are never added together, and no price comes from anywhere but you.
+- **Export or print** saves the collection or wishlist as Excel or CSV, which can be imported again, or lays out a list with your photos to print or save as PDF.
 
 Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. Location and camera details are removed from your photos.
 

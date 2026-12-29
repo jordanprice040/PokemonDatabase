@@ -31,10 +31,10 @@ def sample_profile(s):
     mine = take("topsun97-", 9, 14) + take("carddass96p1-", 8, 9) + take("merlin1-", 6, 11) + take("battrio01", 5, 4) + take("toppsmovie1-", 4, 12) + take("daiichi1-", 5, 3)
     mine += [r[0] for r in rows if r[5] == 4][:120:30] + [r[0] for r in rows if r[5] == 5][:120:40]; want = take("carddass96p2-", 5, 11) + ["topsun-charizard-blue", "topsun-charizard-green"]
     pr = s.profiles; pid = pr.save(dict(name="Sample collection"))["id"]
-    for i, x in enumerate(mine): pr.mark(dict(profile=pid, item=x, owned=dict(qty=2 if i % 11 == 3 else 1)))
+    for i, x in enumerate(mine): pr.mark(dict(profile=pid, item=x, owned=dict(qty=2 if i % 11 == 3 else 1) | (dict(paid=300 + i * 50, value=400 + i * 50, acquired=f"{2020 + i % 7}-05-01", note="Sample amounts, made up") if i % 3 == 0 else {})))
     for i, x in enumerate(want): pr.mark(dict(profile=pid, item=x, wanted=dict(priority="high" if i > 4 else "normal")))
-    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True))); pr.binder(dict(profile=pid, binder=dict(name="One of every Pokémon", fill="dex", breaks=True, wanted=True, colour="red"))); pr.binder(dict(profile=pid, binder=dict(name="Topsun", sort="set", breaks=True, missing=True, colour="gold", rule=dict(line=["Topsun"]))))
-    pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="red")))
+    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True, look=dict(pattern="rings", note="A sample binder")))); pr.binder(dict(profile=pid, binder=dict(name="One of every Pokémon", fill="dex", breaks=True, wanted=True, colour="red"))); pr.binder(dict(profile=pid, binder=dict(name="Topsun", sort="set", breaks=True, missing=True, colour="gold", look=dict(pattern="dots", paper="cream"), rule=dict(line=["Topsun"]))))
+    pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="teal", look=dict(pattern="stripes", paper="black", pocket="line", cover="one"))))
     return [pr.binder(dict(profile=pid, binder=dict(name="Carddass", sort="number", pockets=4, colour="green", rule=dict(line="Carddass"))))]
 
 
