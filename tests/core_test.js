@@ -36,6 +36,8 @@ assert.deepEqual(C.swap(['a', 'b'], 0, 3), [null, 'b', null, 'a']); assert.deepE
 assert.equal(C.label(B({ sort: 'dex' }), by('ade')), 'Kanto')
 
 { const [x, y, z] = [0, 1, 2].map(bulba => ({ ...I[0], id: 'n' + bulba, bulba })), own = { ...I[0], id: 'o', own: true }, ids = f => C.filter([x, y, z, own], f).map(r => r[0].id).join(); assert.equal(ids({ bulba: 'only' }), 'n2'); assert.equal(ids({ bulba: 'other' }), 'n0,n1,o') }
+{ const [x, y] = ['TCG cards', 'Cards'].map(kind => ({ ...I[0], id: kind, kind })), ids = scope => C.filter([x, y], { scope }).map(r => r[0].id).join(); assert.equal(ids('tcg'), 'TCG cards'); assert.equal(ids('non'), 'Cards'); assert.equal(ids(''), 'TCG cards,Cards') }
+{ const many = Array.from({ length: 700 }, (_, i) => ({ ...I[i % I.length], id: 'm' + i, title: 'T' + (i * 37 % 700) })), a = C.sort(many, 'name').map(i => i.id), b = [...many].sort((p, q) => p.title.localeCompare(q.title, 'en', { numeric: true })).map(i => i.id); assert.deepEqual(a, b); assert.deepEqual(C.sort(many, 'year').filter(i => !i.year), C.sort(many, 'year').slice(-many.filter(i => !i.year).length)) }
 // several brands in one binder, missing items, spare copies
 assert.equal(S({ kind: ['Stickers', 'Cards'] }), S({})); assert.equal(S({ dex: [150, 151] }), S({ dex: 150 }) + S({ dex: 151 }).replace(new RegExp(`[${S({ dex: 150 }) || ' '}]`, 'g'), ''))
 assert.equal(C.spare({ qty: 3 }), 2); assert.equal(C.spare({ qty: 3, keep: 2 }), 1); assert.equal(C.spare({ qty: 1, keep: 4 }), 0)

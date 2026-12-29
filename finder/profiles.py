@@ -7,7 +7,7 @@ import io, json, math, re, uuid
 from datetime import date
 from pathlib import Path
 from PIL import Image
-from .browse import KINDS
+from .browse import KINDS, OTHER
 from .names import EN
 from .vision import decode
 
@@ -106,7 +106,7 @@ class Profiles:
 
     def _custom(self, d):
         """An item that isn't in the catalogue, as its owner describes it. It stays in their profile and is never treated as a checked fact."""
-        r = dict(title=_text(d, "title", 300), kind=_pick(d.get("kind") or KINDS[-1], KINDS, "product type"), line=_text(d, "line", 60), set=_text(d, "set", 200), number=_text(d, "number", 60), year=_int(d.get("year"), 1990, date.today().year + 1, "year"),
+        r = dict(title=_text(d, "title", 300), kind=_pick(d.get("kind") or KINDS[OTHER], KINDS, "product type"), line=_text(d, "line", 60), set=_text(d, "set", 200), number=_text(d, "number", 60), year=_int(d.get("year"), 1990, date.today().year + 1, "year"),
                  lang=_text(d, "lang", 40), note=_text(d, "note", 1000), dex=[_int(x, 1, len(EN), "Pokédex number") for x in list(d.get("dex") or [])[:20]])
         if not r["title"]: raise ValueError("Give the item a name.")
         return r

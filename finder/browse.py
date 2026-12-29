@@ -5,19 +5,20 @@ from .schema import Collectible
 
 DEX = {n: i for i, n in enumerate(EN, 1)}
 RESTS = ["none", "some", "all"]      # see Collectible.bulbapedia()
-KINDS = ["Cards", "Stickers", "Arcade pieces", "Discs and coins", "Plush", "Figures and toys", "Other items"]
-CARD, STICKER, ARCADE, DISC, PLUSH, FIGURE, OTHER = range(len(KINDS))
+KINDS = ["Cards", "Stickers", "Arcade pieces", "Discs and coins", "Plush", "Figures and toys", "Other items", "TCG cards"]        # new ones go at the end, because rows hold positions in this list
+CARD, STICKER, ARCADE, DISC, PLUSH, FIGURE, OTHER, TCG = range(len(KINDS))
 # family -> what the page calls it, and its product type unless the product name says otherwise
 LINES = {"snack": ("Food and snack extras", CARD), "topps": ("Topps", CARD), "amada": ("Amada and Ensky", STICKER), "arcade": ("Arcade games", ARCADE), "merlin": ("Merlin", CARD), "figure": ("Figures and models", FIGURE),
          "lamincard": ("Lamincards", CARD), "artbox": ("Artbox", CARD), "plush": ("Plush toys", PLUSH), "toy": ("Toys", FIGURE), "sealgum": ("Seal gum", STICKER), "carddass": ("Carddass", CARD), "sealdass": ("Sealdass", STICKER), "meiji": ("Meiji", CARD), "burgerking": ("Burger King", CARD),
-         "topsun": ("Topsun", CARD), "promo": ("Japanese card game promos", CARD), "tazo": ("Tazos", DISC), "panini": ("Panini", CARD), "coin": ("Battling coins", DISC), "pokepark": ("PokéPark", CARD), "transit": ("Trains and transit", OTHER),
-         "jbase": ("Japanese Base Set", CARD), "playingcard": ("Playing cards and hanafuda", CARD), "scratch": ("Tomy scratch cards", CARD), "capsule": ("Capsule toys", FIGURE)}
+         "topsun": ("Topsun", CARD), "promo": ("Japanese card game promos", TCG), "tazo": ("Tazos", DISC), "panini": ("Panini", CARD), "coin": ("Battling coins", DISC), "pokepark": ("PokéPark", TCG), "transit": ("Trains and transit", OTHER),
+         "jbase": ("Japanese Base Set", TCG), "tcg": ("Pokémon Trading Card Game", TCG), "playingcard": ("Playing cards and hanafuda", CARD), "scratch": ("Tomy scratch cards", CARD), "capsule": ("Capsule toys", FIGURE)}
 
 
 def kind(c: Collectible) -> int:
     p = (c.get("product") or "").lower()
     if any(w in p for w in ("sticker", "seal")): return STICKER
     if c.family == "burgerking" and "toy" in p: return FIGURE
+    if c.family == "pokepark" and "edy" in p: return CARD          # electronic money cards, not game cards
     return LINES.get(c.family, ("", OTHER))[1]
 
 

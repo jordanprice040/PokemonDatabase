@@ -18,6 +18,7 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 
 ## Search, collection and binders
 
+- **All, TCG or Non-TCG**: one switch above the results keeps official Trading Card Game cards apart from everything else.
 - **Search** by Pokémon (English or Japanese name), item, set or number, and narrow it by Pokédex number, product type, brand, set, item number, year and language. `#25` means Pokédex number 25. A plain `25` also finds items numbered 25. Sort by any of these. Items that only Bulbapedia describes can be shown alone or left out. Items with no known year or number are listed last and counted, never guessed.
 - **Profiles** keep separate collections on one computer. There are no passwords or online accounts.
 - **Adding many items**: press "Select several" in the search results, or import a list from Excel (`.xlsx`, first sheet), CSV or pasted text. Only a match that fits every word is chosen for you. The other rows wait for your choice, and a batch can be undone.
