@@ -43,7 +43,7 @@ Everything is saved in `private/profiles` and `private/collection-photos`, which
 - **Offline**: after the first visit the whole site works without a connection, and it can be installed on a phone or computer. That needs https, or localhost.
 - **Item addresses**: `?item=<id>` opens one item. Shared links and saved collections both depend on the ids, so an id must never change once the site is public.
 - **Sources stay apart**: each source has its own catalogue file with its credit, and Bulbapedia's carries its CC BY-NC-SA licence. `--without bulbapedia` leaves one out.
-- **Not included**: photo matching, marketplace listings, and any picture. A test build asks search engines not to list it; `--public` removes that. `NAME` in the script is a working title.
+- **Not included**: photo matching, marketplace listings, and any picture. A test build asks search engines not to list it; `--public` removes that.
 
 ## The four answers
 

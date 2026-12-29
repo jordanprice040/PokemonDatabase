@@ -15,7 +15,7 @@ from finder.browse import rows
 from finder.names import EN, JA
 from finder.schema import load_all
 
-NAME = "Collectible Finder"          # a working name; Jordan chooses the real one
+NAME = "Oddbinder"
 CHUNK = 1000
 # An entry goes with the first source here that any of its facts came from, so leaving a source out leaves out everything that relied on it.
 SOURCES = [
