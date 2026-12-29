@@ -62,7 +62,7 @@
   }
 
   // A tap while the catalogue is still loading is remembered, and route() opens that page once it is ready.
-  document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'), t = b?.id.slice(2); if (t) ready ? tab(t) : history.replaceState(null, '', url(itemNow(), t)) })
+  document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'), t = b?.id.startsWith('t-') && b.id.slice(2); if (t) ready ? tab(t) : history.replaceState(null, '', url(itemNow(), t)) })
 
   // ---- start ---------------------------------------------------------------------------------------------
   const part = late => Promise.all(info.sources.filter(s => !!s.late === late).map(s => get(`data/${s.key}.json`)))

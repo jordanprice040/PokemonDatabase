@@ -1,5 +1,5 @@
 /* What the website adds to base.css and library.css. */
 footer{border-top:1px solid var(--line);padding-block:20px calc(28px + env(safe-area-inset-bottom));color:var(--dim);font-size:14px}footer p{max-width:72ch}
-header{padding-top:max(22px,env(safe-area-inset-top))}
-.note{background:var(--soft);border-radius:12px;padding:10px 12px 10px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+header{padding-top:max(10px,env(safe-area-inset-top))}
+.note{background:var(--soft);border-radius:var(--r);padding:10px 12px 10px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 #backup>div,#credits{max-width:68ch}#backup .sec p{margin-bottom:12px}#credits li{padding-left:0}
