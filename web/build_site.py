@@ -28,7 +28,10 @@ SOURCES = [
     dict(key="tcgdex", hosts=("github.com",), path="/tcgdex/cards-database", late=True, name="TCGdex", url="https://github.com/tcgdex/cards-database", licence="data/tcg-LICENSE.txt", licence_name="MIT licence",
          note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
     # Official cards TCGdex doesn't list yet (data/tcg_more.txt). Kept apart from TCGdex's, whose licence doesn't cover them.
-    dict(key="moretcg", hosts=("serebii.net", "github.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
+    dict(key="moretcg", hosts=("serebii.net", "github.com", "samuraiswordtokyo.com", "pokebeach.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data", "/fr/pages", "/"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
+    # PokéWiki shares alike under its own licence, so its cards get a file of their own.
+    dict(key="pokewikitcg", hosts=("pokewiki.de",), late=True, name="PokéWiki (official cards)", url="https://www.pokewiki.de/", licence="https://creativecommons.org/licenses/by-sa/3.0/de/", licence_name="CC BY-SA 3.0 DE",
+         note="Names of official Japanese cards, from set pages by PokéWiki's contributors, with the German names turned into English. This file is shared under the same licence:"),
     # Bulbapedia's own share-alike file for cards, apart from its other entries only so that it can load late. Leaving out "bulbapedia" leaves out both.
     dict(key="bulbapediatcg", hosts=("bulbagarden.net",), late=True, name="Bulbapedia (official cards)", url="https://bulbapedia.bulbagarden.net/", licence="https://creativecommons.org/licenses/by-nc-sa/2.5/", licence_name="CC BY-NC-SA 2.5",
          note="Names of official cards that neither TCGdex nor Serebii.net lists, from set pages by Bulbapedia's contributors. This file is shared under the same licence, for non-commercial use only:"),

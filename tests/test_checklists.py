@@ -91,7 +91,8 @@ def test_second_sources(tmp_path):
 def test_what_still_rests_on_bulbapedia():
     by = {c.id: c for c in LIST}
     assert by["topsun97-7-blue"].bulbapedia() == by["topsun97-7-green"].bulbapedia() == "none"
-    assert by["carddass97p3-4"].get("card_number") == "004" and by["carddass97p3-4"].bulbapedia() == "some"      # which part it is in rests on Bulbapedia
+    assert by["carddass97p3-4"].get("card_number") == "004" and by["carddass97p3-4"].bulbapedia() == "none"      # a second list now says which part it is in
+    assert by["mc2-1"].bulbapedia() == "some"      # the name has a second source, the series rests on Bulbapedia
     arcade = next(c for c in LIST if c.id.startswith("battrio01-")) if any(c.id.startswith("battrio01-") for c in LIST) else None
     assert arcade is None or arcade.bulbapedia() == "all" and arcade.get("year") == "2007"
     d = by["topsun97-7-blue"].to_dict(); assert d["bulbapedia"] == "none" and d["facts"]["year"]["also"]
