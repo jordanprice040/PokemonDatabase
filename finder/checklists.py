@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from .names import EN, characters
-from .schema import FIELDS, Collectible, Fact
+from .schema import FIELDS, OWNER, Collectible, Fact
 
 NO_PHOTO = "No verified image, so photos cannot be matched to it."
 
@@ -24,7 +24,7 @@ def _facts(text: str) -> dict[str, str]:
 def _backing(text: str) -> tuple:
     """(url, facts to back, facts to state, ranges) from "url | fact; fact value | 1-9, E1-E3"."""
     url, what, *rng = (x.strip() for x in text.split("|")); back, state = [], {}
-    if not url.startswith("https://"): raise ValueError(f"bad source {url!r}")
+    if url != OWNER and not url.startswith("https://"): raise ValueError(f"bad source {url!r}")
     for part in filter(None, (p.strip() for p in what.split(";"))):
         k, _, v = part.partition(" ")
         if k not in FIELDS and part != "name": raise ValueError(f"bad fact {part!r}")
@@ -81,7 +81,7 @@ def load(path: str | Path) -> list[Collectible]:
             if line[0] == "@":
                 close()
                 key, fam, url, title = (x.strip() for x in line[1:].split("|"))
-                st = dict(key=key, fam=fam, url=url, title=title, base={}, notes=[], vers=[{}], extra={}, skip=set(), num="card", suffix="", status="documented", backing=[], used=set()); continue
+                st = dict(key=key, fam=fam, url=url, title=title, base={}, notes=[], vers=[{}], extra={}, skip=set(), num="card", suffix="", status="hand_checked" if url == OWNER else "documented", backing=[], used=set()); continue
             c, rest = line[0], line[1:].strip()
             if c == "=": st["base"] = _facts(rest)
             elif c == "?": st["notes"].append(rest)
@@ -119,7 +119,7 @@ def _entries(st, n, name):
                 if k in facts: facts[k].also.append(url)
             for k in [*back, *state]:
                 if k in facts: facts[k].also.append(url)
-                elif k in state: facts[k] = Fact(state[k], "documented", url)
+                elif k in state: facts[k] = Fact(state[k], "hand_checked" if url == OWNER else "documented", url)
         title = f"{st['title'].rstrip(',')} {shown}" + (f" {num}" if st["num"] == "card" else "") + (f" ({tail})" if tail else "")
         yield Collectible(id="-".join(filter(None, [st["key"], _slug(n if re.search(r"\d[a-z]?$", n) else f"{n} {name}"), _slug(st["extra"].get("finish", "")), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
                           facts=facts, notes=" ".join([*notes, NO_PHOTO]))

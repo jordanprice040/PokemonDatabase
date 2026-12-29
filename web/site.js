@@ -2,9 +2,10 @@
 (async () => {
   const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), n = x => x.toLocaleString('en-US')
   const VIEWS = ['search', 'sets', 'guide', 'mine', 'wish', 'binders', 'import', 'unsure', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
-  const STATUS = { reported: 'collector report', hand_checked: 'checked in hand', documented: 'published reference' }
+  const STATUS = { reported: 'collector report', documented: 'published reference' }
+  const srcLink = (u, t) => u === 'owner' ? 'read from a real item' : `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`
   let info, where, store, lib, guide, ready = false, shown = null
-  const factsHtml = it => it.away ? '<p class="dim">Connect to the internet to see where this item’s facts came from.</p>' : `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>${f.also.map(u => `, <a href="${esc(u)}" target="_blank" rel="noopener">also ${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join('')})</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
+  const factsHtml = it => it.away ? '<p class="dim">Connect to the internet to see where this item’s facts came from.</p>' : `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(${srcLink(f.source, STATUS[f.status])}${f.also.map(u => ', ' + srcLink(u, u === 'owner' ? '' : 'also ' + esc(new URL(u).hostname.replace(/^www\./, '')))).join('')})</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
   async function api(path, b) {
     if (path === '/api/item') return get(`data/facts-${where.get(b.id)}.json`).then(f => Catalogue.item(f, b.id), () => ({ away: true }))
     if (path === '/api/sheet') return Xlsx.read(await (await fetch(b.file)).arrayBuffer())
@@ -62,7 +63,7 @@
   }
 
   function credits() {
-    $('credits').innerHTML = `<h2>Sources and credits</h2><p>The catalogue holds facts such as names, numbers and years. Each entry links to the page its facts came from. It has no pictures taken from those pages.</p>${info.sources.map(s => `<div class="card"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${n(s.count)} entries. ${esc(s.note)}${s.licence ? ` <a href="${esc(s.licence)}" target="_blank" rel="noopener license">${esc(s.licence_name)}</a>` : ''}</p><p class="dim">File: <a href="data/${esc(s.key)}.json">${esc(s.key)}.json</a></p></div>`).join('')}<p class="dim" style="margin-top:18px">Catalogue version ${esc(info.version)}, made ${esc(info.made)}.</p>`
+    $('credits').innerHTML = `<h2>Sources and credits</h2><p>The catalogue holds facts such as names, numbers and years. Each entry links to the page its facts came from, or says that they were read from a real item. It has no pictures taken from those pages.</p>${info.sources.map(s => `<div class="card"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${n(s.count)} entries. ${esc(s.note)}${s.licence ? ` <a href="${esc(s.licence)}" target="_blank" rel="noopener license">${esc(s.licence_name)}</a>` : ''}</p><p class="dim">File: <a href="data/${esc(s.key)}.json">${esc(s.key)}.json</a></p></div>`).join('')}<p class="dim" style="margin-top:18px">Catalogue version ${esc(info.version)}, made ${esc(info.made)}.</p>`
   }
 
   // A tap while the catalogue is still loading is remembered, and route() opens that page once it is ready.

@@ -258,6 +258,8 @@ list order
 
 @ bandaifriends | plush | https://bulbapedia.bulbagarden.net/wiki/Bandai_Friends | Bandai Pokémon Friends plush
 = product Bandai Friends plush; maker Bandai; size about 3 in
+& https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | character; year; maker | 1-10
+& https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | character; year; maker | 41-57
 list order
 ~ printing series 1; year 1997
 1: Pikachu, Jigglypuff, Mew, Charmander, Clefairy
@@ -4185,11 +4187,13 @@ list order
 
 @ dh221210091107 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Friends, part 1,
 = product Bandai food toy; set_name Pokémon Friends, part 1; year 1997; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 1: the same Pokémon, maker and year.
 list order
 1: Pikachu, Jigglypuff, Mew, Charmander, Clefairy
 
 @ dh221210091108 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Friends, part 2,
 = product Bandai food toy; set_name Pokémon Friends, part 2; year 1997; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 2: the same Pokémon, maker and year.
 list order
 1: Pikachu, Raichu, Squirtle, Poliwhirl, Eevee
 
@@ -4245,16 +4249,19 @@ list order
 
 @ dh230311154108 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 9,
 = product Bandai food toy; set_name Pokémon Friends, part 9; year 2000; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 9: the same Pokémon, maker and year.
 list order
 1: Blissey, Totodile, Hoppip, Mareep, Smeargle
 
 @ dh230311154109 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 10,
 = product Bandai food toy; set_name Pokémon Friends, part 10; year 2000; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 10: the same Pokémon, maker and year.
 list order
 1: Pichu, Cleffa, Wooper, Igglybuff, Ditto
 
 @ dh230311154110 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 11,
 = product Bandai food toy; set_name Pokémon Friends, part 11; year 2000; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 11: the same Pokémon, maker and year.
 list order
 1: Pikachu, Noctowl, Wobbuffet, Togetic, Mareep, Totodile, Blissey
 

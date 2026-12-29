@@ -15,6 +15,7 @@ import re
 
 EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
 FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the other) to be more than a close call
+BORDER_OFF = 60  # a border this far from the reference colour (0 to 255) is another colour, not another light
 SHOWN = 40       # unpictured entries listed at once for a text search
 FEW = {"the", "and", "with", "for", "card", "cards", "sticker", "stickers", "pokemon", "pokémon", "japanese", "vintage", "rare", "version", "from", "set"}
 WORD = re.compile(r"[a-z0-9é'♀♂]+|[ぁ-んァ-ヶー一-龠]{2,}")
@@ -262,7 +263,7 @@ class Engine:
             if c.get(f) and self._differs(f, c.get(f), v):
                 if any(k["field"] == f and k["source"] == "photo" for k in sig): flags.append(f"The text says {name(f)} is {v}, but the photo shows {c.get(f)}.")
                 else: contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
-        if not contra: self._check_front(c, pics, contra, flags)
+        if not contra: self._check_front(c, pics, contra, flags, need)
         for v in seen:
             if v["face"] == "front":
                 odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if c.get("finish") else ())
@@ -280,19 +281,24 @@ class Engine:
         if not front and not contra: need.setdefault("front", dict(item="", fields=["artwork"], ask="a photo of the front"))
         return self._row(c, verdict, strength, sig, contra, need, flags)
 
-    def _check_front(self, c, pics, contra, flags):
+    def _check_front(self, c, pics, contra, flags, need):
         """Hold every named part of the front against this item's own reference, whether or not a lookalike is on file."""
-        seen: dict[str, list] = {}; own = V.norm_number(c.get("card_number"))
+        seen: dict[str, list] = {}; offs = []; own = V.norm_number(c.get("card_number"))
         for v in pics:
             res = V.check_regions(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"])
             for r, x in res.items(): seen.setdefault(r, []).append(x["state"])
+            if c.get("border") and (off := V.border_off(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"])) is not None: offs.append(off)
             seen.setdefault("border", []).append("ok" if V.border_seen(v["regs"][c.id], c.layout) else "hidden")
             if v["number"] and v["number"][1] > .5 and v["number"][0] != own and c.get("card_number"):       # with no number on file there is nothing to disagree with
                 n = v["number"][0]; x = res.get("card_number", {})
                 if own and n == own.split("/")[0]: continue           # half a number is not a different number
                 if own and x.get("r", 1) < .97: contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
                 flags.append(f"The number was read as {n}, but this item has {self._val(c, 'card_number')}.")
+        if offs and min(offs) > BORDER_OFF:
+            contra.append(dict(field="border", text=f"The photo's border is a different colour. This item has {self._val(c, 'border')}.", source="photo")); return
         for r, x in seen.items():
+            if len(x) > 1 and len(set(x)) == 1 and x[0] in ("extra", "differs"):       # two photos agree that this part is not as it should be
+                need["part"] = dict(item="", fields=[REGION_FIELD.get(r, "artwork")], ask=f"a sharp close-up of the {LABEL[r]}, which doesn't match any version on file")
             if "extra" in x: flags.append(f"There is print or a mark in the {LABEL[r]} that this version should not have.")
             elif "differs" in x: flags.append(f"The {LABEL[r]} does not look like the reference.")
             elif "ok" not in x: flags.append(f"The {LABEL[r]} is {'too blurred to check' if 'faint' in x else 'not visible, or missing from the card'}.")

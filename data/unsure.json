@@ -48,7 +48,7 @@
   "id": "topsun-prism-stickers-foil",
   "group": "Versions",
   "name": "Topsun prism stickers, which foil each one has",
-  "known": "16 prism stickers are confirmed, and cracked ice, block and checkered foils have been seen.",
+  "known": "16 prism stickers are confirmed, and cracked ice, block and checkered foils have been seen. Seen on real ones: Pikachu 25 in block and Flareon 136 in cracked ice.",
   "why": "No list says which sticker exists in which foil.",
   "settle": "Any prism Topsun you own, photographed at an angle.",
   "url": "https://sleevenocardbehind.com/a-guide-to-topsun-pokemon-cards/"
@@ -408,9 +408,9 @@
   "id": "sealdass-part-seal-belongs",
   "group": "Numbers",
   "name": "Sealdass, which part each seal belongs to",
-  "known": "Price lists place 105 of the numbered seals in parts 2 to 4.",
-  "why": "The lists are incomplete, and number 87 is in two of them.",
-  "settle": "Photos of the four printed list cards.",
+  "known": "The list card of Part 1 settles 43 seals, and price lists place the others in parts 2 to 4, except 26, 39, 65 and 87.",
+  "why": "The price lists are incomplete. They put number 87 in two parts, and one puts Charizard (6) in Part 2 although the Part 1 list card names it.",
+  "settle": "Photos of the list cards of Parts 2, 3 and 4.",
   "url": "https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass"
  },
  {
@@ -453,7 +453,7 @@
   "id": "zukan-cards-2003-2007",
   "group": "Sets without a list",
   "name": "Zukan cards, 2003 to 2007",
-  "known": "The set sizes: 2003 parts 1 and 2 (109 each), the Complete File (218 slots), Evolution and Gold & Silver (108), FireRed & LeafGreen (77 and 74), Rayquaza Special (113), EX Nationwide (405), 2005 Special (81), EX Pair Manaphy (50) and Diamond & Pearl (50).",
+  "known": "The set sizes: 2003 parts 1 and 2 (109 each), the Complete File (218 slots), Evolution and Gold & Silver (108), FireRed & LeafGreen (77 and 74), Rayquaza Special (113), EX Nationwide (405), 2005 Special (81), EX Pair Manaphy (50) and Diamond & Pearl (50). One card has been seen, Glameow 076, very likely from the Diamond & Pearl set.",
   "why": "The source gives sizes and dates, not the cards.",
   "settle": "Photos of any you own, front and back.",
   "url": "https://dream-hobby.hatenablog.com/entry/2023/08/20/213638"
@@ -480,7 +480,7 @@
   "id": "marumiya-curry-furikake-stickers",
   "group": "Sets without a list",
   "name": "Marumiya curry and furikake stickers",
-  "known": "Many yearly sets of about 40 stickers. The set was redesigned in September 2021.",
+  "known": "Many yearly sets of about 40 stickers. The set was redesigned in September 2021. One has been seen, number 4 with Ult and Sableye, from 2025 or later.",
   "why": "The one list found is on a site whose terms bar copying it.",
   "settle": "The sticker list on the packet, or photos of any you own.",
   "url": "https://dtimes.jp/post-497861/"
@@ -489,7 +489,7 @@
   "id": "nissui-stickers",
   "group": "Sets without a list",
   "name": "Nissui stickers",
-  "known": "Battle seals and special battle seals from the late 1990s, and Diamond & Pearl evolution seals.",
+  "known": "Battle seals and special battle seals from the late 1990s, and Diamond & Pearl evolution seals. Two later Double Seal stickers have been seen, Xerneas 01 and Yveltal 02.",
   "why": "No list that may be copied was found.",
   "settle": "Photos of any you own, front and back.",
   "url": null
@@ -498,7 +498,7 @@
   "id": "pokemon-karuta-sets",
   "group": "Sets without a list",
   "name": "Pokémon karuta sets",
-  "known": "Showa Note and others made them.",
+  "known": "Showa Note and others made them. Two picture cards have been seen, from different sets.",
   "why": "No list of the picture cards was found.",
   "settle": "Photos of the boxes and cards.",
   "url": null
@@ -547,5 +547,41 @@
   "why": "The open card database used here has no Japanese names yet for most Diamond & Pearl, Platinum, LEGEND, Black & White and XY sets, or for a few 2020 and 2021 sets.",
   "settle": "The database filling the gap, or another list that may be copied.",
   "url": "https://github.com/tcgdex/cards-database"
+ },
+ {
+  "id": "mini-carddass-animation-version",
+  "group": "Sets without a list",
+  "name": "Mini Carddass, Animation Version",
+  "known": "Small cards with a gold back. One has been seen, Ditto 132.",
+  "why": "No list was found outside sales pages, and the cards name no maker.",
+  "settle": "Photos of any others you own, or of a list card.",
+  "url": null
+ },
+ {
+  "id": "televi-kun-magazine-card-game",
+  "group": "Sets without a list",
+  "name": "Televi-kun magazine card game",
+  "known": "A February issue supplement. Clefairy in green has been seen. Mew, Meowth and Jigglypuff are remembered, each in green, blue, red and yellow.",
+  "why": "The issue's year and the full list are not confirmed.",
+  "settle": "Photos of any others you own, or of the box or rules.",
+  "url": null
+ },
+ {
+  "id": "pokemon-mega-get-cards",
+  "group": "Sets without a list",
+  "name": "Pokémon Mega Get! cards",
+  "known": "The arcade game gives out random cards, and its 2023 set has 24. One from 2019 has been seen, Rowlet 14, which is probably from this game.",
+  "why": "No list of the cards was found.",
+  "settle": "Photos of any others you own, front and back.",
+  "url": "https://prtimes.jp/main/html/rd/p/000001181.000033062.html"
+ },
+ {
+  "id": "pokemon-center-online-door-stickers",
+  "group": "Sets without a list",
+  "name": "Pokémon Center Online door stickers",
+  "known": "Stickers shaped like an open door, said to exist with and without the holo. Lucario with the holo has been seen.",
+  "why": "The year, the official name and the list are not known.",
+  "settle": "Photos of any others you own, or the order they came with.",
+  "url": null
  }
 ]
