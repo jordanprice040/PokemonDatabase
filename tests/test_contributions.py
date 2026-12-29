@@ -85,6 +85,10 @@ def test_matching_needs_two_different_people_and_not_a_test_copy(k):
     sid = send(k)["id"]; ok(k, sid, k.me, t, test=False); assert ok(k, sid, k.other, t)["matching"]
 
 
+def test_trainer_cards_are_compared_by_name_and_the_closest_come_first(k):
+    kin = [x["title"] for x in k.points("tcg-en-base1-77-normal-shadowless")["kin"]]; assert kin and all("Pokémon Trader" in t for t in kin) and "Base Set" in kin[0]
+
+
 def test_twins_the_catalogue_cannot_tell_apart_can_not_be_shown(k):
     iid = next(i for i in ITEMS if i.startswith("daiichi") and k.points(i)["twins"]); assert k.standing(dict(item=iid, photos=[dict(face=f) for f in K.FACES]), [p["field"] for p in k.points(iid)["points"]])
 

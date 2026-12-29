@@ -120,7 +120,9 @@ class Contributions:
 
     # ---- lookalikes ------------------------------------------------------------------
     def _key(self, c):
-        who = frozenset(characters(c.get("character") or c.get("artwork") or "")); return c.family, c.get("product"), who or (c.get("character") or "").lower()
+        who = frozenset(characters(c.get("character") or c.get("artwork") or "")) or (c.get("character") or "").lower()
+        if not who and c.family == "tcg": who = c.title.split(f", {c.get('set_name')}")[0].removesuffix(f" {c.get('card_number')}").lower()        # a Trainer or Energy card goes by its own name
+        return c.family, c.get("product"), who
 
     def lookalikes(self, iid) -> list[Collectible]:
         """Every other entry of the same product that shows the same Pokémon."""
@@ -140,7 +142,7 @@ class Contributions:
         return out | ({"picture"} if c.id in self.library and o.id in self.library else set())
 
     def points(self, iid) -> dict:
-        c = self.item(iid); kin = self.lookalikes(iid); apart = {o.id: self._apart(c, o) for o in kin}; out = []
+        c = self.item(iid); kin = self.lookalikes(iid); apart = {o.id: self._apart(c, o) for o in kin}; kin.sort(key=lambda o: len(apart[o.id])); out = []        # the closest lookalikes come first
         for f in [*VISIBLE, "picture"]:
             other = [o for o in kin if f in apart[o.id]]
             if other: out.append(dict(field=f, name="picture, compared with your saved one" if f == "picture" else VISIBLE[f], value="" if f == "picture" else c.get(f), others=list(dict.fromkeys(o.get(f) for o in other))[:8] if f != "picture" else [], needs=list(NEEDS.get(f, PLAIN)), rules_out=[o.id for o in other]))
