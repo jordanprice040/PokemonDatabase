@@ -78,7 +78,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
 
   // ---- search ------------------------------------------------------------------------------
   const F = ['kind', 'line', 'set', 'number', 'dex_from', 'dex_to', 'year_from', 'year_to', 'lang', 'bulba', 'mine'], S = { sort: 'best', desc: false, q: '', scope: '' }
-  const pokemon = t => { const m = String(t).match(/^\s*#?0*(\d+)\b/); if (m) return +m[1] <= names.length ? +m[1] : null; const at = names.findIndex(x => Core.norm(x) === Core.norm(t).trim()); return at < 0 ? null : at + 1 }
+  const pokemon = t => { const m = String(t).match(/^\s*#?0*(\d+)\b/); if (m) return +m[1] <= names.length ? +m[1] : null; return Core.named(t, names, C.names_ja) }
   function searchPage() {
     const num = (id, ph, lab) => `<label><span class="vh">${lab}</span><input id="f-${id}" inputmode="numeric" maxlength="4" placeholder="${ph}"></label>`
     const scope = `<div class="seg" id="scope" role="group" aria-label="Which items to search">${[['', 'All'], ['tcg', 'TCG'], ['non', 'Non-TCG']].map(([v, t]) => `<button data-a="scope" data-id="${v}">${t}</button>`).join('')}</div>`

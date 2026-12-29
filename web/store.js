@@ -124,13 +124,15 @@ const Store = (() => {
     }
     // Reading and writing happen in one transaction, so two open tabs can't overwrite each other's changes.
     async function tx(work, write = true) {
-      const t = await begin(write), done = new Promise((y, n) => { t.oncomplete = y; t.onabort = () => n(t.error?.name === 'QuotaExceededError' ? Error('This device is out of space, so that was not saved.') : t.error || Error('That was not saved.')) }); done.catch(() => { })
-      const s = n => t.objectStore(n); let r; try { r = await work(s) } catch (e) { try { t.abort() } catch { } throw e }
+      const t = await begin(write), done = new Promise((y, n) => { t.oncomplete = y; t.onabort = () => n(t.error?.name === 'QuotaExceededError' ? Error('This device is out of space, so that was not saved.') : Error('That was not saved.' + (t.error?.message ? ` The browser said: ${t.error.message}` : ''))) }); done.catch(() => { })
+      const s = n => t.objectStore(n); let r; try { r = await work(s) } catch (e) { try { t.abort() } catch { } if (e instanceof DOMException) await done; throw e }       // when saving fails, the calls after it only say it was cancelled, and done knows why
       await done; return r
     }
     const all = async s => (await req(s('profiles').getAll())).sort((a, b) => a.created < b.created ? -1 : a.created > b.created ? 1 : a.id < b.id ? -1 : 1)
     const count = async s => s('meta').put((await req(s('meta').get('changes')) || 0) + 1, 'changes')
-    const show = (n, b) => { if (!urls.has(n)) urls.set(n, URL.createObjectURL(b)) }
+    const show = (n, b) => { if (!urls.has(n)) urls.set(n, URL.createObjectURL(asBlob(b))) }
+    // Safari's private windows can't store a photo as a file, only as plain bytes. Files are used wherever they work, because bytes are all read into memory at the start.
+    const asBlob = b => b instanceof Blob ? b : new Blob([b], { type: 'image/jpeg' }), files = await new Promise(y => { const t = db.transaction('meta', 'readwrite'), s = t.objectStore('meta'); t.oncomplete = () => y(true); t.onabort = () => y(false); s.put(new Blob(['x']), 'try').onsuccess = () => s.delete('try') }), pack = async b => files ? b : b.arrayBuffer()
     const inUse = ps => new Set(ps.flatMap(p => Object.values(p.owned).map(r => r.photo)).filter(Boolean))
     // A photo no item uses is kept for a day before it is deleted, because another window may still offer to undo the change that let it go.
     await tx(async s => {
@@ -147,12 +149,12 @@ const Store = (() => {
 
     async function call(path, d) {
       if (path === '/api/profiles') { const ps = await tx(all, false); await catchUp(ps); return ps }
-      let r, img = path === '/api/photo' && d.images?.length ? await shrink(d.images[0]) : null
+      let r, img = path === '/api/photo' && d.images?.length ? await shrink(d.images[0]) : null; const kept = img && await pack(img)
       if (path === '/api/profile/remove') r = await tx(async s => { s('profiles').delete(d.id); let left = (await all(s)).filter(p => p.id !== d.id); if (!left.length) { left = [fresh({ name: 'My collection' })]; s('profiles').put(left[0]) } await count(s); return left })
       else if (path === '/api/profile' && !d.id) r = await tx(async s => { const p = fresh(d); s('profiles').put(p); await count(s); return p })
       else r = await tx(async s => {
         const was = await req(s('profiles').get(d.profile || d.id || '')); if (!was) fail('That profile no longer exists.'); let p
-        if (path === '/api/photo') { p = structuredClone(was); const o = at(p.owned, d.item); if (!o) fail('Add the item to the collection first.'); const old = o.photo; o.photo = null; if (old && !inUse([p, ...(await all(s)).filter(x => x.id !== p.id)]).has(old)) s('photos').delete(old); if (img) { o.photo = hex(32) + '.jpg'; s('photos').put(img, o.photo) } }
+        if (path === '/api/photo') { p = structuredClone(was); const o = at(p.owned, d.item); if (!o) fail('Add the item to the collection first.'); const old = o.photo; o.photo = null; if (old && !inUse([p, ...(await all(s)).filter(x => x.id !== p.id)]).has(old)) s('photos').delete(old); if (img) { o.photo = hex(32) + '.jpg'; s('photos').put(kept, o.photo) } }
         else { const have = new Set(await req(s('photos').getAllKeys())); p = change(was, path, d, { ...ctx, hasPhoto: n => have.has(n) }) }
         s('profiles').put(p); await count(s); return p
       })
@@ -161,12 +163,12 @@ const Store = (() => {
     async function backup() {
       const { profiles, names, blobs, changes } = await tx(async s => ({ profiles: await all(s), names: await req(s('photos').getAllKeys()), blobs: await req(s('photos').getAll()), changes: await req(s('meta').get('changes')) || 0 }), false)
       const used = new Set(profiles.flatMap(p => Object.values(p.owned).map(r => r.photo))), parts = [JSON.stringify({ format: FORMAT, version: 1, made: today(), profiles }).slice(0, -1), ',"photos":{']; let first = true
-      for (const [i, n] of names.entries()) if (used.has(n)) { const b = new Uint8Array(await blobs[i].arrayBuffer()); let t = ''; for (let k = 0; k < b.length; k += 8192) t += String.fromCharCode(...b.subarray(k, k + 8192)); parts.push(new Blob([`${first ? '' : ','}"${n}":"${btoa(t)}"`])); first = false }
+      for (const [i, n] of names.entries()) if (used.has(n)) { const b = new Uint8Array(await asBlob(blobs[i]).arrayBuffer()); let t = ''; for (let k = 0; k < b.length; k += 8192) t += String.fromCharCode(...b.subarray(k, k + 8192)); parts.push(new Blob([`${first ? '' : ','}"${n}":"${btoa(t)}"`])); first = false }
       parts.push('}}')
       return { file: new File(parts, `collection-backup-${today()}.json`, { type: 'application/json' }), done: async () => { await tx(async s => { s('meta').put({ at: today(), changes }, 'backup') }); onChange(await status()) } }
     }
     async function restore(file) {
-      if (file.size > 4e9) fail('That file is too large to open here.'); const { raw, got } = await unpack(file), { profiles, photos } = readBackup(raw, ctx, got), blobs = [...photos].map(([n, b]) => [n, b instanceof Blob ? b : new Blob([b], { type: 'image/jpeg' })])
+      if (file.size > 4e9) fail('That file is too large to open here.'); const { raw, got } = await unpack(file), { profiles, photos } = readBackup(raw, ctx, got), blobs = await Promise.all([...photos].map(async ([n, b]) => [n, await pack(asBlob(b))]))
       const r = await tx(async s => { const c = combine(await all(s), profiles); if (c.add.length) { c.add.forEach(p => s('profiles').put(p)); c.drop.forEach(i => s('profiles').delete(i)); const have = new Set(await req(s('photos').getAllKeys())); blobs.forEach(([n, b]) => have.has(n) || s('photos').put(b, n)); await count(s) } return c })
       if (r.add.length) blobs.forEach(([n, b]) => show(n, b)); await saved(); return r
     }
