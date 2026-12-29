@@ -14,6 +14,11 @@ SHORTLIST, MIN_POINTS = 25, 18
 SAME_ART = .4                           # another picture explaining this share of the points shows the same artwork
 
 
+def _line(x, y, at):
+    """Brightness and contrast that turn x into y, applied to `at`. A flat patch has no contrast to measure, so it only shifts."""
+    mx, my = x.mean(), y.mean(); dx = x - mx; v = float(np.mean(dx * dx)); return my + (float(np.mean(dx * (y - my))) / v if v > 4 else 1.) * (at - mx)
+
+
 def _cache() -> Path:
     """Outside the project folder, which may be synced to a cloud drive."""
     d = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".cache") / "exact-card-finder"; d.mkdir(parents=True, exist_ok=True); return d
@@ -22,7 +27,7 @@ def _cache() -> Path:
 def _gray(im): return cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
 
 
-UNLIKE = .06        # above this share of the sticker looking different, the picture is the same drawing on another sticker, or glare hides too much
+UNLIKE, WEAK = .06, 30        # above this share of the sticker looking different, the picture is the same drawing on another sticker, or glare hides too much. Half that with fewer than WEAK matching points
 
 
 class Library:
@@ -87,7 +92,7 @@ class Library:
         for h in hits: h["beats"] = set()
         for a in hits:
             for b in hits:
-                if a is not b and self._closer(photo, a, b): a["beats"].add(b["id"])
+                if a is not b and self._closer(a, b): a["beats"].add(b["id"])
         return sorted(hits, key=lambda h: (-len(h["beats"]), -h["points"]))
 
     def _confirm(self, p, iid):
@@ -103,7 +108,7 @@ class Library:
         if n < MIN_POINTS or n < .25 * len(good) or not cv2.isContourConvex(q) or area < 2500 or cv2.contourArea(q, oriented=True) < 0: return None
         spread = cv2.contourArea(cv2.convexHull(dst[on])) / (w * h)
         if spread < .08: return None                                   # one shared logo is not the whole sticker
-        return dict(id=iid, points=n, M=M, ref=ref, spread=round(float(spread), 2), off=round(self._off(p, M, ref), 3))
+        fit = self._fit(p, M, ref); return dict(id=iid, points=n, M=M, ref=ref, spread=round(float(spread), 2), fit=fit[:3], off=(off := round(self._off(*fit), 3)), unlike=off > (UNLIKE if n >= WEAK else UNLIKE / 2))
 
     @staticmethod
     def _fit(p, M, ref):
@@ -113,24 +118,24 @@ class Library:
         if seen.sum() < 2000: return flat, seen, 9., flat
         for s in (.6, 1.2, 2., 3.2, 5.):
             A = cv2.GaussianBlur(ref, (0, 0), s).astype(np.float32)
-            lit = np.stack([np.polyval(np.polyfit(A[..., c][seen], flat[..., c][seen], 1), A[..., c]) for c in range(3)], -1); e = np.abs(lit - flat)[seen].mean()
+            lit = np.stack([_line(A[..., c][seen], flat[..., c][seen], A[..., c]) for c in range(3)], -1); e = np.abs(lit - flat)[seen].mean()
             if best is None or e < best[0]: best = (e, s, lit)
         return flat, seen, best[1], best[2]
 
-    def _off(self, p, M, ref) -> float:
+    @staticmethod
+    def _off(flat, seen, _, lit) -> float:
         """Share of the sticker that looks unlike the picture. Makers reuse one drawing on new backgrounds, and matching points alone don't notice."""
-        flat, seen, _, lit = self._fit(p, M, ref)
         return 1. if seen.sum() < 2000 else float((cv2.erode(np.abs(flat - lit).max(2), np.ones((3, 3)))[seen] > 45).mean())
 
     @staticmethod
-    def _closer(p, a, b) -> bool:
+    def _closer(a, b) -> bool:
         """True when, where the two pictures differ, the photo clearly looks like a."""
-        h, w = a["ref"].shape[:2]; flat, seen, blur, _ = Library._fit(p, a["M"], a["ref"])
+        h, w = a["ref"].shape[:2]; flat, seen, blur = a["fit"]
         M = a["M"] @ np.linalg.inv(b["M"]); other = cv2.warpPerspective(b["ref"], M, (w, h)); hb, wb = b["ref"].shape[:2]
         seen = seen & (cv2.erode(cv2.warpPerspective(np.full((hb, wb), 255, np.uint8), M, (w, h), flags=cv2.INTER_NEAREST), np.ones((9, 9))) > 0)
         A, B = (cv2.GaussianBlur(x, (0, 0), blur).astype(np.float32) for x in (a["ref"], other)); gap = np.abs(A - B).max(2)
         gap = cv2.erode(gap, np.ones((3, 3))); act = seen & (gap > 25); same = seen & (np.abs(A - B).max(2) < 10)       # the erosion drops thin edges left by a small slip
         if act.sum() < 80 or same.sum() < 2000: return False
-        lit = np.stack([np.polyval(np.polyfit(A[..., c][same], flat[..., c][same], 1), x[..., c]) for x in (A, B) for c in range(3)], -1)
+        lit = np.stack([_line(A[..., c][same], flat[..., c][same], x[..., c]) for x in (A, B) for c in range(3)], -1)
         ea, eb = np.abs(flat - lit[..., :3])[act].mean(), np.abs(flat - lit[..., 3:])[act].mean()
         return bool(ea < .6 * eb)

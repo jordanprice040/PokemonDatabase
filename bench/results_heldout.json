@@ -15,19 +15,19 @@
    "exact_claims": 0,
    "exact_right": 0,
    "verdict_as_expected": 7,
-   "seconds": 2.6
+   "seconds": 2.8
   },
   "baseline": {
-   "answered": 3,
+   "answered": 4,
    "right": 0,
    "found": 0,
    "of_known": 5,
-   "held_back": 5,
+   "held_back": 4,
    "of_none": 7,
    "lookalikes_accepted": 1,
    "lookalike_pairs": 15,
-   "lookalikes_rejected": 2,
-   "pairs_where_it_answered": 3
+   "lookalikes_rejected": 3,
+   "pairs_where_it_answered": 4
   },
   "baseline_strict": {
    "answered": 1,
@@ -70,7 +70,7 @@
     "Only one photo shows that the rarity symbol is missing, and glare or a finger can hide it. Add a second photo from another angle."
    ],
    "note": "Japanese Base Charizard, no rarity symbol",
-   "seconds": 3.1,
+   "seconds": 4.0,
    "baseline": null,
    "baseline_strict": null,
    "baseline_seconds": 0.8
@@ -103,10 +103,10 @@
     "The card number is not visible, or missing from the card."
    ],
    "note": "Carddass Part 1 Pikachu, green version",
-   "seconds": 1.5,
+   "seconds": 1.4,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.4
   },
   {
    "id": "held-03",
@@ -137,10 +137,10 @@
     "The card number is not visible, or missing from the card."
    ],
    "note": "Topsun Charizard, no number, blue back",
-   "seconds": 5.0,
+   "seconds": 4.0,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 1.4
+   "baseline_seconds": 1.1
   },
   {
    "id": "held-04",
@@ -167,10 +167,10 @@
    "ok": false,
    "flags": [],
    "note": "The photo could not be matched to any reference.",
-   "seconds": 2.5,
+   "seconds": 2.9,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.5
+   "baseline_seconds": 0.2
   },
   {
    "id": "held-05",
@@ -199,10 +199,10 @@
     "The catalogue entry is incomplete, with no number or printing recorded."
    ],
    "note": "Lugia, English reprint of the Blue file art",
-   "seconds": 4.2,
+   "seconds": 3.0,
    "baseline": "pokepark-blue-lugia",
    "baseline_strict": null,
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.6
   },
   {
    "id": "held-06",
@@ -231,10 +231,10 @@
     "Something in the lower left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "Topsun Charizard #6, blue back",
-   "seconds": 5.4,
+   "seconds": 5.2,
    "baseline": "topsun-charizard-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.3
+   "baseline_seconds": 1.1
   },
   {
    "id": "held-07",
@@ -259,10 +259,10 @@
     "The rarity-symbol area is not visible, or missing from the card."
    ],
    "note": "Could be 2 different items. Add a sharp close-up of the lower right corner to settle it.",
-   "seconds": 2.1,
+   "seconds": 2.9,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.2
+   "baseline_seconds": 0.3
   },
   {
    "id": "held-08",
@@ -295,10 +295,10 @@
     "The catalogue entry is incomplete, with no number or printing recorded."
    ],
    "note": "Could be 2 different items. Add a sharp close-up of the card number to settle it.",
-   "seconds": 0.9,
+   "seconds": 1.4,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.2
+   "baseline_seconds": 0.3
   },
   {
    "id": "held-09",
@@ -327,10 +327,10 @@
     "Something in the lower left and upper right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
-   "seconds": 1.7,
+   "seconds": 2.2,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.5
   },
   {
    "id": "held-10",
@@ -361,10 +361,10 @@
     "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "PokéPark's Munchlax 008/009, Forest file",
-   "seconds": 1.4,
-   "baseline": null,
+   "seconds": 2.3,
+   "baseline": "pokepark-forest-munchlax",
    "baseline_strict": null,
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.5
   },
   {
    "id": "held-11",
@@ -391,10 +391,10 @@
     "Something in the lower right and upper left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": null,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.2
+   "baseline_seconds": 0.3
   },
   {
    "id": "held-12",
@@ -420,10 +420,10 @@
     "The title says miscut, but the photo shows a normal cut."
    ],
    "note": null,
-   "seconds": 2.1,
+   "seconds": 2.4,
    "baseline": "carddass96-pikachu-red",
    "baseline_strict": "carddass96-pikachu-red",
-   "baseline_seconds": 0.2
+   "baseline_seconds": 0.3
   }
  ]
 }

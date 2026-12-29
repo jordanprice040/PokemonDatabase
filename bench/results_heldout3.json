@@ -15,19 +15,19 @@
    "exact_claims": 4,
    "exact_right": 4,
    "verdict_as_expected": 18,
-   "seconds": 3.9
+   "seconds": 4.3
   },
   "baseline": {
-   "answered": 15,
-   "right": 5,
-   "found": 5,
+   "answered": 16,
+   "right": 6,
+   "found": 6,
    "of_known": 10,
    "held_back": 5,
    "of_none": 14,
    "lookalikes_accepted": 8,
    "lookalike_pairs": 36,
-   "lookalikes_rejected": 11,
-   "pairs_where_it_answered": 19
+   "lookalikes_rejected": 12,
+   "pairs_where_it_answered": 20
   },
   "baseline_strict": {
    "answered": 9,
@@ -66,10 +66,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Gengar #94, green back",
-   "seconds": 4.2,
+   "seconds": 5.6,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": null,
-   "baseline_seconds": 2.1
+   "baseline_seconds": 2.6
   },
   {
    "id": "held3-02",
@@ -98,10 +98,10 @@
     "Topsun prism sticker Pikachu 25 is also on file without a picture, so this photo can't rule that out."
    ],
    "note": "Topsun Pikachu #25, blue back",
-   "seconds": 6.0,
+   "seconds": 6.5,
    "baseline": "topsun-pikachu-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.5
+   "baseline_seconds": 2.7
   },
   {
    "id": "held3-03",
@@ -128,10 +128,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard, no number, blue back",
-   "seconds": 10.4,
+   "seconds": 10.5,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 2.6
+   "baseline_seconds": 3.0
   },
   {
    "id": "held3-04",
@@ -157,10 +157,10 @@
     "Meiji 1999 embossed card Mewtwo is also on file without a picture, and so are 2 more like it, so this photo can't rule that out."
    ],
    "note": "Meiji Get Card Golden Mewtwo #153",
-   "seconds": 1.9,
+   "seconds": 2.8,
    "baseline": "meiji97-mewtwo-gold",
    "baseline_strict": null,
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.6
   },
   {
    "id": "held3-05",
@@ -188,7 +188,7 @@
     "The rules text is not visible, or missing from the card."
    ],
    "note": "PokéPark's Celebi 044/PCG-P, ride promo",
-   "seconds": 2.0,
+   "seconds": 3.6,
    "baseline": "pokepark-promo-celebi",
    "baseline_strict": "pokepark-promo-celebi",
    "baseline_seconds": 0.9
@@ -217,7 +217,7 @@
    "flags": [],
    "note": "PokéPark's Munchlax 008/009, Forest file",
    "seconds": 3.1,
-   "baseline": null,
+   "baseline": "pokepark-forest-munchlax",
    "baseline_strict": null,
    "baseline_seconds": 0.7
   },
@@ -244,7 +244,7 @@
    "ok": false,
    "flags": [],
    "note": "Carddass Part 1 Pikachu, red version",
-   "seconds": 2.8,
+   "seconds": 2.9,
    "baseline": null,
    "baseline_strict": null,
    "baseline_seconds": 0.3
@@ -272,10 +272,10 @@
    "ok": true,
    "flags": [],
    "note": "Could be 2 different items. Add a photo of the back to settle it.",
-   "seconds": 3.1,
+   "seconds": 3.4,
    "baseline": "topsun-pikachu-blue",
    "baseline_strict": null,
-   "baseline_seconds": 1.5
+   "baseline_seconds": 1.2
   },
   {
    "id": "held3-09",
@@ -303,10 +303,10 @@
     "Something in the upper left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "Could be 2 different items. Add a sharp close-up of the card number to settle it.",
-   "seconds": 7.3,
+   "seconds": 6.0,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 2.7
+   "baseline_seconds": 2.9
   },
   {
    "id": "held3-10",
@@ -334,7 +334,7 @@
     "The rarity-symbol area is not visible, or missing from the card."
    ],
    "note": "Could be 2 different items. Add a sharp close-up of the lower right corner to settle it.",
-   "seconds": 2.9,
+   "seconds": 3.1,
    "baseline": null,
    "baseline_strict": null,
    "baseline_seconds": 0.8
@@ -362,10 +362,10 @@
    "ok": true,
    "flags": [],
    "note": "The photo could not be matched to any reference.",
-   "seconds": 2.0,
+   "seconds": 2.8,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.5
+   "baseline_seconds": 0.9
   },
   {
    "id": "held3-12",
@@ -394,10 +394,10 @@
     "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "PokéPark's Pikachu 043/PCG-P, ride promo",
-   "seconds": 3.7,
+   "seconds": 3.3,
    "baseline": "pokepark-promo-pikachu",
    "baseline_strict": "pokepark-promo-pikachu",
-   "baseline_seconds": 1.2
+   "baseline_seconds": 1.4
   },
   {
    "id": "held3-13",
@@ -422,10 +422,10 @@
    "ok": true,
    "flags": [],
    "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
-   "seconds": 3.9,
+   "seconds": 4.3,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": null,
-   "baseline_seconds": 2.4
+   "baseline_seconds": 1.9
   },
   {
    "id": "held3-14",
@@ -445,10 +445,10 @@
    "ok": true,
    "flags": [],
    "note": "The photo could not be matched to any reference.",
-   "seconds": 4.3,
+   "seconds": 4.2,
    "baseline": "pparkforest-7",
    "baseline_strict": null,
-   "baseline_seconds": 0.7
+   "baseline_seconds": 0.9
   },
   {
    "id": "held3-15",
@@ -478,10 +478,10 @@
     "The catalogue entry is incomplete, with no number or printing recorded."
    ],
    "note": "Could be 4 different items. Add a photo showing all four edges to settle it.",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.2
+   "baseline_seconds": 0.3
   },
   {
    "id": "held3-16",
@@ -505,10 +505,10 @@
    "ok": true,
    "flags": [],
    "note": "These photos show more than one card. Search one card at a time.",
-   "seconds": 4.2,
+   "seconds": 5.4,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.6
+   "baseline_seconds": 0.8
   },
   {
    "id": "held3-17",
@@ -535,10 +535,10 @@
    "ok": false,
    "flags": [],
    "note": null,
-   "seconds": 2.4,
+   "seconds": 2.7,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": "topsun-gengar-blue",
-   "baseline_seconds": 0.8
+   "baseline_seconds": 0.9
   },
   {
    "id": "held3-18",
@@ -561,10 +561,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 5.5,
+   "seconds": 6.9,
    "baseline": "topsun-charizard-green",
    "baseline_strict": "topsun-charizard-green",
-   "baseline_seconds": 2.0
+   "baseline_seconds": 2.8
   },
   {
    "id": "held3-19",
@@ -587,10 +587,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 3.8,
+   "seconds": 4.9,
    "baseline": "pokepark-blue-lugia",
    "baseline_strict": "pokepark-blue-lugia",
-   "baseline_seconds": 0.6
+   "baseline_seconds": 1.2
   },
   {
    "id": "held3-20",
@@ -613,10 +613,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 5.5,
+   "seconds": 4.9,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 1.9
+   "baseline_seconds": 2.6
   },
   {
    "id": "held3-21",
@@ -642,10 +642,10 @@
     "The photo looks like Carddass Part 3 Charizard (1997 art)."
    ],
    "note": null,
-   "seconds": 1.4,
+   "seconds": 2.0,
    "baseline": "topsun-gengar-green",
    "baseline_strict": "topsun-gengar-green",
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.4
   },
   {
    "id": "held3-22",
@@ -674,10 +674,10 @@
     "Meiji 1999 embossed card Mewtwo is also on file without a picture, and so are 2 more like it, so this photo can't rule that out."
    ],
    "note": null,
-   "seconds": 2.3,
+   "seconds": 3.9,
    "baseline": "meiji97-mewtwo",
    "baseline_strict": "meiji97-mewtwo",
-   "baseline_seconds": 0.3
+   "baseline_seconds": 0.4
   },
   {
    "id": "held3-23",
@@ -704,10 +704,10 @@
     "The title says miscut, but the photo shows a normal cut."
    ],
    "note": null,
-   "seconds": 3.1,
+   "seconds": 3.8,
    "baseline": "pokepark-forest-pikachu",
    "baseline_strict": "pokepark-forest-pikachu",
-   "baseline_seconds": 1.0
+   "baseline_seconds": 0.6
   },
   {
    "id": "held3-24",
@@ -737,10 +737,10 @@
     "Something in the upper centre and upper right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": null,
-   "seconds": 3.5,
+   "seconds": 3.6,
    "baseline": "topsun-gengar-blue",
    "baseline_strict": "topsun-gengar-blue",
-   "baseline_seconds": 0.8
+   "baseline_seconds": 0.7
   }
  ]
 }
