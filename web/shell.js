@@ -11,7 +11,7 @@ const Shell = (() => {
   function start() {
     const h = document.querySelector('h1'), nav = document.querySelector('nav'), extra = nav?.querySelector('.extra'); if (h) h.insertAdjacentHTML('afterbegin', mark); if (!nav) return
     nav.querySelectorAll(':scope>button').forEach(b => { b.innerHTML = icon(b.id.slice(2)) + `<span>${b.textContent}</span>` }); if (!extra) return
-    const more = Object.assign(document.createElement('button'), { id: 'more', type: 'button', innerHTML: icon('more') + '<span>More</span>' }), set = on => { extra.hidden = !on; more.setAttribute('aria-expanded', on) }
+    const more = Object.assign(document.createElement('button'), { id: 'more', type: 'button', innerHTML: icon('more') + '<span>More</span>' }), set = on => { extra.hidden = !on; if (on) { const t = document.getElementById('toast'); if (t?.matches(':popover-open')) t.hidePopover() } more.setAttribute('aria-expanded', on) }
     extra.id = 'extra'; more.setAttribute('aria-controls', 'extra'); extra.before(more); set(false)
     document.addEventListener('click', e => set(more.contains(e.target) && extra.hidden)); nav.addEventListener('keydown', e => { if (e.key === 'Escape' && !extra.hidden) { set(false); more.focus(); e.stopPropagation() } })
   }
