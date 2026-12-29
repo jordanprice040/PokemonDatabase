@@ -83,4 +83,15 @@ const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other
   for (const q of ["farfetch'd", 'farfetch’d', 'farfetchd']) assert.equal(T(q), 'b', q)
   assert.equal(T('pikachu, topsun'), 'c'); assert.equal(T('“topsun pikachu”'), 'c')
 }
+{ // a Pokémon is found however its name is typed
+  const names = ['Pikachu', 'Ho-Oh', 'Mr. Mime', 'Nidoran♀', 'Nidoran♂'], names_ja = ['ピカチュウ', 'ホウオウ', 'バリヤード', 'ニドラン♀', 'ニドラン♂'], J = C.unpack({ ...cat, names, names_ja, items: names.map((x, i) => ['abcde'[i], x + ' sticker', 0, 0, [i + 1], 0, 0, 1998, String(i + 1), 1]) })
+  for (const [q, want] of [['ぴかちゅう', 'a'], ['ﾋﾟｶﾁｭｳ', 'a'], ['ピカチュウ', 'a'], ['Ｐｉｋａｃｈｕ', 'a'], ['hooh', 'b'], ['ho-oh', 'b'], ['ho oh', 'b'], ['ほうおう', 'b'], ['mrmime', 'c'], ['mr. mime', 'c'], ['nidoran', 'de'], ['にどらん', 'de']]) assert.equal(ids(C.search(J, { q })), want, q)
+  for (const [q, want] of [['HOOH', 2], ['Mr Mime', 3], ['ぴかちゅう', 1], ['nidoran♂', 5], ['nidoran', null], ['', null], ['!', null], ['missingno', null]]) assert.equal(C.named(q, names, names_ja), want, q)
+}
+{ // a long list is ordered by the same rules as a short one, and the order it remembers doesn't leak into the next
+  const word = ['Éclair', 'eclair 10', 'eclair 9', 'Zed', 'abra-2', 'Abra 12', 'x/3', null], big = Array.from({ length: 1400 }, (_, i) => ({ id: 'i' + i, title: word[i * 7 % 7] + ' ' + (i * 37 % 1400), dex: i % 5 ? [i * 13 % 90 + 1] : [], set: word[i % 8], number: i % 9 ? `${i * 31 % 200}/200` : null, year: i % 4 ? 1996 + i % 11 : null, kind: 'Cards' }))
+  const co = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }), K = { dex: i => i.dex[0] ?? null, set: i => i.set, number: i => i.number, name: i => i.title, year: i => i.year }, cmp = (a, b) => typeof a === 'number' ? a - b : co.compare(a, b)
+  const plain = (x, by, desc) => [...x].sort((a, b) => { for (const k of [by, ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name'])]) { const p = K[k](a), q = K[k](b), r = p == null ? (q == null ? 0 : 1) : q == null ? -1 : (k === by && desc ? -1 : 1) * cmp(p, q); if (r) return r } return 0 })
+  for (const x of [big.slice(0, 700), big, big.slice(300)]) for (const by of Object.keys(K)) for (const desc of [false, true]) assert.deepEqual(C.sort(x, by, desc).map(i => i.id), plain(x, by, desc).map(i => i.id), by)
+}
 console.log('ok')
