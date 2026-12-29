@@ -88,7 +88,7 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 - `finder/library.py`: matches photos against pictures you keep in `private/reference-images`, which is never published. Such a match is at best "probable", because it is held against artwork and not a printed copy. `python bench/check_library.py` measures it on your own pictures.
 - `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
 - `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 31,600 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
-- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,734 entries: nothing else says what the item is), `some` (3,034) or `none` (15,915). It tracks sources; it is not a legal clearance.
+- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,739 entries: nothing else says what the item is), `some` (3,034) or `none` (15,910). It tracks sources; it is not a legal clearance.
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
