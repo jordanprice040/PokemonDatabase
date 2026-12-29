@@ -62,9 +62,21 @@ def test_photo_loses_its_location_and_old_files_go(pr, tmp_path):
 def test_binders(pr):
     pid = pr.all()[0]["id"]; b = pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, B, None, None])))["binders"][0]; assert b["slots"] == [A, None, B] and b["pockets"] == 9
     assert [x["name"] for x in pr.binder(dict(profile=pid, binder=b | dict(name="Two")))["binders"]] == ["Two"]
-    for bad in (dict(name=" "), dict(name="x", pockets=7), dict(name="x", sort="price"), dict(name="x", slots=[A, A]), dict(name="x", id="../a")):
+    for bad in (dict(name=" "), dict(name="x", pockets=7), dict(name="x", pockets=8, cols=3), dict(name="x", pockets=7, cols=1), dict(name="x", fill="all"), dict(name="x", rule=dict(dex=[0])), dict(name="x", picks={"x": A}), dict(name="x", sort="price"), dict(name="x", slots=[A, A]), dict(name="x", id="../a")):
         with pytest.raises(ValueError): pr.binder(dict(profile=pid, binder=bad))
     assert not pr.remove_binder(dict(profile=pid, id=b["id"]))["binders"]; assert pr.binder(dict(profile=pid, binder=b))["binders"][0]["id"] == b["id"]      # undo
+
+
+def test_custom_binders_and_spare_copies(pr):
+    pid = pr.all()[0]["id"]; mk = lambda **k: pr.binder(dict(profile=pid, binder=dict(name="B") | k))["binders"][-1]
+    b = mk(fill="dex", cols=4, pockets=16, missing=1, picks={"25": A, "26": ""}, rule=dict(line=["Topsun", "Meiji", "Topsun"], kind="Cards", dex=[25, "26"], q=" prism ", spare=1, dex_from="1", dex_to=151))
+    assert (b["cols"], b["pockets"], b["missing"], b["picks"]) == (4, 16, True, {"25": A})
+    assert b["rule"] == dict(line=["Topsun", "Meiji"], kind=["Cards"], set=[], lang=[], q="prism", spare=True, dex=[25, 26], dex_from=1, dex_to=151, year_from=None, year_to=None)
+    assert [mk(pockets=n)["cols"] for n in (4, 9, 12)] == [2, 3, 4]                  # saved before the page size was free
+    assert mk(rule=dict(kind="Cards", dex=6))["rule"]["dex"] == [6]                  # and before a rule could hold several values
+    r = pr.mark(dict(profile=pid, item=A, owned=dict(qty=3)))["owned"][A]; assert (r["qty"], r["keep"]) == (3, 1)
+    assert pr.mark(dict(profile=pid, item=A, owned=r | dict(keep="2")))["owned"][A]["keep"] == 2
+    with pytest.raises(ValueError): pr.mark(dict(profile=pid, item=A, owned=dict(qty=3, keep=0)))
 
 
 def test_removed_profile_is_set_aside(pr, tmp_path):

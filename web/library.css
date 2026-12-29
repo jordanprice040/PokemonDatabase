@@ -32,3 +32,4 @@ dialog{border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--in
 body:has(.stick:not([hidden])) #toast{bottom:84px}
 #toast{width:max-content;max-width:calc(100vw - 32px)}
 @media(max-width:640px){body:has(.stick:not([hidden])) #toast{bottom:auto;top:12px}.hit:has(.pickme){grid-template-columns:44px minmax(0,1fr) auto}.hit:has(.pickme) .acts{grid-column:3}}
+.tile.gap{opacity:.55;border-style:dotted}.pocket:has(.gap){background:none}.sec h4{margin:16px 0 8px;font-size:15px}.picked{margin:6px 0 12px}#morerules{margin-bottom:12px}#morerules summary{cursor:pointer;min-height:32px}.picked button{font-size:14px}[data-box]{min-width:0}[data-box] select{max-width:100%}
