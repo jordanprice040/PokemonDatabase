@@ -7,8 +7,8 @@ from urllib.parse import unquote
 from zipfile import BadZipFile
 from finder import backup, sheets
 from finder.service import ROOT, Service, unpack
-WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8", "/contribute.js": "text/javascript; charset=utf-8"}
-PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove", "/api/restore"}
+WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/review.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8", "/contribute.js": "text/javascript; charset=utf-8"}
+PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/review", "/api/profile", "/api/profile/remove", "/api/restore"}
 # The page may only load from and talk to this server, so nothing on it could send a collection elsewhere, and no other site can show it in a frame.
 POLICY = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 PORT = 8765; LOCK, BOOK, OFFERED = threading.Lock(), threading.Lock(), threading.Lock(); S: Service
@@ -90,6 +90,7 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/photo": return S.profiles.photo(d, unpack(d.get("images")))
         if p == "/api/binder": return S.profiles.binder(d)
         if p == "/api/binder/remove": return S.profiles.remove_binder(d)
+        if p == "/api/review": return S.profiles.review(d)
         if p == "/api/restore": return backup.restore(S.profiles, d)
         if p == "/api/profile": return S.profiles.save(d)
         if p == "/api/profile/remove": return S.profiles.remove(d["id"])

@@ -37,12 +37,14 @@ STEPS = [
     ("mark", dict(item=A, owned=dict(value="250.5"))), *[("mark", dict(item=A, owned=dict(value=x))) for x in ("lots", -1)],
     *[("binder", dict(binder=dict(id="00000000dd", name="Look", colour="teal", look=x))) for x in (None, "x", dict(pattern="dots", cover="one", paper="tint", pocket="line", front=" " + A, names=1, note="n" * 130), dict(front="", names=0), dict(pattern="flowers"), dict(paper="red"))],
     ("profile", dict(name="Renamed 漢字", colour="red")), ("profile", dict(name=" ")), ("profile", dict(name="x", colour="beige")), ("binder/remove", dict(id="00000000aa")), ("marks", dict(custom={OWN: None})),
+    ("review", dict(id="meiji-vs-cards", name="Meiji VS cards", answer="own", note="  two of them ")), ("review", dict(id="nissui", name="Nissui", answer="skip", on="2026-01-02")), ("review", dict(id="karuta", note="n" * 1200)), ("review", dict(id="nissui", answer="", note=" ")),
+    *[("review", x) for x in (dict(id="../x", answer="own"), dict(answer="own"), dict(id="x", answer="maybe"), dict(id="x", answer="own", on="2999-01-01"))], ("review", dict(id="meiji-vs-cards")), ("review", dict(id="karuta")),
 ]
 
 
 @node
 def test_the_website_saves_exactly_what_the_pc_app_saves(tmp_path):
-    pr = Profiles(tmp_path, ITEMS); pid = pr.all()[0]["id"]; want = []; call = {"mark": pr.mark, "marks": pr.marks, "binder": pr.binder, "binder/remove": pr.remove_binder, "profile": pr.save}
+    pr = Profiles(tmp_path, ITEMS); pid = pr.all()[0]["id"]; want = []; call = {"mark": pr.mark, "marks": pr.marks, "binder": pr.binder, "binder/remove": pr.remove_binder, "profile": pr.save, "review": pr.review}
     for k, b in STEPS:
         try: want.append(call[k](b | (dict(id=pid) if k == "profile" else dict(profile=pid))))
         except ValueError as e: want.append(str(e))
@@ -55,7 +57,7 @@ def test_the_website_saves_exactly_what_the_pc_app_saves(tmp_path):
 @node
 def test_a_pc_backup_comes_in_with_nothing_lost(tmp_path):
     pr = Profiles(tmp_path, ITEMS); pid = pr.all()[0]["id"]; b = io.BytesIO(); Image.new("RGB", (60, 80), "red").save(b, "JPEG")
-    pr.marks(dict(profile=pid, custom={OWN: dict(title="Odd one", dex=[25])}, marks=[dict(item=A, owned=dict(qty=2, paid=10, note="a\nb")), dict(item=B, wanted=dict(most=3)), dict(item=OWN, owned={})])); pr.photo(dict(profile=pid, item=A), [b.getvalue()]); pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, OWN])))
+    pr.review(dict(profile=pid, id="nissui", name="Nissui", answer="own", note="front <b>and</b> back")); pr.marks(dict(profile=pid, custom={OWN: dict(title="Odd one", dex=[25])}, marks=[dict(item=A, owned=dict(qty=2, paid=10, note="a\nb")), dict(item=B, wanted=dict(most=3)), dict(item=OWN, owned={})])); pr.photo(dict(profile=pid, item=A), [b.getvalue()]); pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, OWN])))
     gone = pr.photo(dict(profile=pid, item=OWN), [b.getvalue()])["owned"][OWN]["photo"]; (pr.photos / gone).unlink(); pr.save(dict(name="Second", colour="green"))
     raw = backup.make(pr).decode(); r = js(backup=raw); want = pr.all(); want[[p["id"] for p in want].index(pid)]["owned"][OWN]["photo"] = None
     assert r["brought"] == want; f = pr.get(pid)["owned"][A]["photo"]; assert r["photos"] == [[f, (pr.photos / f).stat().st_size]]
@@ -63,7 +65,7 @@ def test_a_pc_backup_comes_in_with_nothing_lost(tmp_path):
 
 def filled(folder):
     pr = Profiles(folder, ITEMS); pid = pr.all()[0]["id"]; b = io.BytesIO(); Image.new("RGB", (60, 80), "red").save(b, "JPEG")
-    pr.marks(dict(profile=pid, custom={OWN: dict(title="Odd one", dex=[25])}, marks=[dict(item=A, owned=dict(qty=2, paid=10, note="a\nb")), dict(item=B, wanted=dict(most=3)), dict(item=OWN, owned={})])); pr.photo(dict(profile=pid, item=A), [b.getvalue()]); pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, OWN]))); return pr, pid
+    pr.review(dict(profile=pid, id="nissui", name="Nissui", answer="own", note="front <b>and</b> back")); pr.marks(dict(profile=pid, custom={OWN: dict(title="Odd one", dex=[25])}, marks=[dict(item=A, owned=dict(qty=2, paid=10, note="a\nb")), dict(item=B, wanted=dict(most=3)), dict(item=OWN, owned={})])); pr.photo(dict(profile=pid, item=A), [b.getvalue()]); pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, OWN]))); return pr, pid
 
 
 def test_a_backup_comes_into_the_pc_app_beside_what_is_there(tmp_path):
@@ -86,7 +88,7 @@ def test_a_harmful_or_damaged_backup_changes_nothing(tmp_path):
     no(lambda d, p: d.update(format="x"), "not a backup"); no(lambda d, p: d.update(profiles={}), "not a backup"); no(lambda d, p: d.update(version=2), "newer version")
     for n, b in (("../x.jpg", "/9g="), ("0" * 32 + ".jpg", "PHN2Zz4="), ("0" * 32 + ".jpg", 5), ("0" * 32 + ".jpg", "é")): no(lambda d, p: d["photos"].update({n: b}), "damaged")
     for bad in (dict(colour='red"><img>'), dict(name=" "), dict(binders=[dict(name="x", id="../../x")]), dict(binders=[dict(name="x", id="00000000aa")] * 2), dict(owned=dict(x=dict(qty="many"))), dict(owned=dict(x=dict(paid=float("inf")))), dict(owned=dict(x=dict(qty=float("inf")))),
-                dict(owned=dict(__proto__={})), dict(owned={"y" * 201: {}}), dict(custom={"<b>": dict(title="x")}), dict(custom={OWN: dict(title="x", dex=5)}), dict(owned={A: dict(note="\ud800")})): no(lambda d, p: p.update(bad))
+                dict(owned=dict(__proto__={})), dict(owned={"y" * 201: {}}), dict(custom={"<b>": dict(title="x")}), dict(custom={OWN: dict(title="x", dex=5)}), dict(owned={A: dict(note="\ud800")}), dict(reviews={"../x": dict(answer="own")}), dict(reviews={"x": dict(answer="maybe")})): no(lambda d, p: p.update(bad))
     d = json.loads(raw); p = d["profiles"][0]; p |= dict(id="../../evil", theme="dark", nan=float("nan"), big="x" * 200_000); p["owned"][A] |= dict(photo="../../app.py", added="soon"[:0], sleeve="yes")
     [a] = backup.restore(new, d)["add"]; q = new.get(a["id"]); assert q["theme"] == "dark" and q["owned"][A]["sleeve"] == "yes" and q["owned"][A]["photo"] is None and "nan" not in q and "big" not in q and all(f.parent.name in ("profiles", "removed", "collection-photos") for f in files())        # unknown small fields are kept for a newer version
 
@@ -114,7 +116,7 @@ def test_split_catalogue_is_the_same_catalogue(dist):
 
 def test_sources_are_kept_apart(dist, tmp_path):
     for f in (dist / "data").glob("*.json"):
-        if f.name in ("index.json", "guides.json") or "bulbapedia" in f.name: continue
+        if f.name in ("index.json", "guides.json", "unsure.json") or "bulbapedia" in f.name: continue
         d = json.loads(f.read_text(encoding="utf-8")); links = [s["url"] for s in d["sets"]] if "sets" in d else [d["urls"][x[3]] for i in d["items"].values() for x in i[1]]
         assert links and not [u for u in links if "bulbagarden" in u], f.name          # another source may still list Bulbapedia as a second one that agrees
     tcg = json.loads((dist / "data/tcgdex.json").read_text(encoding="utf-8")); sw = (dist / "sw.js").read_text(encoding="utf-8"); assert {i[0].split("-")[0] for i in tcg["items"]} == {"tcg"} and tcg["late"] and "MIT" in (dist / tcg["licence"]).read_text(encoding="utf-8")

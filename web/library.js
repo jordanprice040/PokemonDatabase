@@ -37,6 +37,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     }
     if (path === '/api/photo') p.owned[b.item].photo = b.images[0] || null
     if (path === '/api/binder') { const x = { ...b.binder, id: b.binder.id || id() }, at = p.binders.findIndex(y => y.id === x.id); at < 0 ? p.binders.push(x) : p.binders[at] = x }
+    if (path === '/api/review') { const { [b.id]: _, ...rest } = p.reviews || {}; p.reviews = b.answer || b.note ? { ...rest, [b.id]: { name: b.name, answer: b.answer, note: b.note, on: today() } } : rest }
     if (path === '/api/binder/remove') p.binders = p.binders.filter(x => x.id !== b.id)
     if (path === '/api/profile') return p ? { ...p, name: b.name, colour: b.colour } : { id: id(), created: today(), name: b.name, colour: b.colour, owned: {}, wanted: {}, binders: [] }
     if (path === '/api/profile/remove') { const left = profs.filter(x => x.id !== b.id); return left.length ? left : [{ id: id(), created: today(), name: 'My collection', colour: 'blue', owned: {}, wanted: {}, binders: [] }] }
@@ -485,6 +486,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       sets = c.sets; C = c; items = items.concat(more); for (const i of more) byId.set(i.id, i); match = lines.all = PRESETS.all = null
       if (view === 'search') results(); else if (!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) draw()
     },
+    review: (profile, id, make) => inTurn(async () => take(await call('/api/review', { ...make(profs.find(x => x.id === profile)?.reviews?.[id]), profile, id }))), save, toast,
     reload
   }
 }
