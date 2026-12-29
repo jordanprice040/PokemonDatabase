@@ -3,7 +3,7 @@ header .top{display:flex;justify-content:space-between;align-items:start;gap:16p
 header nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}header nav button{flex:none}
 .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none;border:2px solid #fff}
 .c-blue{--c:#2549a8}.c-red{--c:#b3263a}.c-green{--c:#1c6b48}.c-gold{--c:#8f5e00}.c-violet{--c:#5b4bb0}.c-slate{--c:#465069}.av,.cover,.sw span{background:var(--c)}
-.k-cards{--k:#2549a8}.k-stickers{--k:#b83246}.k-arcade-pieces{--k:#0d6f6a}.k-discs-and-coins{--k:#8f5e00}.k-plush{--k:#a03f78}.k-figures-and-toys{--k:#5b4bb0}.k-other-items{--k:#465069}
+.k-cards{--k:#2549a8}.k-tcg-cards{--k:#1c6b48}.k-stickers{--k:#b83246}.k-arcade-pieces{--k:#0d6f6a}.k-discs-and-coins{--k:#8f5e00}.k-plush{--k:#a03f78}.k-figures-and-toys{--k:#5b4bb0}.k-other-items{--k:#465069}
 /* A tile stands in for a picture: product type gives the colour and shape, the Pokédex number is large. */
 .tile{container-type:inline-size;position:relative;aspect-ratio:63/88;border-radius:5%/3.6%;overflow:hidden;background:var(--k);color:#fff;display:block;width:100%}.tile>*{position:absolute}.tile svg{inset:auto -14cqi -8cqi auto;width:88cqi;height:88cqi;fill:#fff;opacity:.16}
 .tile img{inset:0;width:100%;height:100%;object-fit:cover}.tile img.ref{object-fit:contain;background:#fff}.tile b{left:8cqi;top:6cqi;font-size:26cqi;line-height:1;font-variant-numeric:tabular-nums}.tile span{left:8cqi;right:6cqi;top:36cqi;font-size:max(12px,10cqi);line-height:1.15;font-weight:700;overflow-wrap:anywhere}.tile small{left:8cqi;right:6cqi;bottom:7cqi;color:#fff;font-size:max(11px,7cqi);line-height:1.2;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
@@ -33,3 +33,4 @@ body:has(.stick:not([hidden])) #toast{bottom:84px}
 #toast{width:max-content;max-width:calc(100vw - 32px)}
 @media(max-width:640px){body:has(.stick:not([hidden])) #toast{bottom:auto;top:12px}.hit:has(.pickme){grid-template-columns:44px minmax(0,1fr) auto}.hit:has(.pickme) .acts{grid-column:3}}
 .tile.gap{opacity:.55;border-style:dotted}.pocket:has(.gap){background:none}.sec h4{margin:16px 0 8px;font-size:15px}.picked{margin:6px 0 12px}#morerules{margin-bottom:12px}#morerules summary{cursor:pointer;min-height:32px}.picked button{font-size:14px}[data-box]{min-width:0}[data-box] select{max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 12px}.seg button{border:0;border-radius:0;padding-inline:20px}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}

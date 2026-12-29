@@ -107,3 +107,18 @@ def test_lines_added_on_request(tmp_path):
 def test_ranges_for_numbers_with_hyphens(tmp_path):
     f = tmp_path / "x.txt"; f.write_text("\n".join(["@ k | arcade | https://a.example | X", "= product Box", "& https://b.example | name; card_number | 2-2-048-2-2-050, 2-2-070", *(f"2-2-0{i}: Mew" for i in (47, 48, 50, 70, 71))]))
     assert [bool(x.facts["name"].also) if "name" in x.facts else bool(x.facts["character"].also) for x in load(f)] == [False, True, True, True, False]
+
+
+def test_official_cards():
+    """One entry per version, English and Japanese, read from TCGdex's names, numbers and versions."""
+    from finder.engine import Engine
+    from finder.tcg import load as cards
+    root = Path(__file__).resolve().parent.parent; c = cards(root / "data/tcg.txt"); by = {x.id: x for x in c}
+    assert len(by) == len(c) > 50000 and all(x.bulbapedia() == "none" and x.family == "tcg" for x in c)
+    z = [x for x in c if x.id.startswith("tcg-en-base1-4-")]; assert len(z) == 4 and {x.get("card_number") for x in z} == {"4/102"} and {x.get("character") for x in z} == {"Charizard"}
+    assert by["tcg-en-base1-4-holo-shadowless-stamp-1st-edition"].get("printing") == "shadowless, 1st edition"
+    j = by["tcg-ja-pmcg1-006-normal-no-rarity"]; assert j.get("card_number") is None and j.get("language") == "Japanese" and "ドガース" in j.title          # early Japanese cards print no set number
+    assert not any(x.get("character") == "Charizard" for x in c if x.id.startswith("tcg-ja-pmcg1-"))       # these two are already in catalog.json, with pictures
+    e = Engine(z, root); assert e.identify([], "charizard base set shadowless 1st edition")["candidates"][0]["id"] == "tcg-en-base1-4-holo-shadowless-stamp-1st-edition"
+    assert claims.parse("Pokemon TCG Pikachu")["family"] == "tcg"
+    assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")

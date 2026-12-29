@@ -2,7 +2,7 @@
 
 Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
 
-**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 30 of the 31,683 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 30 of the 84,925 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
 
 ## Run it (Windows)
 
@@ -18,6 +18,7 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 
 ## Search, collection and binders
 
+- **All, TCG or Non-TCG**: one switch above the results keeps official Trading Card Game cards apart from everything else.
 - **Search** by Pokémon (English or Japanese name), item, set or number, and narrow it by Pokédex number, product type, brand, set, item number, year and language. `#25` means Pokédex number 25. A plain `25` also finds items numbered 25. Sort by any of these. Items that only Bulbapedia describes can be shown alone or left out. Items with no known year or number are listed last and counted, never guessed.
 - **Profiles** keep separate collections on one computer. There are no passwords or online accounts.
 - **Adding many items**: press "Select several" in the search results, or import a list from Excel (`.xlsx`, first sheet), CSV or pasted text. Only a match that fits every word is chosen for you. The other rows wait for your choice, and a batch can be undone.
@@ -88,7 +89,8 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 - `finder/library.py`: matches photos against pictures you keep in `private/reference-images`, which is never published. Such a match is at best "probable", because it is held against artwork and not a printed copy. `python bench/check_library.py` measures it on your own pictures.
 - `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
 - `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 31,600 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
-- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,739 entries: nothing else says what the item is), `some` (3,034) or `none` (15,910). It tracks sources; it is not a legal clearance.
+- `data/tcg.txt`: 53,242 entries for official Pokémon Trading Card Game cards, one per version (36,000 English, 17,300 Japanese). Names, numbers, sets, years and versions come from [TCGdex](https://github.com/tcgdex/cards-database) under the MIT licence in `data/tcg-LICENSE.txt`; card text and pictures were left out. `data/build_tcg.py` rebuilds it and `finder/tcg.py` reads it.
+- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,739 entries: nothing else says what the item is), `some` (3,034) or `none` (69,152). It tracks sources; it is not a legal clearance.
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.

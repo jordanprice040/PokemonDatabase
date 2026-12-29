@@ -7,14 +7,15 @@ const Core = (() => {
 
   // Rows from /api/catalog become items. The Pokémon's Japanese names are searchable too.
   function unpack(c) {
+    const said = new Map, once = s => { let v = said.get(s); if (v === undefined) said.set(s, v = norm(s)); return v }        // thousands of entries share a set and a Pokémon
     return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang, bulba]) => {
       const set = c.sets[s]
-      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba }, c, set.maker)
+      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba }, c, set.maker, once)
     })
   }
-  function make(i, c, maker = '') {
-    const k = norm([i.title, i.set, maker, ...i.dex.map(d => c.names[d - 1] + ' ' + c.names_ja[d - 1])].join(' '))
-    return { ...i, line: i.line || null, set: i.set || null, year: i.year || null, number: i.number || null, poke: i.dex.length ? c.names[i.dex[0] - 1] : null, k, w: words(k) }
+  function make(i, c, maker = '', once = norm) {
+    const k = [norm(i.title), once(i.set || ''), once(maker), ...i.dex.map(d => once(c.names[d - 1] + ' ' + c.names_ja[d - 1]))].join(' ')
+    return { ...i, line: i.line || null, set: i.set || null, year: i.year || null, number: i.number || null, poke: i.dex.length ? c.names[i.dex[0] - 1] : null, k, w: ` ${words(k).join(' ')} ` }
   }
   const words = k => k.split(/[^a-z0-9]+/).filter(Boolean).map(x => x.replace(/^0+(?=\d)/, ''))
 
@@ -23,7 +24,7 @@ const Core = (() => {
     let score = 0
     for (const t of tokens) {
       if (/^#\d+$/.test(t)) { if (!it.dex.includes(+t.slice(1))) return -1; score += 3; continue }
-      const n = /^\d+$/.test(t) ? t.replace(/^0+(?=\d)/, '') : null, whole = it.w.includes(n ?? t)
+      const n = /^\d+$/.test(t) ? t.replace(/^0+(?=\d)/, '') : null, whole = it.w.includes(` ${n ?? t} `)
       if (n) { if (whole) score += norm(it.number) === t || norm(it.number) === n ? 4 : 2; else if (it.dex.includes(+n)) score += 1; else return -1 }
       else if (whole) score += 2
       else if (!it.k.includes(t)) return -1
@@ -34,6 +35,7 @@ const Core = (() => {
   const sameNumber = (a, b) => { const f = x => norm(x).replace(/\s+/g, '').replace(/(^|[^0-9])0+(?=\d)/g, '$1'); return f(a) === f(b) || f(a).split('/')[0] === f(b) }
 
   const spare = i => Math.max(0, (+i.qty || 1) - (+i.keep || 1))       // copies beyond the ones the owner means to keep
+  const TCG = 'TCG cards'
   const some = v => [].concat(v || []).filter(Boolean)
   // has(item) -> 'owned' | 'wanted' | ''. kind, line, set, lang and dex take one value or a list of them.
   function filter(items, f, has = () => '') {
@@ -43,6 +45,7 @@ const Core = (() => {
       if (f.dex_from && !it.dex.some(d => d >= +f.dex_from && d <= +(f.dex_to || f.dex_from))) continue
       if (one.some(([k, v]) => !v.includes(it[k]))) continue
       if (f.year_from && !(it.year >= +f.year_from) || f.year_to && !(it.year && it.year <= +f.year_to)) continue
+      if (f.scope && (f.scope === 'tcg') !== (it.kind === TCG)) continue
       if (f.bulba && (f.bulba === 'only') !== (it.bulba === 2)) continue
       if (f.number && !(it.number && sameNumber(it.number, f.number))) continue
       if (f.mine) { const h = has(it); if (f.mine === 'own' ? !it.own : f.mine === 'neither' ? h : f.mine === 'missing' ? h === 'owned' : h !== f.mine) continue }
@@ -55,7 +58,10 @@ const Core = (() => {
   const cmp = (a, b) => typeof a === 'number' && typeof b === 'number' ? a - b : collate.compare(a, b)
   // Unknown values go last whichever way the order runs. Ties fall back to Pokédex number, set, item number, then name.
   function sort(items, by, desc = false) {
-    const one = (k, dir) => (a, b) => { const x = KEY[k](a), y = KEY[k](b); return x == null ? (y == null ? 0 : 1) : y == null ? -1 : dir * cmp(x, y) }
+    // Comparing text is slow, so each different value is put in order once and then compared by its place.
+    const place = {}, at = k => place[k] ||= (() => { const vs = [...new Set(items.map(KEY[k]))].filter(v => v != null).sort(cmp), m = new Map; let r = 0; vs.forEach((v, i) => m.set(v, i && cmp(vs[i - 1], v) ? ++r : r)); return m })()
+    const big = items.length > 500, val = (k, i) => { const v = KEY[k](i); return v == null || !big || typeof v === 'number' ? v : at(k).get(v) }
+    const one = (k, dir) => (a, b) => { const x = val(k, a), y = val(k, b); return x == null ? (y == null ? 0 : 1) : y == null ? -1 : dir * cmp(x, y) }
     const chain = [one(by, desc ? -1 : 1), ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name']).filter(k => k !== by).map(k => one(k, 1))]
     return [...items].sort((a, b) => { for (const c of chain) { const r = c(a, b); if (r) return r } return 0 })
   }
@@ -162,7 +168,7 @@ const Core = (() => {
   // Finds each record in the catalogue. "sure" only when one entry holds every word and nothing contradicts it.
   function matcher(items, names) {
     const post = new Map, byId = new Map(items.map(i => [i.id, i])), key = names.map(norm)
-    items.forEach((it, n) => { for (const w of new Set(it.w.map(stem))) { let l = post.get(w); if (!l) post.set(w, l = []); l.push(n) } })
+    items.forEach((it, n) => { for (const w of new Set(it.w.trim().split(' ').map(stem))) { let l = post.get(w); if (!l) post.set(w, l = []); l.push(n) } })
     return x => {
       if (x.id && byId.has(x.id)) return { state: 'sure', options: [byId.get(x.id)] }
       const p = norm(x.pokemon), dex = x.dex ? +x.dex.replace(/\D/g, '') : p ? key.indexOf(p) + 1 : 0, text = norm([x.name, dex ? '' : x.pokemon, x.set, x.line].join(' ')), t = [...new Set(words(text).filter(w => !SKIP.has(w)).map(stem))], ja = text.match(/[^\x00-\u024f\s]{2,}/g) || [], total = t.length + ja.length

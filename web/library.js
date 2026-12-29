@@ -12,14 +12,16 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     Plush: '<path d="M26 12a16 16 0 0 0-10 28 38 38 0 1 0 68 0 16 16 0 0 0-22-23 38 38 0 0 0-24 0 16 16 0 0 0-12-5z"/>', 'Figures and toys': '<path d="M50 6a17 17 0 0 1 10 31c10 4 15 14 15 26v13h9a4 4 0 0 1 4 4v12H12V80a4 4 0 0 1 4-4h9V63c0-12 5-22 15-26A17 17 0 0 1 50 6z"/>', 'Other items': '<path d="M8 28h84v14a8 8 0 0 0 0 16v14H8V58a8 8 0 0 0 0-16z"/>'
   }
   const src = i => i.photo ? (live ? (host.pic ? host.pic(i.photo) : '/mine/' + i.photo) : i.photo) : i.ref ? '/api/reference?id=' + encodeURIComponent(i.id) : ''
+  SHAPE['TCG cards'] = SHAPE.Cards
   const tile = (i, o = {}) => `<span class="tile k-${slug(i.kind)}${o.mini ? ' mini' : ''}${i.ghost ? ' ghost' : ''}${i.gap ? ' gap' : ''}">${src(i) ? `<img${i.photo ? '' : ' class="ref"'} src="${esc(src(i))}" alt="" loading="lazy">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPE[i.kind] || SHAPE['Other items']}</svg>${i.dex.length ? `<b>${i.dex[0]}</b>` : ''}<span>${esc(i.poke || '')}</span><small>${esc(i.title)}</small>`}${i.qty > 1 && !o.mini ? `<em>×${esc(i.qty)}</em>` : ''}</span>`
   const meta = i => [i.dex.length ? i.dex.slice(0, 3).map(d => `${names[d - 1]} #${d}`).join(', ') + (i.dex.length > 3 ? ` and ${i.dex.length - 3} more` : '') : '', i.kind, i.number ? 'No. ' + i.number : '', i.year || 'Year unknown'].filter(Boolean).map(esc).join(' · ')
 
   // ---- the active profile ----------------------------------------------------------------
   const PRI = { high: 0, normal: 1, low: 2 }
+  let whole = {}        // the catalogue with the owner's own items in front, kept until either changes
   const gone = (id, r) => ({ id, title: r.title, dex: [], kind: 'Other items', line: '', set: 'No longer in the catalogue', year: null, number: null, poke: null, k: Core.norm(r.title), w: [] })
   const ownItem = (id, d) => Core.make({ id, title: d.title, dex: d.dex, kind: d.kind, line: d.line, set: d.set, number: d.number, year: d.year, lang: d.lang || null, own: true }, C)
-  const added = () => Object.entries(P.custom || {}).map(([id, d]) => ownItem(id, d)), every = () => [...added(), ...items], get = id => byId.get(id) || P.custom?.[id] && ownItem(id, P.custom[id])
+  const added = () => Object.entries(P.custom || {}).map(([id, d]) => ownItem(id, d)), every = () => { const c = P.custom, key = JSON.stringify(c || {}); if (whole.of !== items || whole.key !== key) whole = { of: items, key, all: [...added(), ...items] }; return whole.all }, get = id => byId.get(id) || P.custom?.[id] && ownItem(id, P.custom[id])
   const list = k => Object.entries(P[k]).map(([id, r]) => ({ ...(get(id) || gone(id, r)), added: r.added, photo: r.photo, qty: r.qty, priority: PRI[r.priority] }))
   const mine = () => list('owned'), wants = () => list('wanted'), has = i => P.owned[i.id] ? 'owned' : P.wanted[i.id] ? 'wanted' : ''
   const take = p => { const at = profs.findIndex(x => x.id === p.id); at < 0 ? profs.push(p) : profs[at] = p; if (!P || P.id === p.id) P = p; return p }
@@ -62,11 +64,11 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   const acts = id => { if (several && view === 'search' && !$('sheet').open) return `<label class="check pickme"><input type="checkbox" data-pick="${esc(id)}"${chosen.has(id) ? ' checked' : ''}><span class="vh">Select ${esc(title(id))}</span></label>`; const o = !!P.owned[id], w = !!P.wanted[id]; return `<div class="acts"><button data-a="own" data-id="${esc(id)}" aria-pressed="${o}">${o ? '✓ In collection' : 'I have this'}</button><button data-a="wish" data-id="${esc(id)}" aria-pressed="${w}">${w ? '✓ On wishlist' : 'Want it'}</button></div>` }
 
   // ---- search ------------------------------------------------------------------------------
-  const F = ['kind', 'line', 'set', 'number', 'dex_from', 'dex_to', 'year_from', 'year_to', 'lang', 'bulba', 'mine'], S = { sort: 'best', desc: false, q: '' }
+  const F = ['kind', 'line', 'set', 'number', 'dex_from', 'dex_to', 'year_from', 'year_to', 'lang', 'bulba', 'mine'], S = { sort: 'best', desc: false, q: '', scope: '' }
   const pokemon = t => { const m = String(t).match(/^\s*#?0*(\d+)\b/); if (m) return +m[1] <= names.length ? +m[1] : null; const at = names.findIndex(x => Core.norm(x) === Core.norm(t).trim()); return at < 0 ? null : at + 1 }
   function searchPage() {
     const num = (id, ph, lab) => `<label><span class="vh">${lab}</span><input id="f-${id}" inputmode="numeric" maxlength="4" placeholder="${ph}"></label>`
-    $('search').innerHTML = `<div class="bar"><label class="big">Search the catalogue<input id="f-q" type="search" autocomplete="off" placeholder="Pokémon, item, set or number"></label><label>Sort by<select id="f-sort">${['best', 'pokemon', 'dex', 'name', 'number', 'year', 'kind', 'set'].map(k => opt(k, SORT[k])).join('')}</select></label><button id="f-desc" data-a="desc" aria-label="Sort order"></button></div><div class="chips" id="hints"></div>
+    $('search').innerHTML = `<div class="bar"><label class="big">Search the catalogue<input id="f-q" type="search" autocomplete="off" placeholder="Pokémon, item, set or number"></label><label>Sort by<select id="f-sort">${['best', 'pokemon', 'dex', 'name', 'number', 'year', 'kind', 'set'].map(k => opt(k, SORT[k])).join('')}</select></label><button id="f-desc" data-a="desc" aria-label="Sort order"></button></div><div class="seg" id="scope" role="group" aria-label="Which items to search">${[['', 'All'], ['tcg', 'TCG'], ['non', 'Non-TCG']].map(([v, t]) => `<button data-a="scope" data-id="${v}">${t}</button>`).join('')}</div><div class="chips" id="hints"></div>
     <div class="find"><details id="filters"${matchMedia('(max-width:860px)').matches ? '' : ' open'}><summary>Filters</summary>
     <label>Pokémon<input id="f-poke" list="dexlist" autocomplete="off" placeholder="Name or Pokédex number"></label><fieldset><legend>Pokédex numbers</legend><div class="duo">${num('dex_from', 'From', 'Pokédex number from')}${num('dex_to', 'To', 'Pokédex number to')}</div></fieldset>
     <label>Product type<select id="f-kind"></select></label><label>Brand or line<select id="f-line"></select></label><label>Set<select id="f-set"></select></label><label>Item number<input id="f-number" autocomplete="off" placeholder="e.g. 25 or 043/PCG-P"></label>
@@ -76,11 +78,13 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   }
   const tally = (its, k) => { const m = new Map; for (const i of its) if (i[k]) m.set(i[k], (m.get(i[k]) || 0) + 1); return [...m] }
   const pick = (id, any, its, k) => { const was = $(id).value, t = tally(its, k); if (was && !t.some(x => x[0] === was)) t.push([was, 0]); $(id).innerHTML = opt('', any) + t.sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })).map(([v, c]) => opt(v, `${v} (${n(c)})`, v === was)).join('') }
-  let found = []
+  let found = [], menus = {}
   function results() {
     S.q = $('f-q').value; S.sort = $('f-sort').value; for (const k of F) S[k] = val('f-' + k); const typed = val('f-poke'); S.dex = pokemon(typed)
     const down = S.desc; $('f-desc').textContent = S.sort === 'year' ? (down ? 'Newest first' : 'Oldest first') : ['dex', 'number'].includes(S.sort) ? (down ? 'High to low' : 'Low to high') : (down ? 'Z to A' : 'A to Z'); $('f-desc').hidden = S.sort === 'best'
-    const all = every(); pick('f-kind', 'Any', all, 'kind'); pick('f-line', 'Any', all.filter(i => !S.kind || i.kind === S.kind), 'line'); pick('f-set', 'Any', all.filter(i => (!S.kind || i.kind === S.kind) && (!S.line || i.line === S.line)), 'set')
+    const all = every(), menu = [S.scope, S.kind, S.line, S.set, all.length].join('|'), scoped = all.filter(i => !S.scope || (S.scope === 'tcg') === (i.kind === 'TCG cards'))
+    document.querySelectorAll('#scope button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S.scope))
+    if (menus.of !== all || menus.key !== menu) { menus = { of: all, key: menu }; pick('f-kind', 'Any', scoped, 'kind'); pick('f-line', 'Any', scoped.filter(i => !S.kind || i.kind === S.kind), 'line'); pick('f-set', 'Any', scoped.filter(i => (!S.kind || i.kind === S.kind) && (!S.line || i.line === S.line)), 'set') }
     const bad = typed && !S.dex, x = found = bad ? [] : Core.search(all, S, has), last = S.q.trim().split(/\s+/).pop() || '', q = Core.norm(last), sug = !S.dex && q.length > 1 && !/\d/.test(q) ? names.map((m, i) => [m, i + 1]).filter(([m]) => Core.norm(m).startsWith(q)).sort((a, b) => a[0].length - b[0].length).slice(0, 5) : []
     $('hints').innerHTML = (S.dex ? `<button data-a="unpoke" aria-pressed="true">Only ${esc(names[S.dex - 1])} #${S.dex} ✕</button>` : '') + sug.map(([m, d]) => `<button data-a="only" data-id="${d}">Only ${esc(m)} #${d}</button>`).join('')
     const unknown = S.sort === 'year' ? x.filter(i => !i.year).length : 0, st = S.set && sets.find(s => s.name === S.set)
@@ -96,7 +100,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     const ids = [...chosen].filter(i => k === 'owned' ? !P.owned[i] : !P.owned[i] && !P.wanted[i]), skip = chosen.size - ids.length; if (!ids.length) return toast(k === 'owned' ? 'All of those are already in your collection.' : 'You already have or want all of those.')
     chosen.clear(); await marks(ids.map(item => k === 'owned' ? { item, owned: { note: P.wanted[item]?.note }, wanted: null } : { item, owned: null, wanted: {} }), `Added ${many(ids.length, 'item')} to your ${k === 'owned' ? 'collection' : 'wishlist'}.${skip ? ` ${n(skip)} ${skip === 1 ? 'was' : 'were'} there already.` : ''}`)
   })
-  function reset(f = {}) { for (const k of [...F, 'q', 'poke']) $('f-' + k).value = ''; $('f-sort').value = 'best'; S.desc = false; for (const [k, v] of Object.entries(f)) { if (['line', 'set', 'kind'].includes(k)) $('f-' + k).innerHTML += opt(v, v, true); $('f-' + k).value = v } shown = 60; results() }
+  function reset(f = {}) { for (const k of [...F, 'q', 'poke']) $('f-' + k).value = ''; $('f-sort').value = 'best'; S.desc = false; S.scope = ''; for (const [k, v] of Object.entries(f)) { if (['line', 'set', 'kind'].includes(k)) $('f-' + k).innerHTML += opt(v, v, true); $('f-' + k).value = v } shown = 60; results() }
 
   // ---- collection and wishlist -----------------------------------------------------------------
   const V = { mine: { q: '', kind: '', sort: 'added', desc: true }, wish: { q: '', kind: '', sort: 'priority', desc: false } }
@@ -146,10 +150,11 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   // ---- binders --------------------------------------------------------------------------------------
   const lay = b => Core.layout(b, mine(), wants(), items, names), ids = x => x.map(i => i ? i.id : null)
   const blank = { name: '', colour: 'blue', pockets: 9, cols: 3, missing: false, picks: {}, fill: 'auto', sort: 'dex', desc: false, breaks: false, wanted: false, rule: {}, slots: [] }
-  const product = (name, line, colour, o = {}) => ({ name, colour, sort: 'set', breaks: true, missing: items.filter(i => [].concat(line).includes(i.line)).length <= 1000, rule: { line: [].concat(line) }, ...o })
+  const lines = () => lines.all ||= new Map(tally(items, 'line'))
+  const product = (name, line, colour, o = {}) => ({ name, colour, sort: 'set', breaks: true, missing: [].concat(line).reduce((a, l) => a + (lines().get(l) || 0), 0) <= 1000, rule: { line: [].concat(line) }, ...o })
   const PRESETS = () => PRESETS.all ||= [
     ['Your whole collection', [{ name: 'One of every Pokémon', fill: 'dex', breaks: true, wanted: true, colour: 'red' }, { name: 'Pokédex order' }, { name: 'By year of release', sort: 'year', breaks: true, colour: 'red' }, { name: 'By product type', sort: 'kind', breaks: true, colour: 'green' }, { name: 'Duplicates', rule: { spare: true }, colour: 'slate' }]],
-    ['One product', [product('Topsun', 'Topsun', 'blue'), product('Carddass', 'Carddass', 'green'), product('Sealdass', 'Sealdass', 'violet'), product('Meiji', 'Meiji', 'gold'), product('Seal gum', 'Seal gum', 'red'), product('Amada and Ensky', 'Amada and Ensky', 'violet'), product('Bread stickers', '', 'gold', { missing: false, rule: { set: ['Daiichi Pan bread stickers'] } }), product('Japanese promos', 'Japanese card game promos', 'slate')]],
+    ['One product', [product('Topsun', 'Topsun', 'blue'), product('Carddass', 'Carddass', 'green'), product('Sealdass', 'Sealdass', 'violet'), product('Meiji', 'Meiji', 'gold'), product('Seal gum', 'Seal gum', 'red'), product('Amada and Ensky', 'Amada and Ensky', 'violet'), product('Bread stickers', '', 'gold', { missing: false, rule: { set: ['Daiichi Pan bread stickers'] } }), product('Trading Card Game', 'Pokémon Trading Card Game', 'blue'), product('Japanese promos', 'Japanese card game promos', 'slate')]],
     ['More products', [product('PokéPark', 'PokéPark', 'green'), product('Topps', 'Topps', 'red'), product('Merlin', 'Merlin', 'blue'), product('Panini', 'Panini', 'gold'), product('Artbox', 'Artbox', 'violet'), product('Lamincards', 'Lamincards', 'slate'), product('Burger King', 'Burger King', 'red'), product('Tazos and coins', ['Tazos', 'Battling coins'], 'gold'), product('Arcade pieces', 'Arcade games', 'blue'), product('Playing cards', 'Playing cards and hanafuda', 'red'), product('Scratch cards', 'Tomy scratch cards', 'violet'), product('Capsule toys', 'Capsule toys', 'gold', { pockets: 4, cols: 2 }), product('Plush', 'Plush toys', 'green', { pockets: 4, cols: 2 }), product('Figures and toys', ['Figures and models', 'Toys'], 'slate', { pockets: 4, cols: 2 })]]]
   function binders() {
     if (open && P.binders.some(b => b.id === open)) return binder(); open = null
@@ -297,6 +302,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     if (key && !document.contains(a)) [...(inSheet ? $('sheet') : document).querySelectorAll(`[data-a="${key[0]}"]`)].find(x => x.dataset.id === key[1] && x.dataset.at === key[2])?.focus({ preventScroll: true })
   }
   const A = {
+    scope: d => { S.scope = d.id; for (const k of ['kind', 'line', 'set']) $('f-' + k).value = ''; shown = 60; try { localStorage.setItem('scope', d.id) } catch { } results() },
     several: () => { several = !several; chosen.clear(); results() }, pickall: () => { found.forEach(i => chosen.add(i.id)); results() }, picknone: () => { chosen.clear(); results() }, pickown: () => bulk('owned'), pickwish: () => bulk('wanted'),
     addown: () => editOwn(view === 'search' ? { title: S.q.trim(), dex: S.dex ? [S.dex] : [], kind: S.kind || undefined } : {}), photoown: () => editOwn({ title: $('text').value.trim() }, '', shot()), editown: d => editOwn(P.custom[d.id], d.id), instead: d => { $('dlg').close(); if (!P.owned[d.id]) own(d.id) },
     delown: d => guard(async () => { const t = title(d.id); $('dlg').close(); $('sheet').close(); await marks([{ item: d.id, owned: null, wanted: null }], `Deleted ${t}`, { [d.id]: null }) }), usephoto: d => guard(async () => { take(await call('/api/photo', { profile: P.id, item: d.id, images: [shot()] })); draw() }),
@@ -338,10 +344,15 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   return {
     async start(c) {
       sets = c.sets; C = c; names = c.names; kinds = c.kinds; items = Core.unpack(c); byId = new Map(items.map(i => [i.id, i])); for (const id of c.private) byId.get(id).ref = true; profs = live ? await api('/api/profiles') : structuredClone(demo.profiles)
-      let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; searchPage(); return items
+      let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; try { S.scope = ['tcg', 'non'].find(x => x === localStorage.getItem('scope')) || '' } catch { } searchPage(); return items
     },
     show(v) { view = v; if (v !== 'binders') { open = null; moving = picked = null } draw() },
     find: q => Core.search(items, { q }), photo: photoActs, open: id => { if (get(id)) sheet(id) },
+    // More of the catalogue, loaded after the page opened. c is what start() got, with the new entries at the end of items and sets.
+    add(c) {
+      sets = c.sets; C = c; const more = Core.unpack({ ...c, items: c.items.slice(items.length) }); items = items.concat(more); for (const i of more) byId.set(i.id, i); match = lines.all = PRESETS.all = null
+      if (view === 'search') results(); else if (!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) draw()
+    },
     async reload(id) { if (!live) return; profs = await call('/api/profiles'); be([id, P.id].find(x => profs.some(p => p.id === x)) || profs[0].id) }
   }
 }
