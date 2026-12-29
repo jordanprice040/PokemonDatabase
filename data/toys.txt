@@ -54,12 +54,14 @@ list order
 
 @ sitcute | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Kanto | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Kanto; year 2018; maker The Pokémon Company
+& https://pokepokerin.com/articles/2056137.html | year; product; set_name
 ? Released July 13 and November 16, 2018. The source does not say which Pokémon came out on which date.
 list index
 1-151=1-151
 
 @ sitcutejohto | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Johto | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Johto; year 2019; maker The Pokémon Company
+& https://pokepokerin.com/articles/2056137.html | year; product; set_name
 ? Released in Japan on June 8, 2019. Unown exists in all 28 shapes, listed one by one.
 skip 201
 list index
@@ -154,21 +156,26 @@ list order
 
 @ sitcutehoenn | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Hoenn | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Hoenn; maker The Pokémon Company
+& https://pokepokerin.com/articles/2056137.html | year 2021; product; set_name
 list order
 1: Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Azurill, Nosepass, Skitty, Delcatty, Sableye, Mawile, Aron, Lairon, Aggron, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Volbeat, Illumise, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord, Numel, Camerupt, Torkoal, Spoink, Grumpig, Spinda, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach, Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Castform Sunny Form, Castform Rainy Form, Castform Snowy Form, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Wynaut, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl, Huntail, Gorebyss, Relicanth, Luvdisc, Bagon, Shelgon, Salamence, Beldum, Metang, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza, Jirachi, Deoxys Normal Forme, Deoxys Attack Forme, Deoxys Defense Forme, Deoxys Speed Forme
 
 @ sitcutesinnoh | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Sinnoh | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Sinnoh; maker The Pokémon Company
+& https://pokepokerin.com/articles/2056137.html | year 2021; product; set_name
 list order
 1: Turtwig, Grotle, Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Starly, Staravia, Staraptor, Bidoof, Bibarel, Kricketot, Kricketune, Shinx, Luxio, Luxray, Budew, Roserade, Cranidos, Rampardos, Shieldon, Bastiodon, Burmy (Plant Cloak), Burmy (Sandy Cloak), Burmy (Trash Cloak), Wormadam (Plant Cloak), Wormadam (Sandy Cloak), Wormadam (Trash Cloak), Mothim, Combee, Vespiquen, Pachirisu, Buizel, Floatzel, Cherubi, Cherrim (Overcast Form), Cherrim (Sunshine Form), Shellos (West Sea), Shellos (East Sea), Gastrodon (West Sea), Gastrodon (East Sea), Ambipom, Drifloon, Drifblim, Buneary, Lopunny, Mismagius, Honchkrow, Glameow, Purugly, Chingling, Stunky, Skuntank, Bronzor, Bronzong, Bonsly, Mime Jr., Happiny, Chatot, Spiritomb, Gible, Gabite, Garchomp, Munchlax, Riolu, Lucario, Hippopotas, Hippowdon, Skorupi, Drapion, Croagunk, Toxicroak, Carnivine, Finneon, Lumineon, Mantyke, Snover, Abomasnow, Weavile, Magnezone, Lickilicky, Rhyperior, Tangrowth, Electivire, Magmortar, Togekiss, Yanmega, Leafeon, Glaceon, Gliscor, Mamoswine, Porygon-Z, Gallade, Probopass, Dusknoir, Froslass, Rotom, Heat Rotom, Wash Rotom, Frost Rotom, Fan Rotom, Mow Rotom, Uxie, Mesprit, Azelf, Dialga, Palkia, Heatran, Regigigas, Giratina (Altered Forme), Giratina (Origin Forme), Cresselia, Phione, Manaphy, Darkrai, Shaymin (Land Forme), Shaymin (Sky Forme), Arceus
 
 @ sitcuteunova | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Unova | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Unova; maker The Pokémon Company
+& https://pokepokerin.com/articles/2056137.html | year 2023; product; set_name
 list order
 1: Victini, Snivy, Servine, Serperior, Tepig, Pignite, Emboar, Oshawott, Dewott, Samurott, Patrat, Watchog, Lillipup, Herdier, Stoutland, Purrloin, Liepard, Pansage, Simisage, Pansear, Simisear, Panpour, Simipour, Munna, Musharna, Pidove, Tranquill, Male Unfezant, Female Unfezant, Blitzle, Zebstrika, Roggenrola, Boldore, Gigalith, Woobat, Swoobat, Drilbur, Excadrill, Audino, Timburr, Gurdurr, Conkeldurr, Tympole, Palpitoad, Seismitoad, Throh, Sawk, Sewaddle, Swadloon, Leavanny, Venipede, Whirlipede, Scolipede, Cottonee, Whimsicott, Petilil, Lilligant, Red-Striped Basculin, Blue-Striped Basculin, Sandile, Krokorok, Krookodile, Darumaka, Darmanitan Standard Mode, Darmanitan Zen Mode, Maractus, Dwebble, Crustle, Scraggy, Scrafty, Sigilyph, Yamask, Cofagrigus, Tirtouga, Carracosta, Archen, Archeops, Trubbish, Garbodor, Zorua, Zoroark, Minccino, Cinccino, Gothita, Gothorita, Gothitelle, Solosis, Duosion, Reuniclus, Ducklett, Swanna, Vanillite, Vanillish, Vanilluxe, Deerling Spring Form, Deerling Summer Form, Deerling Autumn Form, Deerling Winter Form, Sawsbuck Spring Form, Sawsbuck Summer Form, Sawsbuck Autumn Form, Sawsbuck Winter Form, Emolga, Karrablast, Escavalier, Foongus, Amoonguss, Male Frillish, Female Frillish, Male Jellicent, Female Jellicent, Alomomola, Joltik, Galvantula, Ferroseed, Ferrothorn, Klink, Klang, Klinklang, Tynamo, Eelektrik, Eelektross, Elgyem, Beheeyem, Litwick, Lampent, Chandelure, Axew, Fraxure, Haxorus, Cubchoo, Beartic, Cryogonal, Shelmet, Accelgor, Stunfisk, Mienfoo, Mienshao, Druddigon, Golett, Golurk, Pawniard, Bisharp, Bouffalant, Rufflet, Braviary, Vullaby, Mandibuzz, Heatmor, Durant, Deino, Zweilous, Hydreigon, Larvesta, Volcarona, Cobalion, Terrakion, Virizion, Tornadus Incarnate Forme, Tornadus Therian Forme, Thundurus Incarnate Forme, Thundurus Therian Forme, Reshiram, Zekrom, Landorus Incarnate Forme, Landorus Therian Forme, Kyurem, Black Kyurem, White Kyurem, Keldeo Ordinary Form, Keldeo Resolute Form, Meloetta Aria Forme, Meloetta Pirouette Forme, Genesect
 
 @ sitcutealola | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Alola | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Alola; maker The Pokémon Company
+& https://pokepokerin.com/articles/2056137.html | year 2025; name; product; set_name
+& https://game.watch.impress.co.jp/docs/news/2010121.html | year; product; set_name
 list order
 1: Alolan Rattata, Alolan Raticate, Alolan Raichu, Alolan Sandshrew, Alolan Sandslash, Alolan Vulpix, Alolan Ninetales, Alolan Diglett, Alolan Dugtrio, Alolan Meowth, Alolan Persian, Alolan Geodude, Alolan Graveler, Alolan Golem, Alolan Grimer, Alolan Muk, Alolan Exeggutor, Alolan Marowak, Rowlet, Dartrix, Decidueye, Litten, Torracat, Incineroar, Popplio, Brionne, Primarina, Pikipek, Trumbeak, Toucannon, Yungoos, Gumshoos, Grubbin, Charjabug, Vikavolt, Crabrawler, Crabominable, Oricorio (Baile Style), Oricorio (Pom-Pom Style), Oricorio (Pa'u Style), Oricorio (Sensu Style), Cutiefly, Ribombee, Rockruff, Lycanroc (Midday Form), Lycanroc (Midnight Form), Lycanroc (Dusk Form), Wishiwashi (Solo Form), Wishiwashi (School Form), Mareanie, Toxapex, Mudbray, Mudsdale, Dewpider, Araquanid, Fomantis, Lurantis, Morelull, Shiinotic, Salandit, Salazzle, Stufful, Bewear, Bounsweet, Steenee, Tsareena, Comfey, Oranguru, Passimian, Wimpod, Golisopod, Sandygast, Palossand, Pyukumuku, Type: Null, Silvally, Minior (Meteor Form), Minior (Red Core), Komala, Turtonator, Togedemaru, Mimikyu (Disguised Form), Mimikyu (Busted Form), Bruxish, Drampa, Dhelmise, Jangmo-o, Hakamo-o, Kommo-o, Tapu Koko, Tapu Lele, Tapu Bulu, Tapu Fini, Cosmog, Cosmoem, Solgaleo, Lunala, Nihilego, Buzzwole, Pheromosa, Xurkitree, Celesteela, Kartana, Guzzlord, Necrozma, Necrozma (Dusk Mane), Necrozma (Dawn Wings), Necrozma (Ultra), Magearna, Marshadow, Marshadow (Zenith), Poipole, Naganadel, Stakataka, Blacephalon, Zeraora
 
@@ -1045,6 +1052,7 @@ list order
 
 @ lego | toy | https://bulbapedia.bulbagarden.net/wiki/LEGO_Pok%C3%A9mon | LEGO Pokémon set
 = product LEGO Pokémon; maker LEGO
+& https://www.serebii.net/lego/ | name; card_number; product; year 2026; maker
 ~ year 2026
 72151: Eevee
 ~
@@ -1470,3 +1478,9 @@ K20272: Vaporeon (伊布家族星球 水伊布)
 K20273: Leafeon (伊布家族星球 叶伊布)
 K20274: Glaceon (伊布家族星球 冰伊布)
 K20278: 盆栽四合一套装
+
+@ legotag | toy | https://www.serebii.net/lego/ | LEGO Pokémon SMART Tag
+= product LEGO Pokémon; maker LEGO; year 2026
+4000701: Oran Berry Tag
+4000702: Trophy Tag
+4000703: Sitrus Berry Tag

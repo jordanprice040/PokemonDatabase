@@ -3,6 +3,8 @@
 # = field value; field value                   facts shared by the whole set
 # ? note                                       what the source leaves open
 # + field value; field value | field value     each card exists in each of these versions
+# & url | field; field value | 1-9, E1-E3      another source for these facts (name = who or what is shown), for the whole set or only these numbers.
+#                                              "field value" is added where the first source has nothing, and the line skips entries that say otherwise
 # ~ field value                                facts for the lines below only (an empty ~ clears them)
 # 1-9=1-9                                      card numbers = Pokédex numbers
 # 12: Name, Name                               names counted up from 12 (use | between names that contain a comma)
@@ -12,6 +14,9 @@
 
 @ topsun97 | topsun | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Topsun_Blue_&_Green | Topsun
 = product Topsun gum cards; year 1997; copyright_year 1995; language Japanese; maker Topsun
+& https://www.psacard.com/psasetregistry/non-sports/company-sets/1995-pokemon-japanese-topsun-blue-back/composition/20727 | back blue; name; card_number; product; year; language; maker
+& https://www.psacard.com/psasetregistry/tcg/company-sets/1995-pokemon-japanese-topsun-green-back/composition/18518 | back green; name; card_number; product; year; language; maker
+& https://yurutoreca.com/collection/pokemon-topsun | copyright_year
 ? ©1995 on the card is a copyright date, not the release year.
 + back blue | back green
 skip 6, 25, 94
@@ -34,6 +39,8 @@ list order
 
 @ carddass96p1 | carddass | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2 | Carddass Part 1
 = product Bandai Carddass; set_name Part 1; year 1996; language Japanese; maker Bandai
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | name; product; year; language; maker; border; printing; artwork
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | set_name; finish | 3, 6, 9, 52, 55, 63
 ? No source read so far says which number is printed on the card.
 + border green; printing green version | border red; printing red version
 skip 6, 21
@@ -45,6 +52,8 @@ list index
 
 @ carddass96p2 | carddass | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_2 | Carddass Part 2
 = product Bandai Carddass; set_name Part 2; year 1996; language Japanese; maker Bandai
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | name; product; year; language; maker; border; printing; artwork
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | set_name; finish | 23, 69-71, 75-76
 ? No source read so far says which number is printed on the card. Prism fronts peel like a sticker.
 + border green; printing green version | border red; printing red version
 list index
@@ -55,7 +64,10 @@ list index
 
 @ carddass97p3 | carddass | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_3_%26_4 | Carddass Part 3
 = product Bandai Carddass; set_name Part 3; year 1997; language Japanese; maker Bandai
-? The Pikachu is printed "FILE No. 025", so the printed number is probably the Pokédex number, not the checklist position.
+& https://www.psacard.com/psasetregistry/non-sports/company-sets/1997-pocket-monsters-carddass/composition/18328 | name; card_number dex; product; year; language; maker
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | artwork
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | set_name; finish | 3, 6, 36, 40, 55, 57-58, 69
+? The number printed as "FILE No." is the Pokédex number, not the checklist position.
 skip 6
 list index
 ~ artwork 1997 art
@@ -65,7 +77,10 @@ list index
 
 @ carddass97p4 | carddass | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_3_%26_4 | Carddass Part 4
 = product Bandai Carddass; set_name Part 4; year 1997; language Japanese; maker Bandai
-? The printed number is probably the Pokédex number, not the checklist position.
+& https://www.psacard.com/psasetregistry/non-sports/company-sets/1997-pocket-monsters-carddass/composition/18328 | name; card_number dex; product; year; language; maker
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | artwork
+& https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | set_name; finish | 2-4, 7-10, 36, 40
+? The number printed as "FILE No." is the Pokédex number, not the checklist position.
 list index
 ~ artwork 1997 art
 1=59; 5-6=147-148; 11-13=36,39-40; 14-16=63-65; 17-18=96-97; 19=122; 20=124; 21=132; 22-24=60-62; 25-26=72-73; 27-30=86-87,90-91; 31-35=116-119,129; 37=131; 38-39=7-8; 41-43=43-45; 44-45=54-55; 46-48=69-71; 49-50=79-80; 51-52=98-99; 53-54=120-121; 55-56=88-89; 57-59=92-94; 60-61=100-101; 62-63=109-110; 64=137; 65-66=41-42; 67-68=50-51; 69-71=66-68; 72-75=74-76,95; 76=126; 77=143
@@ -76,6 +91,8 @@ list index
 
 @ meiji97 | meiji | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Get_Cards | Meiji Get Card
 = product Meiji chocolate cards; set_name Get Cards; year 1997; language Japanese; maker Meiji
+& https://folio.fyi/blog/meiji-pokemon-cards | year; product; set_name; maker; language
+& https://folio.fyi/blog/meiji-pokemon-cards | name | 1-152, 154
 skip 150, 153
 ~ printing regular
 1-151=1-151
@@ -137,6 +154,8 @@ list order
 
 @ advp | promo | https://bulbapedia.bulbagarden.net/wiki/ADV-P_Promotional_cards_(TCG) | Japanese promo
 = product Pokémon Card Game promo; set_name ADV-P promo; language Japanese
+& https://www.serebii.net/card/advpromos/ | name; card_number; product; set_name; language
+& https://folio.fyi/blog/meiji-pokemon-cards | year 2004; name; card_number; set_name; marks; language | 51-62
 suffix /ADV-P
 ~ year 2003; marks CoroCoro Comic
 1: Kyogre ex, Groudon ex
@@ -171,8 +190,13 @@ suffix /ADV-P
 
 @ pcgp | promo | https://bulbapedia.bulbagarden.net/wiki/PCG-P_Promotional_cards_(TCG) | Japanese promo
 = product Pokémon Card Game promo; set_name PCG-P promo; language Japanese
+& https://www.serebii.net/card/pcgpromos/ | name; card_number; product; set_name; language | 1-10, 12-16, 20-26, 28-31, 33-107
+& https://www.serebii.net/card/pcgpromos/ | character; card_number; product; set_name; language | 11, 17-19, 27, 32, 108
+& https://folio.fyi/blog/meiji-pokemon-cards | year 2004; character; card_number; set_name; marks; language | 5-16
+& https://folio.fyi/blog/meiji-pokemon-cards | year 2005; character; card_number; set_name; marks; language | 63-75, 101-112
+& https://folio.fyi/blog/meiji-pokemon-cards | year 2006; character; artwork; card_number; set_name; marks; language | 134-139
 suffix /PCG-P
-? The list was read up to 140. Numbers 38 to 50 and 93 are PokéPark ride cards and sit with PokéPark.
+? Numbers 38 to 50 and 93 are PokéPark ride cards and sit with PokéPark.
 ~ year 2004; marks CoroCoro Comic
 1: Blastoise
 ~ year 2004; marks Battle Road Spring 2004
@@ -254,6 +278,8 @@ suffix /PCG-P
 
 @ dpp | promo | https://bulbapedia.bulbagarden.net/wiki/DP-P_Promotional_cards_(TCG) | Japanese promo
 = product Pokémon Card Game promo; set_name DP-P promo; language Japanese
+& https://folio.fyi/blog/meiji-pokemon-cards | year 2007; name; card_number; set_name; marks; language | 5-16, 34-45
+& https://folio.fyi/blog/meiji-pokemon-cards | year 2008; name; card_number; set_name; marks; language | 80-91
 suffix /DP-P
 ~ marks CoroCoro Comic
 1: Riolu
@@ -366,6 +392,7 @@ skip 6
 
 @ pparkride | pokepark | https://bulbapedia.bulbagarden.net/wiki/PCG-P_Promotional_cards_(TCG) | PokéPark ride promo
 = product PokéPark; set_name PCG-P promo; year 2005; language Japanese; marks ride logo
+& https://www.serebii.net/card/pcgpromos/ | name; card_number; set_name; language
 suffix /PCG-P
 skip 38, 40, 43, 44
 38: Lugia, Suicune, Munchlax, Rayquaza, Groudon, Pikachu, Celebi, Latios, Whismur, Torchic, Mudkip, Tauros, Jirachi
@@ -379,6 +406,7 @@ list order
 
 @ bk99 | burgerking | https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards | Burger King PokéTrivia
 = product Burger King PokéTrivia cards; year 1999; language English
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/1999-pokemon-burger-king/composition/23573 | name; card_number; product; year; language
 ? US cards. Canadian (no trivia, metric) and German versions also exist.
 + printing perforated edges | printing clean edges
 skip 25
@@ -386,6 +414,7 @@ skip 25
 
 @ merlin1 | merlin | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Merlin_Series_1 | Merlin series 1
 = product Merlin stickers series 1; year 1999; maker Merlin
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/1999-merlin-pokemon/composition/23855 | name; card_number; product; year; maker
 1-150=1-150
 151: Ash and Pikachu 1/4, Ash and Pikachu 2/4, Ash and Pikachu 3/4, Ash and Pikachu 4/4, Caterpie, Metapod, Butterfree, Paras, Parasect, Venonat, Venomoth, Dratini, Dragonair, Dragonite, Pikachu, Raichu, Magnemite, Magneton, Voltorb, Electrode, Mankey, Primeape, Machop, Machoke, Machamp, Hitmonlee, Hitmonchan, Charmander, Charmeleon, Charizard, Growlithe, Arcanine, Ponyta, Rapidash, Gastly, Haunter, Gengar, Bulbasaur, Ivysaur, Venusaur, Bellsprout, Weepinbell, Victreebel, Exeggcute, Exeggutor, Sandshrew, Sandslash, Diglett, Dugtrio, Rhyhorn, Rhydon, Jynx, Articuno, Rattata, Raticate, Meowth, Persian, Farfetch'd, Doduo, Dodrio, Ekans, Arbok, Zubat, Golbat, Koffing, Weezing, Abra, Kadabra, Alakazam, Drowzee, Hypno, Geodude, Graveler, Golem, Omanyte, Omastar, Kabuto, Kabutops, Squirtle, Wartortle, Blastoise, Psyduck, Golduck, Poliwag, Poliwhirl, Poliwrath, Ash 1/4, Ash 2/4, Ash 3/4, Ash 4/4
 ~ finish glitter
@@ -488,6 +517,7 @@ P1: Croconaw, Ledian, Cleffa, Togetic, Marill, Sunflora, Girafarig, Snubbull, Gr
 
 @ topps1 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trading_Cards_series_1 | Topps series 1
 = product Topps Pokémon trading cards; set_name Topps TV Animation series 1; year 1999; maker Topps
+& https://www.nslists.com/poketv1.htm | name; card_number; product; set_name; year; maker; printing; finish
 ? Foil cards come in smooth, sunray, flame and Poké Ball patterns. Which card exists in which pattern isn't listed.
 + printing blue Topps logo; finish no foil | printing black Topps logo; finish no foil | printing green Topps logo; finish no foil | printing red Topps logo; finish no foil | finish silver foil | finish rainbow foil
 1-76=1-76
@@ -495,7 +525,9 @@ TV1: Ash Ketchum, Pikachu, Misty, Brock, Staryu, Geodude, Professor Oak, Gary Oa
 
 @ topps2 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trading_Cards_series_2 | Topps series 2
 = product Topps Pokémon trading cards; set_name Topps TV Animation series 2; year 2000; maker Topps
-? Episode cards EP18 to EP25 and 27 chase cards could not be read.
+& https://www.nslists.com/poketv2.htm | name; card_number; product; set_name; year; maker
+& https://www.nslists.com/poketv2.htm | finish no foil
+& https://www.nslists.com/poketv2.htm | finish silver foil
 + finish no foil | finish silver foil | finish rainbow foil
 77-117=77-117
 HV1: Ash Ketchum, Jessie, Todd the Photographer, James, Cassidy
@@ -503,7 +535,8 @@ EP1: Pokémon - I Choose You!|Pokémon Emergency|Ash Catches a Pokémon|Challeng
 
 @ topps3 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trading_Cards_series_3 | Topps series 3
 = product Topps Pokémon trading cards; set_name Topps TV Animation series 3; year 2000; maker Topps
-? Not every chase card could be read.
+& https://www.nslists.com/poketv3.htm | name; card_number; product; set_name; year; maker
+? Six puzzle cards, P01 to P06, have no published names and are not entered.
 + finish no foil | finish silver foil | finish rainbow foil
 118-151=118-151
 HV6: Pikachu, Misty, Brock, Meowth, Butch, Tracey Sketchit, Professor Oak, Lapras, Snorlax, Marill, Nurse Joy, Officer Jenny
@@ -511,6 +544,9 @@ OR1: The Lost Lapras|Fit To Be Tied|Pikachu Re-Volts|The Crystal Onix|In the Pin
 
 @ toppsmovie1 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_the_First_Movie_Trading_Cards | Topps First Movie
 = product Topps Pokémon trading cards; set_name Topps Pokémon the First Movie; year 1999; maker Topps
+& https://www.nslists.com/pokemov1.htm | name; card_number; product; set_name; year; maker; printing
+& https://www.nslists.com/pokemov1.htm | finish no foil
+& https://www.nslists.com/pokemov1.htm | finish silver foil
 ? First printing has a blue logo, second printing a black one. Second-printing foils feel like sandpaper.
 + printing blue Topps logo; finish no foil | printing black Topps logo; finish no foil | finish silver foil | finish rainbow foil
 1: Legends|Awakenings|Consciousness and Congratulations|Leaving the Nest|The Proposition|Mechanical Mewtwo|Trying Out the New Toy|Rebellion|Ash and Company|Battle Before Lunch|Donphan|The Nefarious Team Rocket|The Invitation|Marina in Chaos|The Tempest - A Bad Omen|A Call to Arms|Underwater Adventure|The Temple of Mewtwo|The Stairwell|The Best of the Best|Introductions|The Trainer's Failure|Meowth Times Two|The Story of Mewtwo|The Battle of the Champions|Round One Equals Defeat|Stealing Pokémon|The Chase for Pikachu|Clones!!!|Rescuing Pikachu|Reunited!|The Battle Renewed|Psychic Showdown|The Ultimate Match|The Fight Rages|Ash's Sacrifice|The Tears of Pokémon|The Rebirth of Ash|Farewell|Like It Never Happened|The Future Looks Bright
@@ -519,6 +555,7 @@ E1: Bulbasaur, Ivysaur, Venusaur, Charmander, Charmeleon, Charizard, Squirtle, W
 
 @ toppsmovie1cut | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_the_First_Movie_Trading_Cards | Topps First Movie die-cut
 = product Topps Pokémon trading cards; set_name Topps Pokémon the First Movie; year 1999; maker Topps; printing die-cut embossed
+& https://www.nslists.com/pokemov1.htm | name; card_number; product; set_name; year; maker; printing
 D1: Bulbasaur, Ivysaur, Venusaur, Charmander, Charmeleon, Charizard, Squirtle, Wartortle, Blastoise, Dratini, Dragonair, Dragonite
 
 @ toppsmovie1promo | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_the_First_Movie_Trading_Cards | Topps First Movie promo
@@ -527,22 +564,28 @@ D1: Bulbasaur, Ivysaur, Venusaur, Charmander, Charmeleon, Charizard, Squirtle, W
 
 @ toppsmovie2 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_the_Movie_2000_Trading_Cards | Topps Movie 2000
 = product Topps Pokémon trading cards; set_name Topps Pokémon the Movie 2000; year 2000; maker Topps
+& https://www.nslists.com/pokemov2.htm | name; card_number; product; set_name; year; maker | 1-41, 43-71
 + finish no foil | finish silver foil | finish rainbow foil
 1: Togepi's On A Roll|Where Could It Lead?|A Pokémon Wonderland!|Enter Elekid|A New Friend|Exeggcute Plus One|The Underground Symphony|There's A Storm Brewing|Electric Battle|Could It Get Worse?|Success, Sunlight & Evolution?|Pikachu's Rescue Adventure|Introductions|Lawrence III|The Chess Game|1 Down, 3 To Go|A Day At Sea|Pokémon At Play|Stormy Seas|Magikarp Mayhem|Back In Pallet...|Natives|Prophecy Of The Future|The Lovely Melody|The Performance|The Banquet|A Challenge To Adventure|Going After Ash|Professor Oak's Findings|The Tumultuous Waters|Melody's Fancy Flying|The First Temple|Enter Zapdos|Pikachu Versus A Titan|2 Down, 1 To Go|Inside The Air-Ship|Natural Disasters|Articuno Attacks|Releasing The Titans|The Fall Of The Air-Ship
 41: Run For It!|The Watersprout|Two Treasures|Lugia Revealed|Battle In The Skies|Ash Is Chosen!|A Decision Is Made|Off To Save The World|Was This Trip Really Necessary?|Team Rocket To The Rescue|The Ice Temple|Three Treasures|A Narrow Escape|Flight Across The Ice|Farewell Team Rocket...|Hello Pokémon!|The Capture Of Lugia|Down Into The Depths|Misty To Ash's Aid|Three Treasures Complete|The Flute|Prophecy Fulfilled|The Titans Awaken|Lugia Rises!|A Fanciful Flight|The Beast Of The Sea|Peace Is Restored|Farewell Lugia|A Mother's Concern|It's Not Over Yet...|We're Blasting Off Again
 
 @ toppsmovie2st | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_the_Movie_2000_Trading_Cards | Topps Movie 2000 sticker card
 = product Topps Pokémon trading cards; set_name Topps Pokémon the Movie 2000; year 2000; maker Topps; printing sticker card
+& https://www.nslists.com/pokemov2.htm | name; card_number; product; set_name; year; maker; printing | S1-S6, S9-S10
 S1: Ash and Slowking|Articuno and Misty|Zapdos, Melody, and Tracey|Lugia and Pikachu|Moltres|Pikachu, Hoothoot, and Marill|Ledyba, Bellossom, and Squirtle|Bulbasaur and Pikachu|Elekid and Psyduck|Togepi, Snorlax, and Exeggcute
 
 @ toppschrome1 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Chrome_Trading_Cards_Series_1 | Topps Chrome series 1
 = product Topps Chrome Pokémon cards; set_name Topps Chrome series 1; year 2000; maker Topps
-? The set has 78 cards. The names of 75 to 78 were cut off, so they are not entered.
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/2000-topps-chrome-pokemon-tv/composition/16066 | name; card_number; product; year; maker
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/2000-topps-chrome-pokemon-tv/composition/16066 | finish chrome
+& https://www.nslists.com/pokchro1.htm | set_name
 + finish chrome | finish Spectra-Chrome | finish Sparkle-Chrome | finish Tekno-Chrome
 1-74=1-74
 
 @ toppschrome2 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Chrome_Trading_Cards_Series_2 | Topps Chrome series 2
 = product Topps Chrome Pokémon cards; set_name Topps Chrome series 2; year 2000; maker Topps
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/2000-topps-chrome-pokemon-tv/composition/16066 | name; card_number; product; year; maker
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/2000-topps-chrome-pokemon-tv/composition/16066 | finish chrome
 + finish chrome | finish Spectra-Chrome | finish Sparkle-Chrome | finish Tekno-Chrome
 79-151=79-151
 
@@ -555,7 +598,9 @@ Snap1: The Lovable Totodile|Old Friends and New|Cute and Snuggly|Chikorita Chall
 
 @ toppsjohto3 | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Johto_Series_3 | Topps Johto series 3 (Europe)
 = product Topps Pokémon trading cards; set_name Topps Johto series 3; year 2001; maker Topps
-? European version. The page says 70 cards; not all could be read.
+& https://www.nslists.com/pokjohuk.htm | name; product; set_name; year; maker
+& https://www.nslists.com/pokjohuk.htm | card_number | HV6-HV11, Snap1-Snap27
+? European version. A second checklist numbers the first 30 by Pokédex number (152 Chikorita to 249 Lugia), not 1 to 30, so check the number on the card. Six puzzle cards, P01 to P06, have no published names.
 + finish no foil | finish silver foil
 1: Chikorita, Cyndaquil, Totodile, Sentret, Hoothoot, Noctowl, Ledyba, Spinarak, Togepi, Mareep, Bellossom, Marill, Sudowoodo, Hoppip, Sunflora, Wooper, Quagsire, Wobbuffet, Girafarig, Pineco, Gligar, Snubbull, Heracross, Ursaring, Donphan, Stantler, Elekid, Miltank, Blissey, Lugia
 Snap1: The Lovable Totodile|Old Friends and New|Cute and Snuggly|Chikorita Challenge!|Unstoppable Team!|Heracross vs. Pinsir!|Heracross vs. Mecha Pinsir!|Is It a Donphan?|The Donphan Herd|Hoothoot Hide and Seek|Hoothoot Saves the Day|Joint Bellossom Attack!|Guest Dancer: Pikachu!|Hello Spinarak!|Spinning a Web for Thieves|Snubbull Trouble|Ferocious Fighter|Stantler Stampede!|Stantler Rescue!|Quagsire Sighting!|Captured Quagsire!|Ledyba Times Six!|Ledyba Capture!|Fighting Mad Ledyba!|Nurse Blissey!|Doctor's Examination|Blissey Surprise!
@@ -563,6 +608,8 @@ HV6: Butch, Tracey Sketchit, Professor Oak, Marill, Nurse Joy, Officer Jenny
 
 @ toppsjlc | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Johto_League_Champions_Trading_Cards | Topps Johto League Champions
 = product Topps Pokémon trading cards; set_name Topps Johto League Champions; year 2001; maker Topps
+& https://www.digitaltq.com/pokemontopps/johto-league-champions | name; product; set_name; maker
+& https://www.digitaltq.com/pokemontopps/johto-league-champions | card_number | 1-37
 + finish no foil | finish foil
 1=169; 2-4=172-174; 5=186; 6-7=196-197; 8-10=199-201; 11-12=205-206; 13-14=211-212; 15=215; 16-17=218-219; 18-21=222-225; 22-24=227-229; 25=230; 26=233; 27-29=236-238; 30=240; 31-36=243-248; 37=250
 Snap1: Got Miltank?|Electric Victory!|Brave Prince Ash!|Home Run Pokémon!|Hold On Brock!|Fossil Friends|The Messenger Pidgey|Zubat Times Two!|Chigusa's Hitmontop|Jungle Hijinks!|The Fishing Battle|The Most Beautiful Pokémon!
@@ -574,13 +621,13 @@ S1: Crobat, Pichu, Cleffa, Igglybuff, Politoed, Espeon, Umbreon, Slowking, Misdr
 
 @ toppsadv | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Advanced_Trading_Cards | Topps Advanced
 = product Topps Pokémon trading cards; set_name Topps Advanced; year 2003; maker Topps
-? The set has 90 cards. The list was read up to 77.
+& https://www.nslists.com/pokadv.htm | name; card_number; product; set_name; year; maker
 + finish no foil | finish foil
 1: Ash, Team Aqua, Professor Birch, Brock, Team Rocket, Team Magma, May, Max, Absol, Aggron, Altaria, Anorith, Armaldo, Aron, Azurill, Bagon, Banette, Beautifly, Blaziken, Cacnea, Cacturne, Camerupt, Carvanha, Castform, Combusken, Corphish, Cradily, Crawdaunt, Delcatty, Duskull, Dustox, Exploud, Feebas, Gardevoir, Glalie, Groudon, Grovyle, Grumpig, Hariyama, Illumise, Kecleon, Kirlia, Kyogre, Lairon, Latias, Latios, Lileep, Linoone, Lotad, Loudred, Ludicolo, Makuhita, Marshtomp, Masquerain, Medicham, Meditite, Minun, Mudkip, Nosepass, Numel, Nuzleaf, Pelipper, Plusle, Poochyena, Ralts, Roselia, Sableye, Salamence, Sceptile, Sealeo, Seedot, Seviper, Sharpedo, Shiftry, Shroomish, Skitty, Slakoth
 
 @ toppsadvc | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Advanced_Challenge_Trading_Cards | Topps Advanced Challenge
 = product Topps Pokémon trading cards; set_name Topps Advanced Challenge; year 2004; maker Topps
-? The set has 90 cards. The list was read up to 74.
+& https://www.nslists.com/pokadcha.htm | name; card_number; product; set_name; year; maker
 + finish no foil | finish foil
 1: Absol, Alakazam, Bagon, Baltoy, Barboach, Beautifly, Beldum, Blastoise, Blaziken, Breloom, Bulbasaur, Cascoon, Castform (Fire), Castform (Ice), Castform (Water), Charizard, Charmander, Chimecho, Clamperl, Claydol, Combusken, Corphish, Donphan, Dusclops, Dustox, Electrike, Electrode, Flygon, Girafarig, Golbat, Golduck, Gorebyss, Groudon, Grovyle, Gulpin, Huntail, Kyogre, Lombre, Lotad, Lunatone, Luvdisc, Manectric, Marshtomp, Mawile, Metagross, Metang, Mightyena, Milotic, Mudkip, Nincada, Ninjask, Oddish, Pikachu, Rayquaza, Regice, Regirock, Registeel, Relicanth, Salamence, Sceptile, Seviper, Shedinja, Shelgon, Shuppet, Silcoon, Slaking, Snorunt, Solrock, Spheal, Squirtle, Surskit, Swablu, Swalot, Swampert
 
@@ -597,6 +644,7 @@ S1: Rayquaza, Latios, Latias, Kyogre, Absol, Solrock, Kecleon, Minun, Roselia, S
 
 @ artboxst | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stickers_series_1 | Artbox sticker series 1
 = product Artbox Pokémon stickers; year 1999; maker Artbox
+& https://www.nslists.com/pokestk1.htm | name; card_number; product; year; maker
 ? Sources disagree on G18 (Ash or Koffing), so it is not entered. 18 super rare gold stickers are not listed by name.
 1-150=1-150
 ~ finish prism
@@ -606,6 +654,7 @@ G01: Misty, Gengar, Pinsir, Snorlax, Voltorb, Squirtle, Sandshrew, Pikachu, Mank
 
 @ flipzprem | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Action_Flipz_(Premier_Edition) | Action Flipz Premier Edition
 = product Artbox Action Flipz; set_name Premier Edition; year 1999; maker Artbox
+& https://www.nslists.com/pokeflip.htm | name; card_number; product; set_name; year; maker | 01-40, S-1-S-4, R-1, SP01-SP10, SR01-SR06, SR08, SR10, SG01
 01: Pikachu/Raichu, Abra/Kadabra, Clefairy/Clefable, Bellsprout/Weepinbell, Bulbasaur/Ivysaur, Caterpie/Metapod, Charmander/Charmeleon, Cubone/Marowak, Diglett/Dugtrio, Drowzee/Hypno, Ekans/Arbok, Exeggcute/Exeggutor, Eevee/Flareon, Gastly/Haunter, Geodude/Graveler, Goldeen/Seaking, Grimer/Muk, Growlithe/Arcanine, Hitmonlee, Horsea/Seadra, Jigglypuff/Wigglytuff, Kabuto/Kabutops, Koffing/Weezing, Krabby/Kingler, Machop/Machoke, Magnemite/Magneton, Mankey/Primeape, Meowth/Persian, Eevee/Jolteon, Nidoran♂/Nidorino, Nidoran♀/Nidorina, Oddish/Gloom, Omanyte/Omastar, Pidgey/Pidgeotto, Rattata/Raticate, Sandslash/Sandshrew, Spearow/Fearow, Squirtle/Wartortle, Voltorb/Electrode, Weedle/Kakuna
 S-1: Pikachu|Ash & friends and Team Rocket|Pikachu/Raichu|Ash and Pikachu
 R-1: Moltres
@@ -615,16 +664,19 @@ SG01: Pikachu, Butterfree, Chansey, Wartortle
 
 @ flipz1 | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Artbox_Series_1_Flipz | Action Flipz Series One
 = product Artbox Action Flipz; set_name Series One; year 1999; maker Artbox
+& https://www.nslists.com/pokflip1.htm | name; card_number; product; set_name; year; maker | S-1-S-10
 01: Bulbasaur/Ivysaur/Venusaur, Charmander/Charmeleon/Charizard, Squirtle/Wartortle/Blastoise, Caterpie/Metapod/Butterfree, Weedle/Kakuna/Beedrill, Pidgey/Pidgeotto/Pidgeot, Rattata/Raticate, Spearow/Fearow, Ekans/Arbok, Pikachu/Raichu, Sandshrew/Sandslash, Nidoran♀/Nidorina/Nidoqueen, Nidoran♂/Nidorino/Nidoking, Clefairy/Clefable, Vulpix/Ninetales, Jigglypuff/Wigglytuff, Zubat/Golbat, Oddish/Gloom/Vileplume, Paras/Parasect, Venonat/Venomoth, Diglett/Dugtrio, Meowth/Persian, Psyduck/Golduck, Mankey/Primeape, Growlithe/Arcanine, Poliwag/Poliwhirl/Poliwrath, Abra/Kadabra/Alakazam, Machop/Machoke/Machamp, Bellsprout/Weepinbell/Victreebel, Tentacool/Tentacruel, Geodude/Graveler/Golem, Ponyta/Rapidash, Slowpoke/Slowbro, Magnemite/Magneton, Farfetch'd, Doduo/Dodrio, Seel/Dewgong, Grimer/Muk, Shellder/Cloyster, Gastly/Haunter/Gengar, Onix, Drowzee/Hypno, Krabby/Kingler, Voltorb/Electrode, Exeggcute/Exeggutor, Cubone/Marowak, Hitmonlee, Hitmonchan, Lickitung, Koffing/Weezing, Rhyhorn/Rhydon, Chansey, Tangela, Kangaskhan, Horsea/Seadra, Goldeen/Seaking, Staryu/Starmie, Mr. Mime, Scyther, Jynx, Electabuzz, Magmar, Pinsir, Tauros, Magikarp/Gyarados, Lapras, Ditto, Eevee/Vaporeon, Eevee/Jolteon, Eevee/Flareon, Porygon, Omanyte/Omastar, Kabuto/Kabutops, Aerodactyl, Snorlax, Articuno, Zapdos, Moltres, Dratini/Dragonair/Dragonite, Mewtwo
 S-1: Pikachu, Venusaur, Charizard, Blastoise, Pikachu and Ash, Pikachu and Ash, Pikachu and Ash, Mewtwo, James, Jessie
 
 @ flipz1gold | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Artbox_Series_1_Flipz | Action Flipz Series One gold
 = product Artbox Action Flipz; set_name Series One; year 1999; maker Artbox
+& https://www.nslists.com/pokflip1.htm | name; card_number; product; set_name; year; maker
 + finish gold reverse | finish gold rainbow | finish gold prism
 R01: Misty, Gengar, Pinsir, Snorlax, Voltorb, Squirtle, Sandshrew, Pikachu, Mankey, Onix, Bulbasaur and Pikachu, Paras, Ekans, Group Shot, Zubat, Golbat, Ash, Koffing
 
 @ flipzadv | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Artbox_Advanced_Flipz | Advanced Flipz
 = product Artbox Advanced Flipz; maker Artbox
+& https://www.nslists.com/pokadvaf.htm | year 2003; name; card_number; product; maker
 + year 2003 | year 2006
 AF01: Treecko/Grovyle/Sceptile, Torchic/Combusken/Blaziken, Mudkip/Marshtomp/Swampert, Poochyena/Mightyena, Zigzagoon/Linoone, Wurmple/Silcoon/Beautifly, Wurmple/Cascoon/Dustox, Lotad/Lombre/Ludicolo, Seedot/Nuzleaf/Shiftry, Taillow/Swellow, Wingull/Pelipper, Ralts/Kirlia/Gardevoir, Surskit/Masquerain, Shroomish/Breloom, Slakoth/Vigoroth/Slaking, Nincada/Ninjask, Nincada/Shedinja, Whismur/Loudred/Exploud, Makuhita/Hariyama, Azurill/Marill/Azumarill, Skitty/Delcatty, Sableye, Aron/Lairon/Aggron, Meditite/Medicham, Electrike/Manectric, Plusle, Minun, Gulpin/Swalot, Carvanha/Sharpedo, Wailmer/Wailord, Numel/Camerupt, Torkoal, Spoink/Grumpig, Trapinch/Vibrava/Flygon, Cacnea/Cacturne, Swablu/Altaria, Seviper, Barboach/Whiscash, Corphish/Crawdaunt, Baltoy/Claydol, Lileep/Cradily, Anorith/Armaldo, Feebas/Milotic, Shuppet/Banette, Duskull/Dusclops, Pichu/Pikachu/Raichu
 R1: Elusive Relicanth, Bike Accident, Taillow Attacks, Rescue Attempt, Water Gun Attack, Pikachu Attack
@@ -635,6 +687,7 @@ AF47: Nosepass, Mawile, Volbeat, Illumise, Roselia, Spinda, Lunatone, Solrock, C
 
 @ actioncards04 | panini | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Advanced_Action_Cards | Advanced Action Card
 = product Pokémon Advanced Action Cards; year 2004
+& https://www.nslists.com/pokadvac.htm | name; card_number; product; year; maker
 ? Cards Inc. sold them in the UK, Panini in France and Italy.
 + maker Cards Inc. | maker Panini
 1: Treecko/Grovyle/Sceptile, Torchic/Combusken/Blaziken, Mudkip/Marshtomp/Swampert, Poochyena/Mightyena, Zigzagoon/Linoone, Wurmple/Silcoon/Beautifly/Cascoon/Dustox, Lotad/Lombre/Ludicolo, Seedot/Nuzleaf/Shiftry, Taillow/Swellow, Wingull/Pelipper, Ralts/Kirlia/Gardevoir, Surskit/Masquerain, Shroomish/Breloom, Slakoth/Vigoroth/Slaking, Abra/Kadabra/Alakazam, Nincada/Ninjask/Shedinja, Whismur/Loudred/Exploud, Makuhita/Hariyama, Goldeen/Seaking, Magikarp/Gyarados, Azurill/Marill/Azumarill, Geodude/Graveler/Golem, Skitty/Delcatty, Zubat/Golbat/Crobat, Tentacool/Tentacruel, Aron/Lairon/Aggron, Machop/Machoke/Machamp, Meditite/Medicham, Electrike/Manectric, Magnemite/Magneton, Voltorb/Electrode, Oddish/Gloom/Vileplume/Bellossom, Doduo/Dodrio, Gulpin/Swalot, Carvanha/Sharpedo, Wailmer/Wailord, Numel/Camerupt, Slugma/Magcargo, Grimer/Muk, Koffing/Weezing, Spoink/Grumpig, Sandshrew/Sandslash, Trapinch/Vibrava/Flygon, Cacnea/Cacturne, Swablu/Altaria, Barboach/Whiscash, Corphish/Crawdaunt, Baltoy/Claydol, Lileep/Cradily, Anorith/Armaldo
@@ -647,6 +700,7 @@ AF47: Nosepass, Mawile, Volbeat, Illumise, Roselia, Spinda, Lunatone, Solrock, C
 
 @ kellogg99 | snack | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Game_Tip_Cards_(Kellogg) | Kellogg's Game Tip Card
 = product Kellogg's Pokémon Game Tip Cards; year 1999; maker Kellogg's
+& https://www.nslists.com/pokgmtip.htm | name; card_number; product; year; maker
 ? Sold in Canada.
 1: Bulbasaur, Charmander, Squirtle, Pidgey, Pikachu, Clefairy, Jigglypuff, Meowth, Psyduck, Growlithe, Poliwag, Geodude, Slowpoke, Doduo, Grimer, Cubone, Horsea, Jynx, Eevee, Snorlax
 
@@ -700,17 +754,20 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 
 @ lamvert | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Vertical_Lamincards_Advanced | Vertical Lamincard Advanced
 = product Pokémon Lamincards; set_name Vertical Lamincards Advanced; year 2004; maker Edibas
+& https://dittodan.neocities.org/lamincard | year
 ? The set has 150 cards. The list was read up to 118.
 1: Ash and Brock and May, Ash, Brock, Professor Birch, May, Max, Team Magma, Team Rocket, Team Aqua, Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Azurill, Marill, Azumarill, Nosepass, Skitty, Delcatty, Sableye, Mawile, Aron, Lairon, Aggron, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Volbeat, Illumise, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord, Numel, Camerupt, Magcargo, Torkoal, Spoink, Grumpig, Spinda, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach
 101: Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius
 
 @ lamrain1 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Series_1 | Rainbow Lamincard series 1
 = product Pokémon Lamincards; set_name Rainbow Lamincards Series 1; year 2005; maker Edibas
+& https://dittodan.neocities.org/lamincard | year
 ? The list was read up to 130, in Pokédex order. The page says the set covers 1 to 150.
 1-150=1-150
 
 @ lamrainadv | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Advanced | Rainbow Lamincard Advanced
 = product Pokémon Lamincards; set_name Rainbow Lamincards Advanced; year 2005; maker Edibas
+? A second site gives 2006 for this set: https://dittodan.neocities.org/lamincard.
 ? The set has 150 cards. The list was read up to 130.
 1: Bulbasaur, Ash, Brock, Professor Birch, May, Max, Team Magma, Team Rocket, Team Aqua, Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Azurill, Marill, Azumarill, Nosepass, Skitty, Delcatty, Sableye, Mawile, Aron, Lairon, Aggron, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Volbeat, Illumise, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord, Numel, Camerupt, Magcargo, Torkoal, Spoink, Grumpig, Spinda, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach
 101: Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Pichu, Pikachu, Raichu, Wynaut, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl
@@ -724,12 +781,14 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 
 @ lam123 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Lamincards_Series_1,_2_%26_3 | Lamincard 2006
 = product Pokémon Lamincards; set_name Lamincards Series 1, 2 & 3; year 2006; maker Edibas
+& https://dittodan.neocities.org/lamincard | year
 ? The page covers 386 cards in three series and calls series 1 cards 1 to 151. The list was read up to 175.
 1-157=1-157; 158-175=158-168,169-175
 
 @ lamsquare | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Square_Lamincards_Series_1 | Square Lamincard series 1
 = product Pokémon Lamincards; set_name Square Lamincards Series 1; maker Edibas
-? The list was read up to 139, in Pokédex order. Sources on the same site give 2005 and 2006, so no year is recorded.
+& https://dittodan.neocities.org/lamincard | year 2006
+? The list was read up to 139, in Pokédex order. Bulbapedia gives both 2005 and 2006; a second site gives 2006.
 1-139=1-139
 
 @ topsuncut97 | sealgum | https://www.pokemonstickerpedia.com/toppu1997 | Topsun 1997 sticker
@@ -1039,6 +1098,7 @@ list order
 
 @ artboxalbum | artbox | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Artbox_stickers | Artbox sticker series 1, album bonus
 = product Artbox Pokémon stickers; year 1999; maker Artbox; marks came only with the Super Collection Album
+& https://www.nslists.com/pokestk1.htm | name; card_number; product; year; maker; marks
 B01: Raichu
 
 @ tazospin | tazo | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos | Indonesian Tazos Spin
@@ -1728,6 +1788,7 @@ P-01: Charizard, Blastoise, Mewtwo, Scyther, Aerodactyl, Zapdos, Articuno, Gyara
 
 @ coin99 | coin | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Battling_Coin_Game | Pokémon Battling Coin
 = product Pokémon Battling Coin Game; year 1999; maker Hasbro; language English
+& https://qv.neocities.org/pkmn/coins | name; card_number; product
 ? Coin 151, Mew, probably doesn't exist.
 ~ artwork green base
 1-3=1-3; 10-11=10-11; 13-15=13-15; 43-47=43-47; 69-71=69-71; 102-103=102-103; 114=114; 123=123; 127=127
@@ -1749,3 +1810,138 @@ P-01: Charizard, Blastoise, Mewtwo, Scyther, Aerodactyl, Zapdos, Articuno, Gyara
 56-57=56-57; 66-68=66-68; 106-107=106-107
 ~ artwork purple base
 63-65=63-65; 79-80=79-80; 96-97=96-97; 122=122; 124=124; 147-150=147-150
+
+# Cards found in a second checklist and not in the first.
+
+@ topps2 | topps | https://www.nslists.com/poketv2.htm | Topps series 2
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 2; year 2000; maker Topps
++ finish no foil | finish silver foil
+EP18: Tentacool and Tentacruel|The Ghost of Maiden Peak|Bye, Bye Butterfree|Abra and the Psychic Showdown|The Tower of Terror|Haunter vs. Kadabra|Primeape Goes Bananas|Pokémon Scent-Sation
+
+@ topps2stick | topps | https://www.nslists.com/poketv2.htm | Topps series 2 Stick-On
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 2; year 2000; maker Topps; printing Stick-On
+01: Wartortle, Nidoking, Poliwhirl, Arbok, Ditto, Jigglypuff, Geodude, Pikachu, Rattata, Charmander
+
+@ topps2clear | topps | https://www.nslists.com/poketv2.htm | Topps series 2 clear card
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 2; year 2000; maker Topps; printing clear card
+PC1: Pikachu, Bulbasaur, Charizard, Squirtle, Mewtwo
+
+@ topps2cut | topps | https://www.nslists.com/poketv2.htm | Topps series 2 die-cut
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 2; year 2000; maker Topps; printing die-cut
+EV1: Caterpie, Metapod, Butterfree, Oddish, Gloom, Vileplume, Abra, Kadabra, Alakazam, Pidgey, Pidgeotto, Pidgeot
+
+@ topps3 | topps | https://www.nslists.com/poketv3.htm | Topps series 3
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 3; year 2000; maker Topps
+OR19: The Mystery Menace
+
+@ topps3pop | topps | https://www.nslists.com/poketv3.htm | Topps series 3 pop-up
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 3; year 2000; maker Topps; printing pop-up
+1: Ash, Pikachu, Tracey, Misty, Team Rocket, Marill, Psyduck, Bulbasaur, Charizard, Squirtle
+
+@ topps3clear | topps | https://www.nslists.com/poketv3.htm | Topps series 3 clear card
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 3; year 2000; maker Topps; printing clear card
+PC6: Venonat, Mew, Togepi, Scyther, Lapras
+
+@ topps3cut | topps | https://www.nslists.com/poketv3.htm | Topps series 3 die-cut
+= product Topps Pokémon trading cards; set_name Topps TV Animation series 3; year 2000; maker Topps; printing die-cut
+EVO1: Weedle, Kakuna, Beedrill, Gastly, Haunter, Gengar, Nidoran♀, Nidorina, Nidoqueen, Machop, Machoke, Machamp
+
+@ toppsmovie2holo | topps | https://www.nslists.com/pokemov2.htm | Topps Movie 2000 First Appearance hologram
+= product Topps Pokémon trading cards; set_name Topps Pokémon the Movie 2000; year 2000; maker Topps; finish hologram
+1: Bellossom, Slowking, Hoothoot, Ledyba, Lugia, Elekid
+
+@ toppschrome1 | topps | https://www.nslists.com/pokchro1.htm | Topps Chrome series 1
+= product Topps Chrome Pokémon cards; set_name Topps Chrome series 1; year 2000; maker Topps
+& https://www.psacard.com/psasetregistry/tcg/english-company-sets/2000-topps-chrome-pokemon-tv/composition/16066 | name; card_number; product; year; maker
++ finish chrome | finish Spectra-Chrome | finish Sparkle-Chrome | finish Tekno-Chrome
+75-78=75-78
+
+@ toppsadv | topps | https://www.nslists.com/pokadv.htm | Topps Advanced
+= product Topps Pokémon trading cards; set_name Topps Advanced; year 2003; maker Topps
++ finish no foil | finish foil
+78: Spinda, Spoink, Swampert, Taillow, Torchic, Trapinch, Treecko, Vigoroth, Volbeat, Whiscash, Wynaut, Zigzagoon, Checklist
+
+@ toppsadvemb | topps | https://www.nslists.com/pokadv.htm | Topps Advanced embossed evolution
+= product Topps Pokémon trading cards; set_name Topps Advanced; year 2003; maker Topps; printing embossed evolution card
+1: Treecko, Grovyle, Sceptile, Mudkip, Marshtomp, Swampert, Torchic, Combusken, Blaziken, Ralts, Kirlia, Gardevoir, Whismur, Loudred, Exploud, Aron, Lairon, Aggron
+
+@ toppsadvpop | topps | https://www.nslists.com/pokadv.htm | Topps Advanced pop-up
+= product Topps Pokémon trading cards; set_name Topps Advanced; year 2003; maker Topps; printing pop-up
+1: Torchic, Mudkip, Pikachu, Treecko, Combusken, Groudon, Latios and Latias, Sceptile, Kyogre, Absol
+
+@ toppsadvc | topps | https://www.nslists.com/pokadcha.htm | Topps Advanced Challenge
+= product Topps Pokémon trading cards; set_name Topps Advanced Challenge; year 2004; maker Topps
++ finish no foil | finish foil
+75: Swellow, Taillow, Torchic, Torkoal, Treecko, Tropius, Venusaur, Vibrava, Wailmer, Wailord, Walrein, Whismur, Wingull, Wurmple, Zangoose, Checklist
+
+@ toppsadvccut | topps | https://www.nslists.com/pokadcha.htm | Topps Advanced Challenge die-cut
+= product Topps Pokémon trading cards; set_name Topps Advanced Challenge; year 2004; maker Topps; printing die-cut evolution card
+1: Bulbasaur, Ivysaur, Venusaur, Lotad, Lombre, Ludicolo, Spheal, Sealeo, Walrein, Slakoth, Vigoroth, Slaking, Trapinch, Vibrava, Flygon, Charmander, Charmeleon, Charizard
+
+@ toppsadvcpop | topps | https://www.nslists.com/pokadcha.htm | Topps Advanced Challenge pop-up
+= product Topps Pokémon trading cards; set_name Topps Advanced Challenge; year 2004; maker Topps; printing pop-up
+1: Absol, Treecko, Combusken, Pikachu, Venusaur, Marshtomp, Mudkip, Charizard, Grovyle, Torchic
+
+@ flippo01 | tazo | https://www.nslists.com/pok3dflp.htm | Smith's 3D Flippo
+= product Smith's Pokémon 3D Flippos; year 2001; maker Smith's
+? Sold in France. 1 to 25 came out in March, 26 to 45 in June and 46 to 70 in August.
+1: Ash, Pikachu/Raichu, Elekid, Chikorita, Bellossom, Sunflora, Cyndaquil, Totodile, Marill, Wooper, Slowking/Slowpoke/Slowbro, Sentret, Noctowl/Hoothoot, Togepi, Girafarig, Ursaring, Blissey, Ledyba, Heracross, Spinarak, Sudowoodo, Wobbuffet, Lugia, Gligar, Donphan, Chikorita/Bayleef/Meganium, Hoppip/Skiploom/Jumpluff, Cyndaquil/Quilava/Typhlosion, Totodile/Croconaw/Feraligatr, Marill/Azumarill, Chinchou/Lanturn, Ledyba/Ledian, Togepi/Togetic, Phanpy/Donphan, Swinub/Piloswine
+36: Pikachu/Raichu/Pichu, Natu/Xatu, Mareep/Flaaffy/Ampharos, Clefairy/Clefable/Cleffa, Jigglypuff/Wigglytuff/Igglybuff, Teddiursa/Ursaring, Snubbull/Granbull, Sentret/Furret, Onix/Steelix, Hitmonlee/Hitmonchan/Hitmontop, Bulbasaur/Ivysaur/Venusaur, Charmander/Charmeleon/Charizard, Squirtle/Wartortle/Blastoise, Caterpie/Metapod/Butterfree, Eevee/Vaporeon/Jolteon, Slugma/Magcargo, Zubat/Golbat/Crobat, Remoraid/Octillery, Geodude/Graveler, Pineco/Forretress, Pidgey/Pidgeotto/Pidgeot, Meowth/Persian, Abra/Kadabra/Alakazam, Scyther/Scizor, Larvitar/Pupitar/Tyranitar, Machop/Machoke/Machamp, Magnemite/Magneton, Horsea/Seadra/Kingdra, Gastly/Haunter/Gengar, Jynx/Smoochum, Houndour/Houndoom, Officer Jenny, Nurse Joy, Jessie, James
+
+@ flippo01slam | tazo | https://www.nslists.com/pok3dflp.htm | Smith's 3D Flippo slammer
+= product Smith's Pokémon 3D Flippos; year 2001; maker Smith's; marks slammer
+A: Ash
+B: Misty
+C: Brock
+D: Gary
+
+@ pcgp | promo | https://folio.fyi/blog/meiji-pokemon-cards | Japanese promo
+= product Pokémon Card Game promo; set_name PCG-P promo; language Japanese; year 2006; marks Meiji Chocolate
+suffix /PCG-P
+140: Pelipper, Lugia, Meditite, Samiya's Chatot, Sharpedo, Zangoose
+
+# Bandai Sealdass, the sticker line beside Carddass.
+
+@ sealdass | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
+= product Bandai Sealdass stickers; language Japanese; maker Bandai
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+? No source read says which part this seal is in. Parts 1 and 2 are from 1997, parts 3 and 4 from 1998. Two price lists put number 87 in different parts.
+1=1; 2=2; 3=3; 4=4; 5=5; 26=26; 27=27; 28=28; 29=29; 30=30; 31=31; 32=32; 33=33; 34=34; 37=37; 38=38; 39=39; 52=52; 53=53; 56=56; 57=57; 58=58; 65=65; 77=77; 78=78; 87=87; 102=102; 103=103; 104=104; 105=105; 106=106; 107=107; 108=108; 111=111; 112=112; 113=113; 114=114; 115=115; 123=123; 125=125; 127=127; 128=128; 133=133; 134=134; 135=135; 136=136
+
+@ sealdass2 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-2 | Sealdass Part 2
+= product Bandai Sealdass stickers; set_name Part 2; year 1997; language Japanese; maker Bandai
+& https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+6=6; 10=10; 11=11; 12=12; 13=13; 14=14; 15=15; 19=19; 20=20; 23=23; 24=24; 35=35; 36=36; 40=40; 41=41; 42=42; 46=46; 47=47; 48=48; 49=49; 50=50; 51=51; 63=63; 64=64; 66=66; 67=67; 68=68; 74=74; 75=75; 76=76; 95=95; 96=96; 97=97; 122=122; 124=124; 126=126; 132=132
+~ finish prism
+25=25; 143=143
+
+@ sealdass3 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-3 | Sealdass Part 3
+= product Bandai Sealdass stickers; set_name Part 3; year 1998; language Japanese; maker Bandai
+& https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+7=7; 8=8; 43=43; 44=44; 45=45; 54=54; 55=55; 59=59; 60=60; 61=61; 62=62; 69=69; 70=70; 71=71; 72=72; 73=73; 79=79; 80=80; 86=86; 90=90; 91=91; 98=98; 99=99; 116=116; 117=117; 118=118; 119=119; 120=120; 121=121; 129=129; 131=131; 147=147; 148=148; 149=149; 150=150
+~ finish prism
+9=9; 130=130; 144=144; 145=145; 146=146; 150=150
+
+@ sealdass4 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-4 | Sealdass Part 4
+= product Bandai Sealdass stickers; set_name Part 4; year 1998; language Japanese; maker Bandai
+& https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+16=16; 17=17; 18=18; 21=21; 22=22; 81=81; 82=82; 83=83; 84=84; 85=85; 88=88; 89=89; 92=92; 93=93; 94=94; 100=100; 101=101; 109=109; 110=110; 137=137; 138=138; 139=139; 140=140; 141=141; 142=142
+~ finish prism
+151=151
+
+@ sealdass2sp | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-2 | Sealdass Part 2
+= product Bandai Sealdass stickers; set_name Part 2; year 1997; language Japanese; maker Bandai
+list order
+1: Pikachu (Surfing)
+
+@ sealdass3sp | sealdass | https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958 | Sealdass Part 3
+= product Bandai Sealdass stickers; set_name Part 3; year 1998; language Japanese; maker Bandai
+list order
+1: Pikachu (Flying)
+
+@ carddass97sp | carddass | https://www.psacard.com/psasetregistry/non-sports/company-sets/1997-pocket-monsters-carddass/composition/18328 | Carddass 1997
+= product Bandai Carddass; year 1997; language Japanese; maker Bandai
+000: Bandai Starters
