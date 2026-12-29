@@ -486,5 +486,37 @@
   "why": "The open card database used here has no Japanese names yet for most Diamond & Pearl, Platinum, LEGEND, Black & White and XY sets, or for a few 2020 and 2021 sets.",
   "settle": "The database filling the gap, or another list that may be copied.",
   "url": "https://github.com/tcgdex/cards-database"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Mini Carddass, Animation Version",
+  "known": "Small cards with a gold back. One has been seen, Ditto 132.",
+  "why": "No list was found outside sales pages, and the cards name no maker.",
+  "settle": "Photos of any others you own, or of a list card.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Televi-kun magazine card game",
+  "known": "A February issue supplement. Clefairy in green has been seen. Mew, Meowth and Jigglypuff are remembered, each in green, blue, red and yellow.",
+  "why": "The issue's year and the full list are not confirmed.",
+  "settle": "Photos of any others you own, or of the box or rules.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Mega Get! cards",
+  "known": "The arcade game gives out random cards, and its 2023 set has 24. One from 2019 has been seen, Rowlet 14, which is probably from this game.",
+  "why": "No list of the cards was found.",
+  "settle": "Photos of any others you own, front and back.",
+  "url": "https://prtimes.jp/main/html/rd/p/000001181.000033062.html"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Center Online door stickers",
+  "known": "Stickers shaped like an open door, said to exist with and without the holo. Lucario with the holo has been seen.",
+  "why": "The year, the official name and the list are not known.",
+  "settle": "Photos of any others you own, or the order they came with.",
+  "url": null
  }
 ]

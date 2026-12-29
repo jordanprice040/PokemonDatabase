@@ -874,6 +874,8 @@ D41: Venusaur, Charizard, Blastoise, Beedrill, Raticate, Arbok, Pikachu, Nidoque
 @ amadadx1gold | amada | https://www.pokemonstickerpedia.com/amadasuperdx1998 | Amada Super DX 1998
 = product Amada Super DX stickers; year 1998; language Japanese; maker Amada; finish holo
 status reported
+& owner | name; product; language; maker; finish; printing | D78
+? The version with the gold name up the side is also called gold stamped, and collectors call it the rarer one.
 + printing plain name | printing gold name
 D77: Raichu, Arcanine, Magneton, Mr. Mime, Porygon, Mew
 
@@ -2890,7 +2892,7 @@ list order
 
 @ nissuidouble | snack | owner | Nissui Double Seal
 = product Nissui Double Seal stickers (ダブルシール); language Japanese; maker Nissui
-? From the X and Y years. The exact year and the size of the set are not known.
+? From the X and Y years, and usually said to have come with fish sausage. The exact year, the product and the size of the set are not known.
 01: Xerneas, Yveltal
 
 @ karutabw | playingcard | owner | Karuta picture card し
@@ -2905,9 +2907,9 @@ list order
 list order
 1: Ditto
 
-@ animini | other | owner | Small Animation Version card
-= product Small Pokémon cards, Animation Version; language Japanese; back gold
-? The maker and year are not printed on the card.
+@ animini | other | owner | Mini Carddass, Animation Version,
+= product Mini Carddass, Animation Version; language Japanese; back gold; size about half as wide and half as tall as a trading card
+? Mini Carddass is what collectors call it. The card itself says only Animation Version, and names no maker or year.
 132: Ditto
 
 @ kakumenko | other | owner | Amada Kaku Menko
@@ -2915,14 +2917,14 @@ list order
 133: Eevee
 
 @ televikun2 | other | owner | Televi-kun magazine card
-= product Televi-kun magazine cards (てれびくん); set_name February issue; language Japanese; back Pikachu crowd
-? The year is not printed on the card.
+= product Televi-kun magazine cards (てれびくん); set_name February issue; language Japanese; border green; back Pikachu crowd
+? From a card game that came with the magazine. Its owner remembers each Pokémon in green, blue, red and yellow. The year is not printed on the card.
 list order
 1: Clefairy
 
 @ bnam19 | other | owner | Bandai Namco Amusement card
 = product Bandai Namco Amusement Pokémon cards; copyright_year 2019; language Japanese; maker Bandai Namco Amusement; back Litten and Popplio
-? How it was given out is not known.
+? Collectors call it a Mega Get card. That fits, because the maker's arcade game Pokémon Mega Get! gives out cards (https://prtimes.jp/main/html/rd/p/000001181.000033062.html), but no source read names this one.
 14: Rowlet
 
 @ marumiyaspark | snack | owner | Marumiya sparkle sticker
@@ -2932,7 +2934,7 @@ list order
 
 @ pcosticker | other | owner | Pokémon Center Online sticker
 = product Pokémon Center Online stickers; language Japanese; maker The Pokémon Company; finish star holo; size die-cut; artwork Lucario and Blaziken in a doorway
-? The year and how it was given out are not known.
+? Collectors call these door stickers, and say that each one exists with and without the holo. The year and how it was given out are not known.
 list order
 1: Lucario
 
@@ -2955,7 +2957,7 @@ list order
 ~ artwork Kirlia and Gengar; border green; back silver
 035: Kirlia
 ~ artwork Skitty and Zigzagoon
-+ border pink; back purple | border silver; back logo on a landscape
++ border pink; back purple | border silver; back logo on a landscape; finish 3D for 3D glasses
 061: Skitty
 
 @ topvsdp | snack | owner | Top Seika Diamond & Pearl card
