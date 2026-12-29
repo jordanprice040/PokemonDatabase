@@ -18,6 +18,7 @@ from finder.schema import load_all
 NAME = "Oddbinder"
 CHUNK = 1000
 # An entry goes with the first source here that any of its facts came from, so leaving a source out leaves out everything that relied on it.
+# An entry first taken from Bulbapedia stays in its file even when another source now says the same (Collectible.bulbapedia() is "none"): the wording came from there.
 SOURCES = [
     dict(key="bulbapedia", hosts=("bulbagarden.net",), name="Bulbapedia", url="https://bulbapedia.bulbagarden.net/", licence="https://creativecommons.org/licenses/by-nc-sa/2.5/", licence_name="CC BY-NC-SA 2.5",
          note="Facts gathered from articles by Bulbapedia's contributors, rearranged into short entries. This file is shared under the same licence, for non-commercial use only:"),
@@ -38,7 +39,7 @@ def facts_file(items) -> dict:
     def ix(k, v):
         if v not in at[k]: at[k][v] = len(out[k]); out[k].append(v)
         return at[k][v]
-    for c in items: out["items"][c.id] = [ix("notes", c.notes), [[ix("fields", k), f.value, ["documented", "reported", "hand_checked"].index(f.status), ix("urls", f.source)] for k, f in c.facts.items()]]
+    for c in items: out["items"][c.id] = [ix("notes", c.notes), [[ix("fields", k), f.value, ["documented", "reported", "hand_checked"].index(f.status), ix("urls", f.source), *([[ix("urls", u) for u in f.also]] if f.also else [])] for k, f in c.facts.items()]]
     return out
 
 

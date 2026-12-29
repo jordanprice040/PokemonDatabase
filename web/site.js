@@ -4,7 +4,7 @@
   const VIEWS = ['search', 'mine', 'wish', 'binders', 'import', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
   const STATUS = { reported: 'collector report', hand_checked: 'checked in hand', documented: 'published reference' }
   let info, where, store, lib, ready = false, shown = null
-  const factsHtml = it => `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>)</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
+  const factsHtml = it => `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>${f.also.map(u => `, <a href="${esc(u)}" target="_blank" rel="noopener">also ${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join('')})</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
   async function api(path, b) {
     if (path === '/api/item') return Catalogue.item(await get(`data/facts-${where.get(b.id)}.json`), b.id)
     if (path === '/api/sheet') return Xlsx.read(await (await fetch(b.file)).arrayBuffer())

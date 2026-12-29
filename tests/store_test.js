@@ -18,4 +18,4 @@ if (c) {
   const newer = Store.readBackup(JSON.stringify({ ...f, profiles: [{ ...f.profiles[0], theme: 'dark' }] }), ctx).profiles[0]; assert.equal(newer.theme, 'dark')      // kept for a newer version
 }
 const m = parts && Catalogue.merge(parts, names)
-process.stdout.write(JSON.stringify({ out, brought: c && c.profiles, photos: c && [...c.photos].map(([n, b]) => [n, b.length]), item: facts && Catalogue.item(facts[0], facts[1]), catalog: m && m.catalog, where: m && Object.fromEntries([...m.where].slice(-1)) }))
+process.stdout.write(JSON.stringify({ out, brought: c && c.profiles, photos: c && [...c.photos].map(([n, b]) => [n, b.length]), item: facts && Catalogue.item(facts[0], facts[1]), catalog: m && m.catalog, where_all: m && Object.fromEntries(m.where), where: m && Object.fromEntries([...m.where].slice(-1)) }))
