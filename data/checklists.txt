@@ -121,6 +121,7 @@ list order
 
 @ meiji00gold | meiji | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Gold | Meiji 2000 gold card
 = product Meiji chocolate cards; set_name Meiji Gold; year 2000; language Japanese; maker Meiji; finish gold foil
+& https://dream-hobby.hatenablog.com/entry/2023/06/14/120617 | name; product; maker; set_name
 list index
 1: Chikorita, Cyndaquil, Totodile, Sentret, Hoothoot, Ledyba, Togepi, Bellossom, Marill, Heracross, Stantler, Elekid, Blissey, Lugia, Pikachu, Mr. Mime
 
@@ -1152,6 +1153,8 @@ list order
 
 @ kids | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids | Pokémon Kids figure
 = product Pokémon Kids; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | name; product; maker; year 1997 | 001-088
+& https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | name; product; maker; year 2000 | 166-171
 ? Figures 1 to 8 were first sold in part 1 (October 1996) and 1 to 20 in part 2 (December 1996). The page was read up to figure 171.
 ~ year 1997
 001: Squirtle, Charizard, Bulbasaur, Charmander, Jigglypuff, Pikachu, Slowbro, Mew, Venusaur, Blastoise, Dragonite, Raichu, Kangaskhan, Cubone, Psyduck, Poliwhirl, Clefairy, Mewtwo, Sandshrew, Nidoking, Wartortle, Voltorb, Weepinbell, Dratini, Wigglytuff, Porygon, Vaporeon, Raticate, Omanyte, Shellder, Eevee, Nidoqueen, Rhyhorn, Growlithe, Oddish
@@ -1782,6 +1785,7 @@ list order
 
 @ kit98 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kit_Models | Pokémon kit model
 = product Pokémon kit models; year 1998; maker Tomy with Auldey; language Japanese
+& https://dream-hobby.hatenablog.com/entry/2024/04/09/073335 | name; card_number; product; maker | 001-019
 ? 001 to 019 walk when wound up. P-01 to P-16 are the second release, called Plamon.
 001: Dragonite, Charizard, Pikachu, Venusaur, Blastoise, Rhydon, Clefairy, Lapras, Nidoking, Mewtwo, Surfing Pikachu, Magikarp, Poliwrath, Shellder, Porygon, Psyduck, Parasect, Cubone, Togepi
 P-01: Charizard, Blastoise, Mewtwo, Scyther, Aerodactyl, Zapdos, Articuno, Gyarados, Raichu, Venusaur, Pikachu, Mew, Dragonite, Squirtle, Charmander, Bulbasaur
