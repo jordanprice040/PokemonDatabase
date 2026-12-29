@@ -501,9 +501,9 @@ P1: Croconaw, Ledian, Cleffa, Togetic, Marill, Sunflora, Girafarig, Snubbull, Gr
 
 @ merlin6 | merlin | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Merlin_Series_6 | Merlin series 6 Advanced
 = product Merlin stickers series 6; year 2004; maker Merlin
-? The set has 240 stickers. Only 1 to 200 could be read.
+? The page counts 240 stickers but names only 1 to 203. It also mentions 15 quiz cards with letters on the back, without names.
 1: Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Abra, Kadabra, Alakazam, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Goldeen, Seaking, Magikarp, Gyarados, Azurill, Marill, Azumarill, Geodude, Graveler, Golem, Nosepass, Skitty, Delcatty, Zubat, Golbat, Crobat, Tentacool, Tentacruel, Sableye, Mawile, Aron, Lairon, Aggron, Machop, Machoke, Machamp, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Magnemite, Magneton, Voltorb, Electrode, Volbeat, Illumise, Oddish, Gloom, Vileplume, Bellossom, Doduo, Dodrio, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord
-101: Numel, Camerupt, Slugma, Magcargo, Torkoal, Grimer, Muk, Koffing, Weezing, Spoink, Grumpig, Sandshrew, Sandslash, Spinda, Skarmory, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach, Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Igglybuff, Jigglypuff, Wigglytuff, Feebas, Milotic, Castform, Staryu, Starmie, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Vulpix, Ninetales, Pichu, Pikachu, Raichu, Psyduck, Golduck, Wynaut, Wobbuffet, Natu, Xatu, Girafarig, Phanpy, Donphan, Pinsir, Heracross, Rhyhorn, Rhydon, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl, Huntail, Gorebyss, Relicanth, Corsola, Chinchou, Lanturn, Luvdisc, Horsea, Seadra, Kingdra, Bagon, Shelgon, Salamence, Beldum, Metang, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza
+101: Numel, Camerupt, Slugma, Magcargo, Torkoal, Grimer, Muk, Koffing, Weezing, Spoink, Grumpig, Sandshrew, Sandslash, Spinda, Skarmory, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach, Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Igglybuff, Jigglypuff, Wigglytuff, Feebas, Milotic, Castform, Staryu, Starmie, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Vulpix, Ninetales, Pichu, Pikachu, Raichu, Psyduck, Golduck, Wynaut, Wobbuffet, Natu, Xatu, Girafarig, Phanpy, Donphan, Pinsir, Heracross, Rhyhorn, Rhydon, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl, Huntail, Gorebyss, Relicanth, Corsola, Chinchou, Lanturn, Luvdisc, Horsea, Seadra, Kingdra, Bagon, Shelgon, Salamence, Beldum, Metang, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza, Heracross vs Magmar, Vigoroth vs Pikachu, Mudkip vs Torchic
 
 @ merlin7 | merlin | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Merlin_Series_7 | Merlin series 7 Ultimate
 = product Merlin stickers series 7; year 2005; maker Merlin
@@ -615,8 +615,7 @@ Snap1: Got Miltank?|Electric Victory!|Brave Prince Ash!|Home Run Pokémon!|Hold 
 
 @ toppsjlcst | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Johto_League_Champions_Trading_Cards | Topps Johto League Champions sticker
 = product Topps Pokémon trading cards; set_name Topps Johto League Champions; year 2001; maker Topps; printing sticker card
-? Stickers S32 to S37 were cut off, so they are not entered.
-S1: Crobat, Pichu, Cleffa, Igglybuff, Politoed, Espeon, Umbreon, Slowking, Misdreavus, Unown, Forretress, Dunsparce, Qwilfish, Scizor, Sneasel, Slugma, Magcargo, Corsola, Remoraid, Octillery, Delibird, Skarmory, Houndour, Houndoom, Kingdra, Porygon2, Tyrogue, Hitmontop, Smoochum, Magby, Raikou
+S1: Crobat, Pichu, Cleffa, Igglybuff, Politoed, Espeon, Umbreon, Slowking, Misdreavus, Unown, Forretress, Dunsparce, Qwilfish, Scizor, Sneasel, Slugma, Magcargo, Corsola, Remoraid, Octillery, Delibird, Skarmory, Houndour, Houndoom, Kingdra, Porygon2, Tyrogue, Hitmontop, Smoochum, Magby, Raikou, Entei, Suicune, Larvitar, Pupitar, Tyranitar, Ho-Oh
 
 @ toppsadv | topps | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Advanced_Trading_Cards | Topps Advanced
 = product Topps Pokémon trading cards; set_name Topps Advanced; year 2003; maker Topps
@@ -754,15 +753,14 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 @ lamvert | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Vertical_Lamincards_Advanced | Vertical Lamincard Advanced
 = product Pokémon Lamincards; set_name Vertical Lamincards Advanced; year 2004; maker Edibas
 & https://dittodan.neocities.org/lamincard | year
-? The set has 150 cards. The list was read up to 118.
+? The set has 150 cards. The list was read up to 145.
 1: Ash and Brock and May, Ash, Brock, Professor Birch, May, Max, Team Magma, Team Rocket, Team Aqua, Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Azurill, Marill, Azumarill, Nosepass, Skitty, Delcatty, Sableye, Mawile, Aron, Lairon, Aggron, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Volbeat, Illumise, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord, Numel, Camerupt, Magcargo, Torkoal, Spoink, Grumpig, Spinda, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach
-101: Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius
+101: Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Pichu, Pikachu, Raichu, Wynaut, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl, Huntail, Gorebyss, Relicanth, Luvdisc, Bagon, Shelgon, Salamence, Beldum, Metang, Metagross, Regirock, Regice, Registeel, Latias, Latios
 
 @ lamrain1 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Series_1 | Rainbow Lamincard series 1
 = product Pokémon Lamincards; set_name Rainbow Lamincards Series 1; year 2005; maker Edibas
 & https://www.pokecardex.com/en/series/LMN5 | name; card_number; product; year 2005
 & https://dittodan.neocities.org/lamincard | year
-? The list was read up to 130, in Pokédex order. The page says the set covers 1 to 150.
 1-150=1-150
 
 @ lamrainadv | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Advanced | Rainbow Lamincard Advanced
@@ -780,10 +778,10 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 
 @ lamrain2 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rainbow_Lamincards_Series_2 | Rainbow Lamincard series 2
 = product Pokémon Lamincards; set_name Rainbow Lamincards Series 2; maker Edibas
-? Sources on the same site give 2005 and 2006, so no year is recorded. The set has 150 cards. The list was read up to 121.
+? Sources on the same site give 2005 and 2006, so no year is recorded. The list calls one trainer "Aura".
 1-20=152-171; 21-22=173-174; 23-30=175-182; 31-60=185-214; 61-64=215-218; 65-66=220-221; 67-96=222-251
 97: Jirachi, Deoxys (Normal Forme), Bonsly, Munchlax
-101: Mew, Ash with Pikachu, Ash with Treecko, Ash with Grovyle, Ash with Taillow, Ash with Swellow, Ash with Corphish, Ash with Torkoal, Ash with Snorunt, Ash with Chikorita, Ash with Totodile, Ash with Cyndaquil, Ash with Squirtle, Ash with Charizard, Misty with Staryu, Misty with Starmie, Misty with Togepi, Misty with Togetic, Misty with Psyduck, Misty with Golduck, Misty with Goldeen
+101: Mew, Ash with Pikachu, Ash with Treecko, Ash with Grovyle, Ash with Taillow, Ash with Swellow, Ash with Corphish, Ash with Torkoal, Ash with Snorunt, Ash with Chikorita, Ash with Totodile, Ash with Cyndaquil, Ash with Squirtle, Ash with Charizard, Misty with Staryu, Misty with Starmie, Misty with Togepi, Misty with Togetic, Misty with Psyduck, Misty with Golduck, Misty with Goldeen, Brock with Mudkip, Brock with Forretress, Brock with Lotad, Brock with Lombre, Brock with Ludicolo, Brock with Vulpix, Brock with Crobat, Brock with Onix, Aura with Torchic, Aura with Wurmple, Aura with Silcoon, Aura with Beautifly, Aura with Skitty, Aura with Bulbasaur, Team Rocket with Meowth, Team Rocket with Wobbuffet, Team Rocket with Seviper, Team Rocket with Cascoon, Team Rocket with Dustox, Team Rocket with Chimecho, Deoxys (Normal Forme), Deoxys (Attack Forme), Deoxys (Defense Forme), Deoxys (Speed Forme), Mew, Celebi, Jirachi, Bonsly, Munchlax
 
 @ lam123 | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Lamincards_Series_1,_2_%26_3 | Lamincard 2006
 = product Pokémon Lamincards; set_name Lamincards Series 1, 2 & 3; year 2006; maker Edibas
@@ -794,8 +792,8 @@ H1: Venusaur, Charizard, Blastoise, Meowth, Psyduck, Poliwhirl, Pikachu, Mewtwo
 @ lamsquare | lamincard | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Square_Lamincards_Series_1 | Square Lamincard series 1
 = product Pokémon Lamincards; set_name Square Lamincards Series 1; maker Edibas
 & https://dittodan.neocities.org/lamincard | year 2006
-? The list was read up to 139, in Pokédex order. Bulbapedia gives both 2005 and 2006; a second site gives 2006.
-1-139=1-139
+? Bulbapedia gives both 2005 and 2006; a second site gives 2006.
+1-150=1-150
 
 @ topsuncut97 | sealgum | https://www.pokemonstickerpedia.com/toppu1997 | Topsun 1997 sticker
 = product Topsun seal gum stickers; set_name Topsun 1997; year 1997; language Japanese; maker Topsun

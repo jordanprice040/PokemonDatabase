@@ -29,13 +29,17 @@ SOURCES = [
          note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
     # Official cards TCGdex doesn't list yet (data/tcg_more.txt). Kept apart from TCGdex's, whose licence doesn't cover them.
     dict(key="moretcg", hosts=("serebii.net", "github.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
+    # Bulbapedia's own share-alike file for cards, apart from its other entries only so that it can load late. Leaving out "bulbapedia" leaves out both.
+    dict(key="bulbapediatcg", hosts=("bulbagarden.net",), late=True, name="Bulbapedia (official cards)", url="https://bulbapedia.bulbagarden.net/", licence="https://creativecommons.org/licenses/by-nc-sa/2.5/", licence_name="CC BY-NC-SA 2.5",
+         note="Names of official cards that neither TCGdex nor Serebii.net lists, from set pages by Bulbapedia's contributors. This file is shared under the same licence, for non-commercial use only:"),
     dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source."),
 ]
 
 
 def source_of(c) -> str:
     links = {(u.hostname or "", u.path + "/") for u in (urlparse(f.source) for f in c.facts.values())}
-    return next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(tuple(x + "/" for x in s.get("paths", [s.get("path", "")]))) for h, p in links for x in s["hosts"]))
+    key = next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(tuple(x + "/" for x in s.get("paths", [s.get("path", "")]))) for h, p in links for x in s["hosts"]))
+    return "bulbapediatcg" if key == "bulbapedia" and c.family == "tcg" else key
 
 
 def facts_file(items) -> dict:
@@ -61,7 +65,7 @@ def icon(size: int) -> bytes:
 
 
 def build(out: Path, public=False, without=()) -> dict:
-    unknown = set(without) - {s["key"] for s in SOURCES}
+    without = {*without, *(["bulbapediatcg"] if "bulbapedia" in without else [])}; unknown = set(without) - {s["key"] for s in SOURCES}
     if unknown: raise SystemExit(f"Unknown source: {', '.join(sorted(unknown))}. Choose from {', '.join(s['key'] for s in SOURCES)}.")
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(); web = lambda n: (ROOT / "web" / n).read_text(encoding="utf-8")
     files: dict[str, bytes] = {}; groups = {s["key"]: [] for s in SOURCES}; sources = []; kinds = []

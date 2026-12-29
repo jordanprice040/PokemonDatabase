@@ -139,7 +139,8 @@ def test_official_cards_from_other_lists():
     """tcg_more.txt: cards the main list lacks. Their versions are unknown, and each links to the page it was read on."""
     from finder.tcg import load as cards
     root = Path(__file__).resolve().parent.parent; c = cards(root / "data/tcg_more.txt"); by = {x.id: x for x in c}
-    assert len(by) == len(c) > 4000 and all(x.bulbapedia() == "none" and "finish" in x.unknown_fields() for x in c)
+    assert len(by) == len(c) > 5300 and all(x.bulbapedia() == ("all" if "bulbagarden" in x.facts["set_name"].source else "none") and "finish" in x.unknown_fields() for x in c)
     a = by["tcg-ja-s1w-001"]; assert (a.title.split(",")[0], a.get("character"), a.get("card_number"), a.get("language")) == ("Roselia 001/60", "Roselia", "001/60", "Japanese") and "serebii.net" in a.facts["character"].source
     assert by["tcg-en-smp-sm30a"].get("card_number") == "SM30a" and by["tcg-en-sm2-121a"].title.startswith("Choice Band 121a")
+    assert by["tcg-ja-adv3-047"].get("card_number") == "047/54" and not by["tcg-ja-dp1a-001"].get("card_number") and "isn't printed" in by["tcg-ja-dp1a-001"].notes       # Japanese DP cards have no number of their own
     assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")

@@ -340,6 +340,14 @@ def check_regions(reg: Registration, ref: Ref, layout: str, blur: float, skip=("
 def border_seen(reg: Registration, layout: str) -> bool: return bool(reg.seen[_px(regions(layout, "front")["border"])].mean() >= .45)
 
 
+def border_off(reg: Registration, ref: Ref, layout: str, blur: float) -> float | None:
+    """How far the border's colour is from this reference's, with the light fitted on the rest of the card. None if it can't be judged."""
+    px = _px(regions(layout, "front")["border"]); A = cv2.GaussianBlur(ref.img, (0, 0), max(blur, .4)).astype(np.float32)
+    ok = reg.seen & (reg.flat.max(2) < 250); rest = ok & ~cv2.dilate(px.astype(np.uint8), np.ones((9, 9))).astype(bool); rim = ok & px
+    if rest.sum() < 4000 or rim.sum() < .45 * px.sum(): return None
+    return float(np.abs(np.median((reg.flat - _light(reg.flat, A, rest)(A))[rim], 0)).max())
+
+
 def is_blank(ref: Ref, layout: str, region: str) -> bool:
     l, t, r, b = boxes(regions(layout, "front")[region], W, H)[0]; g = ref.img[t:b, l:r].astype(np.float32).mean(2)
     return bool((np.abs(g - np.median(g)) > 40).sum() <= 60)
