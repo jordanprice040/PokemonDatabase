@@ -33,8 +33,34 @@
   "wiki-merlin": ["Wikipedia: Merlin Publishing", "https://en.wikipedia.org/wiki/Merlin_Publishing"],
   "loosepacks": ["Loose Packs: Base Set print runs", "https://loosepacks.com/blogs/guides/pokemon-base-set-print-runs-how-to-tell-1st-edition-shadowless-unlimited-and-4th-print-apart"],
   "tomy-2013": ["Takara Tomy press release, 2013", "https://kyodonewsprwire.jp/release/201310025103"],
-  "kotaku-cuties": ["Kotaku: Alolan Sitting Cuties", "https://kotaku.com/pokemon-sitting-cuties-alola-generation-7-center-order-2000624487"]
+  "kotaku-cuties": ["Kotaku: Alolan Sitting Cuties", "https://kotaku.com/pokemon-sitting-cuties-alola-generation-7-center-order-2000624487"],
+  "wiki-pan": ["Japanese Wikipedia: Pokémon bread", "https://ja.wikipedia.org/wiki/ポケモンパン"],
+  "daiichi-25": ["Daiichi Pan press release, 2023", "https://resemom.jp/release/prtimes/20230905/103756.html"],
+  "pokumon-1997": ["Pokumon: JR East Stamp Rally 1997", "https://pokumon.com/japan-rail-east-stamp-rally-1997"],
+  "inside-suica": ["Inside Games: Stamp Rally 2006", "https://www.inside-games.jp/article/2006/07/30/18793.html"],
+  "dango-suica": ["Dango Hiroba: Pokémon Suica", "https://dango-hiroba.com/collection/2603/"],
+  "sora-2025": ["SoraNews24: Stamp Rally 2025", "https://soranews24.com/2025/08/01/tokyo-train-stations-giving-out-awesome-giant-pokemon-cards/"],
+  "inside-hana": ["Inside Games: Pokémon hanafuda", "https://www.inside-games.jp/article/2013/10/18/71253.html"],
+  "rareitem-trump": ["Rare Item Studio: red and green playing cards", "https://rare-item-studio.jp/2025/07/12/pokemon-trump-red-green/"],
+  "noble-coin": ["Noble Knight Games: Battling Coin Game", "https://www.nobleknight.com/P/2147777494/Pokemon-Battling-Coin-Game"],
+  "serebii-coin": ["Serebii Forums: Battling Coin Game", "https://forums.serebii.net/threads/pokemon-battling-coin-game.540216/"],
+  "dream-1997": ["Dream Hobby: Bandai capsule toys 1997", "https://dream-hobby.hatenablog.com/entry/2023/02/25/091201"],
+  "dream-1998": ["Dream Hobby: Bandai capsule toys 1998", "https://dream-hobby.hatenablog.com/entry/2023/02/25/092758"],
+  "dream-prize": ["Dream Hobby: Banpresto prizes 1998", "https://dream-hobby.hatenablog.com/entry/2023/07/21/083650"],
+  "tokiteto": ["Tokitetto: early Pokémon capsule figures", "https://tokiteto.chu.jp/0-note-pokemon_retro.htm"],
+  "wiki-jakks": ["Wikipedia: Jakks Pacific", "https://en.wikipedia.org/wiki/Jakks_Pacific"],
+  "serebii-lego": ["Serebii: LEGO Pokémon", "https://www.serebii.net/lego/"],
+  "huffpost-plush": ["HuffPost: spotting counterfeit plush", "https://www.huffpost.com/entry/10-tips-for-spotting-counterfeit-pok%C3%A9mon-plush_us_5a0d2514e4b03fe7403f832e"],
+  "pokevault-plush": ["PokéVault: how to avoid fakes", "https://pokevault.com/pages/how-to-avoid-fake-pokemon.php"],
+  "flipside-jungle": ["Flipside Gaming: Jungle misprints", "https://flipsidegaming.com/blogs/pokemon-blog/jungle-love-the-misprints-from-the-first-pokemon-expansion"],
+  "cardgrade-bs2": ["CardGrade: Base Set 2", "https://cardgrade.io/guides/pokemon/base-set-2"],
+  "bills-evo": ["Bill's Archive: XY Evolutions", "https://billsarchive.com/xy-evolutions.html"],
+  "cardszn-evo": ["CardSZN: reprints guide", "https://cardszn.com/blog/pokemon-card-reprints-guide/"],
+  "cardspicy-30": ["Card Spicy: 30th Classic Collection", "https://cardspicy.com/30th-anniversary-classic-collection/"],
+  "fromholo-30": ["Holo: checking a Classic Collection reprint", "https://magazine.fromholo.com/en/classic-collection-reprints-what-to-verify"],
+  "metamorph-25": ["Metamorph Center: Celebrations card list", "https://metamorphcenter.com/en/blogs/news/celebrations-lista-cartas"]
  },
+ "reprints": {"about": "Sets whose cards keep the number of the card they copy, while our list files them under a number of its own. The guide treats the number as not recorded for these, so it never rules one out by number.", "sets": ["Pokémon Trading Card Game, Celebrations Classic Collection (2021)", "Pokémon Trading Card Game, 30th Classic Collection (2026)"]},
  "lines": {
   "Topsun": {
    "history": [
@@ -235,7 +261,11 @@
    "history": [
     {"on": "Sitting Cuties", "text": "This line gives every Pokémon a small sitting plush, released one generation at a time. The Alola group came out on September 9, 2025.", "by": ["kotaku-cuties"]}
    ],
-   "tips": []
+   "tips": [
+    {"title": "Signs of a fake", "text": "Look at the tag sewn into the bottom. Faded or crooked text and spelling mistakes are warning signs. A tag that says “Pokémon Center” proves nothing by itself.", "by": ["huffpost-plush"]},
+    {"on": "Pokédoll", "title": "The Pokédoll tag", "text": "The pennant-shaped Pokédoll tag is the one copied most often. It hasn’t been used since 2007. On a real old red tag, the word PokéDoll has a black shadow under the letters.", "by": ["huffpost-plush", "pokevault-plush"]},
+    {"title": "Factory rejects", "text": "Some plush sold cheaply are real ones that failed inspection. They can lack a paper tag, an ear or a tail, or have bad stitching.", "by": ["huffpost-plush", "pokevault-plush"]}
+   ]
   },
   "PokéPark": {
    "history": [
@@ -273,7 +303,12 @@
    "tips": [
     {"on": "English Base Set", "title": "1st Edition, Shadowless or Unlimited", "text": "Look at the right-hand edge of the picture frame. No shadow plus a 1st Edition stamp is 1st Edition. No shadow and no stamp is Shadowless. A shadow and no stamp is Unlimited.", "by": ["loosepacks"]},
     {"on": "English Base Set", "title": "The Machamp trap", "text": "The Machamp from the starter deck always has the 1st Edition stamp, so on that card the stamp alone says little.", "by": ["loosepacks"]},
-    {"on": "English Base Set", "title": "The 1999-2000 print", "text": "A later print reads “1999-2000” in the copyright line at the bottom instead of “1999”.", "by": ["loosepacks"]}
+    {"on": "English Base Set", "title": "The 1999-2000 print", "text": "A later print reads “1999-2000” in the copyright line at the bottom instead of “1999”.", "by": ["loosepacks"]},
+    {"on": "English cards", "title": "Base Set or Base Set 2", "text": "Look to the right, just below the picture. Base Set has no symbol there. Base Set 2 has a Poké Ball with a 2, and its cards are numbered out of 130 instead of 102.", "by": ["cardgrade-bs2"]},
+    {"on": "English Jungle", "title": "The missing Jungle symbol", "text": "Some holo cards from Jungle were printed without the set symbol, so people take them for Base Set. The number settles it: Jungle is numbered out of 64.", "by": ["flipside-jungle"]},
+    {"on": "English cards", "title": "Base Set or Evolutions", "text": "Evolutions from 2016 reuses many Base Set pictures. Its cards say 2016 at the bottom, have a set symbol and are numbered out of 108.", "by": ["bills-evo", "cardszn-evo"]},
+    {"on": "Celebrations Classic Collection", "title": "The 25th anniversary reprints", "text": "These 2021 reprints keep the number of the original, so Charizard still says 4/102. Look for the anniversary stamp beside the picture: a Pikachu head with a 2 and a 5 for cheeks. An original has no such stamp.", "by": ["metamorph-25"]},
+    {"on": "30th Classic Collection", "title": "The 30th anniversary reprints", "text": "These 2026 reprints keep the original’s number, and even its old copyright line. Look for a gold border and a small Pikachu-eared 30 stamp at the lower right of the picture.", "by": ["cardspicy-30", "fromholo-30"]}
    ],
    "unknown": ["Most Japanese sets from the Diamond & Pearl to XY years are missing from our list, so a Japanese card from then may not come up."],
    "ask": {
@@ -294,17 +329,70 @@
    }
   },
   "Playing cards and hanafuda": {
-   "history": [],
+   "history": [
+    {"on": "Red and green decks", "text": "Nintendo made the red and green decks during the first Pokémon boom, with Pokémon from the Red and Green games. The package shows Charizard and Venusaur.", "by": ["rareitem-trump"]},
+    {"on": "Hanafuda", "text": "The hanafuda deck with Pokémon from Red and Green came out in Japan on November 29, 2013. It has 48 picture cards and one blank white card.", "by": ["inside-hana"]}
+   ],
    "tips": [],
    "ask": {
     "back": {"q": "What is on the back?"},
     "number": {"q": "Which card is it?", "help": "The suit and value, or the month for hanafuda."}
-   }
+   },
+   "unknown": ["How the backs of the Gold and Silver decks differ. We found no source we could read that describes them."]
   },
   "Tomy scratch cards": {
    "history": [],
    "tips": [],
    "unknown": ["The rules of the game, and any difference between print runs. We found no source that settles either."]
+  },
+  "Food and snack extras": {
+   "history": [
+    {"on": "Daiichi Pan bread stickers", "text": "The Japanese bakery Daiichi Pan put Pokémon bread on sale on June 1, 1998. Each bag hides one vinyl sticker, and a few products have two.", "by": ["daiichi-25", "wiki-pan"]},
+    {"on": "Daiichi Pan bread stickers", "text": "A series has about 20 designs and is replaced after a month and a half to two months. The 100th series arrived in April 2009.", "by": ["wiki-pan"]}
+   ],
+   "tips": [
+    {"on": "Bread stickers", "title": "Japanese or Korean", "text": "Pokémon bread was also sold in South Korea, made by another company, SPC Samlip. It returned there in February 2022. Check which country a sticker came from before you match it with this list, which covers only the Japanese ones.", "by": ["wiki-pan"]}
+   ],
+   "unknown": ["The year of most Japanese bread stickers. The maker lists them by series, without dates."]
+  },
+  "Trains and transit": {
+   "history": [
+    {"on": "JR East Stamp Rally", "text": "JR East held its first Pokémon stamp rally from August 9 to 17, 1997, at 30 stations in Tokyo. The 100,000 tickets sold out early. A full set of stamps earned a folder with two promo cards, Mew and Surfing Pikachu.", "by": ["pokumon-1997"]},
+    {"on": "Suica card", "text": "The Pikachu Suica fare card went on sale on July 29, 2006, the first day of that year’s rally. It cost 2,000 yen, and 100,000 were made.", "by": ["inside-suica", "dango-suica"]},
+    {"on": "JR East Stamp Rally", "text": "In 2025, six stamps earned a jumbo Pikachu ex card, handed out at NewDays shops in the stations.", "by": ["sora-2025"]}
+   ],
+   "tips": [
+    {"on": "1997 rally cards", "title": "Rally card or magazine card", "text": "Mew and Pikachu look a lot like cards that came with CoroCoro Comic. The rally Mew has the same picture as the magazine’s Mew but isn’t glossy. The magazine’s Surfing Pikachu is glossy and has a different background.", "by": ["pokumon-1997"]}
+   ]
+  },
+  "Battling coins": {
+   "history": [
+    {"text": "Hasbro sold this coin-spinning game in 1999. The brass coins came three to a pack, chosen at random, each with a picture of a Pokémon.", "by": ["noble-coin", "serebii-coin"]}
+   ],
+   "tips": [],
+   "unknown": ["Whether a Mew coin exists. Our list has 150 coins and no Mew."]
+  },
+  "Capsule toys": {
+   "history": [
+    {"on": "Unpainted figures", "text": "Bandai’s first Pokémon capsule figures were small and unpainted. They came out in four parts from 1996 into 1997, three figures to a 100-yen capsule.", "by": ["tokiteto"]},
+    {"on": "Full Color", "text": "The painted Full Color Collection followed in February 1997, also at 100 yen. By the end of that year it had nine parts, and Full Color Stadium joined it in 1998.", "by": ["dream-1997", "dream-1998"]}
+   ],
+   "tips": [
+    {"on": "Bandai figures", "title": "Unpainted or Full Color", "text": "The first figures are one plain colour all over, and each design was made in several colours. A figure painted in more than one colour belongs to a Full Color series or something later.", "by": ["tokiteto"]},
+    {"on": "Unpainted figures", "title": "Metallic colours", "text": "Ones in a metallic colour come from a version labelled as exclusive to “CoroCoro Shops”, not from the normal capsules.", "by": ["tokiteto"]},
+    {"on": "Unpainted figures", "title": "Not an eraser", "text": "They have a hole for the end of a pencil. They look like erasers and are often called that, but they don’t erase anything.", "by": ["tokiteto"]}
+   ],
+   "unknown": ["How to tell the parts of Full Color Collection apart by looking at a figure. Pikachu alone is in several of them."]
+  },
+  "Toys": {
+   "history": [
+    {"on": "Banpresto prizes, 1998", "text": "Banpresto made prizes for arcade machines in Japan, such as stamps, key chains and money boxes. They were won, not sold in shops.", "by": ["dream-prize"]},
+    {"on": "Jakks Pacific figures", "text": "Jakks Pacific signed a deal in June 2006 to make Pokémon toys.", "by": ["wiki-jakks"]},
+    {"on": "LEGO", "text": "The first LEGO Pokémon sets came out around the end of February 2026.", "by": ["serebii-lego"]}
+   ],
+   "tips": [
+    {"on": "Burger King, 1999", "title": "Recalled Poké Balls", "text": "The Poké Balls that held Burger King’s 1999 toys were recalled in December 1999, because half a ball can cover a small child’s nose and mouth. Keep them away from young children. The toys inside were not part of the recall.", "by": ["wiki-bk"]}
+   ]
   }
  },
  "ask": {
