@@ -14,7 +14,7 @@ python -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
 & "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" app.py
 ```
 
-Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
+Your browser opens http://127.0.0.1:8765. After the first setup, double-click `Start Oddbinder.bat` instead. If the app is already running, it just opens the browser. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
 
 ## Search, collection and binders
 
