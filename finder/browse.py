@@ -8,7 +8,7 @@ KINDS = ["Cards", "Stickers", "Arcade pieces", "Discs and coins", "Plush", "Figu
 CARD, STICKER, ARCADE, DISC, PLUSH, FIGURE, OTHER = range(len(KINDS))
 # family -> what the page calls it, and its product type unless the product name says otherwise
 LINES = {"snack": ("Food and snack extras", CARD), "topps": ("Topps", CARD), "amada": ("Amada and Ensky", STICKER), "arcade": ("Arcade games", ARCADE), "merlin": ("Merlin", CARD), "figure": ("Figures and models", FIGURE),
-         "lamincard": ("Lamincards", CARD), "artbox": ("Artbox", CARD), "plush": ("Plush toys", PLUSH), "sealgum": ("Seal gum", STICKER), "carddass": ("Carddass", CARD), "meiji": ("Meiji", CARD), "burgerking": ("Burger King", CARD),
+         "lamincard": ("Lamincards", CARD), "artbox": ("Artbox", CARD), "plush": ("Plush toys", PLUSH), "toy": ("Toys", FIGURE), "sealgum": ("Seal gum", STICKER), "carddass": ("Carddass", CARD), "meiji": ("Meiji", CARD), "burgerking": ("Burger King", CARD),
          "topsun": ("Topsun", CARD), "promo": ("Japanese card game promos", CARD), "tazo": ("Tazos", DISC), "panini": ("Panini", CARD), "coin": ("Battling coins", DISC), "pokepark": ("PokéPark", CARD), "transit": ("Trains and transit", OTHER),
          "jbase": ("Japanese Base Set", CARD)}
 
