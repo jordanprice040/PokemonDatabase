@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from test_finder import CAT, ROOT, claims, eng, shot, svc  # noqa: F401
 from finder import names
@@ -121,4 +122,24 @@ def test_official_cards():
     assert not any(x.get("character") == "Charizard" for x in c if x.id.startswith("tcg-ja-pmcg1-"))       # these two are already in catalog.json, with pictures
     e = Engine(z, root); assert e.identify([], "charizard base set shadowless 1st edition")["candidates"][0]["id"] == "tcg-en-base1-4-holo-shadowless-stamp-1st-edition"
     assert claims.parse("Pokemon TCG Pikachu")["family"] == "tcg"
+    v = by["tcg-ja-vs1-001-holo"]; assert v.title.startswith("Falkner's Pidgeot 001/141") and v.get("character") == "Pidgeot"          # the source's Japanese name is a machine translation
+    assert not any(re.search("[ぁ-ヿ一-鿿]", x.title.split(",")[0]) for x in c if x.id.startswith(("tcg-ja-neo", "tcg-ja-pcg1-", "tcg-ja-vs1-")) and x.get("character"))
+    assert any("machine translated" in x.notes for x in c if x.id.startswith("tcg-ja-pcg2-")) and by["tcg-en-dpp-dp09-holo"].title.startswith("Torterra LV.X")
+    assert by["tcg-en-base1-4-holo-unlimited"].facts["card_number"].also and not any(f.also for f in v.facts.values())
+
+
+def test_reprints_carry_the_old_number():
+    """Classic Collection cards print the number of the card they copy. The ids keep the place in the set."""
+    from finder.tcg import load as cards
+    c = {x.id: x.get("card_number") for x in cards(Path(__file__).resolve().parent.parent / "data/tcg.txt") if x.id.startswith(("tcg-en-cel25cc-", "tcg-en-30th-c-"))}
+    assert len(c) == 55 and c["tcg-en-cel25cc-cc002-holo"] == "4/102" and c["tcg-en-30th-c-018-holo-stamp-30th-anniversary"] == "94/102"
+
+
+def test_official_cards_from_other_lists():
+    """tcg_more.txt: cards the main list lacks. Their versions are unknown, and each links to the page it was read on."""
+    from finder.tcg import load as cards
+    root = Path(__file__).resolve().parent.parent; c = cards(root / "data/tcg_more.txt"); by = {x.id: x for x in c}
+    assert len(by) == len(c) > 4000 and all(x.bulbapedia() == "none" and "finish" in x.unknown_fields() for x in c)
+    a = by["tcg-ja-s1w-001"]; assert (a.title.split(",")[0], a.get("character"), a.get("card_number"), a.get("language")) == ("Roselia 001/60", "Roselia", "001/60", "Japanese") and "serebii.net" in a.facts["character"].source
+    assert by["tcg-en-smp-sm30a"].get("card_number") == "SM30a" and by["tcg-en-sm2-121a"].title.startswith("Choice Band 121a")
     assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")

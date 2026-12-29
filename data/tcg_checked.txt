@@ -1,0 +1,181 @@
+# English cards whose number and name are the same in the Pokémon TCG Data project (https://github.com/PokemonTCG/pokemon-tcg-data), compared on 2026-12-29.
+# set in tcg.txt | file there | cards that differ or are missing there
+base1 | base1 |
+base2 | base2 |
+basep | basep |
+base3 | base3 |
+base4 | base4 | 102
+base5 | base5 |
+gym1 | gym1 |
+gym2 | gym2 |
+neo1 | neo1 |
+neo2 | neo2 |
+si1 | si1 |
+neo3 | neo3 |
+neo4 | neo4 | 96
+lc | base6 |
+ecard1 | ecard1 |
+bog | bp |
+ecard2 | ecard2 | 103A 103B 50A 50B 74A 74B 95A 95B
+ecard3 | ecard3 |
+ex1 | ex1 |
+ex2 | ex2 |
+ex3 | ex3 |
+np | np |
+ex4 | ex4 |
+tk-ex-latia | tk1a |
+tk-ex-latio | tk1b |
+ex5 | ex5 |
+ex6 | ex6 |
+pop1 | pop1 |
+ex7 | ex7 |
+ex8 | ex8 |
+ex9 | ex9 |
+ex10 | ex10 |
+pop2 | pop2 |
+ex11 | ex11 |
+ex12 | ex12 |
+tk-ex-p | tk2a |
+tk-ex-m | tk2b |
+pop3 | pop3 |
+ex13 | ex13 |
+ex14 | ex14 |
+pop4 | pop4 |
+ex15 | ex15 |
+pop5 | pop5 |
+ex16 | ex16 |
+dp1 | dp1 |
+dpp | dpp |
+dp2 | dp2 |
+pop6 | pop6 |
+dp3 | dp3 |
+dp4 | dp4 |
+pop7 | pop7 |
+dp5 | dp5 |
+dp6 | dp6 |
+pop8 | pop8 |
+dp7 | dp7 |
+pl1 | pl1 |
+pop9 | pop9 |
+pl2 | pl2 |
+pl3 | pl3 |
+pl4 | pl4 |
+ru1 | ru1 |
+hgss1 | hgss1 |
+hgssp | hsp |
+hgss2 | hgss2 |
+hgss3 | hgss3 |
+hgss4 | hgss4 |
+col1 | col1 |
+bwp | bwp |
+bw1 | bw1 |
+2011bw | mcd11 |
+bw2 | bw2 |
+bw3 | bw3 |
+bw4 | bw4 |
+bw5 | bw5 |
+2012bw | mcd12 |
+bw6 | bw6 |
+dv1 | dv1 |
+bw7 | bw7 |
+bw8 | bw8 |
+bw9 | bw9 |
+bw10 | bw10 |
+xyp | xyp |
+bw11 | bw11 |
+xy0 | xy0 |
+xy1 | xy1 |
+xy2 | xy2 |
+2014xy | mcd14 |
+xy3 | xy3 |
+xy4 | xy4 |
+xy5 | xy5 |
+dc1 | dc1 |
+xy6 | xy6 |
+xy7 | xy7 |
+xy8 | xy8 |
+2015xy | mcd15 |
+xy9 | xy9 |
+g1 | g1 |
+xy10 | xy10 |
+xy11 | xy11 |
+2016xy | mcd16 |
+xy12 | xy12 |
+sm1 | sm1 |
+smp | smp |
+sm2 | sm2 |
+sm3 | sm3 |
+sm3.5 | sm35 |
+sm4 | sm4 |
+2017sm | mcd17 |
+sm5 | sm5 |
+sm6 | sm6 |
+sm7 | sm7 |
+sm7.5 | sm75 |
+2018sm | mcd18 |
+sm8 | sm8 |
+sm9 | sm9 |
+det1 | det1 |
+sm10 | sm10 |
+sm11 | sm11 |
+sm115 | sm115 |
+sma | sma |
+2019sm | mcd19 |
+sm12 | sm12 |
+swshp | swshp | SWSH135 SWSH136 SWSH299 SWSH300 SWSH301
+swsh1 | swsh1 |
+swsh2 | swsh2 | 154 189 200
+swsh3 | swsh3 |
+swsh3.5 | swsh35 |
+swsh4 | swsh4 |
+swsh4.5 | swsh45 | 58 60
+swsh4.5sv | swsh45sv |
+swsh5 | swsh5 |
+swsh6 | swsh6 |
+swsh7 | swsh7 |
+2021swsh | mcd21 |
+cel25 | cel25 |
+swsh8 | swsh8 |
+swsh9 | swsh9 |
+swsh9tg | swsh9tg |
+swsh10 | swsh10 |
+swsh10tg | swsh10tg |
+swsh10.5 | pgo |
+2022swsh | mcd22 |
+swsh11 | swsh11 |
+swsh11tg | swsh11tg |
+swsh12 | swsh12 |
+swsh12tg | swsh12tg |
+swsh12.5 | swsh12pt5 |
+swsh12.5gg | swsh12pt5gg |
+svp | svp | 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 500
+sve | sve | 1 10 11 12 13 14 15 16 17 18 19 2 20 21 22 23 24 3 4 5 6 7 8 9
+sv01 | sv1 | 189 190 240 241
+sv02 | sv2 | 172 248 265
+sv03 | sv3 |
+sv03.5 | sv3pt5 |
+sv04 | sv4 |
+sv04.5 | sv4pt5 |
+sv05 | sv5 |
+sv06 | sv6 |
+sv06.5 | sv6pt5 |
+sv07 | sv7 |
+sv08 | sv8 |
+sv08.5 | sv8pt5 |
+sv09 | sv9 |
+sv10 | sv10 |
+sv10.5b | zsv10pt5 | 60 80
+sv10.5w | rsv10pt5 |
+me01 | me1 |
+me02 | me2 |
+me02.5 | me2pt5 |
+me03 | me3 |
+me04 | me4 |
+me05 | me5 |
+30th | me55 |
+me06 | me6 |
+
+# Cards that print the number of the older card they copy, not their place in the set: number from the file above, total from the original's set there.
+# = set | file | place number, ...
+= cel25cc | cel25c | CC001 2/102, CC002 4/102, CC003 15/102, CC004 73/102, CC005 8/82, CC006 15/82, CC007 15/132, CC008 24, CC009 20/111, CC010 66/64, CC011 9/95, CC012 86/109, CC013 88/92, CC014 93/101, CC015 17/17, CC016 15/106, CC017 109/111, CC018 145/147, CC019 107/123, CC020 113/114, CC021 114/114, CC022 54/99, CC023 97/146, CC024 76/108, CC025 60/145
+= 30th-c | me55c | 001 4/102, 002 5/109, 003 11/113, 004 11/101, 005 18/132, 006 19/109, 007 25/111, 008 33/181, 009 41/122, 010 43/146, 011 47/127, 012 050/185, 013 57/111, 014 58/102, 015 69/132, 016 85/124, 017 89/149, 018 94/102, 019 99/102, 020 100/102, 021 101/101, 022 106/106, 023 106/160, 024 106/105, 025 108/115, 026 114/264, 027 123/172, 028 138/202, 029 149/147, 030 203/193
