@@ -71,7 +71,7 @@ def test_split_catalogue_is_the_same_catalogue(dist):
 
 def test_sources_are_kept_apart(dist, tmp_path):
     for f in (dist / "data").glob("*.json"):
-        if f.name == "index.json" or "bulbapedia" in f.name: continue
+        if f.name in ("index.json", "guides.json") or "bulbapedia" in f.name: continue
         d = json.loads(f.read_text(encoding="utf-8")); links = [s["url"] for s in d["sets"]] if "sets" in d else [d["urls"][x[3]] for i in d["items"].values() for x in i[1]]
         assert links and not [u for u in links if "bulbagarden" in u], f.name          # another source may still list Bulbapedia as a second one that agrees
     tcg = json.loads((dist / "data/tcgdex.json").read_text(encoding="utf-8")); sw = (dist / "sw.js").read_text(encoding="utf-8"); assert {i[0].split("-")[0] for i in tcg["items"]} == {"tcg"} and tcg["late"] and "MIT" in (dist / tcg["licence"]).read_text(encoding="utf-8")

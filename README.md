@@ -31,6 +31,12 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 
 Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. Location and camera details are removed from your photos.
 
+## Sets and the version guide
+
+- **Sets** has one page per product line: its history, how much of it you have, and how to tell its lookalikes apart. Every history note and tip names its source. A line without a source says so.
+- **Which version?** asks a few questions about the item in your hand and shortens the list. It never rules an item out over a detail the catalogue doesn't record, and it says when it can't tell.
+- The texts and question wording are in `data/guides.json`. A new history note or tip needs a source under `by`. The rules are in `web/guide.js`.
+
 ## The website
 
 `web/build_site.py` turns the catalogue, search, collection, wishlist and binders into a website: plain files in `dist/` that any static host can serve. It isn't published anywhere yet. To try it:
