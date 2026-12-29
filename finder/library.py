@@ -22,6 +22,9 @@ def _cache() -> Path:
 def _gray(im): return cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
 
 
+UNLIKE = .06        # above this share of the sticker looking different, the picture is the same drawing on another sticker, or glare hides too much
+
+
 class Library:
     def __init__(self, folder: Path, known: set[str]):
         self.rows = []; self._flann = None; self._lock = threading.Lock(); self.skip = set(); self._zips = {}; self.dir = folder
@@ -100,22 +103,32 @@ class Library:
         if n < MIN_POINTS or n < .25 * len(good) or not cv2.isContourConvex(q) or area < 2500 or cv2.contourArea(q, oriented=True) < 0: return None
         spread = cv2.contourArea(cv2.convexHull(dst[on])) / (w * h)
         if spread < .08: return None                                   # one shared logo is not the whole sticker
-        return dict(id=iid, points=n, M=M, ref=ref, spread=round(float(spread), 2))
+        return dict(id=iid, points=n, M=M, ref=ref, spread=round(float(spread), 2), off=round(self._off(p, M, ref), 3))
+
+    @staticmethod
+    def _fit(p, M, ref):
+        """The photo flattened onto the reference, what is in view, and how blurred the reference must be to look like it."""
+        h, w = ref.shape[:2]; flat = cv2.warpPerspective(p.img, M, (w, h)).astype(np.float32)
+        seen = cv2.erode(cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), M, (w, h), flags=cv2.INTER_NEAREST), np.ones((9, 9))) > 0; best = None
+        if seen.sum() < 2000: return flat, seen, 9., flat
+        for s in (.6, 1.2, 2., 3.2, 5.):
+            A = cv2.GaussianBlur(ref, (0, 0), s).astype(np.float32)
+            lit = np.stack([np.polyval(np.polyfit(A[..., c][seen], flat[..., c][seen], 1), A[..., c]) for c in range(3)], -1); e = np.abs(lit - flat)[seen].mean()
+            if best is None or e < best[0]: best = (e, s, lit)
+        return flat, seen, best[1], best[2]
+
+    def _off(self, p, M, ref) -> float:
+        """Share of the sticker that looks unlike the picture. Makers reuse one drawing on new backgrounds, and matching points alone don't notice."""
+        flat, seen, _, lit = self._fit(p, M, ref)
+        return 1. if seen.sum() < 2000 else float((cv2.erode(np.abs(flat - lit).max(2), np.ones((3, 3)))[seen] > 45).mean())
 
     @staticmethod
     def _closer(p, a, b) -> bool:
         """True when, where the two pictures differ, the photo clearly looks like a."""
-        h, w = a["ref"].shape[:2]; flat = cv2.warpPerspective(p.img, a["M"], (w, h)).astype(np.float32)
-        seen = cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), a["M"], (w, h), flags=cv2.INTER_NEAREST) > 0
+        h, w = a["ref"].shape[:2]; flat, seen, blur, _ = Library._fit(p, a["M"], a["ref"])
         M = a["M"] @ np.linalg.inv(b["M"]); other = cv2.warpPerspective(b["ref"], M, (w, h)); hb, wb = b["ref"].shape[:2]
-        seen &= cv2.warpPerspective(np.full((hb, wb), 255, np.uint8), M, (w, h), flags=cv2.INTER_NEAREST) > 0
-        seen = cv2.erode(seen.astype(np.uint8), np.ones((9, 9))) > 0; best = None
-        for s in (.6, 1.2, 2., 3.2, 5.):                               # as blurred as the photo
-            A = cv2.GaussianBlur(a["ref"], (0, 0), s).astype(np.float32)
-            if seen.sum() < 2000: return False
-            fit = [np.polyfit(A[..., c][seen], flat[..., c][seen], 1) for c in range(3)]; e = np.mean([np.abs(np.polyval(f, A[..., c][seen]) - flat[..., c][seen]).mean() for c, f in enumerate(fit)])
-            if best is None or e < best[0]: best = (e, s)
-        s = best[1]; A, B = (cv2.GaussianBlur(x, (0, 0), s).astype(np.float32) for x in (a["ref"], other)); gap = np.abs(A - B).max(2)
+        seen = seen & (cv2.erode(cv2.warpPerspective(np.full((hb, wb), 255, np.uint8), M, (w, h), flags=cv2.INTER_NEAREST), np.ones((9, 9))) > 0)
+        A, B = (cv2.GaussianBlur(x, (0, 0), blur).astype(np.float32) for x in (a["ref"], other)); gap = np.abs(A - B).max(2)
         gap = cv2.erode(gap, np.ones((3, 3))); act = seen & (gap > 25); same = seen & (np.abs(A - B).max(2) < 10)       # the erosion drops thin edges left by a small slip
         if act.sum() < 80 or same.sum() < 2000: return False
         lit = np.stack([np.polyval(np.polyfit(A[..., c][same], flat[..., c][same], 1), x[..., c]) for x in (A, B) for c in range(3)], -1)

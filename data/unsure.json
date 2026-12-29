@@ -233,11 +233,59 @@
  },
  {
   "group": "Sets without a list",
-  "name": "Arcade pieces: Battrio pucks, Tretta, Ga-Olé discs and Mezastar tags",
-  "known": "Bulbapedia has a page for most sets.",
-  "why": "Many of the pages were cut off or empty when I read them, so none are on file yet.",
-  "settle": "Say if you collect these and want them added.",
-  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Mezastar"
+  "name": "Mezastar tags: sets 3 and 4-4, and the ends of 2-2, 2-3, 2-4, 3-1 to 3-5, 4-1 to 4-3 and 4-5",
+  "known": "The first part of most of these sets is in the catalogue, and all of the other sets read so far.",
+  "why": "The source pages are too long to read to the end, or have no list yet.",
+  "settle": "The checklist on the game's website, or photos of tags past the numbers listed.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Set_3_(Mezastar)"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Ga-Olé Grand Rush set 2",
+  "known": "The set exists. The sets around it are in the catalogue.",
+  "why": "The source page could not be opened.",
+  "settle": "The set list, or photos of any GR2 disks you own.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_2_(Ga-Ol%C3%A9)"
+ },
+ {
+  "group": "Versions",
+  "name": "Battrio v05 star pucks: two each of Snivy, Tepig and Oshawott",
+  "known": "The source lists each of the three twice, both times numbered with a star.",
+  "why": "It doesn't say what differs, so the catalogue has one entry for each.",
+  "settle": "Photos of both versions side by side.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legendary_%26_Mirage_Shining_Victory_(Battrio)"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Tomy and Hasbro Battle Figures and Combat Figures, 1998 to 2004",
+  "known": "At least 13 Battle Figure releases and six Combat Figure releases.",
+  "why": "The source has headings for each release but doesn't name the figures.",
+  "settle": "Photos of the package backs, which usually show the wave.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Figures"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Tomy gacha figures, danglers and bobble heads",
+  "known": "The set names, such as Evolution Figures 2 and Danglers 4.",
+  "why": "The source shows pictures of each set but doesn't list what is in it.",
+  "settle": "The leaflet that came in the capsule.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Gacha_sets"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Basic Fun Pokémon keychains, series 1 to 25",
+  "known": "The series and some dates.",
+  "why": "The source doesn't name the keychains in each series.",
+  "settle": "Photos of the card backs.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Keychain"
+ },
+ {
+  "group": "Versions",
+  "name": "Pokémon Collector Marbles, normal or Power size",
+  "known": "The Pokémon in each pouch and case.",
+  "why": "The source doesn't say which ones were the larger Power marbles.",
+  "settle": "A photo beside a ruler or coin.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Collector_Marbles"
  },
  {
   "group": "Sets without a list",
