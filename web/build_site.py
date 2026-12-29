@@ -32,7 +32,7 @@ SOURCES = [
     # Bulbapedia's own share-alike file for cards, apart from its other entries only so that it can load late. Leaving out "bulbapedia" leaves out both.
     dict(key="bulbapediatcg", hosts=("bulbagarden.net",), late=True, name="Bulbapedia (official cards)", url="https://bulbapedia.bulbagarden.net/", licence="https://creativecommons.org/licenses/by-nc-sa/2.5/", licence_name="CC BY-NC-SA 2.5",
          note="Names of official cards that neither TCGdex nor Serebii.net lists, from set pages by Bulbapedia's contributors. This file is shared under the same licence, for non-commercial use only:"),
-    dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source."),
+    dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source, or says that it was read from a real item."),
 ]
 
 

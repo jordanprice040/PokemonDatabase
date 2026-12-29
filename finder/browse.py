@@ -1,7 +1,7 @@
 """What the search page filters and sorts by, worked out from the facts each entry already has. An unknown stays None, and the page sorts it last."""
 from __future__ import annotations
 from .names import EN, JA, characters
-from .schema import Collectible
+from .schema import OWNER, Collectible
 
 DEX = {n: i for i, n in enumerate(EN, 1)}
 RESTS = ["none", "some", "all"]      # see Collectible.bulbapedia()
@@ -11,7 +11,7 @@ CARD, STICKER, ARCADE, DISC, PLUSH, FIGURE, OTHER, TCG = range(len(KINDS))
 LINES = {"snack": ("Food and snack extras", CARD), "topps": ("Topps", CARD), "amada": ("Amada and Ensky", STICKER), "arcade": ("Arcade games", ARCADE), "merlin": ("Merlin", CARD), "figure": ("Figures and models", FIGURE),
          "lamincard": ("Lamincards", CARD), "artbox": ("Artbox", CARD), "plush": ("Plush toys", PLUSH), "toy": ("Toys", FIGURE), "sealgum": ("Seal gum", STICKER), "carddass": ("Carddass", CARD), "sealdass": ("Sealdass", STICKER), "meiji": ("Meiji", CARD), "burgerking": ("Burger King", CARD),
          "topsun": ("Topsun", CARD), "promo": ("Japanese card game promos", TCG), "tazo": ("Tazos", DISC), "panini": ("Panini", CARD), "coin": ("Battling coins", DISC), "pokepark": ("PokéPark", TCG), "transit": ("Trains and transit", OTHER),
-         "jbase": ("Japanese Base Set", TCG), "tcg": ("Pokémon Trading Card Game", TCG), "playingcard": ("Playing cards and hanafuda", CARD), "scratch": ("Tomy scratch cards", CARD), "capsule": ("Capsule toys", FIGURE)}
+         "jbase": ("Japanese Base Set", TCG), "tcg": ("Pokémon Trading Card Game", TCG), "playingcard": ("Playing cards and hanafuda", CARD), "scratch": ("Tomy scratch cards", CARD), "capsule": ("Capsule toys", FIGURE), "other": ("Other Japanese cards and stickers", CARD)}
 
 
 def kind(c: Collectible) -> int:
@@ -56,7 +56,7 @@ def rows(items) -> dict:
         f = next(iter(c.facts.values())); name = c.get("product") or c.title
         if c.get("set_name") and c.get("set_name") not in name: name += ", " + c.get("set_name")
         if c.get("year") and str(c.get("year")) not in name: name += f" ({c.get('year')})"
-        if name not in at: at[name] = len(sets); sets.append(dict(name=name, url=f.source, reported=f.status == "reported", notes=c.notes, count=0, maker=c.get("maker") or ""))
+        if name not in at: at[name] = len(sets); sets.append(dict(name=name, url="" if f.source == OWNER else f.source, reported=f.status == "reported", notes=c.notes, count=0, maker=c.get("maker") or ""))
         sets[at[name]]["count"] += 1
         d = details(c); key = tuple(d.items())
         if key not in seen: seen[key] = len(more); more.append(d)

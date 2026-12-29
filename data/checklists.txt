@@ -1909,17 +1909,36 @@ suffix /PCG-P
 
 # Bandai Sealdass, the sticker line beside Carddass.
 
+# Part 1 is read from the maker's own list card, printed "BANDAI 1997 MADE IN JAPAN" (seen in a photo on 2026-12-29).
+@ sealdass | sealdass | owner | Sealdass Part 1
+= product Bandai Sealdass stickers; set_name Part 1; year 1997; language Japanese; maker Bandai
+? The number is the Pokédex number. The list card of Part 1 names 43 seals and 5 sheets of mini seals.
+1-5=1-5; 27-34=27-34; 37-38=37-38; 52-53=52-53; 56-58=56-58; 77-78=77-78; 102-108=102-108; 111-115=111-115; 123=123; 125=125; 127-128=127-128; 133-136=133-136
+
+@ sealdass2 | sealdass | owner | Sealdass Part 1
+= product Bandai Sealdass stickers; set_name Part 1; year 1997; language Japanese; maker Bandai
+? The list card of Part 1 names this seal. One price list puts it in Part 2 (https://www.pokeinvest.io/set/japanese-sealdass-series-2).
+6=6
+
 @ sealdass | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
 = product Bandai Sealdass stickers; language Japanese; maker Bandai
-? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
-? No source read says which part this seal is in. Parts 1 and 2 are from 1997, parts 3 and 4 from 1998. Two price lists put number 87 in different parts.
-1=1; 2=2; 3=3; 4=4; 5=5; 26=26; 27=27; 28=28; 29=29; 30=30; 31=31; 32=32; 33=33; 34=34; 37=37; 38=38; 39=39; 52=52; 53=53; 56=56; 57=57; 58=58; 65=65; 77=77; 78=78; 87=87; 102=102; 103=103; 104=104; 105=105; 106=106; 107=107; 108=108; 111=111; 112=112; 113=113; 114=114; 115=115; 123=123; 125=125; 127=127; 128=128; 133=133; 134=134; 135=135; 136=136
+? The number is the Pokédex number. The list card of Part 1 doesn't name this seal, so it is from Part 2, 3 or 4, and no source read says which. Two price lists put number 87 in different parts.
+26=26; 39=39; 65=65; 87=87
+
+@ sealdassmini | sealdass | owner | Sealdass Part 1 mini seal sheet
+= product Bandai Sealdass mini seals (ミニミニシール); set_name Part 1; year 1997; language Japanese; maker Bandai
+? The names are from the list card of Part 1. The sheet itself has not been seen.
+mini 01: Abra/Kadabra/Alakazam/Mr. Mime/Jynx
+mini 02: Drowzee/Hypno/Mewtwo/Mew
+mini 03: Slowpoke/Slowbro/Gastly/Haunter/Gengar
+mini 04: Magnemite/Magneton/Electabuzz/Jolteon/Zapdos
+mini 05: Pikachu/Raichu/Voltorb/Electrode
 
 @ sealdass2 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-2 | Sealdass Part 2
 = product Bandai Sealdass stickers; set_name Part 2; year 1997; language Japanese; maker Bandai
 & https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
 ? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
-6=6; 10=10; 11=11; 12=12; 13=13; 14=14; 15=15; 19=19; 20=20; 23=23; 24=24; 35=35; 36=36; 40=40; 41=41; 42=42; 46=46; 47=47; 48=48; 49=49; 50=50; 51=51; 63=63; 64=64; 66=66; 67=67; 68=68; 74=74; 75=75; 76=76; 95=95; 96=96; 97=97; 122=122; 124=124; 126=126; 132=132
+10=10; 11=11; 12=12; 13=13; 14=14; 15=15; 19=19; 20=20; 23=23; 24=24; 35=35; 36=36; 40=40; 41=41; 42=42; 46=46; 47=47; 48=48; 49=49; 50=50; 51=51; 63=63; 64=64; 66=66; 67=67; 68=68; 74=74; 75=75; 76=76; 95=95; 96=96; 97=97; 122=122; 124=124; 126=126; 132=132
 ~ finish prism
 25=25; 143=143
 
@@ -2815,3 +2834,131 @@ list order
 15: Ekans, Golbat, Muk
 19: Dugtrio, Marowak, Rhyhorn
 23: Vulpix, Growlithe, Rapidash
+
+# Items read from photos of real ones on 2026-12-29 ("owner"). Only what is printed or plainly visible is entered as read from the item. The other links are for the set.
+
+@ scrap13 | other | owner | Pokémon Scrap
+= product Pokémon Scrap (ポケモンスクラップ); year 2013; copyright_year 2013; language Japanese
+& https://www.gamer.ne.jp/news/201310120005/ | product; year
+? 106 kinds were given out in Japan from October 12, 2013 to March 31, 2014.
+~ set_name Pokémon Trainer
+13/18: Youngster
+~ set_name Paire
+02/20: Sylveon
+
+@ zmove17 | other | owner | Z-Move campaign card
+= product Ultra! Zenryoku! Mythical Pokémon campaign card; copyright_year 2017; language Japanese; artwork Menacing Moonraze Maelstrom
+& https://www.4gamer.net/games/386/G038691/20171115008/ | product; year 2017
+? 36 kinds came with several products in Japan. Which product this one came with is not known.
+32/36: Lunala
+
+@ my386 | other | owner | #My386 sticker
+= product #My386 stickers; set_name Me & My Partner campaign; year 2021; copyright_year 2021; language Japanese; size die-cut
+& https://www.gamer.ne.jp/news/202101290043/ | product; year
+? 68 kinds were given out at Pokémon Centers in Japan from January 30 to March 7, 2021.
+list order
+1: Wailmer/Wailord
+
+@ talka | playingcard | owner | Pokémon Talka reading card
+= product Pokémon Talka (ポケモンタルカ); language Japanese
+& https://www.inside-games.jp/article/2025/07/17/169564.html | product; year 2025; maker The Pokémon Company
+? A karuta game with the words written backwards.
+list order
+1: Zoroark
+
+@ dp3dseal | other | owner | Diamond & Pearl 3D sticker
+= product Strongest Seal Retsuden 3D stickers (最強シール烈伝3D); set_name Diamond & Pearl; year 2007; language Japanese; finish lenticular
+& https://hijirino.sakura.ne.jp/pokemon-3d.html | product; name; card_number
+? A collector's list has 420 numbers and 25 special stickers. The maker is not known. The set was matched by number and name.
+057: Quagsire
+
+@ kidscard99 | other | owner | Pokémon Kids card
+= product Pokémon Kids cards; set_name Reissue Version 2 (復刻バージョン2); year 1999; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2023/02/24/234600 | set_name; year; maker
+? The back lists the 20 figures of this release. The number on the front is the card's own, not the figure's.
+28: Psyduck
+
+@ kidscard08 | other | owner | Pokémon Kids card
+= product Pokémon Kids cards; set_name Diamond & Pearl; year 2008; language Japanese; maker Bandai
+? The number is printed as キッズNo.168 and matches the figure's.
+168: Smeargle
+
+@ zukandp | other | owner | Sinnoh Pokédex card
+= product Sinnoh Pokédex cards (シンオウずかん); set_name Diamond & Pearl; language Japanese; back red
+? Very likely from Bandai's Diamond & Pearl Pokémon Zukan Card (January 2007, 50 kinds), but the maker's name was not seen on the card.
+076: Glameow
+
+@ nissuidouble | snack | owner | Nissui Double Seal
+= product Nissui Double Seal stickers (ダブルシール); language Japanese; maker Nissui
+? From the X and Y years. The exact year and the size of the set are not known.
+01: Xerneas, Yveltal
+
+@ karutabw | playingcard | owner | Karuta picture card し
+= product Pokémon karuta; set_name Best Wishes!; language Japanese; back blue
+? The maker is not printed on the card.
+list order
+1: Reshiram/Zekrom
+
+@ karutaabc | playingcard | owner | Karuta picture card め
+= product Pokémon karuta; set_name alphabet backs; language Japanese; back M with Pikachu
+? The maker is not printed on the card.
+list order
+1: Ditto
+
+@ animini | other | owner | Small Animation Version card
+= product Small Pokémon cards, Animation Version; language Japanese; back gold
+? The maker and year are not printed on the card.
+132: Ditto
+
+@ kakumenko | other | owner | Amada Kaku Menko
+= product Amada Kaku Menko; language Japanese; maker Amada; back red
+133: Eevee
+
+@ televikun2 | other | owner | Televi-kun magazine card
+= product Televi-kun magazine cards (てれびくん); set_name February issue; language Japanese; back Pikachu crowd
+? The year is not printed on the card.
+list order
+1: Clefairy
+
+@ bnam19 | other | owner | Bandai Namco Amusement card
+= product Bandai Namco Amusement Pokémon cards; copyright_year 2019; language Japanese; maker Bandai Namco Amusement; back Litten and Popplio
+? How it was given out is not known.
+14: Rowlet
+
+@ marumiyaspark | snack | owner | Marumiya sparkle sticker
+= product Marumiya stickers; set_name Pokémon Horizons; language Japanese; maker Marumiya; finish sparkle holo
+? The person is Ult, who first appeared in the series in 2025. The release is not known.
+4: Ult/Sableye
+
+@ pcosticker | other | owner | Pokémon Center Online sticker
+= product Pokémon Center Online stickers; language Japanese; maker The Pokémon Company; finish star holo; size die-cut; artwork Lucario and Blaziken in a doorway
+? The year and how it was given out are not known.
+list order
+1: Lucario
+
+@ topvs | snack | owner | Top Seika card
+= product Top Seika anime cards; language Japanese; maker Top Seika; back green
+? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card.
+~ printing brand トップ; finish prism; artwork Pikachu and Squirtle
+025: Pikachu
+~ printing brand トップサン; artwork Charizard and Gengar
+006: Charizard
+
+@ topvsgs | snack | owner | Top Seika card
+= product Top Seika anime cards; language Japanese; maker Top Seika; printing brand トップ; back black; artwork Jumpluff and Wooper
+? The year is not printed on the card.
+189: Jumpluff
+
+@ topvsag | snack | owner | Top Seika Advanced Generation card
+= product Top Seika anime cards; set_name Advanced Generation; language Japanese; maker Top Seika; printing brand トップ
+? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card.
+~ artwork Kirlia and Gengar; border green; back silver
+035: Kirlia
+~ artwork Skitty and Zigzagoon
++ border pink; back purple | border silver; back logo on a landscape
+061: Skitty
+
+@ topvsdp | snack | owner | Top Seika Diamond & Pearl card
+= product Top Seika anime cards; set_name Diamond & Pearl; language Japanese; maker Top Seika; printing brand トップ; border blue; back blue; artwork Murkrow and Riolu
+? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card.
+042: Murkrow

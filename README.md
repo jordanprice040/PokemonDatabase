@@ -2,7 +2,7 @@
 
 Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
 
-**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 30 of the 93,553 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources, except a few read from photos of real items, which say so. Only 30 of the 93,584 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
 
 ## Run it (Windows)
 
@@ -113,7 +113,7 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 - `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
 - `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 34,300 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
 - `data/tcg.txt` and `data/tcg_more.txt`: 58,634 entries for official Pokémon Trading Card Game cards, one per known version (36,000 English, 22,600 Japanese). The second file holds 5,392 cards missing from the first: Japanese ones read from [Serebii.net](https://www.serebii.net/card/) lists and, for 16 sets and the end of Infinity Zone (1,326 cards), Bulbapedia, whose versions are unknown, and 55 English alternates. For the first, names, numbers, sets, years and versions come from [TCGdex](https://github.com/tcgdex/cards-database) under the MIT licence in `data/tcg-LICENSE.txt`; card text and pictures were left out. `data/build_tcg.py` rebuilds it and `finder/tcg.py` reads both. TCGdex's Japanese names for 2000 to 2006 sets are machine translations, so those cards show the English name of their Pokédex number. `data/tcg_checked.txt` lists where the separate [Pokémon TCG Data](https://github.com/PokemonTCG/pokemon-tcg-data) project agrees (34,900 English entries); whether the two share a source isn't known.
-- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,451 entries: nothing else says what the item is), `some` (4,106) or `none` (76,996). It tracks sources; it is not a legal clearance.
+- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,451 entries: nothing else says what the item is), `some` (4,106) or `none` (77,027). It tracks sources; it is not a legal clearance.
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
