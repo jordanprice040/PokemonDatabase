@@ -3,10 +3,11 @@
 There are no passwords. A profile keeps two people's collections apart on one computer and is not a security boundary.
 """
 from __future__ import annotations
-import io, json, math, re, uuid
+import io, json, math, re, sys, uuid
 from datetime import date
 from pathlib import Path
 from PIL import Image
+from . import files
 from .browse import KINDS, OTHER
 from .names import EN
 from .vision import decode
@@ -54,18 +55,23 @@ class Profiles:
         return self.dir / f"{pid}.json"
 
     def _write(self, p: dict) -> dict:
-        self.dir.mkdir(parents=True, exist_ok=True); f = self._path(p["id"]); tmp = f.with_suffix(".tmp")
-        tmp.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(f); return p
+        files.write(self._path(p["id"]), json.dumps(p, ensure_ascii=False, indent=1), keep=True); return p
 
     def get(self, pid) -> dict:
         f = self._path(pid)
-        if not f.exists(): raise ValueError("That profile no longer exists.")
-        return json.loads(f.read_text(encoding="utf-8"))
+        if not self.has(pid): raise ValueError("That profile no longer exists.")
+        return files.read(f)
+
+    def has(self, pid) -> bool: f = self._path(pid); return f.exists() or f.with_suffix(".bak").exists()
 
     def all(self) -> list[dict]:
         """Every profile, oldest first. There is always one to add to."""
-        out = [json.loads(f.read_text(encoding="utf-8")) for f in self.dir.glob("*.json")] or [self.save({"name": "My collection"})]
-        return sorted(out, key=lambda p: (p["created"], p["id"]))
+        out = []
+        for pid in {f.stem for k in ("*.json", "*.bak") for f in self.dir.glob(k)}:
+            if not ID.fullmatch(pid): continue          # OneDrive leaves copies such as <id>-PCNAME.json beside the real file
+            try: out.append(self.get(pid))
+            except ValueError as e: print(e, file=sys.stderr)       # one damaged file must not hide the other profiles
+        out = out or [self.save({"name": "My collection"})]; return sorted(out, key=lambda p: (p["created"], p["id"]))
 
     def save(self, d: dict) -> dict:
         name = _text(d, "name", 60); colour = _pick(d.get("colour") or COLOURS[0], COLOURS, "colour")
@@ -75,7 +81,7 @@ class Profiles:
 
     def remove(self, pid) -> list[dict]:
         """The file is set aside in private/profiles/removed, not erased."""
-        self.get(pid); away = self.dir / "removed"; away.mkdir(exist_ok=True); self._path(pid).replace(away / f"{pid}.json"); return self.all()
+        p = self.get(pid); files.write(self.dir / "removed" / f"{pid}.json", json.dumps(p, ensure_ascii=False, indent=1)); self._path(pid).unlink(missing_ok=True); self._path(pid).with_suffix(".bak").unlink(missing_ok=True); return self.all()
 
     def mark(self, d: dict) -> dict:
         """Sets whether one item is owned and whether it is wanted, together, so moving it from the wishlist to the collection can't half happen."""

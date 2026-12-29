@@ -77,4 +77,10 @@ const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other
   assert.deepEqual(back.map(x => [x.id, x.name, x.list, x.qty, x.paid, x.value, x.currency, x.acquired, x.most, x.bad.length]), [['=cmd', '=cmd', 'owned', 3, 1200, 0, 'JPY', '2024-02-01', null, 0], ['two', 'two', 'owned', 1, 5.5, null, 'USD', null, null, 0], ['three', 'three', 'wanted', null, null, null, 'EUR', null, 9, 0]]); assert.equal(back[0].note, 'a "b",\nc'); assert.equal(back[0].pokemon, 'Bulbasaur, Venusaur')
   assert.deepEqual(C.stats([], 3).paid, {})
 }
+{ // phones type curly quotes, people add commas, and neither may hide an item
+  const J = C.unpack({ ...cat, items: [['a', "Misty's Psyduck", 0, 0, [], 0, 0, 1998, '1', 1], ['b', 'Farfetch’d', 0, 0, [], 0, 0, 1998, '2', 1], ['c', 'Topsun Pikachu', 0, 0, [25], 0, 0, 1997, '25', 1]] }), T = q => ids(C.search(J, { q }))
+  for (const q of ["misty's psyduck", 'misty’s psyduck', 'mistys psyduck', 'psyduck, misty’s']) assert.equal(T(q), 'a', q)
+  for (const q of ["farfetch'd", 'farfetch’d', 'farfetchd']) assert.equal(T(q), 'b', q)
+  assert.equal(T('pikachu, topsun'), 'c'); assert.equal(T('“topsun pikachu”'), 'c')
+}
 console.log('ok')

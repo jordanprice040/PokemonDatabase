@@ -44,7 +44,7 @@ Shell.listening=true;const $=i=>document.getElementById(i),esc=s=>String(s??'').
 let demo=window.DEMO,cat=[],target='',unsure=[],photos=[],last=null,guide=null,exOn=null,mem=[],sample=false,ready=false,seen=null
 const V={exact:'Exact match',probable:'Probable match',insufficient:'Not enough evidence',lookalike:'Lookalike, not a match',unrelated:'Different item'}
 const F={back:'Back is different',border:'Border is different',card_number:'Number is different',printing:'Printing or symbol is different',marks:'Stamp or logo is different',finish:'Foil is different',language:'Language is different',artwork:'Artwork is different',cut:'Cut is different',condition:'Condition is not acceptable',other:'Something else'}
-const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).catch(()=>{throw Error('The app on this computer isn’t answering, so nothing was saved. Check that its window is still open, then try again.')}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
 const ref=(it,f)=>!it.images[f]?null:live?'/'+it.images[f]:demo.refs[it.images[f].split('/').pop()]
 const read=fs=>Promise.all([...fs].map(f=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(f)})))
 const li=(c,m,t)=>`<li class="${c}" data-m="${m}">${t}</li>`

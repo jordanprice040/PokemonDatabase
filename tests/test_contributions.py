@@ -117,6 +117,11 @@ def test_the_same_photo_twice_is_pointed_out(k):
     with pytest.raises(ValueError, match="twice"): k.submit(dict(item=BLUE, profile=k.me, version=K.TERMS, boxes=YES, photos=[dict(face="front", corners=(QUAD / [1900, 2200]).tolist()), dict(face="closeup")]), [shot(), shot()])
 
 
+def test_photos_can_be_deleted_after_their_profile_is_gone(k):
+    sid = send(k)["id"]; k.profiles.remove(k.me); assert next(r for r in k.all() if r["id"] == sid)["orphan"]
+    assert k.withdraw(dict(id=sid, profile=k.other))["photos"] == [] and [f.name for f in (k.dir / sid).iterdir()] == ["record.json"]
+
+
 def test_only_its_own_pictures_can_be_read(k):
     sid = send(k)["id"]; n = k.get(sid)["photos"][0]["name"]; assert k.picture(sid, n + "-show.jpg")[:2] == b"\xff\xd8"
     for a, b in ((sid, "record.json"), ("..", n + ".jpg"), (sid, "../record.json")):
