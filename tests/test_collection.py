@@ -132,3 +132,23 @@ def test_xlsx():
     r = sheets.read(book('<row><c r="A1" t="s"><v>0</v></c><c r="C1" t="inlineStr"><is><t>Qty</t></is></c></row><row/><row><c r="A3" t="s"><v>1</v></c><c r="C3"><v>2</v></c></row>')); assert r == dict(sheet="Cards", rows=[["Name", "", "Qty"], ["漢字", "", "2"]])
     for bad in (b"no", book('<row><c r="A1" t="s"><v>9</v></c></row>'), book("<row>")):
         with pytest.raises(ValueError): sheets.read(bad)
+
+
+def test_binder_designs_and_estimates(pr):
+    pid = pr.all()[0]["id"]; go = lambda **k: pr.binder(dict(profile=pid, binder=dict(name="Mine", **k)))["binders"][-1]; plain = dict(pattern="plain", cover="fan", paper="auto", pocket="soft", front=None, names=False, note="")
+    assert go()["look"] == plain and go(look=None)["look"] == plain and go(colour="teal", look=dict(paper="black", cover="one", front=A, names=1, note=" Since 1997 "))["look"] == plain | dict(paper="black", cover="one", front=A, names=True, note="Since 1997")
+    for bad in (dict(pattern="<b>"), dict(paper="red"), dict(pocket=["soft"])):
+        with pytest.raises(ValueError): go(look=bad)
+    own = lambda **k: pr.mark(dict(profile=pid, item=A, owned=k))["owned"][A]; assert own()["value"] is None and own(value="0", paid=5)["value"] == 0 and own(value=1200.5)["value"] == 1200.5
+    for bad in ("-1", "lots", "nan"):
+        with pytest.raises(ValueError): own(value=bad)
+
+
+def test_exported_spreadsheet_reads_back(tmp_path):
+    """The .xlsx is written by web/core.js and read by finder/sheets.py."""
+    import json, shutil, subprocess
+    from finder import sheets
+    if not shutil.which("node"): pytest.skip("needs Node.js")
+    rows = [["Item name", "Item number", "Copies"], ["リザードン <&> \"x\" 🔥\nline", "10/12", 2], ["=1+1", "", 0.5]]; f = tmp_path / "a.xlsx"
+    subprocess.run(["node", "-e", "const C=require(process.argv[1]);require('fs').writeFileSync(process.argv[2],C.xlsx(JSON.parse(process.argv[3])))", str(Path(__file__).parent.parent / "web/core.js"), str(f), json.dumps(rows)], check=True)
+    assert sheets.read(f.read_bytes()) == dict(sheet="Collection", rows=[rows[0], [rows[1][0], "10/12", "2"], ["=1+1", "", "0.5"]])

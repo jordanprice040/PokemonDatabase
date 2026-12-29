@@ -31,10 +31,10 @@ def sample_profile(s):
     mine = take("topsun97-", 9, 14) + take("carddass96p1-", 8, 9) + take("merlin1-", 6, 11) + take("battrio01", 5, 4) + take("toppsmovie1-", 4, 12) + take("daiichi1-", 5, 3)
     mine += [r[0] for r in rows if r[5] == 4][:120:30] + [r[0] for r in rows if r[5] == 5][:120:40]; want = take("carddass96p2-", 5, 11) + ["topsun-charizard-blue", "topsun-charizard-green"]
     pr = s.profiles; pid = pr.save(dict(name="Sample collection"))["id"]
-    for i, x in enumerate(mine): pr.mark(dict(profile=pid, item=x, owned=dict(qty=2 if i % 11 == 3 else 1)))
+    for i, x in enumerate(mine): pr.mark(dict(profile=pid, item=x, owned=dict(qty=2 if i % 11 == 3 else 1) | (dict(paid=300 + i * 50, value=400 + i * 50, acquired=f"{2020 + i % 7}-05-01", note="Sample amounts, made up") if i % 3 == 0 else {})))
     for i, x in enumerate(want): pr.mark(dict(profile=pid, item=x, wanted=dict(priority="high" if i > 4 else "normal")))
-    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True))); pr.binder(dict(profile=pid, binder=dict(name="One of every Pokémon", fill="dex", breaks=True, wanted=True, colour="red"))); pr.binder(dict(profile=pid, binder=dict(name="Topsun", sort="set", breaks=True, missing=True, colour="gold", rule=dict(line=["Topsun"]))))
-    pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="red")))
+    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True, look=dict(pattern="rings", note="A sample binder")))); pr.binder(dict(profile=pid, binder=dict(name="One of every Pokémon", fill="dex", breaks=True, wanted=True, colour="red"))); pr.binder(dict(profile=pid, binder=dict(name="Topsun", sort="set", breaks=True, missing=True, colour="gold", look=dict(pattern="dots", paper="cream"), rule=dict(line=["Topsun"]))))
+    pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="teal", look=dict(pattern="stripes", paper="black", pocket="line", cover="one"))))
     return [pr.binder(dict(profile=pid, binder=dict(name="Carddass", sort="number", pockets=4, colour="green", rule=dict(line="Carddass"))))]
 
 
@@ -61,6 +61,8 @@ if __name__ == "__main__":
     js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), profiles=sample_profile(s), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     h = (ROOT / "web/index.html").read_text(encoding="utf-8")
     h = h.replace('<script src="/contribute.js"></script>\n', "")          # offering photos needs the PC app
-    for f in ("core.js", "library.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
-    h = h.replace('<link rel="stylesheet" href="/library.css">', "<style>\n" + (ROOT / "web/library.css").read_text(encoding="utf-8") + "</style>").replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
+    for f in ("shell.js", "core.js", "library.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
+    font = "data:font/woff2;base64," + base64.b64encode((ROOT / "web/fonts/gabarito.woff2").read_bytes()).decode()
+    for f in ("look.css", "library.css"): h = h.replace(f'<link rel="stylesheet" href="/{f}">', "<style>\n" + (ROOT / "web" / f).read_text(encoding="utf-8").replace("fonts/gabarito.woff2", font) + "</style>")
+    h = h.replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
     (ROOT / "web/demo.html").write_text(h, encoding="utf-8")

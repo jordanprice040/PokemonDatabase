@@ -6,7 +6,7 @@ python web/build_site.py --public             a build that search engines may li
 python web/build_site.py --without bulbapedia,stickerpedia
 """
 from __future__ import annotations
-import argparse, functools, hashlib, http.server, io, json, re, shutil, sys, webbrowser
+import argparse, functools, hashlib, http.server, io, json, shutil, sys, webbrowser
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47,12 +47,14 @@ def facts_file(items) -> dict:
 
 
 def icon(size: int) -> bytes:
-    """A binder page: nine pockets, some filled. Our own drawing, with nothing from the games in it."""
+    """Nine binder pockets, one of them the odd one out. The same mark as in shell.js."""
     from PIL import Image, ImageDraw
-    n = 1024; im = Image.new("RGB", (n, n), "#2549a8"); d = ImageDraw.Draw(im); w, h, g = 170, 214, 34; x0, y0 = (n - 3 * w - 2 * g) // 2, (n - 3 * h - 2 * g) // 2
+    n = 1024; im = Image.new("RGB", (n, n), "#1b1d23"); d = ImageDraw.Draw(im); w, g = 158, 40; at = (n - 3 * w - 2 * g) // 2
     for i in range(9):
-        x, y = x0 + i % 3 * (w + g), y0 + i // 3 * (h + g); full = {0: "#ffffff", 1: "#ffffff", 3: "#ffffff", 4: "#f2b705", 6: "#ffffff"}.get(i)
-        d.rounded_rectangle((x, y, x + w, y + h), 24, fill=full, outline=None if full else "#9fb9ff", width=10)
+        x, y = at + i % 3 * (w + g), at + i // 3 * (w + g)
+        if i != 5: d.rounded_rectangle((x, y, x + w, y + w), 32, fill="#ffffff")
+        else:
+            t = Image.new("RGBA", (w * 2, w * 2)); ImageDraw.Draw(t).rounded_rectangle((w // 2, w // 2, w * 3 // 2, w * 3 // 2), 32, fill="#ff8a1f"); t = t.rotate(-18, Image.BICUBIC); im.paste(t, (x - w // 2, y - w // 2), t)
     b = io.BytesIO(); im.resize((size, size), Image.LANCZOS).save(b, "PNG", optimize=True); return b.getvalue()
 
 
@@ -69,12 +71,12 @@ def build(out: Path, public=False, without=()) -> dict:
         files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages")})); sources.append(credit | dict(count=len(items)))
         if s.get("licence", "").startswith("data/"): files[s["licence"]] = (ROOT / s["licence"]).read_bytes()
         for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
-    for n in ("core.js", "library.js", "library.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
-    files["base.css"] = re.search(r"<style>\n(.*?)</style>", web("index.html"), re.S)[1].encode()            # the PC app and the website share one look
+    for n in ("shell.js", "core.js", "library.js", "look.css", "library.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    for n in ("gabarito.woff2", "gabarito-LICENSE.txt"): files[f"fonts/{n}"] = (ROOT / "web/fonts" / n).read_bytes()
     page = web("site.html").replace("{{NAME}}", NAME).replace("{{ROBOTS}}", "" if public else '\n<meta name="robots" content="noindex">')
     files["index.html"] = page.encode()
     for n in (180, 192, 512): files[f"icon-{n}.png"] = icon(n)
-    files["manifest.webmanifest"] = js(dict(name=NAME, short_name=NAME, id="./", start_url="./", scope="./", display="standalone", background_color="#2549a8", theme_color="#2549a8",
+    files["manifest.webmanifest"] = js(dict(name=NAME, short_name=NAME, id="./", start_url="./", scope="./", display="standalone", background_color="#ffffff", theme_color="#ffffff",
                                             icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png", purpose=p) for n in (192, 512) for p in ("any", "maskable")]))
     version = hashlib.sha256(b"".join(k.encode() + hashlib.sha256(v).digest() for k, v in sorted(files.items()))).hexdigest()[:12]
     files["data/index.json"] = js(dict(version=version, made=date.today().isoformat(), kinds=kinds, names=EN, names_ja=JA, sources=sources))

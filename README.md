@@ -27,7 +27,9 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 - **Collection**: copies, condition, price paid, date, notes and your own photo for each item, and how much of each set you have. Prices are only the ones you type.
 - **Wishlist**: priority and the most you'd pay. Tick an item to move it to the collection.
 - **Duplicates**: say how many copies of an item you mean to keep. Anything above that counts as spare and is listed under "Duplicates".
-- **Binders** fill and sort themselves from the collection, or hold only what you place. A binder can mix several brands, types, sets and Pokémon, with your own page size, and can show what you're missing as faded pockets. Presets cover products such as Topsun, Carddass and Meiji, and "One of every Pokémon" gives each Pokémon one pocket. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets.
+- **Binders** fill and sort themselves from the collection, or hold only what you place. A binder can mix several brands, types, sets and Pokémon, with your own page size, and can show what you're missing as faded pockets. Presets cover products such as Topsun, Carddass and Meiji, and "One of every Pokémon" gives each Pokémon one pocket. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets. **Design** gives each binder its own cover, colour, page and pocket style.
+- **Stats** on the collection page show totals, what you paid, your own estimates, and progress by region and set. Currencies are never added together, and no price comes from anywhere but you.
+- **Export or print** saves the collection or wishlist as Excel or CSV, which can be imported again, or lays out a list with your photos to print or save as PDF.
 
 - **Photos for the catalogue** (first step, on this computer only): open an item and choose "Add a photo to the catalogue". See below.
 
@@ -38,7 +40,7 @@ Everything is saved in `private/profiles` and `private/collection-photos`, which
 A trial of how people could offer photos later. There are no accounts, nothing is sent anywhere, and the photo terms are a draft.
 
 - **The form** asks for the sides that separate an item from its lookalikes. It finds the four corners of a card or sticker, straightens it, and lets you cover private details. Location and camera details are removed, and the uncovered picture is never saved.
-- **The check**, under "Photos", asks two things: is it fine to show, and does it prove the exact version? You tick only details a photo shows. While one known lookalike is still possible, the photo can't be shown. Where the catalogue doesn't record how two entries differ, it stays under "Version not certain".
+- **The check**, under More > Photos, asks two things: is it fine to show, and does it prove the exact version? You tick only details a photo shows. While one known lookalike is still possible, the photo can't be shown. Where the catalogue doesn't record how two entries differ, it stays under "Version not certain".
 - **Labels** say who checked it: its owner only, one person, or two. Profiles have no passwords, so this relies on people being honest about which profile they use.
 - **Taking photos back** deletes them and keeps only the record of what was agreed.
 - **Not connected to matching yet.** Photos are marked as test copies unless you untick that.

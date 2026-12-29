@@ -11,7 +11,8 @@ from .browse import KINDS, OTHER
 from .names import EN
 from .vision import decode
 
-COLOURS = ["blue", "red", "green", "gold", "violet", "slate"]
+COLOURS = ["blue", "red", "green", "gold", "violet", "slate", "teal", "pink", "brown", "black"]
+LOOK = dict(pattern=["plain", "dots", "stripes", "checks", "rings", "band"], cover=["fan", "one", "title"], paper=["auto", "white", "cream", "black", "tint"], pocket=["soft", "line", "none"])      # the first of each is the default
 SORTS = ["hand", "dex", "pokemon", "name", "number", "year", "kind", "set", "added"]
 CURRENCIES = ["JPY", "USD", "EUR", "GBP"]
 COLS = {4: 2, 9: 3, 12: 4}        # binders saved before the page size could be chosen freely
@@ -114,7 +115,7 @@ class Profiles:
     def _owned(self, d):
         ph = d.get("photo")
         if ph and not (re.fullmatch(r"[0-9a-f]{32}\.jpg", str(ph)) and (self.photos / ph).is_file()): ph = None
-        r = dict(qty=_int(d.get("qty"), 1, 9999, "number of copies") or 1, keep=_int(d.get("keep"), 1, 9999, "number of copies to keep") or 1, condition=_text(d, "condition", 60), paid=_money(d, "paid", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"),
+        r = dict(qty=_int(d.get("qty"), 1, 9999, "number of copies") or 1, keep=_int(d.get("keep"), 1, 9999, "number of copies to keep") or 1, condition=_text(d, "condition", 60), paid=_money(d, "paid", "price"), value=_money(d, "value", "estimate"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"),
                  acquired=_day(d, "acquired"), note=_text(d, "note", 1000), photo=ph)
         return r
 
@@ -133,6 +134,11 @@ class Profiles:
         if old: (self.photos / Path(old).name).unlink(missing_ok=True)
         return p
 
+    def _look(self, d):
+        """How a binder looks. front is the item on the cover when cover is "one"."""
+        d = d if isinstance(d, dict) else {}
+        return {k: _pick(d.get(k) or v[0], v, "binder design") for k, v in LOOK.items()} | dict(front=_text(d, "front", 200) or None, names=bool(d.get("names")), note=_text(d, "note", 120))
+
     def binder(self, d: dict) -> dict:
         p = self.get(d["profile"]); b = d["binder"]; r = b.get("rule") or {}
         name = _text(b, "name", 60)
@@ -147,7 +153,7 @@ class Profiles:
                    picks={str(_int(k, 1, last, "Pokédex number")): str(v)[:200] for k, v in (b.get("picks") or {}).items() if v},
                    rule=dict(kind=_list(r, "kind", 60), line=_list(r, "line", 60), set=_list(r, "set", 300), lang=_list(r, "lang", 40), q=_text(r, "q", 200), spare=bool(r.get("spare")),
                              dex=[_int(x, 1, last, "Pokédex number") for x in _list(r, "dex", 5, last)], dex_from=_int(r.get("dex_from"), 1, last, "Pokédex number"), dex_to=_int(r.get("dex_to"), 1, last, "Pokédex number"), year_from=_int(r.get("year_from"), 1990, 2100, "year"), year_to=_int(r.get("year_to"), 1990, 2100, "year")),
-                   slots=slots)
+                   look=self._look(b.get("look")), slots=slots)
         at = next((i for i, x in enumerate(p["binders"]) if x["id"] == new["id"]), None)
         if at is None:
             if b.get("id") and not ID.fullmatch(str(b["id"])): raise ValueError("Unknown binder.")
