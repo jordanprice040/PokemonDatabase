@@ -56,3 +56,8 @@ def test_text_that_disagrees_is_said(setup):
 
 
 def test_bad_rows_are_skipped(setup): assert len(setup[2]) == 13 and "not-an-entry" not in setup[2]
+
+
+def test_same_drawing_on_a_sticker_we_do_not_have_is_not_named(setup):
+    e, ids, _ = setup; im = art(7); ImageDraw.Draw(im).rectangle((60, 20, 340, 120), fill=(20, 140, 60)); r = e.identify([shot(im)])
+    assert r["outcome"]["verdict"] == "insufficient" and r["outcome"]["id"] is None and r["outcome"]["options"] == [ids[7]] and "another series" in r["candidates"][0]["flags"][0]

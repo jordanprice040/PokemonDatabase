@@ -7,7 +7,7 @@ import random, sys, time
 from pathlib import Path
 import cv2, numpy as np
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
-from finder.library import Library      # noqa: E402
+from finder.library import Library, UNLIKE      # noqa: E402
 from finder.schema import load_all      # noqa: E402
 from finder.vision import Photo         # noqa: E402
 
@@ -25,14 +25,17 @@ def main(n=120):
     items = {c.id: c for c in load_all(ROOT / "data")}; t = time.time(); L = Library(ROOT / "private/reference-images", set(items)).prepare(); print(f"{len(L)} pictures ready in {time.time() - t:.0f} s")
     r = random.Random(1); ids = r.sample([x[0] for x in L.rows], min(n, len(L)))
     for title, held in (("the picture is in the library", False), ("the picture is taken out first, so any single answer is wrong", True)):
-        got, took = dict(right=0, undecided_with_it=0, wrong=0, nothing=0), []
+        got, took, off = dict(right=0, undecided_with_it=0, wrong=0, nothing=0), [], []
         for iid in ids if not held else ids[:n // 2]:
             L.skip = {iid} if held else set(); p = Photo(shoot(L.picture(iid), r)); t = time.time(); hits = L.find(p); took.append(time.time() - t)
             sole = [h for h in hits if len(h["beats"]) == len(hits) - 1]
+            if sole and sole[0]["off"] > UNLIKE: got["warned: may be another sticker"] = got.get("warned: may be another sticker", 0) + 1; continue
             k = "nothing" if not hits else ("right" if sole[0]["id"] == iid else "wrong") if sole else "undecided_with_it" if any(h["id"] == iid for h in hits) else "wrong" if len(hits) == 1 else "undecided_without_it"
             got[k] = got.get(k, 0) + 1
-            if k == "wrong": print("  wrong:", items[iid].title, "->", items[(sole or hits)[0]["id"]].title, (sole or hits)[0]["points"], "points")
+            if k == "right": off.append(sole[0]["off"])
+            if k == "wrong": print("  wrong:", items[iid].title, "->", items[(sole or hits)[0]["id"]].title, (sole or hits)[0]["points"], "points,", (sole or hits)[0]["off"], "unlike")
         print(f"{title}: {got}, {np.mean(took):.1f} s each, slowest {max(took):.1f} s")
+        if off: print("  share unlike the picture, right answers: middle, 90%, 97%, worst", *(round(float(np.percentile(off, q)), 3) for q in (50, 90, 97, 100)))
 
 
 if __name__ == "__main__": main(*map(int, sys.argv[1:2]))
