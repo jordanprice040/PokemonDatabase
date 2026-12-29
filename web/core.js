@@ -33,13 +33,15 @@ const Core = (() => {
   const tokens = q => norm(q).split(/\s+/).filter(Boolean)
   const sameNumber = (a, b) => { const f = x => norm(x).replace(/\s+/g, '').replace(/(^|[^0-9])0+(?=\d)/g, '$1'); return f(a) === f(b) || f(a).split('/')[0] === f(b) }
 
-  // has(item) -> 'owned' | 'wanted' | ''
+  const spare = i => Math.max(0, (+i.qty || 1) - (+i.keep || 1))       // copies beyond the ones the owner means to keep
+  const some = v => [].concat(v || []).filter(Boolean)
+  // has(item) -> 'owned' | 'wanted' | ''. kind, line, set, lang and dex take one value or a list of them.
   function filter(items, f, has = () => '') {
-    const t = tokens(f.q), out = []
+    const t = tokens(f.q), out = [], one = ['kind', 'line', 'set', 'lang'].map(k => [k, some(f[k])]).filter(x => x[1].length), dex = some(f.dex).map(Number)
     for (const it of items) {
-      if (f.dex && !it.dex.includes(+f.dex)) continue
+      if (dex.length && !it.dex.some(d => dex.includes(d)) || f.spare && !spare(it)) continue
       if (f.dex_from && !it.dex.some(d => d >= +f.dex_from && d <= +(f.dex_to || f.dex_from))) continue
-      if (f.kind && it.kind !== f.kind || f.line && it.line !== f.line || f.set && it.set !== f.set || f.lang && it.lang !== f.lang) continue
+      if (one.some(([k, v]) => !v.includes(it[k]))) continue
       if (f.year_from && !(it.year >= +f.year_from) || f.year_to && !(it.year && it.year <= +f.year_to)) continue
       if (f.number && !(it.number && sameNumber(it.number, f.number))) continue
       if (f.mine) { const h = has(it); if (f.mine === 'own' ? !it.own : f.mine === 'neither' ? h : f.mine === 'missing' ? h === 'owned' : h !== f.mine) continue }
@@ -53,7 +55,7 @@ const Core = (() => {
   // Unknown values go last whichever way the order runs. Ties fall back to Pokédex number, set, item number, then name.
   function sort(items, by, desc = false) {
     const one = (k, dir) => (a, b) => { const x = KEY[k](a), y = KEY[k](b); return x == null ? (y == null ? 0 : 1) : y == null ? -1 : dir * cmp(x, y) }
-    const chain = [one(by, desc ? -1 : 1), ...['dex', 'set', 'number', 'name'].filter(k => k !== by).map(k => one(k, 1))]
+    const chain = [one(by, desc ? -1 : 1), ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name']).filter(k => k !== by).map(k => one(k, 1))]
     return [...items].sort((a, b) => { for (const c of chain) { const r = c(a, b); if (r) return r } return 0 })
   }
   function search(items, f, has) {
@@ -67,8 +69,12 @@ const Core = (() => {
 
   // The pockets of a binder: items, or null for an empty pocket. mine and wanted are lists of items.
   // Filled automatically, everything that fits the rule goes in. Filled by hand, only what was placed. "hand" order keeps the saved pockets.
-  function layout(b, mine, wanted) {
+  // missing also shows catalogue entries (all) that fit and aren't owned. "dex" gives every Pokémon one pocket.
+  const narrow = r => ['kind', 'line', 'set', 'dex', 'q', 'lang', 'dex_from', 'year_from', 'year_to'].some(k => some(r?.[k]).length)
+  function layout(b, mine, wanted, all = [], names = []) {
+    if (b.fill === 'dex') return everyone(b, mine, wanted, names)
     const own = new Map(mine.map(i => [i.id, i])), want = new Map((b.wanted ? wanted : []).filter(i => !own.has(i.id)).map(i => [i.id, { ...i, ghost: true }]))
+    if (b.missing && b.fill === 'auto' && narrow(b.rule) && !b.rule.spare) for (const [i] of filter(all, b.rule)) if (!own.has(i.id) && !want.has(i.id)) want.set(i.id, { ...i, ghost: true, gap: true })
     const at = id => own.get(id) || want.get(id) || null, placed = (b.slots || []).map(id => id && at(id))
     const pool = b.fill === 'auto' ? filter([...own.values(), ...want.values()], b.rule || {}).map(x => x[0]) : placed.filter(Boolean)
     if (b.sort === 'hand') {
@@ -77,13 +83,25 @@ const Core = (() => {
       while (out.length && !out[out.length - 1]) out.pop()
       return out
     }
-    const s = sort(pool, b.sort, b.desc), g = b.breaks && GROUP[b.sort]
+    return paged(sort(pool, b.sort, b.desc), b, b.breaks && GROUP[b.sort])
+  }
+  // One pocket for each Pokémon, in Pokédex order. An item fills one pocket only, and one that shows a single Pokémon is used before a group picture.
+  function everyone(b, mine, wanted, names) {
+    const r = b.rule || {}, { dex, dex_from, dex_to, ...rest } = r, only = some(dex).map(Number), fits = its => filter(its, rest).map(x => x[0]).sort((a, z) => a.dex.length - z.dex.length || cmp(a.added || '', z.added || ''))
+    const slots = names.map((_, k) => k + 1).filter(d => (!only.length || only.includes(d)) && d >= (+dex_from || 1) && d <= (+dex_to || Infinity)), got = new Map, used = new Set
+    const own = fits(mine), take = (d, i) => { got.set(d, i); used.add(i.id) }
+    for (const d of slots) { const i = own.find(i => i.id === b.picks?.[d] && i.dex.includes(d)); if (i && !used.has(i.id)) take(d, i) }
+    const open = new Set(slots), fill = its => { for (const i of its) if (!used.has(i.id)) { const d = i.dex.find(d => open.has(d) && !got.has(d)); if (d) take(d, i) } }
+    fill(own); if (b.wanted) fill(fits(wanted).filter(i => !own.some(o => o.id === i.id)).map(i => ({ ...i, ghost: true })))
+    return paged(slots.map(d => ({ ...(got.get(d) || { id: null, title: names[d - 1], poke: names[d - 1], dex: [d], kind: 'Other items', ghost: true, gap: true }), slot: d })), b, b.breaks && (i => region(i.slot)))
+  }
+  function paged(s, b, g) {
     if (!g) return s
     const out = []; let last
     for (const i of s) { const k = g(i); if (last !== undefined && k !== last) while (out.length % b.pockets) out.push(null); out.push(i); last = k }
     return out
   }
-  const label = (b, page) => { const g = GROUP[b.sort], i = page.filter(Boolean); if (!g || !i.length) return ''; const a = g(i[0]), z = g(i[i.length - 1]); return a === z ? a : `${a} to ${z}` }
+  const label = (b, page) => { const g = b.fill === 'dex' ? i => region(i.slot) : GROUP[b.sort], i = page.filter(Boolean); if (!g || !i.length) return ''; const a = g(i[0]), z = g(i[i.length - 1]); return a === z ? a : `${a} to ${z}` }
 
   // Where a hand-made move lands: the two pockets swap.
   function swap(slots, a, b) { const s = [...slots]; while (s.length <= Math.max(a, b)) s.push(null); [s[a], s[b]] = [s[b], s[a]]; while (s.length && !s[s.length - 1]) s.pop(); return s }
@@ -160,6 +178,6 @@ const Core = (() => {
   // Every Pokémon a text names, as Pokédex numbers.
   const dexIn = (text, names) => { const s = ` ${norm(text)} `, out = names.map((x, i) => [s.search(new RegExp(`[^a-z0-9]${norm(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`)), i + 1, x.length]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || b[2] - a[2]); return out.filter((x, i) => !i || x[0] !== out[i - 1][0]).map(x => x[1]) }
 
-  return { make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core

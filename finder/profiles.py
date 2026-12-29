@@ -14,12 +14,14 @@ from .vision import decode
 COLOURS = ["blue", "red", "green", "gold", "violet", "slate"]
 SORTS = ["hand", "dex", "pokemon", "name", "number", "year", "kind", "set", "added"]
 CURRENCIES = ["JPY", "USD", "EUR", "GBP"]
-POCKETS = [4, 9, 12]
+COLS = {4: 2, 9: 3, 12: 4}        # binders saved before the page size could be chosen freely
 ID, OWN_ID = re.compile(r"[0-9a-f]{10}"), re.compile(r"own-[0-9a-f]{10}")
 MAX_MARKS = 10_000
 
 
 def _text(d, k, n): return str(d.get(k) or "").strip()[:n]
+def _list(d, k, n, most=50):
+    v = d.get(k) or []; return list(dict.fromkeys(str(x).strip()[:n] for x in (v if isinstance(v, list) else [v]) if x not in (None, "")))[:most]
 def _pick(v, allowed, what):
     if v not in allowed: raise ValueError(f"Unknown {what}.")
     return v
@@ -112,7 +114,7 @@ class Profiles:
     def _owned(self, d):
         ph = d.get("photo")
         if ph and not (re.fullmatch(r"[0-9a-f]{32}\.jpg", str(ph)) and (self.photos / ph).is_file()): ph = None
-        r = dict(qty=_int(d.get("qty"), 1, 9999, "number of copies") or 1, condition=_text(d, "condition", 60), paid=_money(d, "paid", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"),
+        r = dict(qty=_int(d.get("qty"), 1, 9999, "number of copies") or 1, keep=_int(d.get("keep"), 1, 9999, "number of copies to keep") or 1, condition=_text(d, "condition", 60), paid=_money(d, "paid", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"),
                  acquired=_day(d, "acquired"), note=_text(d, "note", 1000), photo=ph)
         return r
 
@@ -138,9 +140,13 @@ class Profiles:
         slots = [None if s is None else str(s)[:200] for s in b.get("slots") or []][:20000]; used = [s for s in slots if s]
         if len(set(used)) != len(used): raise ValueError("An item can only be in one pocket of a binder.")
         while slots and slots[-1] is None: slots.pop()
-        new = dict(id=b.get("id") or uuid.uuid4().hex[:10], name=name, colour=_pick(b.get("colour") or COLOURS[0], COLOURS, "colour"), pockets=_pick(b.get("pockets") or 9, POCKETS, "page size"),
-                   fill=_pick(b.get("fill") or "auto", ["auto", "hand"], "way to fill a binder"), sort=_pick(b.get("sort") or "dex", SORTS, "order"), desc=bool(b.get("desc")), breaks=bool(b.get("breaks")), wanted=bool(b.get("wanted")),
-                   rule=dict(kind=_text(r, "kind", 60), line=_text(r, "line", 60), set=_text(r, "set", 300), dex=_int(r.get("dex"), 1, 9999, "Pokédex number"), year_from=_int(r.get("year_from"), 1990, 2100, "year"), year_to=_int(r.get("year_to"), 1990, 2100, "year")),
+        pockets = _int(b.get("pockets"), 1, 36, "number of pockets") or 9; cols = _int(b.get("cols"), 1, 6, "number of columns") or COLS.get(pockets, 0)
+        if not cols or pockets % cols or pockets // cols > 6: raise ValueError("A page can have up to 6 rows of 6 pockets.")
+        last = len(EN); new = dict(id=b.get("id") or uuid.uuid4().hex[:10], name=name, colour=_pick(b.get("colour") or COLOURS[0], COLOURS, "colour"), pockets=pockets, cols=cols,
+                   fill=_pick(b.get("fill") or "auto", ["auto", "hand", "dex"], "way to fill a binder"), sort=_pick(b.get("sort") or "dex", SORTS, "order"), desc=bool(b.get("desc")), breaks=bool(b.get("breaks")), wanted=bool(b.get("wanted")), missing=bool(b.get("missing")),
+                   picks={str(_int(k, 1, last, "Pokédex number")): str(v)[:200] for k, v in (b.get("picks") or {}).items() if v},
+                   rule=dict(kind=_list(r, "kind", 60), line=_list(r, "line", 60), set=_list(r, "set", 300), lang=_list(r, "lang", 40), q=_text(r, "q", 200), spare=bool(r.get("spare")),
+                             dex=[_int(x, 1, last, "Pokédex number") for x in _list(r, "dex", 5, last)], dex_from=_int(r.get("dex_from"), 1, last, "Pokédex number"), dex_to=_int(r.get("dex_to"), 1, last, "Pokédex number"), year_from=_int(r.get("year_from"), 1990, 2100, "year"), year_to=_int(r.get("year_to"), 1990, 2100, "year")),
                    slots=slots)
         at = next((i for i, x in enumerate(p["binders"]) if x["id"] == new["id"]), None)
         if at is None:

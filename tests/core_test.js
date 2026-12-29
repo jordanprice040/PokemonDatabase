@@ -35,6 +35,22 @@ assert(C.layout(B({ wanted: true }), by('a'), by('ca')).filter(i => i.ghost).map
 assert.deepEqual(C.swap(['a', 'b'], 0, 3), [null, 'b', null, 'a']); assert.deepEqual(C.swap(['a', 'b'], 0, 1), ['b', 'a'])
 assert.equal(C.label(B({ sort: 'dex' }), by('ade')), 'Kanto')
 
+// several brands in one binder, missing items, spare copies
+assert.equal(S({ kind: ['Stickers', 'Cards'] }), S({})); assert.equal(S({ dex: [150, 151] }), S({ dex: 150 }) + S({ dex: 151 }).replace(new RegExp(`[${S({ dex: 150 }) || ' '}]`, 'g'), ''))
+assert.equal(C.spare({ qty: 3 }), 2); assert.equal(C.spare({ qty: 3, keep: 2 }), 1); assert.equal(C.spare({ qty: 1, keep: 4 }), 0)
+{
+  const lay = (o, m, w = '') => C.layout(B(o), by(m), by(w), I, names), show = l => l.map(i => i ? i.id + (i.gap ? '?' : i.ghost ? '~' : '') : '-').join('')
+  assert.equal(show(lay({ missing: true, rule: { kind: 'Stickers' } }, 'b')), show(C.sort(by(S({ kind: 'Stickers' })), 'dex').map(i => i.id === 'b' ? i : { ...i, gap: true })))
+  assert.equal(show(lay({ missing: true }, 'b')), 'b')         // never the whole catalogue by accident
+  const spareOnly = C.layout(B({ rule: { spare: true } }), [{ ...by('a')[0], qty: 2 }, { ...by('b')[0], qty: 2, keep: 2 }], []); assert.equal(show(spareOnly), 'a')
+  // one of every Pokémon: one pocket each, no item twice, and a chosen item wins
+  const d = by('a')[0].dex[0], same = I.filter(i => i.dex.includes(d)), all = lay({ fill: 'dex' }, 'abcdef'), used = all.filter(i => i.id).map(i => i.id)
+  assert.equal(all.length, names.length); assert.equal(new Set(used).size, used.length); assert(all.every((i, k) => i.slot === k + 1 && (!i.id || i.dex.includes(k + 1))))
+  for (const i of same) assert.equal(lay({ fill: 'dex', picks: { [d]: i.id } }, 'abcdef')[d - 1].id, i.id)
+  assert(lay({ fill: 'dex', wanted: true }, '', 'a')[d - 1].ghost); assert(lay({ fill: 'dex' }, '', 'a')[d - 1].gap)
+  assert.equal(lay({ fill: 'dex', rule: { dex_from: 1, dex_to: 3 } }, 'a').length, Math.min(3, names.length))
+}
+
 // importing
 const rec = (t, o) => { const r = C.parse(t), c = C.columns(r); return C.records(c.head ? r.slice(1) : r, c.map, o) }, M = C.matcher(I, names), hit = (t, o) => rec(t, o).map(x => { const m = M(x); return m.state + ':' + m.options.map(i => i.id).join('') }).join(' ')
 assert.deepEqual(C.parse('Name;Notes\n"a; ""b""\nc";2\n\n'), [['Name', 'Notes'], ['a; "b"\nc', '2']])

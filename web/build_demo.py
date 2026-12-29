@@ -33,7 +33,8 @@ def sample_profile(s):
     pr = s.profiles; pid = pr.save(dict(name="Sample collection"))["id"]
     for i, x in enumerate(mine): pr.mark(dict(profile=pid, item=x, owned=dict(qty=2 if i % 11 == 3 else 1)))
     for i, x in enumerate(want): pr.mark(dict(profile=pid, item=x, wanted=dict(priority="high" if i > 4 else "normal")))
-    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True))); pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="red")))
+    pr.binder(dict(profile=pid, binder=dict(name="Pokédex order", sort="dex", wanted=True))); pr.binder(dict(profile=pid, binder=dict(name="One of every Pokémon", fill="dex", breaks=True, wanted=True, colour="red"))); pr.binder(dict(profile=pid, binder=dict(name="Topsun", sort="set", breaks=True, missing=True, colour="gold", rule=dict(line=["Topsun"]))))
+    pr.binder(dict(profile=pid, binder=dict(name="By year of release", sort="year", breaks=True, colour="red")))
     return [pr.binder(dict(profile=pid, binder=dict(name="Carddass", sort="number", pockets=4, colour="green", rule=dict(line="Carddass"))))]
 
 
