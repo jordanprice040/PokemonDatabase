@@ -24,13 +24,16 @@ SOURCES = [
          note="Facts gathered from articles by Bulbapedia's contributors, rearranged into short entries. This file is shared under the same licence, for non-commercial use only:"),
     dict(key="stickerpedia", hosts=("pokemonstickerpedia.com",), name="Pokémon Stickerpedia", url="https://www.pokemonstickerpedia.com/", note="Checklist facts, with thanks to its author."),
     dict(key="daiichi", hosts=("daiichipan.co.jp",), name="Daiichi Pan", url="https://www.daiichipan.co.jp/", note="Sticker names and numbers from the maker's own lists."),
+    # late: the page opens without waiting for this file, and its facts are only kept offline once someone has looked at them.
+    dict(key="tcgdex", hosts=("github.com",), path="/tcgdex/cards-database", late=True, name="TCGdex", url="https://github.com/tcgdex/cards-database", licence="data/tcg-LICENSE.txt", licence_name="MIT licence",
+         note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
     dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source."),
 ]
 
 
 def source_of(c) -> str:
-    hosts = {urlparse(f.source).hostname or "" for f in c.facts.values()}
-    return next(s["key"] for s in SOURCES if not s["hosts"] or any(h == x or h.endswith("." + x) for h in hosts for x in s["hosts"]))
+    links = {(u.hostname or "", u.path + "/") for u in (urlparse(f.source) for f in c.facts.values())}
+    return next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(s.get("path", "") + "/") for h, p in links for x in s["hosts"]))
 
 
 def facts_file(items) -> dict:
@@ -62,8 +65,9 @@ def build(out: Path, public=False, without=()) -> dict:
     for s in SOURCES:
         items = groups[s["key"]]
         if s["key"] in without or not items: continue
-        r = rows(items); kinds = r["kinds"]; credit = {k: s[k] for k in ("key", "name", "url", "note", "licence", "licence_name") if k in s}
+        r = rows(items); kinds = r["kinds"]; credit = {k: s[k] for k in ("key", "name", "url", "note", "licence", "licence_name", "late") if k in s}
         files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages")})); sources.append(credit | dict(count=len(items)))
+        if s.get("licence", "").startswith("data/"): files[s["licence"]] = (ROOT / s["licence"]).read_bytes()
         for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
     for n in ("core.js", "library.js", "library.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
     files["base.css"] = re.search(r"<style>\n(.*?)</style>", web("index.html"), re.S)[1].encode()            # the PC app and the website share one look
@@ -74,8 +78,8 @@ def build(out: Path, public=False, without=()) -> dict:
                                             icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png", purpose=p) for n in (192, 512) for p in ("any", "maskable")]))
     version = hashlib.sha256(b"".join(k.encode() + hashlib.sha256(v).digest() for k, v in sorted(files.items()))).hexdigest()[:12]
     files["data/index.json"] = js(dict(version=version, made=date.today().isoformat(), kinds=kinds, names=EN, names_ja=JA, sources=sources))
-    offline = ["./"] + sorted(f for f in files if f != "index.html")
-    files["sw.js"] = web("sw.js").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(offline)).encode()
+    late = tuple(f"data/facts-{s['key']}-" for s in SOURCES if s.get("late")); offline = ["./"] + sorted(f for f in files if f != "index.html" and not f.startswith(late))
+    files["sw.js"] = web("sw.js").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(offline)).replace("{{LATER}}", json.dumps(late)).encode()
     files["_headers"] = b"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors 'none'\n/sw.js\n  Cache-Control: no-cache\n"
     if out.exists():
         if any(out.iterdir()) and not (out / "sw.js").exists(): raise SystemExit(f"{out} holds something else, so it was left alone.")

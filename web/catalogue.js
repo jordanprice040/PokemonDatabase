@@ -1,8 +1,9 @@
 // The published catalogue comes as one file per source, so a source can be credited, licensed or left out by itself.
 // merge() puts the files back together in the shape Core.unpack reads. item() opens one entry's facts from its facts file.
 const Catalogue = (() => {
-  function merge(parts, names) {
-    const out = { sets: [], items: [], kinds: names.kinds, lines: [], languages: [null], names: names.names, names_ja: names.names_ja, private: [] }, where = new Map, bySet = new Map
+  // Given an earlier result as `into`, it adds the new files after what is already there.
+  function merge(parts, names, into) {
+    const out = into?.catalog || { sets: [], items: [], kinds: names.kinds, lines: [], languages: [null], names: names.names, names_ja: names.names_ja, private: [] }, where = into?.where || new Map, bySet = new Map(out.sets.map((s, i) => [s.name, i]))
     const at = (list, v) => { const i = list.indexOf(v); return i < 0 ? list.push(v) - 1 : i }
     for (const p of parts) {
       const set = p.sets.map(s => { if (bySet.has(s.name)) { const i = bySet.get(s.name); out.sets[i].count += s.count; return i } bySet.set(s.name, out.sets.length); return out.sets.push({ ...s }) - 1 })
