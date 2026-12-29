@@ -30,7 +30,7 @@ def _pick(v, allowed, what):
 def _int(v, lo, hi, what):
     if v in (None, ""): return None
     try: v = int(v)
-    except (TypeError, ValueError): raise ValueError(f"The {what} must be a whole number.") from None
+    except (TypeError, ValueError, OverflowError): raise ValueError(f"The {what} must be a whole number.") from None
     if not lo <= v <= hi: raise ValueError(f"The {what} must be from {lo} to {hi}.")
     return v
 def _money(d, k, what):
@@ -73,8 +73,10 @@ class Profiles:
             except ValueError as e: print(e, file=sys.stderr)       # one damaged file must not hide the other profiles
         out = out or [self.save({"name": "My collection"})]; return sorted(out, key=lambda p: (p["created"], p["id"]))
 
+    def colour(self, d): return _pick(d.get("colour") or COLOURS[0], COLOURS, "colour")
+
     def save(self, d: dict) -> dict:
-        name = _text(d, "name", 60); colour = _pick(d.get("colour") or COLOURS[0], COLOURS, "colour")
+        name = _text(d, "name", 60); colour = self.colour(d)
         if not name: raise ValueError("Give the profile a name.")
         p = self.get(d["id"]) if d.get("id") else dict(id=uuid.uuid4().hex[:10], created=date.today().isoformat(), owned={}, wanted={}, custom={}, binders=[])
         return self._write(p | dict(name=name, colour=colour))
@@ -137,7 +139,7 @@ class Profiles:
             self.photos.mkdir(parents=True, exist_ok=True); r["photo"] = uuid.uuid4().hex + ".jpg"
             b = io.BytesIO(); Image.fromarray(decode(images[0], 1000)[..., ::-1]).save(b, "JPEG", quality=88); (self.photos / r["photo"]).write_bytes(b.getvalue())
         self._write(p)
-        if old: (self.photos / Path(old).name).unlink(missing_ok=True)
+        if old and not any(r.get("photo") == old for q in self.all() for r in q["owned"].values()): (self.photos / Path(old).name).unlink(missing_ok=True)       # a profile brought in from a backup can share it
         return p
 
     def _look(self, d):
@@ -146,26 +148,27 @@ class Profiles:
         return {k: _pick(d.get(k) or v[0], v, "binder design") for k, v in LOOK.items()} | dict(front=_text(d, "front", 200) or None, names=bool(d.get("names")), note=_text(d, "note", 120))
 
     def binder(self, d: dict) -> dict:
-        p = self.get(d["profile"]); b = d["binder"]; r = b.get("rule") or {}
+        p = self.get(d["profile"]); new = self._binder(d["binder"]); at = next((i for i, x in enumerate(p["binders"]) if x["id"] == new["id"]), None)
+        if at is None: p["binders"].append(new)
+        else: p["binders"][at] = new
+        return self._write(p)
+
+    def _binder(self, b: dict) -> dict:
+        r = b.get("rule") or {}
         name = _text(b, "name", 60)
         if not name: raise ValueError("Give the binder a name.")
+        if b.get("id") and not ID.fullmatch(str(b["id"])): raise ValueError("Unknown binder.")
         slots = [None if s is None else str(s)[:200] for s in b.get("slots") or []][:20000]; used = [s for s in slots if s]
         if len(set(used)) != len(used): raise ValueError("An item can only be in one pocket of a binder.")
         while slots and slots[-1] is None: slots.pop()
         pockets = _int(b.get("pockets"), 1, 36, "number of pockets") or 9; cols = _int(b.get("cols"), 1, 6, "number of columns") or COLS.get(pockets, 0)
         if not cols or pockets % cols or pockets // cols > 6: raise ValueError("A page can have up to 6 rows of 6 pockets.")
-        last = len(EN); new = dict(id=b.get("id") or uuid.uuid4().hex[:10], name=name, colour=_pick(b.get("colour") or COLOURS[0], COLOURS, "colour"), pockets=pockets, cols=cols,
+        last = len(EN); return dict(id=b.get("id") or uuid.uuid4().hex[:10], name=name, colour=_pick(b.get("colour") or COLOURS[0], COLOURS, "colour"), pockets=pockets, cols=cols,
                    fill=_pick(b.get("fill") or "auto", ["auto", "hand", "dex"], "way to fill a binder"), sort=_pick(b.get("sort") or "dex", SORTS, "order"), desc=bool(b.get("desc")), breaks=bool(b.get("breaks")), wanted=bool(b.get("wanted")), missing=bool(b.get("missing")),
                    picks={str(_int(k, 1, last, "Pokédex number")): str(v)[:200] for k, v in (b.get("picks") or {}).items() if v},
                    rule=dict(kind=_list(r, "kind", 60), line=_list(r, "line", 60), set=_list(r, "set", 300), lang=_list(r, "lang", 40), q=_text(r, "q", 200), spare=bool(r.get("spare")),
                              dex=[_int(x, 1, last, "Pokédex number") for x in _list(r, "dex", 5, last)], dex_from=_int(r.get("dex_from"), 1, last, "Pokédex number"), dex_to=_int(r.get("dex_to"), 1, last, "Pokédex number"), year_from=_int(r.get("year_from"), 1990, 2100, "year"), year_to=_int(r.get("year_to"), 1990, 2100, "year")),
                    look=self._look(b.get("look")), slots=slots)
-        at = next((i for i, x in enumerate(p["binders"]) if x["id"] == new["id"]), None)
-        if at is None:
-            if b.get("id") and not ID.fullmatch(str(b["id"])): raise ValueError("Unknown binder.")
-            p["binders"].append(new)
-        else: p["binders"][at] = new
-        return self._write(p)
 
     def remove_binder(self, d: dict) -> dict:
         p = self.get(d["profile"]); p["binders"] = [b for b in p["binders"] if b["id"] != d["id"]]; return self._write(p)

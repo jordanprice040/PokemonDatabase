@@ -11,6 +11,8 @@ const c = backup && Store.readBackup(backup, ctx)
 if (c) {
   const a = c.profiles.find(x => Object.keys(x.owned).length), blank = Store.fresh({ name: 'My collection' }), changed = { ...a, name: 'Changed' }
   assert.deepEqual(Store.combine([blank], [a]), { add: [a], drop: [blank.id], already: 0 }); assert.deepEqual(Store.combine([a], [a]), { add: [], drop: [], already: 1 })
+  const twice = Store.combine([changed, ...Store.combine([changed], [a]).add], [a]); assert.deepEqual([twice.add.length, twice.already], [0, 1])       // the same file again adds nothing
+  const worded = structuredClone(a); for (const r of Object.values(worded.owned)) r.title = 'A corrected title'; assert.equal(Store.combine([worded], [a]).already, 1)
   const r = Store.combine([changed], [a]); assert(r.add[0].id !== a.id && r.add[0].name.endsWith('(imported)') && !r.drop.length)
   const f = JSON.parse(backup), no = (m, x) => assert.throws(() => Store.readBackup(typeof x === 'string' ? x : JSON.stringify(x), ctx), m)
   no(/not a backup/, 'nonsense'); no(/not a backup/, { profiles: [] }); no(/newer version/, { ...f, version: 2 }); no(/damaged/, { ...f, photos: { '../x.jpg': '/9g=' } }); no(/damaged/, { ...f, photos: { ['0'.repeat(32) + '.jpg']: btoa('<svg>') } })

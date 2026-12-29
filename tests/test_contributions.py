@@ -144,6 +144,8 @@ def test_in_a_browser(tmp_path):
     import app
     from finder.service import Service
     (tmp_path / "f.jpg").write_bytes(shot()); (tmp_path / "b.jpg").write_bytes(shot("back")); srv = ThreadingHTTPServer(("127.0.0.1", 0), app.H); app.S, app.PORT = Service(tmp_path / "private"), srv.server_port
+    from finder import backup
+    other = Profiles(tmp_path / "other", ITEMS); other.mark(dict(profile=other.all()[0]["id"], item=BLUE, owned={})); (tmp_path / "bk.json").write_bytes(backup.make(other)); (tmp_path / "bad.json").write_text("nonsense")
     app.S.profiles.all(); threading.Thread(target=srv.serve_forever, daemon=True).start()
     try: r = subprocess.run(["node", str(ROOT / "tests/contribute_browser.js"), f"http://127.0.0.1:{srv.server_port}/", str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=180)
     finally: srv.shutdown()

@@ -62,7 +62,7 @@ A contributor can take their photos back at any time; once their profile has bee
 ```
 
 - **It saves on the visitor's own device**, in the browser, with no account. `web/store.js` makes the same checks as `finder/profiles.py`, and `tests/test_site.py` runs both side by side.
-- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced.
+- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced. It works the other way too: save a backup on the website, then choose it under Bring in a backup in the PC app's profile window (files up to 1 GB).
 - **Offline**: after the first visit the whole site works without a connection, and it can be installed on a phone or computer. That needs https, or localhost.
 - **Item addresses**: `?item=<id>` opens one item. Shared links and saved collections both depend on the ids, so an id must never change once the site is public.
 - **Sources stay apart**: each source has its own catalogue file with its credit, and Bulbapedia's carries its CC BY-NC-SA licence. `--without bulbapedia` leaves one out.

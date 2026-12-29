@@ -88,10 +88,15 @@ const Store = (() => {
   }
   const blank = p => ![p.owned, p.wanted, p.custom || {}].some(x => Object.keys(x).length) && !p.binders.length
   const same = (a, b) => { const s = x => Array.isArray(x) ? x.map(s) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, s(x[k])])) : x; return JSON.stringify(s(a)) === JSON.stringify(s(b)) }
+  // What makes two copies of a profile the same one: not its id, nor how the catalogue words an item's title, which can be corrected.
+  const bare = p => { const cut = o => Object.fromEntries(Object.entries(o).map(([k, { title, ...r }]) => [k, r])); return { ...p, id: 0, custom: p.custom || {}, owned: cut(p.owned), wanted: cut(p.wanted) } }
   // Nothing already on the device is replaced. A profile that differs from the one here comes in beside it.
   function combine(here, coming) {
     const add = [], drop = []; let already = 0
-    for (const p of coming) { const h = here.find(x => x.id === p.id); if (!h) add.push(p); else if (same(h, p)) already++; else add.push({ ...p, id: hex(10), name: [...p.name].slice(0, 49).join('') + ' (imported)' }) }
+    for (const p of coming) {
+      const beside = [...p.name].slice(0, 49).join('') + ' (imported)', seen = [...here, ...add], h = seen.find(x => x.id === p.id)
+      if ([h, ...seen.filter(x => x.name === beside)].some(x => x && (same(bare(x), bare(p)) || same(bare(x), bare({ ...p, name: beside }))))) already++; else add.push(h ? { ...p, id: hex(10), name: beside } : p)
+    }
     if (add.length && here.length === 1 && blank(here[0])) drop.push(here[0].id)
     return { add, drop, already }
   }

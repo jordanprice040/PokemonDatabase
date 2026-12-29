@@ -396,13 +396,21 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   }
 
   // ---- profiles -----------------------------------------------------------------------------------------
-  function who(edit) {
+  function who(edit, told = '') {
     const p = edit === 'new' ? { name: '', colour: COLOURS[profs.length % COLOURS.length] } : profs.find(x => x.id === edit)
     $('dlg').innerHTML = `<div class="dlg whos"><div class="top"><h2>${p ? edit === 'new' ? 'New profile' : 'Edit profile' : 'Who’s collecting?'}</h2><button class="x" data-a="close" aria-label="Close">×</button></div>${p ? `<form id="pform"><label>Name<input name="name" maxlength="60" required value="${esc(p.name)}"></label>${swatches(p.colour)}<p class="err" id="p-err" role="alert"></p><button class="main">Save</button> ${p.id ? '<button type="button" data-a="askremove">Remove profile</button>' : ''}<div id="sure"></div></form>` :
-      profs.map(x => `<button class="p" data-a="be" data-id="${esc(x.id)}" aria-pressed="${x.id === P.id}"><span class="av c-${esc(x.colour)}">${esc([...x.name][0].toUpperCase())}</span><span><b>${esc(x.name)}</b><br><small>${many(Object.keys(x.owned).length, 'item')}, ${n(Object.keys(x.wanted).length)} wanted</small></span></button>`).join('') + `<p style="margin-top:12px"><button data-a="who" data-id="new">Add a profile</button> <button data-a="who" data-id="${esc(P.id)}">Edit ${esc(P.name)}</button></p>${host.backup ? `<p><a href="${esc(host.backup)}" download>Download a backup</a></p>` : ''}<p class="dim">${live ? esc(host.where ?? 'Profiles are saved on this computer only. They have no password, so anyone using this computer can open them.') : 'This web version is a sample. Changes last until you reload the page.'}</p>`}</div>`
+      profs.map(x => `<button class="p" data-a="be" data-id="${esc(x.id)}" aria-pressed="${x.id === P.id}"><span class="av c-${esc(x.colour)}">${esc([...x.name][0].toUpperCase())}</span><span><b>${esc(x.name)}</b><br><small>${many(Object.keys(x.owned).length, 'item')}, ${n(Object.keys(x.wanted).length)} wanted</small></span></button>`).join('') + `<p style="margin-top:12px"><button data-a="who" data-id="new">Add a profile</button> <button data-a="who" data-id="${esc(P.id)}">Edit ${esc(P.name)}</button></p>${host.backup ? `<p><a href="${esc(host.backup)}" download>Download a backup</a></p>` : ''}${host.restore ? `<p><label>Bring in a backup<input type="file" id="r-file" accept=".json,application/json"></label><small class="dim">From the website or another computer. Nothing here is replaced: a profile that differs is added beside the one you have.</small></p><p role="status"><b>${esc(told)}</b></p><p class="err" id="r-err" role="alert"></p>` : ''}<p class="dim">${live ? esc(host.where ?? 'Profiles are saved on this computer only. They have no password, so anyone using this computer can open them.') : 'This web version is a sample. Changes last until you reload the page.'}</p>`}</div>`
     if (p) $('pform').onsubmit = async e => { e.preventDefault(); const f = e.target.elements; try { const s = take(await call('/api/profile', { id: p.id, name: f.name.value.trim(), colour: f.colour.value })); be(s.id); $('dlg').close() } catch (x) { $('p-err').textContent = x.message } }
+    const f = $('r-file'); if (f) f.onchange = async () => {
+      const file = f.files[0]; if (!file) return; f.disabled = true; $('r-err').textContent = ''
+      try {
+        if (file.size > 1e9) throw Error('That file is too large to open here.'); const r = await inTurn(() => host.restore(file)), all = r.add.reduce((a, p) => a + p.items, 0); await reload(r.add[0]?.id)
+        if (document.contains(f)) who(undefined, r.add.length ? `Brought in ${r.add.map(p => p.name).join(', ')}, with ${many(all, 'item')}.` : 'Everything in that file is already here.')
+      } catch (e) { if (document.contains(f)) { $('r-err').textContent = e.message; f.disabled = false; f.value = '' } else toast(e.message) }
+    }
     if (!$('dlg').open) $('dlg').showModal()
   }
+  async function reload(id) { if (!live) return; profs = await call('/api/profiles'); be([id, P.id].find(x => profs.some(p => p.id === x)) || profs[0].id) }
   function be(id) { imp = judging = null; chosen.clear(); P = profs.find(x => x.id === id) || profs[0]; remember(); open = null; page = 0; moving = picked = null; draw() }
 
   // ---- drawing and events ----------------------------------------------------------------------------------
@@ -477,6 +485,6 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       sets = c.sets; C = c; items = items.concat(more); for (const i of more) byId.set(i.id, i); match = lines.all = PRESETS.all = null
       if (view === 'search') results(); else if (!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) draw()
     },
-    async reload(id) { if (!live) return; profs = await call('/api/profiles'); be([id, P.id].find(x => profs.some(p => p.id === x)) || profs[0].id) }
+    reload
   }
 }
