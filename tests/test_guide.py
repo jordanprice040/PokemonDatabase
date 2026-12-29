@@ -28,6 +28,7 @@ def test_the_guide_only_speaks_of_lines_and_values_the_catalogue_has():
         for f, a in l.get("ask", {}).items():
             assert f in G["ask"] and a["q"].endswith("?"), (name, f)
             if f in DETAILS: assert set(a.get("labels", {})) <= seen[name, f], (name, f)
+    assert set(G["reprints"]["sets"]) <= {s["name"] for s in R["sets"]}
     assert {f for _, f in seen} - {"number"} == set(DETAILS)
 
 
