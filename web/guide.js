@@ -3,10 +3,8 @@
 const Versions = (() => {
   // A higher weight means the detail is harder to see or judge, so it is asked about later.
   const HARD = { back: .8, border: .85, lang: .9, number: 1, printing: 1.1, marks: 1.1, size: 1.1, finish: 1.2, set: 1.6 }, FIELDS = Object.keys(HARD), NONE = 'none'
-  // Sets of reprints that carry the number of the card they copy. Ours is another one, so it says nothing about what is printed.
-  const reprints = new Set
   // null means our list doesn't say. That is never read as a yes or as a no.
-  const value = (i, f) => f === 'number' ? reprints.has(i.set) ? null : i.number || i.more?.number || null : f in HARD && !['lang', 'set'].includes(f) ? i.more?.[f] || null : i[f] || null
+  const value = (i, f) => f === 'number' ? i.number || i.more?.number || null : f in HARD && !['lang', 'set'].includes(f) ? i.more?.[f] || null : i[f] || null
   // A number typed as 4 also fits one listed as 004 or 4/102.
   const same = (f, x, v) => x === v || f === 'number' && v !== NONE && x !== NONE && Core.sameNumber(x, v)
   // answers: { f, how: 'is' | 'other' | 'skip', v }. 'other' means none of the listed values. Each item left carries gaps, the answered details our list doesn't have for it.
@@ -40,11 +38,10 @@ const Versions = (() => {
     const sure = rows.filter(r => !r.gaps.length), settle = answers.filter(a => a.how === 'skip' && (['kind', 'line'].includes(a.f) ? values(rows, a.f).m.size > 1 : a.f !== 'dex' && cost(rows, a.f) < Infinity)).map(a => a.f)
     return { state: !rows.length ? 'none' : sure.length === 1 && rows.length === 1 ? 'one' : sure.length === 1 && answers.some(a => a.how !== 'skip' && !['kind', 'line', 'dex'].includes(a.f)) ? 'likely' : 'open', sure: sure.map(r => r.i), rest: rows.filter(r => r.gaps.length), settle }
   }
-  return { NONE, reprints, same, value, values, left, next, verdict }
+  return { NONE, same, value, values, left, next, verdict }
 })()
 
 const Guide = ({ $, esc, lib, go, texts }) => {
-  for (const s of texts.reprints.sets) Versions.reprints.add(s)
   const n = x => x.toLocaleString('en-US'), many = (c, w) => `${n(c)} ${w}${c === 1 ? '' : 's'}`, slug = s => Core.norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), low = s => s[0].toLowerCase() + s.slice(1)
   const about = l => ({ history: [], tips: [], unknown: [], ask: {}, ...texts.lines[l] })
   const by = t => (t.by || []).map(k => texts.sources[k]).map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join(', ')
@@ -123,7 +120,7 @@ const Guide = ({ $, esc, lib, go, texts }) => {
     }[v.state]
     return `<div class="say"><h3 id="g-q" tabindex="-1">${say[0]}</h3>${say[1]}${un}${l && v.state !== 'one' && about(l).tips.length ? `<p style="margin:12px 0 0"><button data-g="line" data-id="${slug(l)}">Lookalike tips for ${esc(l)}</button></p>` : ''}</div>`
   }
-  const hit = ({ i, gaps }) => `<div class="hit">${lib.tile(i, { mini: 1 })}<div><h3><button data-a="item" data-id="${esc(i.id)}">${esc(i.title)}</button></h3><p>${lib.meta(i)}</p>${gaps.includes('number') && Versions.reprints.has(i.set) ? '<p>A reprint. It carries the number of the card it copies, so look for an anniversary stamp.</p>' : gaps.length ? `<p>Not recorded: ${gaps.map(f => low(NAME[f])).join(', ')}</p>` : ''}</div>${lib.acts(i.id)}</div>`
+  const hit = ({ i, gaps }) => `<div class="hit">${lib.tile(i, { mini: 1 })}<div><h3><button data-a="item" data-id="${esc(i.id)}">${esc(i.title)}</button></h3><p>${lib.meta(i)}</p>${gaps.length ? `<p>Not recorded: ${gaps.map(f => low(NAME[f])).join(', ')}</p>` : ''}</div>${lib.acts(i.id)}</div>`
   function shortlist(rows, v, f) {
     if (f && rows.length > 60) return `<p><b>${many(rows.length, 'version')}</b> still ${rows.length === 1 ? 'fits' : 'fit'}.</p>`
     const sure = rows.filter(r => !r.gaps.length), rest = rows.filter(r => r.gaps.length), part = (h, x, k) => x.length ? `<h3>${h}</h3>${x.slice(0, k).map(hit).join('')}` : '', a = sure.slice(0, more).length
