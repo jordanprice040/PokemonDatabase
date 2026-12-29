@@ -3,9 +3,11 @@ from __future__ import annotations
 import base64, json, threading, uuid
 from datetime import date
 from pathlib import Path
+from .browse import rows
 from .corrections import Corrections, fingerprint
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .library import Library
+from .profiles import Profiles
 from .schema import Listing, load_all
 from .vision import decode
 
@@ -23,18 +25,11 @@ class Service:
     def __init__(self, private: Path | None = None):
         self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); self.library = Library(self.dir / "reference-images", {c.id for c in items}); self.engine = Engine(items, ROOT, self.library)
         if len(self.library): threading.Thread(target=self.library.prepare, daemon=True).start()        # the first start works out every picture's points
-        self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"
+        self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items)
 
     def catalog(self) -> dict:
-        """Titles only, as short rows: id, title, set, has a picture. The full facts of one entry come from item()."""
-        sets, at, rows = [], {}, []
-        for c in self.engine.items.values():
-            f = next(iter(c.facts.values())); name = c.get("product") or c.title
-            if c.get("set_name") and c.get("set_name") not in name: name += ", " + c.get("set_name")
-            if c.get("year") and str(c.get("year")) not in name: name += f" ({c.get('year')})"
-            if name not in at: at[name] = len(sets); sets.append(dict(name=name, url=f.source, reported=f.status == "reported", notes=c.notes, count=0))
-            sets[at[name]]["count"] += 1; rows.append([c.id, c.title, at[name], int(bool(c.images))])
-        return dict(sets=sets, items=rows)
+        """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""
+        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in (self.engine.library or ())])
 
     def unsure(self): return json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8"))
 

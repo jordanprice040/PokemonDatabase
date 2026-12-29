@@ -1,9 +1,15 @@
 """python app.py  ->  http://127.0.0.1:8765   Runs on this computer only. Photos are never sent anywhere."""
 import json, sys, threading, traceback, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from base64 import b64decode
 from pathlib import Path
+from urllib.parse import unquote
+from zipfile import BadZipFile
+from finder import sheets
 from finder.service import ROOT, Service, unpack
-PORT = 8765; LOCK = threading.Lock(); S: Service
+WEB = {"/library.css": "text/css; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8"}
+PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
+PORT = 8765; LOCK, BOOK = threading.Lock(), threading.Lock(); S: Service
 
 
 class H(BaseHTTPRequestHandler):
@@ -19,11 +25,18 @@ class H(BaseHTTPRequestHandler):
         if not self._local(): return self._out(dict(error="local use only"), code=403)
         p = self.path.split("?")[0]
         if p == "/": return self._out((ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
+        if p in WEB: return self._out((ROOT / "web" / p[1:]).read_bytes(), WEB[p])
+        if p == "/api/profiles":
+            with BOOK: return self._out(S.profiles.all())
+        if p == "/api/reference":           # the owner's private pictures, for this computer only
+            try: b = S.library.raw(unquote(self.path.partition("?id=")[2]))
+            except (KeyError, ValueError, OSError, BadZipFile): return self._out(dict(error="not found"), code=404)
+            return self._out(b, "image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
         if p == "/api/catalog": return self._out(S.catalog())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())
         if p == "/api/corrections": return self._out(S.corrections.all())
-        for pre, folder, kind in (("/data/refs/", ROOT / "data/refs", "image/png"), ("/photos/", S.dir / "photos", "application/octet-stream")):
+        for pre, folder, kind in (("/data/refs/", ROOT / "data/refs", "image/png"), ("/mine/", S.dir / "collection-photos", "image/jpeg"), ("/photos/", S.dir / "photos", "application/octet-stream")):
             f = folder / Path(p).name
             if p.startswith(pre) and f.is_file(): return self._out(f.read_bytes(), kind)
         self._out(dict(error="not found"), code=404)
@@ -34,7 +47,8 @@ class H(BaseHTTPRequestHandler):
         if n > 130_000_000: return self._out(dict(error="Those photos are too large."), code=413)
         try:
             d = json.loads(self.rfile.read(n) or b"{}")
-            with LOCK: self._out(self._do(self.path, d))
+            with BOOK if self.path in PROFILE else LOCK: r = self._do(self.path, d)     # saving to a collection must not wait for a photo search
+            self._out(r)
         except (ValueError, KeyError, OSError) as e: self._out(dict(error=str(e) or "Bad request"), code=400)
         except Exception: traceback.print_exc(); self._out(dict(error="Something went wrong. Details are in the terminal window."), code=500)
 
@@ -47,6 +61,14 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/reject": return S.corrections.reject(d["item"], d["reason"], d["photos"], d.get("note", ""), d.get("verdict", ""))
         if p == "/api/always-check": return S.corrections.set_always_check(d["id"], d["on"])
         if p == "/api/undo": S.corrections.undo(d["id"]); return {}
+        if p == "/api/mark": return S.profiles.mark(d)
+        if p == "/api/marks": return S.profiles.marks(d)
+        if p == "/api/sheet": return sheets.read(b64decode(d["file"].split(",", 1)[-1], validate=True))
+        if p == "/api/photo": return S.profiles.photo(d, unpack(d.get("images")))
+        if p == "/api/binder": return S.profiles.binder(d)
+        if p == "/api/binder/remove": return S.profiles.remove_binder(d)
+        if p == "/api/profile": return S.profiles.save(d)
+        if p == "/api/profile/remove": return S.profiles.remove(d["id"])
         raise ValueError("Unknown request")
 
     def log_message(self, *a): pass
