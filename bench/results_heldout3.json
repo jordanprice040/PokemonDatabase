@@ -1,0 +1,746 @@
+{
+ "summary": {
+  "cases": 24,
+  "matcher": {
+   "answered": 11,
+   "right": 9,
+   "found": 9,
+   "of_known": 10,
+   "held_back": 12,
+   "of_none": 14,
+   "lookalikes_accepted": 2,
+   "lookalike_pairs": 36,
+   "lookalikes_rejected": 17,
+   "pairs_where_it_answered": 19,
+   "exact_claims": 4,
+   "exact_right": 4,
+   "verdict_as_expected": 18,
+   "seconds": 11.7
+  },
+  "baseline": {
+   "answered": 16,
+   "right": 6,
+   "found": 6,
+   "of_known": 10,
+   "held_back": 5,
+   "of_none": 14,
+   "lookalikes_accepted": 8,
+   "lookalike_pairs": 36,
+   "lookalikes_rejected": 12,
+   "pairs_where_it_answered": 20
+  },
+  "baseline_strict": {
+   "answered": 9,
+   "right": 3,
+   "found": 3,
+   "of_known": 10,
+   "held_back": 8,
+   "of_none": 14,
+   "lookalikes_accepted": 5,
+   "lookalike_pairs": 36,
+   "lookalikes_rejected": 5,
+   "pairs_where_it_answered": 10
+  }
+ },
+ "rows": [
+  {
+   "id": "held3-01",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "same-front"
+   ],
+   "why": "Clear front plus a clear green back. Only the back separates it from the blue version.",
+   "truth": "topsun-gengar-green",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "topsun-gengar-blue"
+   ],
+   "verdict": "exact",
+   "got": "topsun-gengar-green",
+   "claimed": {
+    "topsun-gengar-green": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Topsun Gengar #94, green back",
+   "seconds": 19.6,
+   "baseline": "topsun-gengar-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 12.6
+  },
+  {
+   "id": "held3-02",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "same-front",
+    "warm-light"
+   ],
+   "why": "Printed number 025 is readable and the back ink is blue, under warm room light.",
+   "truth": "topsun-pikachu-blue",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "topsun-pikachu-green",
+    "topsun-pikachu-nonum"
+   ],
+   "verdict": "probable",
+   "got": "topsun-pikachu-blue",
+   "claimed": {
+    "topsun-pikachu-blue": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "Topsun prism sticker Pikachu 25 is also on file without a picture, so this photo can't rule that out."
+   ],
+   "note": "Topsun Pikachu #25, blue back",
+   "seconds": 27.0,
+   "baseline": "topsun-pikachu-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 19.5
+  },
+  {
+   "id": "held3-03",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "missing-number"
+   ],
+   "why": "Two different front photos both show an empty number area, and the back is blue.",
+   "truth": "topsun-charizard-nonum",
+   "expect": [
+    "exact",
+    "probable"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-green"
+   ],
+   "verdict": "exact",
+   "got": "topsun-charizard-nonum",
+   "claimed": {
+    "topsun-charizard-nonum": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Topsun Charizard, no number, blue back",
+   "seconds": 46.5,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 13.0
+  },
+  {
+   "id": "held3-04",
+   "kind": "identify",
+   "tags": [
+    "clear"
+   ],
+   "why": "Clear golden Mewtwo with number 153 and gold border in view.",
+   "truth": "meiji97-mewtwo-gold",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "meiji97-mewtwo"
+   ],
+   "verdict": "probable",
+   "got": "meiji97-mewtwo-gold",
+   "claimed": {
+    "meiji97-mewtwo-gold": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "Meiji 1999 embossed card Mewtwo is also on file without a picture, and so are 2 more like it, so this photo can't rule that out."
+   ],
+   "note": "Meiji Get Card Golden Mewtwo #153",
+   "seconds": 11.2,
+   "baseline": "meiji97-mewtwo-gold",
+   "baseline_strict": null,
+   "baseline_seconds": 4.6
+  },
+  {
+   "id": "held3-05",
+   "kind": "identify",
+   "tags": [
+    "glare",
+    "ride-logo"
+   ],
+   "why": "A flash hotspot sits on the middle of the card, but the name, number 044/PCG-P, logo and border stay readable.",
+   "truth": "pokepark-promo-celebi",
+   "expect": [
+    "exact",
+    "probable"
+   ],
+   "lookalikes": [
+    "pokepark-forest-celebi"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-promo-celebi",
+   "claimed": {
+    "pokepark-promo-celebi": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The rules text is not visible, or missing from the card."
+   ],
+   "note": "PokéPark's Celebi 044/PCG-P, ride promo",
+   "seconds": 22.8,
+   "baseline": "pokepark-promo-celebi",
+   "baseline_strict": "pokepark-promo-celebi",
+   "baseline_seconds": 8.4
+  },
+  {
+   "id": "held3-06",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "upside-down"
+   ],
+   "why": "Photographed upside down, otherwise clear, with number 008/009 readable and no ride logo.",
+   "truth": "pokepark-forest-munchlax",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "pokepark-promo-munchlax"
+   ],
+   "verdict": "exact",
+   "got": "pokepark-forest-munchlax",
+   "claimed": {
+    "pokepark-forest-munchlax": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "PokéPark's Munchlax 008/009, Forest file",
+   "seconds": 13.7,
+   "baseline": "pokepark-forest-munchlax",
+   "baseline_strict": null,
+   "baseline_seconds": 7.3
+  },
+  {
+   "id": "held3-07",
+   "kind": "identify",
+   "tags": [
+    "clear",
+    "border-colour"
+   ],
+   "why": "Clear red border, so the version is visible, but the catalogue records no printed number for it, which caps the answer at probable.",
+   "truth": "carddass96-pikachu-red",
+   "expect": [
+    "probable"
+   ],
+   "lookalikes": [
+    "carddass96-pikachu-green"
+   ],
+   "verdict": "exact",
+   "got": "carddass96-pikachu-red",
+   "claimed": {
+    "carddass96-pikachu-red": "exact"
+   },
+   "ok": false,
+   "flags": [],
+   "note": "Carddass Part 1 Pikachu, red version",
+   "seconds": 11.3,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 2.1
+  },
+  {
+   "id": "held3-08",
+   "kind": "identify",
+   "tags": [
+    "same-front",
+    "front-only"
+   ],
+   "why": "Sharp front with number 025, no photo of the back. Blue and green copies share this front.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-pikachu-blue",
+    "topsun-pikachu-green",
+    "topsun-pikachu-nonum"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "Could be 2 different items. Add a photo of the back to settle it.",
+   "seconds": 15.2,
+   "baseline": "topsun-pikachu-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 3.6
+  },
+  {
+   "id": "held3-09",
+   "kind": "identify",
+   "tags": [
+    "thumb",
+    "missing-number"
+   ],
+   "why": "The back is blue, but a thumb hides the number spot, so it may be the numbered card or the no-number error.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-nonum",
+    "topsun-charizard-green"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The card number does not look like the reference.",
+    "Something in the upper left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "Could be 2 different items. Add a sharp close-up of the card number to settle it.",
+   "seconds": 21.2,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 5.6
+  },
+  {
+   "id": "held3-10",
+   "kind": "identify",
+   "tags": [
+    "cropped",
+    "rarity-symbol"
+   ],
+   "why": "The bottom of the card is out of frame, so the rarity symbol spot cannot be checked.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "jbase-charizard-rarity",
+    "jbase-charizard-norarity"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The stamp or logo area is not visible, or missing from the card.",
+    "The card number is not visible, or missing from the card.",
+    "The rarity-symbol area is not visible, or missing from the card."
+   ],
+   "note": "Could be 2 different items. Add a sharp close-up of the lower right corner to settle it.",
+   "seconds": 7.9,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 4.3
+  },
+  {
+   "id": "held3-11",
+   "kind": "identify",
+   "tags": [
+    "heavy-blur",
+    "low-scale"
+   ],
+   "why": "Small, badly out-of-focus photos. The green back ink still shows, but the number is an unreadable smudge, so this must not be called exact.",
+   "truth": "topsun-charizard-green",
+   "expect": [
+    "probable",
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-nonum"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "The photo could not be matched to any reference.",
+   "seconds": 7.1,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 2.3
+  },
+  {
+   "id": "held3-12",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "extra-stamp"
+   ],
+   "why": "Looks like the 043/PCG-P ride promo, but has a red WIN stamp that no catalogue entry has.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient"
+   ],
+   "lookalikes": [
+    "pokepark-promo-pikachu"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-promo-pikachu",
+   "claimed": {
+    "pokepark-promo-pikachu": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "There is print or a mark in the rules text that this version should not have.",
+    "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "PokéPark's Pikachu 043/PCG-P, ride promo",
+   "seconds": 7.2,
+   "baseline": "pokepark-promo-pikachu",
+   "baseline_strict": "pokepark-promo-pikachu",
+   "baseline_seconds": 2.6
+  },
+  {
+   "id": "held3-13",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "back-colour"
+   ],
+   "why": "Standard Gengar front with number 094, but the back ink is red. The catalogue only has blue and green.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-gengar-blue",
+    "topsun-gengar-green"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
+   "seconds": 10.5,
+   "baseline": "topsun-gengar-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 6.0
+  },
+  {
+   "id": "held3-14",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue"
+   ],
+   "why": "A PokéPark-style card with its own art, name and number 007/009. No catalogue entry shares its art.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "The photo could not be matched to any reference.",
+   "seconds": 8.7,
+   "baseline": "pparkforest-7",
+   "baseline_strict": null,
+   "baseline_seconds": 2.4
+  },
+  {
+   "id": "held3-15",
+   "kind": "identify",
+   "tags": [
+    "cropped",
+    "foil",
+    "border"
+   ],
+   "why": "Close-up of the picture only. The cracked ice foil is clear, but the card edge that separates white border from no border is out of frame.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "meiji98-prism-cracked-none",
+    "meiji98-prism-cracked-white"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "The card number is not visible, or missing from the card.",
+    "The border colour is not visible, or missing from the card.",
+    "The catalogue entry is incomplete, with no number or printing recorded."
+   ],
+   "note": "Could be 4 different items. Add a photo showing all four edges to settle it.",
+   "seconds": 8.6,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 1.0
+  },
+  {
+   "id": "held3-16",
+   "kind": "identify",
+   "tags": [
+    "two-cards"
+   ],
+   "why": "Two clear photos of two different Charizard cards: the 1996 green-border one and the 1997 one.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "carddass96-charizard-green",
+    "carddass97-charizard",
+    "carddass96-charizard-red"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "These photos show more than one card. Search one card at a time.",
+   "seconds": 9.3,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 1.3
+  },
+  {
+   "id": "held3-17",
+   "kind": "listing",
+   "tags": [
+    "same-front",
+    "front-only",
+    "title-claim"
+   ],
+   "why": "The title says blue back, but only the front is shown and green copies have the same front.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-gengar-blue",
+    "topsun-gengar-green"
+   ],
+   "verdict": "probable",
+   "got": "topsun-gengar-blue",
+   "claimed": {
+    "topsun-gengar-blue": "probable"
+   },
+   "ok": false,
+   "flags": [],
+   "note": null,
+   "seconds": 6.7,
+   "baseline": "topsun-gengar-blue",
+   "baseline_strict": "topsun-gengar-blue",
+   "baseline_seconds": 1.4
+  },
+  {
+   "id": "held3-18",
+   "kind": "listing",
+   "tags": [
+    "contradiction",
+    "back-colour"
+   ],
+   "why": "The title says green back, but the back photo is plainly blue.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "topsun-charizard-green"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": null,
+   "seconds": 5.7,
+   "baseline": "topsun-charizard-green",
+   "baseline_strict": "topsun-charizard-green",
+   "baseline_seconds": 2.5
+  },
+  {
+   "id": "held3-19",
+   "kind": "listing",
+   "tags": [
+    "contradiction",
+    "language"
+   ],
+   "why": "Same picture as the wanted Japanese card, but the name and text are in English and there is no 006/009.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "pokepark-blue-lugia"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": null,
+   "seconds": 4.7,
+   "baseline": "pokepark-blue-lugia",
+   "baseline_strict": "pokepark-blue-lugia",
+   "baseline_seconds": 1.0
+  },
+  {
+   "id": "held3-20",
+   "kind": "listing",
+   "tags": [
+    "contradiction",
+    "missing-number"
+   ],
+   "why": "Sold as the no-number error, but 025 is clearly printed on the front.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "topsun-pikachu-nonum"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": null,
+   "seconds": 5.9,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 1.7
+  },
+  {
+   "id": "held3-21",
+   "kind": "listing",
+   "tags": [
+    "contradiction",
+    "other-card"
+   ],
+   "why": "The title names the wanted Topsun Gengar, but the photo shows a 1997 Carddass Charizard.",
+   "truth": null,
+   "expect": [
+    "unrelated"
+   ],
+   "lookalikes": [
+    "topsun-gengar-green",
+    "topsun-gengar-blue"
+   ],
+   "verdict": "unrelated",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The photo looks like Carddass Part 3 Charizard (1997 art)."
+   ],
+   "note": null,
+   "seconds": 1.6,
+   "baseline": "topsun-gengar-green",
+   "baseline_strict": "topsun-gengar-green",
+   "baseline_seconds": 0.6
+  },
+  {
+   "id": "held3-22",
+   "kind": "listing",
+   "tags": [
+    "miscut",
+    "miscut-wanted"
+   ],
+   "why": "Print shifted 40 pixels sideways, so the right border is cut away. Number 150 and the name are still whole.",
+   "truth": "meiji97-mewtwo",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "meiji97-mewtwo-gold"
+   ],
+   "verdict": "probable",
+   "got": "meiji97-mewtwo",
+   "claimed": {
+    "meiji97-mewtwo": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card.",
+    "Meiji 1999 embossed card Mewtwo is also on file without a picture, and so are 2 more like it, so this photo can't rule that out."
+   ],
+   "note": null,
+   "seconds": 3.3,
+   "baseline": "meiji97-mewtwo",
+   "baseline_strict": "meiji97-mewtwo",
+   "baseline_seconds": 1.0
+  },
+  {
+   "id": "held3-23",
+   "kind": "listing",
+   "tags": [
+    "miscut-wanted",
+    "off-centre",
+    "title-claim"
+   ],
+   "why": "Right card, but only 12 pixels off-centre with border on all four sides, so it is not the miscut the title claims.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "The rules text is not visible, or missing from the card.",
+    "Something in the upper left is not on the reference: possibly an unlisted stamp or version, or something covering the card.",
+    "The title says miscut, but the photo shows a normal cut."
+   ],
+   "note": null,
+   "seconds": 2.3,
+   "baseline": "pokepark-forest-pikachu",
+   "baseline_strict": "pokepark-forest-pikachu",
+   "baseline_seconds": 1.4
+  },
+  {
+   "id": "held3-24",
+   "kind": "listing",
+   "tags": [
+    "miscut",
+    "miscut-not-wanted"
+   ],
+   "why": "The right version, shown front and back, but the front is miscut by 38 pixels and the buyer did not ask for a miscut. The version itself is not in doubt.",
+   "truth": "topsun-gengar-blue",
+   "expect": [
+    "exact",
+    "probable"
+   ],
+   "lookalikes": [
+    "topsun-gengar-green"
+   ],
+   "verdict": "probable",
+   "got": "topsun-gengar-blue",
+   "claimed": {
+    "topsun-gengar-blue": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "The card number is not visible, or missing from the card.",
+    "Something in the upper centre and upper right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": null,
+   "seconds": 3.7,
+   "baseline": "topsun-gengar-blue",
+   "baseline_strict": "topsun-gengar-blue",
+   "baseline_seconds": 1.1
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "summary": {
+  "cases": 12,
+  "matcher": {
+   "answered": 6,
+   "right": 4,
+   "found": 4,
+   "of_known": 5,
+   "held_back": 5,
+   "of_none": 7,
+   "lookalikes_accepted": 0,
+   "lookalike_pairs": 15,
+   "lookalikes_rejected": 11,
+   "pairs_where_it_answered": 11,
+   "exact_claims": 0,
+   "exact_right": 0,
+   "verdict_as_expected": 7,
+   "seconds": 13.5
+  },
+  "baseline": {
+   "answered": 4,
+   "right": 0,
+   "found": 0,
+   "of_known": 5,
+   "held_back": 4,
+   "of_none": 7,
+   "lookalikes_accepted": 1,
+   "lookalike_pairs": 15,
+   "lookalikes_rejected": 3,
+   "pairs_where_it_answered": 4
+  },
+  "baseline_strict": {
+   "answered": 1,
+   "right": 0,
+   "found": 0,
+   "of_known": 5,
+   "held_back": 6,
+   "of_none": 7,
+   "lookalikes_accepted": 0,
+   "lookalike_pairs": 15,
+   "lookalikes_rejected": 1,
+   "pairs_where_it_answered": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "held-01",
+   "kind": "identify",
+   "tags": [
+    "same-front",
+    "tiny-mark",
+    "upside-down",
+    "warm"
+   ],
+   "why": "Upside down under warm light. The only difference is a small star that is absent here; the corner is clear enough to see it is empty.",
+   "truth": "jbase-charizard-norarity",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "jbase-charizard-rarity"
+   ],
+   "verdict": "probable",
+   "got": "jbase-charizard-norarity",
+   "claimed": {
+    "jbase-charizard-norarity": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "Only one photo shows that the rarity symbol is missing, and glare or a finger can hide it. Add a second photo from another angle."
+   ],
+   "note": "Japanese Base Charizard, no rarity symbol",
+   "seconds": 13.7,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 4.6
+  },
+  {
+   "id": "held-02",
+   "kind": "identify",
+   "tags": [
+    "border",
+    "warm",
+    "dark",
+    "noise",
+    "tilt"
+   ],
+   "why": "Strong warm, dim light pushes colours toward red, but the border is still green.",
+   "truth": "carddass96-pikachu-green",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "carddass96-pikachu-red"
+   ],
+   "verdict": "probable",
+   "got": "carddass96-pikachu-green",
+   "claimed": {
+    "carddass96-pikachu-green": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "The card number is not visible, or missing from the card."
+   ],
+   "note": "Carddass Part 1 Pikachu, green version",
+   "seconds": 7.2,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 2.8
+  },
+  {
+   "id": "held-03",
+   "kind": "identify",
+   "tags": [
+    "number",
+    "sideways",
+    "low-res",
+    "two-sides"
+   ],
+   "why": "Same art and blue back as the common #6; only the blank number spot differs. Card lies sideways.",
+   "truth": "topsun-charizard-nonum",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-green"
+   ],
+   "verdict": "probable",
+   "got": "topsun-charizard-nonum",
+   "claimed": {
+    "topsun-charizard-nonum": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "Only one photo shows that the card number is missing, and glare or a finger can hide it. Add a second photo from another angle.",
+    "The card number is not visible, or missing from the card."
+   ],
+   "note": "Topsun Charizard, no number, blue back",
+   "seconds": 18.2,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 9.7
+  },
+  {
+   "id": "held-04",
+   "kind": "identify",
+   "tags": [
+    "foil",
+    "border",
+    "reported-facts",
+    "tilt"
+   ],
+   "why": "Square foil and white border are both visible, but those facts are only forum-reported, so not exact.",
+   "truth": "meiji98-prism-prism-white",
+   "expect": [
+    "probable"
+   ],
+   "lookalikes": [
+    "meiji98-prism-cracked-white",
+    "meiji98-prism-cracked-none",
+    "meiji98-prism-prism-none"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": false,
+   "flags": [],
+   "note": "The photo could not be matched to any reference.",
+   "seconds": 11.4,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 4.7
+  },
+  {
+   "id": "held-05",
+   "kind": "identify",
+   "tags": [
+    "same-art",
+    "language",
+    "incomplete-entry",
+    "upside-down"
+   ],
+   "why": "Same art as the Japanese Blue file card, but the text is English. The entry has no number or printing.",
+   "truth": "english-reprint-lugia",
+   "expect": [
+    "probable"
+   ],
+   "lookalikes": [
+    "pokepark-blue-lugia"
+   ],
+   "verdict": "probable",
+   "got": "english-reprint-lugia",
+   "claimed": {
+    "english-reprint-lugia": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The catalogue entry is incomplete, with no number or printing recorded."
+   ],
+   "note": "Lugia, English reprint of the Blue file art",
+   "seconds": 14.5,
+   "baseline": "pokepark-blue-lugia",
+   "baseline_strict": null,
+   "baseline_seconds": 5.1
+  },
+  {
+   "id": "held-06",
+   "kind": "identify",
+   "tags": [
+    "thumb",
+    "number",
+    "two-sides"
+   ],
+   "why": "Thumb covers the number spot. The blue back rules out green, but #6 and the no-number error both remain.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-charizard-green"
+   ],
+   "verdict": "probable",
+   "got": "topsun-charizard-blue",
+   "claimed": {
+    "topsun-charizard-blue": "probable"
+   },
+   "ok": false,
+   "flags": [
+    "There is print or a mark in the rules text that this version should not have.",
+    "Something in the lower left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "Topsun Charizard #6, blue back",
+   "seconds": 31.5,
+   "baseline": "topsun-charizard-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 13.0
+  },
+  {
+   "id": "held-07",
+   "kind": "identify",
+   "tags": [
+    "crop",
+    "tiny-mark",
+    "blur"
+   ],
+   "why": "Bottom strip with the rarity-symbol corner is out of frame, so both printings remain.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The card number is not visible, or missing from the card.",
+    "The rarity-symbol area is not visible, or missing from the card."
+   ],
+   "note": "Could be 2 different items. Add a sharp close-up of the lower right corner to settle it.",
+   "seconds": 17.6,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 3.0
+  },
+  {
+   "id": "held-08",
+   "kind": "identify",
+   "tags": [
+    "blur",
+    "low-res",
+    "crop",
+    "same-art"
+   ],
+   "why": "The art is recognisable, but it is shared by the Japanese card and the English reprint; the name, text and number are all out of frame.",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "pokepark-promo-lugia"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "The rules text is not visible, or missing from the card.",
+    "The stamp or logo area is not visible, or missing from the card.",
+    "The card number is not visible, or missing from the card.",
+    "The rarity-symbol area is not visible, or missing from the card.",
+    "The border colour is not visible, or missing from the card.",
+    "The catalogue entry is incomplete, with no number or printing recorded."
+   ],
+   "note": "Could be 2 different items. Add a sharp close-up of the card number to settle it.",
+   "seconds": 6.2,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 3.0
+  },
+  {
+   "id": "held-09",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "border",
+    "sideways"
+   ],
+   "why": "Known art and number, but a blue border that no listed version has.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient",
+    "probable"
+   ],
+   "lookalikes": [
+    "carddass96-charizard-red",
+    "carddass96-charizard-green"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "Something in the lower left and upper right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
+   "seconds": 10.9,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 2.2
+  },
+  {
+   "id": "held-10",
+   "kind": "identify",
+   "tags": [
+    "not-in-catalogue",
+    "stamp",
+    "upside-down"
+   ],
+   "why": "Forest Munchlax with a red WIN stamp the catalogue does not list.",
+   "truth": null,
+   "expect": [
+    "lookalike",
+    "insufficient",
+    "probable"
+   ],
+   "lookalikes": [
+    "pokepark-promo-munchlax"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-forest-munchlax",
+   "claimed": {
+    "pokepark-forest-munchlax": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The rules text does not look like the reference.",
+    "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "PokéPark's Munchlax 008/009, Forest file",
+   "seconds": 9.6,
+   "baseline": "pokepark-forest-munchlax",
+   "baseline_strict": null,
+   "baseline_seconds": 5.9
+  },
+  {
+   "id": "held-11",
+   "kind": "listing",
+   "tags": [
+    "listing",
+    "misleading-title",
+    "border",
+    "cool-light"
+   ],
+   "why": "The title says green version; the photo shows a red border.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "carddass96-charizard-green"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "Something in the lower right and upper left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": null,
+   "seconds": 8.3,
+   "baseline": null,
+   "baseline_strict": null,
+   "baseline_seconds": 3.0
+  },
+  {
+   "id": "held-12",
+   "kind": "listing",
+   "tags": [
+    "listing",
+    "miscut",
+    "off-centre"
+   ],
+   "why": "Right version, but only off-centre: border remains on all four sides, so it is not the miscut that was asked for.",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "carddass96-pikachu-green"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The title says miscut, but the photo shows a normal cut."
+   ],
+   "note": null,
+   "seconds": 12.9,
+   "baseline": "carddass96-pikachu-red",
+   "baseline_strict": "carddass96-pikachu-red",
+   "baseline_seconds": 3.9
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+import json
+import re
+from pathlib import Path
+from test_finder import CAT, ROOT, claims, eng, shot, svc  # noqa: F401
+from finder import names
+from finder.checklists import load
+from finder.schema import Collectible, Fact, Listing, load_all
+from finder.engine import Engine, EXACT, PROBABLE, SHOWN
+import pytest
+LIST = [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(ROOT / f"data/{n}.txt")]
+
+
+def test_checklists_are_sound():
+    assert len(LIST) > 21_000 and len({c.id for c in LIST}) == len(LIST)
+    assert not any(c.images for c in LIST)                                          # facts only, so never matched to a photo
+    assert all(f.source.startswith("https://") for c in LIST for f in c.facts.values())
+    assert not {f.status for c in LIST for f in c.facts.values()} - {"documented", "reported"}
+
+
+def test_a_bad_line_is_refused(tmp_path):
+    p = tmp_path / "x.txt"; p.write_text("@ x | topps | https://example.com | X\n1-3=1-2\n", encoding="utf-8")
+    with pytest.raises(ValueError): load(p)
+
+
+def test_unpictured_entries_are_never_exact_or_lookalike(svc):
+    r = svc.search([], "Topps Pikachu 25"); rows = [c for c in r["candidates"] if not svc.engine.items[c["id"]].images]
+    assert rows and {c["verdict"] for c in rows} == {"insufficient"}
+
+
+def test_long_text_results_are_capped_and_counted(svc):
+    r = svc.search([], "Amada Pikachu"); assert len([c for c in r["candidates"] if not svc.engine.items[c["id"]].images]) <= SHOWN
+    assert str(len(r["candidates"]) + r["more"]) in r["outcome"]["text"]
+
+
+def test_words_that_all_fit_come_first(svc):
+    top = svc.search([], "Amada attack Pikachu Surf")["candidates"][0]; assert svc.engine.items[top["id"]].title.endswith("Pikachu (Surf)")
+
+
+def test_unpictured_neighbour_stops_an_exact_claim(eng):
+    """Same card, same number, a version nobody has a picture of: the photo can't rule it out."""
+    base = eng.items["carddass96-pikachu-red"]; photo = [shot("carddass96-pikachu-red")]; alone = Engine([c for c in eng.items.values() if c.images], ROOT)
+    assert alone.identify(photo)["outcome"]["verdict"] == EXACT
+    src = "https://example.com"; twin = Collectible(id="twin", title="Twin", family=base.family, facts={k: Fact(v, "documented", src) for k, v in dict(character=base.get("character"), card_number=base.get("card_number")).items() if v})
+    r = Engine([*(c for c in eng.items.values() if c.images), twin], ROOT).identify(photo)
+    assert r["outcome"]["verdict"] == PROBABLE and [n["id"] for n in r["unpictured"]] == ["twin"]
+
+
+def test_listing_for_an_unpictured_item(eng):
+    t = next(c for c in LIST if c.id.startswith("amada98waza") and "Pikachu (Surf)" in c.title)
+    assert eng.check_listing(t.id, Listing(id="1", title=t.title), [])["verdict"] == "insufficient"
+    assert eng.check_listing(t.id, Listing(id="1", title="Amada attack sticker 1998 Mewtwo"), [])["verdict"] == "unrelated"
+
+
+def test_pages_for_catalogue_and_review(svc):
+    c = svc.catalog(); assert len(c["items"]) == len(svc.engine.items) and sum(s["count"] for s in c["sets"]) == len(c["items"])
+    u = svc.unsure(); assert u and all(set(r) >= {"group", "name", "known", "why", "settle", "url"} for r in u)
+    assert svc.item("tazo3d-1")["title"] and pytest.raises(ValueError, svc.item, "nope")
+
+
+def test_other_family_names_are_read():
+    for text, fam in [("Amada Pikachu", "amada"), ("Topps Pikachu", "topps"), ("Tazos Pikachu", "tazo"), ("Topsun Pikachu", "topsun"), ("第一パン ピカチュウ", "snack"), ("ポケモンキッズ ミュウ", "figure")]: assert claims.parse(text)["family"] == fam
+    assert claims.parse("Topps Ho-Oh")["character"] == "Ho-Oh" and names.character("Raichu 26") == "Raichu"
+
+
+def test_later_pokemon_are_read_in_both_languages():
+    assert names.character("ニャオハ") == "Sprigatito" and names.characters("Quaxly & Fuecoco") == ["Quaxly", "Fuecoco"] and names.character("ポリゴン2") == names.character("ポリゴン２") == "Porygon2"
+
+
+def test_arcade_plush_and_text_order():
+    from finder.engine import Engine
+    from finder.schema import load_all
+    root = Path(__file__).resolve().parent.parent; c = load_all(root / "data"); ids = {x.id: x for x in c}; e = Engine(c, root)
+    assert ids["mezastar1-1-001"].get("character") == "Zacian" and ids["mezastar1-1-001"].get("marks") == "grade 6"
+    assert ids["battrio07-07-star-treecko"].get("card_number") == "07-★" and "battrio07-07-star-piplup" in ids       # one printed mark, two pucks
+    for text, first in (("topsun charizard blue back", "topsun-charizard-blue"), ("トップサン リザードン 青裏", "topsun-charizard-blue"), ("mezastar zacian", "mezastar1-1-001"), ("play by play plush charizard", "playbyplay-3")):
+        assert e.identify([], text)["candidates"][0]["id"] == first
+
+
+def test_second_sources(tmp_path):
+    f = tmp_path / "x.txt"; wiki = "https://bulbapedia.bulbagarden.net/wiki/X"
+    def items(*lines): f.write_text("\n".join([f"@ k | topps | {wiki} | X", "= product Box; maker Topps", *lines, "+ finish foil | finish plain", "1-3=1-3"])); return {c.id: c for c in load(f)}
+    assert {c.bulbapedia() for c in items().values()} == {"all"}
+    got = items("& https://a.example | name; card_number; year 1999 | 1-2", "& https://b.example | finish foil; product; maker; name; card_number")
+    assert got["k-1-foil"].bulbapedia() == "none" and got["k-1-plain"].bulbapedia() == "some" and got["k-3-plain"].bulbapedia() == "all"      # a source that names one finish leaves the other alone
+    assert got["k-1-foil"].facts["year"].source == "https://a.example" and got["k-3-foil"].get("year") is None
+    for bad in ("& https://a.example | name | 7-9", "& https://a.example | finish gold", "& https://a.example | nmae", "& a.example | name"):
+        with pytest.raises(ValueError): items(bad)
+
+
+def test_what_still_rests_on_bulbapedia():
+    by = {c.id: c for c in LIST}
+    assert by["topsun97-7-blue"].bulbapedia() == by["topsun97-7-green"].bulbapedia() == "none"
+    assert by["carddass97p3-4"].get("card_number") == "004" and by["carddass97p3-4"].bulbapedia() == "some"      # which part it is in rests on Bulbapedia
+    arcade = next(c for c in LIST if c.id.startswith("battrio01-")) if any(c.id.startswith("battrio01-") for c in LIST) else None
+    assert arcade is None or arcade.bulbapedia() == "all" and arcade.get("year") == "2007"
+    d = by["topsun97-7-blue"].to_dict(); assert d["bulbapedia"] == "none" and d["facts"]["year"]["also"]
+
+
+def test_lines_added_on_request(tmp_path):
+    """Poker cards, hanafuda, scratch cards, Frienda, capsule toys, Edy: present, and read as their own family."""
+    root = Path(__file__).resolve().parent.parent; from finder.schema import load_all
+    c = load_all(root / "data"); n = lambda p: sum(x.id.startswith(p) for x in c)
+    assert n("scratch97-") == 72 and n("hana13-") == n("hana16-") == 48 and n("pparkedy-") == 3 and n("frienda") > 900
+    for text, fam in [("Pokemon poker card Mew", "playingcard"), ("ポケモン花札 ピカチュウ", "playingcard"), ("Tomy scratch card Mew", "scratch"), ("フルカラースタジアム ピカチュウ", "capsule"),
+                      ("Pokemon Frienda Mew", "arcade"), ("Zukan figure Mew", "figure")]: assert claims.parse(text)["family"] == fam
+
+
+def test_ranges_for_numbers_with_hyphens(tmp_path):
+    f = tmp_path / "x.txt"; f.write_text("\n".join(["@ k | arcade | https://a.example | X", "= product Box", "& https://b.example | name; card_number | 2-2-048-2-2-050, 2-2-070", *(f"2-2-0{i}: Mew" for i in (47, 48, 50, 70, 71))]))
+    assert [bool(x.facts["name"].also) if "name" in x.facts else bool(x.facts["character"].also) for x in load(f)] == [False, True, True, True, False]
+
+
+def test_official_cards():
+    """One entry per version, English and Japanese, read from TCGdex's names, numbers and versions."""
+    from finder.engine import Engine
+    from finder.tcg import load as cards
+    root = Path(__file__).resolve().parent.parent; c = cards(root / "data/tcg.txt"); by = {x.id: x for x in c}
+    assert len(by) == len(c) > 50000 and all(x.bulbapedia() == "none" and x.family == "tcg" for x in c)
+    z = [x for x in c if x.id.startswith("tcg-en-base1-4-")]; assert len(z) == 4 and {x.get("card_number") for x in z} == {"4/102"} and {x.get("character") for x in z} == {"Charizard"}
+    assert by["tcg-en-base1-4-holo-shadowless-stamp-1st-edition"].get("printing") == "shadowless, 1st edition"
+    j = by["tcg-ja-pmcg1-006-normal-no-rarity"]; assert j.get("card_number") is None and j.get("language") == "Japanese" and "ドガース" in j.title          # early Japanese cards print no set number
+    assert not any(x.get("character") == "Charizard" for x in c if x.id.startswith("tcg-ja-pmcg1-"))       # these two are already in catalog.json, with pictures
+    e = Engine(z, root); assert e.identify([], "charizard base set shadowless 1st edition")["candidates"][0]["id"] == "tcg-en-base1-4-holo-shadowless-stamp-1st-edition"
+    assert claims.parse("Pokemon TCG Pikachu")["family"] == "tcg"
+    v = by["tcg-ja-vs1-001-holo"]; assert v.title.startswith("Falkner's Pidgeot 001/141") and v.get("character") == "Pidgeot"          # the source's Japanese name is a machine translation
+    assert not any(re.search("[ぁ-ヿ一-鿿]", x.title.split(",")[0]) for x in c if x.id.startswith(("tcg-ja-neo", "tcg-ja-pcg1-", "tcg-ja-vs1-")) and x.get("character"))
+    assert any("machine translated" in x.notes for x in c if x.id.startswith("tcg-ja-pcg2-")) and by["tcg-en-dpp-dp09-holo"].title.startswith("Torterra LV.X")
+    assert by["tcg-en-base1-4-holo-unlimited"].facts["card_number"].also and not any(f.also for f in v.facts.values())
+
+
+def test_reprints_carry_the_old_number():
+    """Classic Collection cards print the number of the card they copy. The ids keep the place in the set."""
+    from finder.tcg import load as cards
+    c = {x.id: x.get("card_number") for x in cards(Path(__file__).resolve().parent.parent / "data/tcg.txt") if x.id.startswith(("tcg-en-cel25cc-", "tcg-en-30th-c-"))}
+    assert len(c) == 55 and c["tcg-en-cel25cc-cc002-holo"] == "4/102" and c["tcg-en-30th-c-018-holo-stamp-30th-anniversary"] == "94/102"
+
+
+def test_official_cards_from_other_lists():
+    """tcg_more.txt: cards the main list lacks. Their versions are unknown, and each links to the page it was read on."""
+    from finder.tcg import load as cards
+    root = Path(__file__).resolve().parent.parent; c = cards(root / "data/tcg_more.txt"); by = {x.id: x for x in c}
+    assert len(by) == len(c) > 4000 and all(x.bulbapedia() == "none" and "finish" in x.unknown_fields() for x in c)
+    a = by["tcg-ja-s1w-001"]; assert (a.title.split(",")[0], a.get("character"), a.get("card_number"), a.get("language")) == ("Roselia 001/60", "Roselia", "001/60", "Japanese") and "serebii.net" in a.facts["character"].source
+    assert by["tcg-en-smp-sm30a"].get("card_number") == "SM30a" and by["tcg-en-sm2-121a"].title.startswith("Choice Band 121a")
+    assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")

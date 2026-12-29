@@ -1,1 +1,74 @@
-# PokemonDatabase
+# Exact card finder
+
+Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
+
+**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 30 of the 91,599 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+
+## Run it (Windows)
+
+Needs Python 3.11 or 3.12 and about 340 MB. Keep the environment outside OneDrive, which would otherwise try to sync thousands of small files. In PowerShell, from this folder:
+
+```
+python -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
+& "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" -m pip install -r requirements.txt
+& "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" app.py
+```
+
+Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
+
+## The four answers
+
+| Answer | Meaning |
+|---|---|
+| Exact match | The photos rule out every known lookalike by a clear margin, and every named part of the card is visible and agrees. |
+| Probable match | It fits, but something is unproven: a detail comes only from the text, a part is hidden, the call is close, or the reference is a collector report. |
+| Not enough evidence | At least one lookalike is still possible. The app names the photo that would settle it. |
+| Lookalike | Something in the photo contradicts this version. The app says what. |
+
+Text can raise a doubt or support a guess. It can never make a match exact. A listing counts as a sale of the card only if it is marked sold, has a date and proof, and its photos are an exact match.
+
+## Benchmark
+
+| Set | Cases | Answer as expected | "Exact" answers that were right |
+|---|---|---|---|
+| Tuning cases (seen while building) | 18 | 18 | 4 of 4 |
+| Blind round 1, first run | 12 | 10 | 2 of 2 |
+| Blind round 2, first run | 12 | 10 | 4 of 4 |
+| Blind round 3, first run | 24 | 18 | 4 of 4 |
+
+The blind cases were written by a separate Claude agent that never saw the matcher. The matcher was changed between the rounds, so round 1 no longer counts as blind, and four of its cases now get a more cautious answer than its author expected. Ten right out of ten across the three first runs is still too few to claim a precision: it is consistent with anything above about 74% (95% confidence), and only for drawn cards.
+
+In round 3 the six answers that differed from what the author expected were:
+
+- Three clear photos got "probable" instead of "exact", because the catalogue now holds versions without a picture that the photo can't rule out.
+- One got a correct "exact" where the author expected "probable".
+- One front-only photo got "probable" because the title named the back colour. That is how the app is meant to work, but the author expected "not enough evidence".
+- One card with an unlisted WIN stamp got "probable" with a warning. That is a real weakness.
+
+`python bench/run.py dev heldout heldout2 heldout3` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests.
+
+A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. The app now recognises that pattern and reads only its ink colour. The drawn cards also put the number in a different corner from the real ones.
+
+**Foil is switched off.** The foil check worked on drawn foil but called a real square-prism Carddass "cracked ice", so the app now says it can't judge foil and asks you to look. Two tuning cases that depended on it were changed to expect "not enough evidence". The first-run blind scores above are unchanged.
+
+Known failures: a missing logo is reported as "not visible, or missing" rather than as a contradiction; blurred foil photos often can't be lined up; the text reader can't read kana.
+
+## Layout
+
+- `finder/`: `vision.py` lines a photo up with a reference and compares it patch by patch, `engine.py` decides, `corrections.py` stores what you rejected, `schema.py` holds the records.
+- `finder/library.py`: matches photos against pictures you keep in `private/reference-images`, which is never published. Such a match is at best "probable", because it is held against artwork and not a printed copy. `python bench/check_library.py` measures it on your own pictures.
+- `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
+- `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 34,300 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
+- `data/tcg.txt` and `data/tcg_more.txt`: 57,308 entries for official Pokémon Trading Card Game cards, one per known version (36,000 English, 21,300 Japanese). The second file holds 4,066 cards missing from the first: Japanese ones read from [Serebii.net](https://www.serebii.net/card/) lists, whose versions are unknown, and 55 English alternates. For the first, names, numbers, sets, years and versions come from [TCGdex](https://github.com/tcgdex/cards-database) under the MIT licence in `data/tcg-LICENSE.txt`; card text and pictures were left out. `data/build_tcg.py` rebuilds it and `finder/tcg.py` reads both. TCGdex's Japanese names for 2000 to 2006 sets are machine translations, so those cards show the English name of their Pokédex number. `data/tcg_checked.txt` lists where the separate [Pokémon TCG Data](https://github.com/PokemonTCG/pokemon-tcg-data) project agrees (34,900 English entries); whether the two share a source isn't known.
+- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,586 entries: nothing else says what the item is), `some` (3,187) or `none` (75,826). It tracks sources; it is not a legal clearance.
+- `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
+- `assets/`: the font used to draw the test cards, with its licence.
+- `bench/`: the drawn cards, cases, scores and case format.
+- `web/`: the page. `web/build_demo.py` rebuilds the examples.
+- `private/`: your listings, photos and corrections. Git ignores it, and `photos/`.
+
+## Adding a real reference
+
+A checklist entry says that a card exists and what is known about it, nothing more. Entries marked "reported" come from collectors rather than a publisher or an encyclopedia.
+
+To match photos, add the item in `data/build_catalog.py`, put a flat, straight scan of the front (and back) where its `images` entry points, and check the boxes for that kind of card in `finder/layouts.py`. They were measured for the drawn cards. Only use scans you own or have permission for, and keep them out of this public repository.

@@ -1,0 +1,490 @@
+[
+ {
+  "group": "Versions",
+  "name": "Pokémon Weekly cards, ribbon colours",
+  "known": "Collectors describe the same card with different ribbon colours.",
+  "why": "No second source found.",
+  "settle": "A photo of two copies side by side, or a published list.",
+  "url": null
+ },
+ {
+  "group": "Versions",
+  "name": "Bandai Kids 2001 cards, different finishes",
+  "known": "Collectors report more than one finish for the same card.",
+  "why": "No second source found.",
+  "settle": "Photos of the same card in both finishes, tilted under a lamp.",
+  "url": null
+ },
+ {
+  "group": "Versions",
+  "name": "Action Flipz promo Pikachu, “Look for Series 1”",
+  "known": "A promo Pikachu, and grading labels such as “R6” and “Sticker Hologram”.",
+  "why": "The published Artbox lists don't include it.",
+  "settle": "A photo of the front and back of one.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Artbox_Series_1_Flipz"
+ },
+ {
+  "group": "Versions",
+  "name": "Merlin series 1 stickers in snowflake and pixel foil",
+  "known": "Prism and cracked ice are confirmed. Two more foils are reported.",
+  "why": "Only collectors mention snowflake and pixel.",
+  "settle": "A photo of either foil next to a prism or cracked ice sticker.",
+  "url": null
+ },
+ {
+  "group": "Versions",
+  "name": "Top seal gum Wigglytuff, different drawings",
+  "known": "The border colours are confirmed. Two different drawings are reported.",
+  "why": "No second source for the drawings.",
+  "settle": "Photos of two Wigglytuff stickers with different art.",
+  "url": "https://www.pokemonstickerpedia.com/toppusealgum1"
+ },
+ {
+  "group": "Versions",
+  "name": "Topsun prism stickers, which foil each one has",
+  "known": "16 prism stickers are confirmed, and cracked ice, block and checkered foils have been seen.",
+  "why": "No list says which sticker exists in which foil.",
+  "settle": "Any prism Topsun you own, photographed at an angle.",
+  "url": "https://sleevenocardbehind.com/a-guide-to-topsun-pokemon-cards/"
+ },
+ {
+  "group": "Versions",
+  "name": "1998 Meiji prism cards, white border or none",
+  "known": "Both foils are confirmed. Copies with and without a white border are reported.",
+  "why": "The border difference comes only from collectors.",
+  "settle": "Photos of the same card with and without the border.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Movie"
+ },
+ {
+  "group": "Versions",
+  "name": "Meiji VS cards, bar colours",
+  "known": "The cards have coloured bars.",
+  "why": "No source says which colour goes with which card.",
+  "settle": "Photos of the fronts.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_VS_series"
+ },
+ {
+  "group": "Versions",
+  "name": "Burger King PokéTrivia, Canadian and German cards",
+  "known": "Versions for Canada and Germany are mentioned.",
+  "why": "No list or picture found that says how they differ.",
+  "settle": "A photo of the back of one.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
+ },
+ {
+  "group": "Numbers",
+  "name": "Carddass 1996, number printed on the card",
+  "known": "The 1997 cards print the Pokédex number, so that is settled. For 1996 only the checklist order is on file.",
+  "why": "No source says if the printed number is the same as the list number.",
+  "settle": "A photo of any 1996 card you own.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
+ },
+ {
+  "group": "Numbers",
+  "name": "Meiji 2000 blue set, 16th card and all numbers",
+  "known": "15 cards are on file.",
+  "why": "One card is missing from the list, and no numbers are given.",
+  "settle": "The list on Bulbapedia, which could not be opened.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Meiji_Blue"
+ },
+ {
+  "group": "Numbers",
+  "name": "Artbox gold sticker G18",
+  "known": "Artbox's sticker list says Ash. The matching Flipz list says Koffing.",
+  "why": "The sources disagree.",
+  "settle": "A photo of G18.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stickers_series_1"
+ },
+ {
+  "group": "Numbers",
+  "name": "Amada Advanced part 7, sticker 630",
+  "known": "The page prints the name as “Ymphect”.",
+  "why": "The name can't be read as any Pokémon.",
+  "settle": "A photo of sticker 630.",
+  "url": "https://www.pokemonstickerpedia.com/amada-advanced-generation-part-7"
+ },
+ {
+  "group": "Numbers",
+  "name": "Amada Advanced part 8, sticker 756",
+  "known": "The page calls both 755 and 756 Latias. 756 may be Latios.",
+  "why": "It looks like a typing mistake on the page.",
+  "settle": "A photo of sticker 756.",
+  "url": "https://www.pokemonstickerpedia.com/amada-adv-part-8"
+ },
+ {
+  "group": "Numbers",
+  "name": "Ensky Advanced part 9, one holo",
+  "known": "The page counts 20 holos and lists 19.",
+  "why": "The missing sticker isn't named.",
+  "settle": "A full set list. It may be sticker 874.",
+  "url": "https://www.pokemonstickerpedia.com/ensky-advanced-generation-part-9"
+ },
+ {
+  "group": "Numbers",
+  "name": "Topps stickers 1999: 1 to 150, 241 to 276, S8, S17 and S22",
+  "known": "1 to 150 are described as the 150 Kanto Pokémon.",
+  "why": "The page does not list them one by one.",
+  "settle": "The sticker album pages.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stickers_(Topps)"
+ },
+ {
+  "group": "Numbers",
+  "name": "Moncollé L Size, ML-27",
+  "known": "The caption says White Zygarde, Complete Forme.",
+  "why": "The picture beside it is labelled Dialga, Origin Forme.",
+  "settle": "A photo of the box.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_L_Size"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Carddass Anime series, 1998 and 1999 (360 cards)",
+  "known": "The set and its size are confirmed.",
+  "why": "No published card list found that may be copied.",
+  "settle": "A list, or scans of the backs.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Bandai_Pok%C3%A9mon_Carddass_Cards"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Carddass Anime Gold & Silver, 2000 (136 cards)",
+  "known": "The set and its size are confirmed.",
+  "why": "No published card list found that may be copied.",
+  "settle": "A list, or scans of the backs.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Bandai_Pok%C3%A9mon_Carddass_Cards"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Special cards of Carddass 1997, and Jumbo Carddass 1996 to 1998",
+  "known": "Several special cards are known to exist.",
+  "why": "No complete list found.",
+  "settle": "Photos of any you own.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Bandai_Pok%C3%A9mon_Carddass_Cards"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Top seal gum 1998: which stickers have blue borders",
+  "known": "The names are on file. 88 of the 176 regular stickers have blue borders, and there are 20 holos.",
+  "why": "The page doesn't say which ones.",
+  "settle": "Photos of any you own.",
+  "url": "https://www.pokemonstickerpedia.com/toppusealgum1"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Amada attack sets, 1998 and 2001, and Hyper Sticker Collection 3: numbers and holos",
+  "known": "Every Pokémon and attack name is on file.",
+  "why": "The pages give no numbers and don't mark the holos. Some names appear twice.",
+  "settle": "Photos that show the numbers.",
+  "url": "https://www.pokemonstickerpedia.com/amada1998waza"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Amada Advanced parts 1 and 5, Ensky DP parts 2 and 3",
+  "known": "The sets are confirmed (95 to 111 stickers each).",
+  "why": "Their pages name only one sticker each.",
+  "settle": "The stickers, or a list.",
+  "url": "https://www.pokemonstickerpedia.com/amada-adv-part-1"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Meiji Milk Cocoa rainbow stickers, 1998",
+  "known": "40 numbers, each in a Poké Ball and a type version. Only Wigglytuff is numbered, as 1.",
+  "why": "The page doesn't list the rest.",
+  "settle": "Photos of the stickers.",
+  "url": "https://www.pokemonstickerpedia.com/meiji-milk-cocoa-rainbow-stickers"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Merlin tattoos 2000 and Merlin Pocket Collection 2003",
+  "known": "Both are mentioned.",
+  "why": "No list found.",
+  "settle": "Photos of any you own.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Tazos and Flippos",
+  "known": "Four Indonesian sets are on file. Sets from Mexico, the UK, the Netherlands and Belgium are described too.",
+  "why": "The page is too long to be read in full, so those lists are missing.",
+  "settle": "The country and set of any you own.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Kids figures, the parts still missing",
+  "known": "Figures 1 to 171, the Anime Kids, the Character Kids and most parts from 2001, 2003, 2004 and 2006 are on file.",
+  "why": "No readable list yet for 2002, 2005, and 2007 on.",
+  "settle": "A list for those years, or the leaflet from the box.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Monster Collection figures, 2003 to 2006 and 2013 on",
+  "known": "The first, second, fourth and fifth series are on file, with Moncolle plus, L size and Get.",
+  "why": "The pages for the third and sixth series and Moncollé-EX name the series but don't list the figures.",
+  "settle": "A packaging leaflet or a published list.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Monster_Collection"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Mezastar tags: sets 3 and 4-4, and the ends of 2-2, 2-3, 2-4, 3-1 to 3-5, 4-1 to 4-3 and 4-5",
+  "known": "The first part of most of these sets is in the catalogue, and all of the other sets read so far.",
+  "why": "The source pages are too long to read to the end, or have no list yet.",
+  "settle": "The checklist on the game's website, or photos of tags past the numbers listed.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Set_3_(Mezastar)"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Ga-Olé Grand Rush set 2",
+  "known": "The set exists. The sets around it are in the catalogue.",
+  "why": "The source page could not be opened.",
+  "settle": "The set list, or photos of any GR2 disks you own.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_2_(Ga-Ol%C3%A9)"
+ },
+ {
+  "group": "Versions",
+  "name": "Battrio v05 star pucks: two each of Snivy, Tepig and Oshawott",
+  "known": "The source lists each of the three twice, both times numbered with a star.",
+  "why": "It doesn't say what differs, so the catalogue has one entry for each.",
+  "settle": "Photos of both versions side by side.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Legendary_%26_Mirage_Shining_Victory_(Battrio)"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Tomy and Hasbro Battle Figures and Combat Figures, 1998 to 2004",
+  "known": "At least 13 Battle Figure releases and six Combat Figure releases.",
+  "why": "The source has headings for each release but doesn't name the figures.",
+  "settle": "Photos of the package backs, which usually show the wave.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Battle_Figures"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Tomy gacha figures, danglers and bobble heads",
+  "known": "Bandai and Yujin capsule sets from 1997 to 2007 are on file. These Tomy sets are known by name only, such as Evolution Figures 2 and Danglers 4.",
+  "why": "The source shows pictures of each set but doesn't list what is in it.",
+  "settle": "The leaflet that came in the capsule.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Gacha_sets"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Basic Fun Pokémon keychains, series 1 to 25",
+  "known": "The series and some dates.",
+  "why": "The source doesn't name the keychains in each series.",
+  "settle": "Photos of the card backs.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Keychain"
+ },
+ {
+  "group": "Versions",
+  "name": "Pokémon Collector Marbles, normal or Power size",
+  "known": "The Pokémon in each pouch and case.",
+  "why": "The source doesn't say which ones were the larger Power marbles.",
+  "settle": "A photo beside a ruler or coin.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Collector_Marbles"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Poképeace wafer placards, November 2026",
+  "known": "Bandai confirms 26 designs.",
+  "why": "Bandai's page doesn't list them. A fan site does, but nothing backs it up.",
+  "settle": "A photo of the leaflet or the back of the packet.",
+  "url": "https://www.bandai.co.jp/candy/products/2026/4570117934568000.html"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Daiichi Pan bread stickers, dates and printed numbers",
+  "known": "All 239 series in the maker's catalogue are on file, with every name. News reports date 11 of the newest series.",
+  "why": "The catalogue gives no release dates and doesn't say whether a number is printed. No dated report was found for the older series.",
+  "settle": "Photos of any you own.",
+  "url": "https://www.daiichipan.co.jp/decochar/"
+ },
+ {
+  "group": "Existence",
+  "name": "Topps Top 10 Collector Cards, 2006",
+  "known": "The set is described as planned.",
+  "why": "No proof found that it was sold.",
+  "settle": "A photo of one.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Top_10_Collector_Cards"
+ },
+ {
+  "group": "Existence",
+  "name": "PokéPark Kanto jumbo cut-outs, 2026",
+  "known": "One source mentions them.",
+  "why": "No second source.",
+  "settle": "An official page, or a photo.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "ANA Pokémon jet boarding passes and EZ-Link cards",
+  "known": "Collectors show several designs.",
+  "why": "No published list of designs or dates found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "JR stamp rally prizes other than the 2025 jumbo Pikachu ex",
+  "known": "Many years of rallies had prizes.",
+  "why": "No list of prizes found.",
+  "settle": "The year and a photo of the item.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "Bath menko and other small toys from collector threads",
+  "known": "Collectors show them.",
+  "why": "No maker's list found.",
+  "settle": "Photos of any you own.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Sitting Cuties plush, Kalos and later regions except Alola",
+  "known": "Kanto to Unova and Alola are in the catalogue.",
+  "why": "The Kalos page could not be opened, and no list was found for later regions.",
+  "settle": "The Pokémon Center product list.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Bean-filled Hasbro plush and Pikachu Around the World plush",
+  "known": "Both lines exist.",
+  "why": "The source pages could not be opened.",
+  "settle": "Photos of any you own, with their tags.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Category:Plush_toys"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Sealdass type cards, evolution seals, Orange Islands and Fancy Graffiti",
+  "known": "The 151 numbered seals are in the catalogue. The main set also has 26 type cards and 7 evolution seals; Orange Islands has 12 cards and Fancy Graffiti 24.",
+  "why": "No source lists these by name, and some of the years are disputed.",
+  "settle": "Photos of any you own, or of the list card in each part.",
+  "url": "https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass"
+ },
+ {
+  "group": "Numbers",
+  "name": "Sealdass, which part each seal belongs to",
+  "known": "Price lists place 105 of the numbered seals in parts 2 to 4.",
+  "why": "The lists are incomplete, and number 87 is in two of them.",
+  "settle": "Photos of the four printed list cards.",
+  "url": "https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass"
+ },
+ {
+  "group": "Numbers",
+  "name": "Action Flipz Premier gold stickers SG02 to SG04",
+  "known": "Bulbapedia names Butterfree, Chansey and Wartortle.",
+  "why": "The House of Checklists names Bulbasaur for SG02 and Squirtle for SG04, and leaves SG03 blank.",
+  "settle": "A photo of any of the three.",
+  "url": "https://www.nslists.com/pokeflip.htm"
+ },
+ {
+  "group": "Numbers",
+  "name": "Topps Johto series 3 (Europe), numbers 1 to 30",
+  "known": "The same 30 Pokémon are in both lists.",
+  "why": "Bulbapedia numbers them 1 to 30. The House of Checklists uses Pokédex numbers, 152 to 249.",
+  "settle": "A photo of one card back.",
+  "url": "https://www.nslists.com/pokjohuk.htm"
+ },
+ {
+  "group": "Versions",
+  "name": "Rainbow Lamincards Advanced, 2005 or 2006",
+  "known": "The set and its cards are in the catalogue as 2005.",
+  "why": "Bulbapedia gives 2005 and another site gives 2006.",
+  "settle": "The copyright line on a card or packet.",
+  "url": "https://dittodan.neocities.org/lamincard"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Weekly cards, 2005",
+  "known": "A Carddass 100 set of 63 cards from December 2005.",
+  "why": "No list that may be copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Zukan cards, 2003 to 2007",
+  "known": "The set sizes: 2003 parts 1 and 2 (109 each), the Complete File (218 slots), Evolution and Gold & Silver (108), FireRed & LeafGreen (77 and 74), Rayquaza Special (113), EX Nationwide (405), 2005 Special (81), EX Pair Manaphy (50) and Diamond & Pearl (50).",
+  "why": "The source gives sizes and dates, not the cards.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://dream-hobby.hatenablog.com/entry/2023/08/20/213638"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Carddass file cards, 1997",
+  "known": "Two secret cards are described: FILE NO.000 (April 1997) and #CARDDASS (June 1997).",
+  "why": "No list that may be copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://pokeboon.com/about-the-series-of-a-bandai-pokemon-carddass/"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Channel Nice Cards, 2003",
+  "known": "Made by Amada, out in late April 2003, 146 kinds.",
+  "why": "The source gives the size, not the cards.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://dream-hobby.hatenablog.com/entry/2024/03/19/164926"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Marumiya curry and furikake stickers",
+  "known": "Many yearly sets of about 40 stickers. The set was redesigned in September 2021.",
+  "why": "The one list found is on a site whose terms bar copying it.",
+  "settle": "The sticker list on the packet, or photos of any you own.",
+  "url": "https://dtimes.jp/post-497861/"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Nissui stickers",
+  "known": "Battle seals and special battle seals from the late 1990s, and Diamond & Pearl evolution seals.",
+  "why": "No list that may be copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon karuta sets",
+  "known": "Showa Note and others made them.",
+  "why": "No list of the picture cards was found.",
+  "settle": "Photos of the boxes and cards.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "Pokémon phone cards",
+  "known": "Many designs exist, from shops, films and magazines.",
+  "why": "No list that can be read and copied was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "Pokémon transit cards",
+  "known": "The railway cards on file are the ones tied to the card game.",
+  "why": "No published list of designs was found.",
+  "settle": "Photos of any you own, front and back.",
+  "url": null
+ },
+ {
+  "group": "Transit and event items",
+  "name": "PokéPark Edy cards, 2005",
+  "known": "At least six designs. Lugia, Pikachu and Lucario are in the catalogue. Three advance designs are not. ANA also had an Edy with a Pikachu figure in 2005.",
+  "why": "The three advance designs are not described.",
+  "settle": "Photos of any you own.",
+  "url": "https://folio.fyi/blog/pokepark-pokemon-cards"
+ },
+ {
+  "group": "Numbers",
+  "name": "Pokémon Frienda 2-5-040 and 3-2-048",
+  "known": "The picks exist.",
+  "why": "The one list found seems to give the wrong Pokémon for both.",
+  "settle": "A photo of either pick.",
+  "url": "https://serebii.net/frienda/sets/"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Japanese official cards, 2003 to 2016 and some later sets",
+  "known": "Japanese cards are on file for 1996 to 2002, ADV Expansion Pack, most of 2004 to 2006, and most sets from late 2016 on.",
+  "why": "The open card database used here has no Japanese names yet for most Diamond & Pearl, Platinum, LEGEND, Black & White and XY sets, or for a few 2020 and 2021 sets.",
+  "settle": "The database filling the gap, or another list that may be copied.",
+  "url": "https://github.com/tcgdex/cards-database"
+ }
+]

@@ -1,0 +1,558 @@
+{
+ "summary": {
+  "cases": 18,
+  "matcher": {
+   "answered": 10,
+   "right": 9,
+   "found": 9,
+   "of_known": 9,
+   "held_back": 8,
+   "of_none": 9,
+   "lookalikes_accepted": 0,
+   "lookalike_pairs": 24,
+   "lookalikes_rejected": 17,
+   "pairs_where_it_answered": 17,
+   "exact_claims": 4,
+   "exact_right": 4,
+   "verdict_as_expected": 18,
+   "seconds": 15.1
+  },
+  "baseline": {
+   "answered": 18,
+   "right": 6,
+   "found": 6,
+   "of_known": 9,
+   "held_back": 0,
+   "of_none": 9,
+   "lookalikes_accepted": 6,
+   "lookalike_pairs": 24,
+   "lookalikes_rejected": 18,
+   "pairs_where_it_answered": 24
+  },
+  "baseline_strict": {
+   "answered": 6,
+   "right": 3,
+   "found": 3,
+   "of_known": 9,
+   "held_back": 7,
+   "of_none": 9,
+   "lookalikes_accepted": 2,
+   "lookalike_pairs": 24,
+   "lookalikes_rejected": 5,
+   "pairs_where_it_answered": 7
+  }
+ },
+ "rows": [
+  {
+   "id": "dev-01",
+   "kind": "identify",
+   "tags": [
+    "back"
+   ],
+   "why": "Front and back both clear",
+   "truth": "topsun-charizard-blue",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "topsun-charizard-green",
+    "topsun-charizard-nonum"
+   ],
+   "verdict": "exact",
+   "got": "topsun-charizard-blue",
+   "claimed": {
+    "topsun-charizard-blue": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Topsun Charizard #6, blue back",
+   "seconds": 23.6,
+   "baseline": "topsun-charizard-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 14.5
+  },
+  {
+   "id": "dev-02",
+   "kind": "identify",
+   "tags": [
+    "incomplete",
+    "back"
+   ],
+   "why": "Front only, but blue and green backs share this front",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "topsun-charizard-nonum"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "Could be 2 different items. Add a photo of the back to settle it.",
+   "seconds": 15.6,
+   "baseline": "topsun-charizard-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 7.0
+  },
+  {
+   "id": "dev-03",
+   "kind": "identify",
+   "tags": [
+    "error"
+   ],
+   "why": "No printed number, shown in one front photo only",
+   "truth": "topsun-charizard-nonum",
+   "expect": [
+    "probable"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-green"
+   ],
+   "verdict": "probable",
+   "got": "topsun-charizard-nonum",
+   "claimed": {
+    "topsun-charizard-nonum": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "Only one photo shows that the card number is missing, and glare or a finger can hide it. Add a second photo from another angle."
+   ],
+   "note": "Topsun Charizard, no number, blue back",
+   "seconds": 22.7,
+   "baseline": "topsun-charizard-nonum",
+   "baseline_strict": "topsun-charizard-nonum",
+   "baseline_seconds": 13.8
+  },
+  {
+   "id": "dev-04",
+   "kind": "identify",
+   "tags": [
+    "blurry",
+    "border"
+   ],
+   "why": "Blurred red version",
+   "truth": "carddass96-pikachu-red",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "carddass96-pikachu-green"
+   ],
+   "verdict": "exact",
+   "got": "carddass96-pikachu-red",
+   "claimed": {
+    "carddass96-pikachu-red": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Carddass Part 1 Pikachu, red version",
+   "seconds": 9.2,
+   "baseline": "carddass96-pikachu-green",
+   "baseline_strict": null,
+   "baseline_seconds": 2.6
+  },
+  {
+   "id": "dev-05",
+   "kind": "identify",
+   "tags": [
+    "warm light",
+    "border"
+   ],
+   "why": "Green version under warm indoor light",
+   "truth": "carddass96-charizard-green",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "carddass96-charizard-red",
+    "carddass97-charizard"
+   ],
+   "verdict": "exact",
+   "got": "carddass96-charizard-green",
+   "claimed": {
+    "carddass96-charizard-green": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "Carddass Part 1 Charizard, green version",
+   "seconds": 11.9,
+   "baseline": "carddass96-charizard-green",
+   "baseline_strict": null,
+   "baseline_seconds": 3.0
+  },
+  {
+   "id": "dev-06",
+   "kind": "identify",
+   "tags": [
+    "different art"
+   ],
+   "why": "Forest card, not the ride promo",
+   "truth": "pokepark-forest-pikachu",
+   "expect": [
+    "exact"
+   ],
+   "lookalikes": [
+    "pokepark-promo-pikachu"
+   ],
+   "verdict": "exact",
+   "got": "pokepark-forest-pikachu",
+   "claimed": {
+    "pokepark-forest-pikachu": "exact"
+   },
+   "ok": true,
+   "flags": [],
+   "note": "PokéPark's Pikachu 004/009, Forest file",
+   "seconds": 12.3,
+   "baseline": "pokepark-forest-pikachu",
+   "baseline_strict": "pokepark-forest-pikachu",
+   "baseline_seconds": 6.9
+  },
+  {
+   "id": "dev-07",
+   "kind": "identify",
+   "tags": [
+    "glare"
+   ],
+   "why": "Ride promo with glare",
+   "truth": "pokepark-promo-munchlax",
+   "expect": [
+    "exact",
+    "probable"
+   ],
+   "lookalikes": [
+    "pokepark-forest-munchlax"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-promo-munchlax",
+   "claimed": {
+    "pokepark-promo-munchlax": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The rules text is not visible, or missing from the card.",
+    "Something in the upper centre is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "PokéPark's Munchlax 040/PCG-P, ride promo",
+   "seconds": 13.8,
+   "baseline": "pokepark-promo-munchlax",
+   "baseline_strict": "pokepark-promo-munchlax",
+   "baseline_seconds": 7.5
+  },
+  {
+   "id": "dev-08",
+   "kind": "identify",
+   "tags": [
+    "small mark"
+   ],
+   "why": "Tiny rarity symbol is present",
+   "truth": "jbase-charizard-rarity",
+   "expect": [
+    "exact",
+    "probable"
+   ],
+   "lookalikes": [
+    "jbase-charizard-norarity"
+   ],
+   "verdict": "probable",
+   "got": "jbase-charizard-rarity",
+   "claimed": {
+    "jbase-charizard-rarity": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The text says printing is no rarity symbol, but the photo shows rarity symbol."
+   ],
+   "note": "Japanese Base Charizard, with rarity symbol",
+   "seconds": 20.0,
+   "baseline": "jbase-charizard-norarity",
+   "baseline_strict": "jbase-charizard-norarity",
+   "baseline_seconds": 5.7
+  },
+  {
+   "id": "dev-09",
+   "kind": "identify",
+   "tags": [
+    "cropped",
+    "small mark"
+   ],
+   "why": "Corner with the symbol is cropped off",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The rules text is not visible, or missing from the card.",
+    "The stamp or logo area is not visible, or missing from the card.",
+    "The card number is not visible, or missing from the card.",
+    "The rarity-symbol area is not visible, or missing from the card."
+   ],
+   "note": "Could be 2 different items. Add a sharp close-up of the lower right corner to settle it.",
+   "seconds": 12.4,
+   "baseline": "jbase-charizard-norarity",
+   "baseline_strict": null,
+   "baseline_seconds": 5.3
+  },
+  {
+   "id": "dev-10",
+   "kind": "identify",
+   "tags": [
+    "foil"
+   ],
+   "why": "Cracked-ice foil, white border",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "meiji98-prism-prism-white",
+    "meiji98-prism-cracked-none",
+    "meiji98-prism-prism-none"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The reference for border comes from collector reports, not a published checklist."
+   ],
+   "note": "Could be 2 different items. Add your own check of the foil pattern, which this app can't judge yet to settle it.",
+   "seconds": 25.5,
+   "baseline": "merlin1-199",
+   "baseline_strict": null,
+   "baseline_seconds": 2.0
+  },
+  {
+   "id": "dev-11",
+   "kind": "identify",
+   "tags": [
+    "foil"
+   ],
+   "why": "Square-prism foil, no border",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [
+    "meiji98-prism-prism-white",
+    "meiji98-prism-cracked-none",
+    "meiji98-prism-cracked-white"
+   ],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The name line is not visible, or missing from the card.",
+    "The reference for border comes from collector reports, not a published checklist."
+   ],
+   "note": "Could be 2 different items. Add your own check of the foil pattern, which this app can't judge yet to settle it.",
+   "seconds": 26.1,
+   "baseline": "merlin1-199",
+   "baseline_strict": null,
+   "baseline_seconds": 1.8
+  },
+  {
+   "id": "dev-12",
+   "kind": "identify",
+   "tags": [
+    "language"
+   ],
+   "why": "English reprint sold on the PokéPark art",
+   "truth": "english-reprint-lugia",
+   "expect": [
+    "probable",
+    "exact"
+   ],
+   "lookalikes": [
+    "pokepark-blue-lugia"
+   ],
+   "verdict": "probable",
+   "got": "english-reprint-lugia",
+   "claimed": {
+    "english-reprint-lugia": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "The catalogue entry is incomplete, with no number or printing recorded."
+   ],
+   "note": "Lugia, English reprint of the Blue file art",
+   "seconds": 15.6,
+   "baseline": "pokepark-blue-lugia",
+   "baseline_strict": null,
+   "baseline_seconds": 4.3
+  },
+  {
+   "id": "dev-13",
+   "kind": "identify",
+   "tags": [
+    "unlisted"
+   ],
+   "why": "A stamp the catalogue does not know",
+   "truth": null,
+   "expect": [
+    "probable",
+    "lookalike",
+    "insufficient"
+   ],
+   "lookalikes": [
+    "pokepark-promo-celebi"
+   ],
+   "verdict": "probable",
+   "got": "pokepark-forest-celebi",
+   "claimed": {
+    "pokepark-forest-celebi": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "There is print or a mark in the rules text that this version should not have.",
+    "Something in the middle right is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": "PokéPark's Celebi 001/009, Forest file",
+   "seconds": 11.4,
+   "baseline": "pokepark-forest-celebi",
+   "baseline_strict": "pokepark-forest-celebi",
+   "baseline_seconds": 4.7
+  },
+  {
+   "id": "dev-14",
+   "kind": "identify",
+   "tags": [
+    "unlisted"
+   ],
+   "why": "No-number front with a green back, which the catalogue does not list",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "topsun-charizard-blue",
+    "topsun-charizard-green",
+    "topsun-charizard-nonum"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
+   "seconds": 14.7,
+   "baseline": "topsun-charizard-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 5.0
+  },
+  {
+   "id": "dev-15",
+   "kind": "listing",
+   "tags": [
+    "miscut"
+   ],
+   "why": "Collector wants a miscut, copy is one",
+   "truth": "topsun-gengar-blue",
+   "expect": [
+    "exact",
+    "probable"
+   ],
+   "lookalikes": [],
+   "verdict": "probable",
+   "got": "topsun-gengar-blue",
+   "claimed": {
+    "topsun-gengar-blue": "probable"
+   },
+   "ok": true,
+   "flags": [
+    "Something in the middle left is not on the reference: possibly an unlisted stamp or version, or something covering the card."
+   ],
+   "note": null,
+   "seconds": 11.3,
+   "baseline": "topsun-gengar-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 5.1
+  },
+  {
+   "id": "dev-16",
+   "kind": "listing",
+   "tags": [
+    "miscut",
+    "title lies"
+   ],
+   "why": "Title says miscut, card is only cut normally",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "topsun-gengar-blue"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [
+    "The title says miscut, but the photo shows a normal cut."
+   ],
+   "note": null,
+   "seconds": 10.8,
+   "baseline": "topsun-gengar-blue",
+   "baseline_strict": null,
+   "baseline_seconds": 5.2
+  },
+  {
+   "id": "dev-17",
+   "kind": "listing",
+   "tags": [
+    "title lies",
+    "back"
+   ],
+   "why": "Title says green back, photo shows blue",
+   "truth": null,
+   "expect": [
+    "lookalike"
+   ],
+   "lookalikes": [
+    "topsun-charizard-green"
+   ],
+   "verdict": "lookalike",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": null,
+   "seconds": 14.0,
+   "baseline": "topsun-charizard-green",
+   "baseline_strict": "topsun-charizard-green",
+   "baseline_seconds": 3.6
+  },
+  {
+   "id": "dev-18",
+   "kind": "identify",
+   "tags": [
+    "blurry"
+   ],
+   "why": "So blurred that nothing small survives",
+   "truth": null,
+   "expect": [
+    "insufficient"
+   ],
+   "lookalikes": [],
+   "verdict": "insufficient",
+   "got": null,
+   "claimed": {},
+   "ok": true,
+   "flags": [],
+   "note": "Could be 90 different items. A clear photo is needed.",
+   "seconds": 1.4,
+   "baseline": "jbase-charizard-norarity",
+   "baseline_strict": null,
+   "baseline_seconds": 1.3
+  }
+ ]
+}
