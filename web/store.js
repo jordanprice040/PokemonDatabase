@@ -1,10 +1,11 @@
 // Saves profiles on the person's own device. It answers the same calls as finder/profiles.py, with the same checks and messages,
 // and tests/test_site.py runs both side by side. Profiles are plain data here; Store.open keeps them in the browser's IndexedDB.
 const Store = (() => {
-  const COLOURS = ['blue', 'red', 'green', 'gold', 'violet', 'slate'], SORTS = ['hand', 'dex', 'pokemon', 'name', 'number', 'year', 'kind', 'set', 'added'], CURRENCIES = ['JPY', 'USD', 'EUR', 'GBP'], POCKETS = [4, 9, 12]
+  const COLOURS = ['blue', 'red', 'green', 'gold', 'violet', 'slate'], SORTS = ['hand', 'dex', 'pokemon', 'name', 'number', 'year', 'kind', 'set', 'added'], CURRENCIES = ['JPY', 'USD', 'EUR', 'GBP'], COLS = { 4: 2, 9: 3, 12: 4 }
   const ID = /^[0-9a-f]{10}$/, OWN = /^own-[0-9a-f]{10}$/, PHOTO = /^[0-9a-f]{32}\.jpg$/, MAX = 10000, FORMAT = 'collection-backup'
   const fail = m => { throw Error(m) }, obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, none = v => v === null || v === undefined || v === ''
   const text = (d, k, n) => [...String(d[k] || '').trim()].slice(0, n).join('')
+  const list = (d, k, n, most = 50) => [...new Set((Array.isArray(d[k]) ? d[k] : [d[k]]).filter(x => !none(x) && x !== false && typeof x !== 'object').map(x => [...String(x).trim()].slice(0, n).join('')))].slice(0, most)
   const pick = (v, ok, what) => ok.includes(v) ? v : fail(`Unknown ${what}.`)
   const int = (v, lo, hi, what) => { if (none(v)) return null; if (!/^\s*[+-]?\d+\s*$/.test(String(v))) fail(`The ${what} must be a whole number.`); v = +v; return v >= lo && v <= hi ? v : fail(`The ${what} must be from ${lo} to ${hi}.`) }
   const money = (d, k, what) => { if (none(d[k])) return null; const v = String(d[k]).trim() ? +d[k] : NaN; if (Number.isNaN(v)) fail(`The ${what} must be a number.`); return Number.isFinite(v) && v >= 0 ? v : fail(`The ${what} must be zero or more.`) }
@@ -15,7 +16,7 @@ const Store = (() => {
   const extra = (d, known) => Object.fromEntries(Object.entries(d).filter(([k, v]) => !known.includes(k) && /^[a-z][a-z0-9_]{0,39}$/i.test(k) && !(k in Object.prototype) && v !== undefined && JSON.stringify(v).length <= 100000))
 
   // ctx: title(id) of a catalogue entry or undefined, kinds, dexes, hasPhoto(name)
-  const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null })
+  const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, keep: int(d.keep, 1, 9999, 'number of copies to keep') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null })
   const wanted = d => ({ ...extra(d, ['title', 'added', 'item']), priority: pick(d.priority || 'normal', ['high', 'normal', 'low'], 'priority'), most: money(d, 'most', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), note: text(d, 'note', 1000) })
   function custom(d, ctx) {
     d = obj(d); const r = { ...extra(d, []), title: text(d, 'title', 300), kind: pick(d.kind || ctx.kinds[ctx.kinds.length - 1], ctx.kinds, 'product type'), line: text(d, 'line', 60), set: text(d, 'set', 200), number: text(d, 'number', 60), year: int(d.year, 1990, new Date().getFullYear() + 1, 'year'), lang: text(d, 'lang', 40), note: text(d, 'note', 1000), dex: [...(Array.isArray(d.dex) ? d.dex : [])].slice(0, 20).map(x => int(x, 1, ctx.dexes, 'Pokédex number')) }
@@ -28,12 +29,15 @@ const Store = (() => {
     const title = known ?? (own ? own.title : [...String(old.title ?? id)].slice(0, 300).join(''))
     for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) if (set(k)) { const r = clean(obj(d[k]), ctx); p[k][id] = { title, added: day(d[k], 'added') || today(), ...r } } else delete p[k][id]
   }
-  function binder(b) {
+  function binder(b, dexes) {
+    const dex = v => int(v, 1, dexes, 'Pokédex number')
     b = obj(b); const name = text(b, 'name', 60), r = obj(b.rule); if (!name) fail('Give the binder a name.'); if (b.id && !ID.test(String(b.id))) fail('Unknown binder.')
     const slots = (Array.isArray(b.slots) ? b.slots : []).slice(0, 20000).map(s => none(s) ? null : String(s).slice(0, 200)), used = slots.filter(Boolean); if (new Set(used).size !== used.length) fail('An item can only be in one pocket of a binder.')
     while (slots.length && slots[slots.length - 1] === null) slots.pop()
-    return { ...extra(b, []), id: b.id || hex(10), name, colour: pick(b.colour || COLOURS[0], COLOURS, 'colour'), pockets: pick(b.pockets || 9, POCKETS, 'page size'), fill: pick(b.fill || 'auto', ['auto', 'hand'], 'way to fill a binder'), sort: pick(b.sort || 'dex', SORTS, 'order'), desc: !!b.desc, breaks: !!b.breaks, wanted: !!b.wanted,
-      rule: { ...extra(r, []), kind: text(r, 'kind', 60), line: text(r, 'line', 60), set: text(r, 'set', 300), dex: int(r.dex, 1, 9999, 'Pokédex number'), year_from: int(r.year_from, 1990, 2100, 'year'), year_to: int(r.year_to, 1990, 2100, 'year') }, slots }
+    const pockets = int(b.pockets, 1, 36, 'number of pockets') || 9, cols = int(b.cols, 1, 6, 'number of columns') || COLS[pockets]; if (!cols || pockets % cols || pockets / cols > 6) fail('A page can have up to 6 rows of 6 pockets.')
+    return { ...extra(b, []), id: b.id || hex(10), name, colour: pick(b.colour || COLOURS[0], COLOURS, 'colour'), pockets, cols, fill: pick(b.fill || 'auto', ['auto', 'hand', 'dex'], 'way to fill a binder'), sort: pick(b.sort || 'dex', SORTS, 'order'), desc: !!b.desc, breaks: !!b.breaks, wanted: !!b.wanted, missing: !!b.missing,
+      picks: Object.fromEntries(Object.entries(obj(b.picks)).filter(([, v]) => v).map(([k, v]) => [dex(k), [...String(v)].slice(0, 200).join('')])),
+      rule: { ...extra(r, []), kind: list(r, 'kind', 60), line: list(r, 'line', 60), set: list(r, 'set', 300), lang: list(r, 'lang', 40), q: text(r, 'q', 200), spare: !!r.spare, dex: list(r, 'dex', 5, dexes).map(dex), dex_from: dex(r.dex_from), dex_to: dex(r.dex_to), year_from: int(r.year_from, 1990, 2100, 'year'), year_to: int(r.year_to, 1990, 2100, 'year') }, slots }
   }
   const named = d => { const colour = pick(d.colour || COLOURS[0], COLOURS, 'colour'), name = text(d, 'name', 60); return name ? { name, colour } : fail('Give the profile a name.') }
   const fresh = d => ({ id: hex(10), created: today(), ...named(d), owned: {}, wanted: {}, custom: {}, binders: [] })
@@ -47,7 +51,7 @@ const Store = (() => {
       for (const [id, c] of own) { if (!OWN.test(id)) fail('Unknown item.'); if (c !== null) p.custom[id] = custom(c, ctx) }
       for (const m of marks) mark(p, m, ctx)
       for (const [id, c] of own) if (c === null) for (const k of ['custom', 'owned', 'wanted']) delete p[k][id]
-    } else if (path === '/api/binder') { const b = binder(d.binder), i = p.binders.findIndex(x => x.id === b.id); i < 0 ? p.binders.push(b) : p.binders[i] = b }
+    } else if (path === '/api/binder') { const b = binder(d.binder, ctx.dexes), i = p.binders.findIndex(x => x.id === b.id); i < 0 ? p.binders.push(b) : p.binders[i] = b }
     else if (path === '/api/binder/remove') p.binders = p.binders.filter(b => b.id !== d.id)
     else if (path === '/api/profile') Object.assign(p, named(d))
     else fail('Unknown request')
@@ -64,7 +68,7 @@ const Store = (() => {
       x = obj(x); const p = { ...extra(x, []), ...fresh(x), id: ID.test(x.id) ? x.id : hex(10) }; try { p.created = day(x, 'created') || today() } catch { p.created = today() }
       for (const [id, d] of Object.entries(obj(x.custom))) { if (!OWN.test(id)) fail('Unknown item.'); p.custom[id] = custom(d, c) }
       for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) for (const [id, r] of Object.entries(obj(x[k]))) { if (id.length > 200 || id in Object.prototype) fail('Unknown item.'); const d = obj(r); p[k][id] = { title: c.title(id) ?? (text(d, 'title', 300) || id), added: day(d, 'added') || today(), ...clean(d, c) } }
-      p.binders = (Array.isArray(x.binders) ? x.binders : []).map(binder); if (new Set(p.binders.map(b => b.id)).size !== p.binders.length) fail('Unknown binder.'); return p
+      p.binders = (Array.isArray(x.binders) ? x.binders : []).map(b => binder(b, c.dexes)); if (new Set(p.binders.map(b => b.id)).size !== p.binders.length) fail('Unknown binder.'); return p
     })
     return { profiles, photos }
   }

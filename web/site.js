@@ -3,7 +3,7 @@
   const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), n = x => x.toLocaleString('en-US')
   const VIEWS = ['search', 'mine', 'wish', 'binders', 'import', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
   const STATUS = { reported: 'collector report', hand_checked: 'checked in hand', documented: 'published reference' }
-  let info, where, store, lib, ready = false
+  let info, where, store, lib, ready = false, shown = null
   const factsHtml = it => `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>)</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
   async function api(path, b) {
     if (path === '/api/item') return Catalogue.item(await get(`data/facts-${where.get(b.id)}.json`), b.id)
@@ -20,9 +20,9 @@
   }
   function route() {
     if (!ready) return; tab(VIEWS.includes(here()) ? here() : 'search'); const id = itemNow()
-    if (!id) { if ($('sheet').open) $('sheet').close() } else if (!lib.open(id)) { history.replaceState(null, '', url(null, here())); say('That item is not in the catalogue.') }
+    if (!id) { if ($('sheet').open) $('sheet').close() } else if (id !== shown || !$('sheet').open) { lib.open(id); if (shown === id) return; if ($('sheet').open) $('sheet').close(); history.replaceState(null, '', url(null, here())); say('That item is not in the catalogue.') }
   }
-  const sheet = id => { if (id === itemNow()) return; if (id) history[itemNow() ? 'replaceState' : 'pushState'](null, '', url(id, here())); else history.replaceState(null, '', url(null, here())) }
+  const sheet = id => { if (!id && $('sheet').open) return; shown = id; if (id === itemNow()) return; if (id) history[itemNow() ? 'replaceState' : 'pushState'](null, '', url(id, here())); else history.replaceState(null, '', url(null, here())) }
   async function share(id) {
     const u = location.origin + url(id, ''), t = document.title; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: t, url: u }); await navigator.clipboard.writeText(u); return 'Link copied' } catch (e) { return e.name === 'AbortError' ? '' : u }
   }
@@ -59,7 +59,7 @@
   try {
     info = await get('data/index.json'); const m = Catalogue.merge(await Promise.all(info.sources.map(s => get(`data/${s.key}.json`))), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where
     store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge)
-    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: ' This can’t be undone.' } })
+    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); $('loading').remove(); $('whoBtn').hidden = false; ready = true; route(); addEventListener('popstate', route); nudge(await store.status())
     document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.id.slice(2)) })
   } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }

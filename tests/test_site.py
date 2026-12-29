@@ -31,6 +31,9 @@ STEPS = [
     *[("marks", dict(marks=[dict(item=B)], custom=x)) for x in ({OWN: dict(title="")}, {"../x": dict(title="x")}, {OWN: dict(title="x", dex=[9999])}, {OWN: dict(title="x", kind="Boats")}, {OWN: dict(title="x", year=1901)})],
     ("binder", dict(binder=dict(id="00000000aa", name="One", slots=[A, None, B, None, None]))), ("binder", dict(binder=dict(id="00000000aa", name="Two", pockets=4, sort="year", desc=True, rule=dict(kind="Cards", dex="25", year_from="1997")))),
     *[("binder", dict(binder=dict(id="00000000bb") | x)) for x in (dict(name=" "), dict(name="x", pockets=7), dict(name="x", sort="price"), dict(name="x", slots=[A, A]), dict(name="x", id="../a"), dict(name="x", rule=dict(dex="x")))],
+    ("mark", dict(item=A, owned=dict(qty=4, keep="2"))), ("mark", dict(item=A, owned=dict(keep=0))),
+    ("binder", dict(binder=dict(id="00000000cc", name="Dex", fill="dex", pockets=20, cols=5, missing=1, picks={"25": A, "6": ""}, rule=dict(kind=["Cards", "Cards", " Coins "], line="Topsun", set=[], lang=["Japanese"], q=" x ", spare=True, dex=[25, "6", 25], dex_from="1", dex_to=151)))),
+    *[("binder", dict(binder=dict(id="00000000bb", name="x") | x)) for x in (dict(pockets=12), dict(pockets=8), dict(pockets=8, cols=1), dict(pockets=37), dict(pockets=9, cols=7), dict(picks={"0": A}), dict(fill="magic"), dict(rule=dict(dex=[1026])), dict(rule=dict(dex_from="a")), dict(rule=dict(kind=[str(i) for i in range(60)])))],
     ("profile", dict(name="Renamed 漢字", colour="red")), ("profile", dict(name=" ")), ("profile", dict(name="x", colour="pink")), ("binder/remove", dict(id="00000000aa")), ("marks", dict(custom={OWN: None})),
 ]
 
