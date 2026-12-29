@@ -1081,24 +1081,6 @@ list order
 ~ year 2026
 40887: Ditto as Squirtle: Movie Night
 
-@ bktoys99 | toy | https://bulbapedia.bulbagarden.net/wiki/1999_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King toy
-= product Burger King toy; maker Burger King; year 1999
-list order
-~ printing launcher
-1: Bulbasaur, Lapras, Rhyhorn, Slowpoke, Venusaur, Arcanine, Rapidash, Tauros, Nidoran♂
-~ printing light-up
-10: Charmander, Gengar, Mew, Mewtwo, Raichu
-~ printing key chain
-15: Cubone, Dragonite, Electabuzz, Geodude, Hitmonlee, Kangaskhan, Muk, Nidoking, Nidoqueen, Nidorino, Sandshrew, Sandslash, Vileplume
-~ printing Poké beanbag
-28: Butterfree, Golbat, Gyarados, Meowth, Oddish, Poliwhirl, Snorlax, Togepi
-~ printing spinner
-36: Chansey, Clefairy, Diglett, Ditto, Golem, Graveler, Koffing, Magnemite, Tangela, Venonat, Voltorb, Jigglypuff
-~ printing squirter
-48: Blastoise, Kabuto, Poliwag, Poliwrath, Psyduck, Seadra, Shellder, Squirtle, Tentacruel
-~ printing talking toy
-57: Pikachu A, Pikachu B, Pikachu C
-
 @ kfc98 | toy | https://bulbapedia.bulbagarden.net/wiki/1998_KFC_promotional_Pok%C3%A9mon_toys | KFC toy
 = product KFC toy; year 1998
 list order
