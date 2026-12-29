@@ -301,6 +301,50 @@ list order
 ~
 10: Lion Dancer Pikachu, Kotatsu Pikachu, Graduate Pikachu
 
+@ eggplush | plush | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Egg_Plushes | Pokémon Egg and Plush
+= product Pokémon Egg Plushes; maker Takara Tomy; year 2013
+T-01: Pichu, Eevee, Vulpix, Torchic, Azurill
+
+@ quickchange | plush | https://bulbapedia.bulbagarden.net/wiki/Reversible_Pok%C3%A9_Ball_plush | Quick-Change Poké Ball reversible plush
+= product Quick-Change Poké Ball; maker Hasbro
+? The source shows two pictures of the first release Pikachu, which may be two versions. It gives no year.
+list order
+~ printing first release
+1: Pikachu, Jigglypuff, Psyduck, Poliwag, Poliwhirl, Gengar, Lickitung, Koffing, Togepi
+~ printing second release
+10: Raichu, Mew, Hoothoot, Marill, Elekid
+
+@ reversedp | plush | https://bulbapedia.bulbagarden.net/wiki/Reversible_Pok%C3%A9_Ball_plush | Pokémon Diamond and Pearl Plush Collection reversible plush
+= product Pokémon Diamond and Pearl Plush Collection; maker Tomy Yujin Europe
+list order
+1: Manaphy, Munchlax, Turtwig
+
+@ reversebw | plush | https://bulbapedia.bulbagarden.net/wiki/Reversible_Pok%C3%A9_Ball_plush | Jakks Pacific Reversible Plush
+= product Reversible Plush; maker Jakks Pacific; set_name Pokémon Black and White
+list order
+1: Pikachu, Snivy, Oshawott, Tepig, Pansage, Munna
+
+@ svplush | plush | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scarlet_and_Violet_pre-launch_plush | Pokémon Scarlet and Violet pre-launch plush
+= maker The Pokémon Company; year 2022; product Pokémon Center plush
+? Released in Japan on August 4 (plush and mascots) and November 18 (life-size and large), and in English from August 26.
+list order
+~ printing Japanese standard plush; language Japanese
+1: Sprigatito, Fuecoco, Quaxly
+~ printing Japanese mascot; language Japanese
+4: Sprigatito, Fuecoco, Quaxly
+~ printing Japanese life-size plush; language Japanese
+7: Sprigatito, Fuecoco, Quaxly
+~ printing Japanese large plush; language Japanese
+10: Koraidon, Miraidon
+~ printing English Poké Plush; language English; size 7 3/4 in
+12: Sprigatito
+~ printing English Poké Plush; language English; size 9 in
+13: Fuecoco
+~ printing English Poké Plush; language English; size 7 in
+14: Quaxly
+~ printing English plush key chain; language English
+15: Sprigatito, Fuecoco, Quaxly
+
 # Figures and other toys. Read from Bulbapedia on 2026-12-29.
 @ battletrainer | toy | https://bulbapedia.bulbagarden.net/wiki/Battle_Trainer | Battle Trainer figure
 = product Battle Trainer
@@ -530,3 +574,471 @@ list order
 ? Both released on November 28, 2024.
 list order
 1: Iron Bundle, Iron Moth
+
+@ pokemonmate | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_mate | Pokémon mate playset
+= product Pokémon mate; maker Tomy
+list order
+~ printing mini playset; year 1997
+1: A-Type, B-Type, C-Type (Forest Adventure), D-Type (Beach Adventure), City Adventure
+~ printing mini playset; year 1998
+6: Pokémon Paradise
+~ printing mini playset; year 1999
+7: Orange Islands A-Type, Orange Islands B-Type, Ice Island, Lightning Island, Fire Island
+~ printing mini playset; year 2000
+12: I-Type, Forest Adventure II, Pokémon Paradise II, Laboratory Adventure
+~ printing deluxe playset; year 2001
+16: Deluxe Type A (Shamouti Island), Deluxe Type B (Crystal World), Deluxe Type C (Pokémon Center), Deluxe Type D (Tree), Deluxe Type E (Pichu Brothers' Town)
+~ printing deluxe playset; year 2003
+21: Hide-and-Seek Mansion, Lake of Life, Campfire Train
+
+@ galleryfig | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Gallery_Figures | Pokémon Gallery Figure
+= product Pokémon Gallery Figures; maker The Pokémon Company International; size 3 to 5 in
+list order
+~ year 2017
+1: Eevee - Swift, Pikachu - Thunderbolt, Mew - Psychic, Magikarp - Splash, Jigglypuff - Sing, Vulpix - Fire Spin, Cubone - Bone Club, Psyduck - Confusion, Umbreon - Dark Pulse, Espeon - Light Screen, Rowlet - Leafage, Litten - Ember, Popplio - Water Gun
+~ year 2018
+14: Growlithe - Fire Blast, Joltik - Electroweb, Porygon - Tri Attack, Croagunk - Poison Jab, Absol - Perish Song, Delibird - Present, Vaporeon - Aqua Ring, Jolteon - Discharge, Flareon - Flare Blitz
+~ year 2019
+23: Alolan Vulpix - Blizzard, Sylveon - Fairy Wind, Bulbasaur - Vine Whip, Leafeon - Leaf Blade, Squirtle - Bubble, Charmander - Flamethrower, Mimikyu - Shadow Sneak, Glaceon - Icy Wind
+~ year 2020
+31: Hawlucha - Flying Press, Grookey - Branch Poke, Scorbunny - Quick Attack, Sobble - Water Gun, Ponyta - Flare Blitz, Meowth - Pay Day
+
+@ galleryfigdx | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Gallery_Figures | Pokémon Gallery Figure DX
+= product Pokémon Gallery Figures DX; maker The Pokémon Company International
+? Larger than the standard Gallery Figures.
+list order
+~ year 2018
+1: Charizard - Blast Burn, Mewtwo - Psystrike, Gengar - Shadow Ball
+~ year 2019
+4: Dragonite - Hyper Beam, Greninja - Water Shuriken, Gardevoir - Moonblast, Blastoise - Hydro Pump
+~ year 2020
+8: Lucario - Metal Claw, Venusaur - Frenzy Plant, Gyarados - Aqua Tail, Machamp - Dynamic Punch
+
+@ nendoroid | toy | https://bulbapedia.bulbagarden.net/wiki/Nendoroid | Nendoroid
+= product Nendoroid; maker Good Smile Company
+~ year 2014
+425: Red
+~ year 2015
+507: Cynthia
+537: N
+~ year 2016
+612: Red & Green
+~ year 2017
+780: Lillie
+~
+800: Ash
+~ year 2018
+852: Lana
+875: Giovanni & Mewtwo
+934: Lively Lillie
+~ year 2019
+998: Green
+~ year 2021
+1577: Marnie
+~ year 2022
+1647: Raihan
+
+@ nendoroidx | toy | https://bulbapedia.bulbagarden.net/wiki/Nendoroid | Nendoroid
+= product Nendoroid; maker Good Smile Company
+? The source gives no item number.
+list order
+~ year 2016
+1: Red Champion Ver. (Pokémon Center exclusive)
+~ year 2017
+2: More Face Parts Case (Pikachu)
+
+@ figma | toy | https://bulbapedia.bulbagarden.net/wiki/Figma | figma
+= product figma; maker Good Smile Company
+~ year 2017
+356: Red
+~ year 2018
+371: Selene
+392: Lively Lillie
+~ year 2021
+SP-134: Gloria
+SP-137: Raihan
+514: Marnie
+
+@ scaleworld | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scale_World | Pokémon Scale World figure
+= product Pokémon Scale World; maker Bandai; size 1/20 scale
+? The year is the first release; some were reissued.
+list order
+~ year 2019
+1: Venusaur, Charizard, Blastoise, Leaf & Clefable & Gengar, Blue & Arcanine
+~ year 2020
+6: Meganium, Feraligatr, Rillaboom, Lyra & Bayleef & Natu & Smoochum, Silver & Croconaw & Sneasel, Morty & Misdreavus & Celebi, Lance & Dragonite, Red & Snorlax & Pokémon Flute, Nessa & Drednaw, Raihan & Duraludon, Raikou & Entei & Suicune
+~ year 2021
+17: Corviknight, Groudon, Kyogre, Rayquaza, Bea & Hitmontop, Allister & Cursola & Mimikyu, Leon & Dragapult, Piers & Obstagoon, Wally & Gallade, Wallace & Milotic, Steven Stone & Metagross, Hop & Dubwool
+~ year 2022
+29: Arceus, Gardenia & Torterra, Barry & Grotle & Staraptor, Bede & Hatenna & Hattrem & Hatterene, Volkner & Electivire, Cynthia & Garchomp, Roserade & Gastrodon (West Sea) & Spiritomb & Togekiss, Articuno & Zapdos & Moltres
+~ year 2023
+37: Brock & Onix, Lt. Surge & Magneton & Electabuzz, Erika & Gloom & Vileplume, Koga & Golbat & Weezing, Sabrina & Kadabra & Mr. Mime, Nidoran♂ & Nidorino & Nidoking
+~ year 2024
+43: Koraidon, Miraidon, Nemona & Skeledirge & Pawmot, Iono & Bellibolt, Arven & Mabosstiff & Cloyster, Blaine & Rapidash & Magmar, Rika & Clodsire, Penny & Sylveon
+~ year 2025
+51: Typhlosion, Lugia, Ho-Oh, Bugsy & Scizor, Jasmine & Steelix, Whitney & Miltank, Rei & Hisuian Typhlosion & Hisuian Samurott & Hisuian Decidueye, Volo & Hisuian Arcanine, Irida & Glaceon, Adaman & Leafeon
+~ year 2026
+61: Mega Gyarados, Korrina & Mega Lucario, Lysandre & Pyroar, Diantha & Mega Gardevoir, Professor Sycamore & Mega Charizard X
+
+@ scaleworldset | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scale_World | Pokémon Scale World set
+= product Pokémon Scale World; maker Bandai; size 1/20 scale
+? The figures inside each set aren't listed here yet.
+list order
+~ year 2019
+1: Professor Oak Set, Silph Co. Set
+~ year 2020
+3: Johto Region Set, Kanto Region Set, Kanto Region 2 Set, Galar Region Set
+~ year 2021
+7: Galar Region 2 Set, Galar Region Gym Battle Set, Hoenn Region Set, Hoenn Region 2 Set
+~ year 2022
+11: Sinnoh Region Set, Sinnoh Region 2 Set, Kanto Region 3 Set
+~ year 2023
+14: Paldea Region Set
+~ year 2024
+15: Paldea Region 2 Set, Eeveelutions Set
+~ year 2025
+17: Johto Region 2 Set, Hisui Region Set, Kalos Region Set
+
+@ artfxj | toy | https://bulbapedia.bulbagarden.net/wiki/Kotobukiya_figurines | Kotobukiya ARTFX J figure
+= product ARTFX J; maker Kotobukiya
+? The source gives no sizes.
+list order
+~ year 2016
+1: Red with Pikachu
+~ year 2017
+2: May with Mudkip
+~ year 2017
+3: Serena with Fennekin
+~ year 2017
+4: Rosa with Snivy
+~ year 2018
+5: Hilda with Tepig
+~ year 2018
+6: Selene with Rowlet
+~ year 2018
+7: Blue with Eevee
+~ year 2019
+8: Lyra with Chikorita
+~ year 2019
+9: Ethan with Cyndaquil
+~ year 2019
+10: Leaf with Squirtle
+~ year 2019
+11: Professor Oak with Bulbasaur
+~ year 2020
+12: Dawn with Piplup
+~ year 2020
+13: Onix VS. Pikachu
+~ year 2020
+14: Red with Charmander
+~ year 2021
+15: Gloria with Sobble
+~ year 2021
+16: Cynthia with Garchomp
+~ year 2022
+17: May with Torchic
+~ year 2022
+18: Lucas with Chimchar
+~ year 2022
+19: Nate with Oshawott
+~ year 2023
+20: Brendan with Treecko
+~ year 2023
+21: Dawn with Turtwig
+~ year 2024
+22: Juliana with Sprigatito
+~ year 2024
+23: Florian with Fuecoco
+~ year 2025
+24: Victor with Scorbunny
+~ year 2026
+25: Calem with Froakie
+
+@ kotobukiyapc | toy | https://bulbapedia.bulbagarden.net/wiki/Kotobukiya_figurines | Kotobukiya Pokémon Center Original Figure
+= product Pokémon Center Original Figure; maker Kotobukiya
+? The source gives no sizes.
+list order
+~ year 2018
+1: Lillie & Cosmog, Red & Pikachu, Lively Lillie & Clefairy
+~ year 2020
+4: Elesa & Emolga, Skyla & Swanna
+~ year 2021
+6: N & Zorua
+~ year 2022
+7: Leon & Charizard, Latias & Latios, Arceus
+~ year 2023
+10: Hisuian Zorua & Hisuian Zoroark
+~ year 2024
+11: Miraidon, Koraidon, Iono and Bellibolt
+~
+14: Hatsune Miku (Psychic) and Meloetta
+
+@ trainersfig | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trainers_Figure | Pokémon Trainers Figure
+= product Pokémon Trainers Figure; maker Pokémon Center
+? The source gives no sizes.
+list order
+~ year 2024
+1: Lance & Dragonite, Grimsley & Tyranitar, Iris & Salamence, Steven & Metagross, Cynthia & Garchomp, Ghetsis & Hydreigon, Diantha & Goodra, Leon & Dragapult
+~ year 2025
+9: Ryuki & Kommo-o, Hassel & Baxcalibur
+
+@ questvinyl | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Quest_Vinyl_Figures | Pokémon Quest Vinyl Figure
+= product Pokémon Quest Vinyl Figures; maker Wicked Cool Toys; year 2019; set_name series 1
+? The source gives no sizes.
+list order
+1: Pikachu, Eevee, Gengar, Snorlax
+
+@ nanoblock | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Nanoblocks | Pokémon nanoblock
+= product Pokémon nanoblock; maker Kawada
+~ year 2013
+001: Pikachu
+002: Charmander
+003: Bulbasaur
+004: Squirtle
+~ year 2014
+005: Eevee
+006: Mewtwo
+007: Gengar
+008: Charizard
+~ year 2015
+009: Lapras
+010: Caterpie & Poké Ball
+011: Dragonite
+012: Snorlax
+013: Farfetch'd
+~ year 2016
+014: Pikachu (Monotone)
+015: Charmander (Monotone)
+016: Bulbasaur (Monotone)
+017: Squirtle (Monotone)
+018: Venusaur
+019: Blastoise
+020: Vaporeon
+021: Jolteon
+022: Flareon
+~ year 2017
+023: Gyarados
+024: Psyduck
+025: Litten
+026: Popplio
+027: Rowlet
+028: Pichu
+029: Cyndaquil
+030: Chikorita
+031: Totodile
+~ year 2018
+032: Lugia
+033: Ho-Oh
+034: Chansey
+035: Magikarp
+036: Pikachu Deluxe
+037: Pokémon Quest Pikachu
+038: Pokémon Quest Charmander
+039: Pokémon Quest Bulbasaur
+040: Pokémon Quest Squirtle
+041: Pokémon Quest Eevee
+042: Pokémon Quest Magikarp
+~ year 2019
+043: Espeon
+044: Umbreon
+045: Mew
+046: Zapdos
+047: Moltres
+048: Articuno
+049: Litten
+050: Popplio
+051: Rowlet
+052: Mimikyu
+053: Bewear
+054: Celebi
+055: Gyarados (Translucent)
+056: Lapras (Translucent)
+057: Mega Charizard X
+058: Mega Charizard Y
+059: Scorbunny
+060: Sobble
+061: Grookey
+~ year 2020
+062: Groudon
+063: Kyogre
+064: Rayquaza
+065: Slowpoke
+066: Galarian Farfetch'd
+067: Galarian Ponyta
+068: Lucario
+069: Yamper
+070: Greninja
+071: Rayquaza Extreme DX
+~ year 2021
+072: Leafeon
+073: Glaceon
+074: Sylveon
+075: Garchomp
+076: Kubfu
+077: Turtwig
+078: Chimchar
+079: Piplup
+080: Charizard DX
+081: Pikachu (Lunar New Year)
+~ year 2022
+082: Lucario (Brilliant Shining)
+083: Leafeon (Brilliant Shining)
+084: Glaceon (Brilliant Shining)
+085: Garchomp (Brilliant Shining)
+086: Turtwig (Brilliant Shining)
+087: Chimchar (Brilliant Shining)
+088: Piplup (Brilliant Shining)
+089: Raikou
+090: Entei
+091: Suicune
+092: Mega Venusaur
+093: Mega Blastoise
+094: Dialga Deluxe
+095: Palkia Deluxe
+096: Gardevoir
+097: Milotic
+098: Metagross
+~ year 2023
+099: Tyranitar
+100: Salamence
+101: Mewtwo Deluxe
+~ year 2024
+102: Koraidon Deluxe
+103: Miraidon Deluxe
+104: Black Rayquaza DX
+R01: Sprigatito
+R02: Fuecoco
+R03: Quaxly
+R04: Armarouge
+R05: Ceruledge
+R06: Tinkaton
+~ year 2025
+105: Raichu
+106: Arcanine
+107: Raikou Deluxe
+108: Entei Deluxe
+109: Suicune Deluxe
+R07: Pawmi
+R08: Maushold
+R09: Clodsire
+R10: Mega Gengar
+R11: Mega Lucario
+~ year 2026
+110: Jigglypuff
+111: Machamp
+112: Poké Ball
+R12: Mega Charizard X
+R13: Mega Charizard Y
+
+@ mininano | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Nanoblocks | Pokémon Mini Nanoblock
+= product Pokémon Mini Nanoblock; maker Kawada; year 2017
+? Each series also had a secret model that the source doesn't name. The list of the third series is not complete.
+list order
+~ printing first series
+1: Pikachu, Charmander, Bulbasaur, Squirtle, Nidoran♂, Nidoran♀, Diglett, Cubone, Porygon, Magikarp, Poké Ball
+~ printing second series
+12: Charizard, Caterpie, Rattata, Eevee, Doduo, Psyduck, Raichu, Mewtwo, Magnemite, Lapras, Great Ball
+~ printing third series
+23: Blastoise, Venusaur, Weedle, Pidgey, Jolteon, Flareon
+
+@ megaconstrux | toy | https://bulbapedia.bulbagarden.net/wiki/Mega_Construx_Pok%C3%A9mon | Mega Construx Pokémon set
+= product Mega Construx Pokémon; maker Mega
+~ year 2017
+DYR76: Charmeleon
+DYR77: Charizard
+DYF12: Wartortle
+FPM99: Blastoise
+DYF13: Ivysaur
+DYF14: Gyarados
+DYF10: Squirtle Vs. Charmander
+DYF11: Pikachu Vs. Bulbasaur
+~ year 2018
+FPL98: Torracat
+FVK67: Dartrix
+FVK68: Brionne
+FWJ49: Lapras
+GCN19: Slashing Scyther
+GDW30: Raichu
+FVK75: Dragonite Vs. Togetic Challenge
+FVK76: Venusaur Vs. Beedrill Duel
+FFY81: Popplio Vs. Litten
+FPM08: Rowlet Vs. Eevee
+FVK69: Chikorita Vs. Cyndaquil
+FVK70: Totodile Vs. Snubbull
+FVK77: Mew Vs. Mewtwo Clash
+FVK78: Pikachu & Meowth Showdown
+~ year 2019
+GDW31: Slowpoke
+GFV71: Lucario
+GFV78: Froakie Vs. Dedenne
+GFV79: Chespin Vs. Fennekin
+GFV84: Greninja Vs. Electabuzz
+HDH93: Squirtle Evolution Set
+HFG06: Charmander Evolution Set
+GGK26: Detective Pikachu Office
+GGK27: Hi-Hat Café
+GGK28: Detective Pikachu
+GHH03: Mr. Mime
+GJC33: Lickitung
+GJC34: Loudred
+~ year 2020
+GKY86: Ponyta
+GKY87: Kadabra
+GKY96: Charmander
+GKY97: Mew
+GKY98: Meowth
+GFV87: Gengar
+GMD32: Tyranitar
+GMD31: Pikachu
+GMD36: Luxio
+GKY93: Mudkip Vs. Poochyena
+GKY94: Torchic Vs. Treecko
+GMD29: Grookey Vs. Scorbunny
+GMD30: Pikachu Vs. Sobble
+~ year 2021
+GVK81: Sirfetch'd
+GVK83: Bulbasaur
+GWY77: Charizard
+GYG98: Corviknight
+GYH00: Build & Show Squirtle
+GYG94: Galarian Ponyta
+GVK82: Machop Vs. Galarian Zigzagoon
+GYG96: Toxel Vs. Galarian Meowth
+HBF53: Jumbo Poké Ball
+~ year 2022
+HGC20: Ivysaur
+HDL84: Build & Show Eevee
+HKT25: Dragonite
+HLB70: Snorlax
+HHM17: Bulbasaur Evolution Set
+HKT23: Pikachu Evolution Set
+HGC23: Motion Pikachu
+HGC24: Motion Gyarados
+HKT22: Motion Butterfree
+~ year 2023
+HKT26: Lapras
+HTH70: Machamp
+HTJ01: Sylveon
+HTJ02: Weavile
+HNT95: Magikarp Evolution Set
+HTH79: Vulpix Evolution Set
+HMW04: Jumbo Great Ball
+HMW05: Motion Charizard
+HNT97: Motion Magikarp
+HTH72: Mini Motion Golbat
+HTH73: Mini Motion Dugtrio
+HTH74: Pixel Pikachu
+HTH75: Pixel Bulbasaur
+HTH76: Pixel Charmander
+HTH77: Pixel Squirtle
+~ year 2024
+HTH78: Pixel Eevee
+JGG71: Poké Ball
+
+@ ionix | toy | https://bulbapedia.bulbagarden.net/wiki/Ionix_Pok%C3%A9mon | Ionix Pokémon
+= product Ionix Pokémon; year 2014
+list order
+~ printing mini figure
+1: Pikachu, Ash, Chespin, Fennekin, Froakie
+~ printing playset
+6: Mega Venusaur, Pancham vs. Eevee

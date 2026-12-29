@@ -1,7 +1,7 @@
 """How well does the private picture library recognise its own pictures once they are tilted, blurred and tinted?
 
 These are altered copies of the references, so the scores are a best case. Real photos will do worse.
-Run: python bench/check_library.py [how many]
+Run: python bench/check_library.py [how many] [seed, for a different random set]
 """
 import random, sys, time
 from pathlib import Path
@@ -21,9 +21,9 @@ def shoot(im, r):
     return cv2.imencode(".jpg", o.clip(0, 255).astype(np.uint8), [1, 82])[1].tobytes()
 
 
-def main(n=120):
+def main(n=120, seed=1):
     items = {c.id: c for c in load_all(ROOT / "data")}; t = time.time(); L = Library(ROOT / "private/reference-images", set(items)).prepare(); print(f"{len(L)} pictures ready in {time.time() - t:.0f} s")
-    r = random.Random(1); ids = r.sample([x[0] for x in L.rows], min(n, len(L)))
+    r = random.Random(seed); ids = r.sample([x[0] for x in L.rows], min(n, len(L)))
     for title, held in (("the picture is in the library", False), ("the picture is taken out first, so any single answer is wrong", True)):
         got, took, off = dict(right=0, undecided_with_it=0, wrong=0, nothing=0), [], []
         for iid in ids if not held else ids[:n // 2]:
@@ -38,4 +38,4 @@ def main(n=120):
         if off: print("  share unlike the picture, right answers: middle, 90%, 97%, worst", *(round(float(np.percentile(off, q)), 3) for q in (50, 90, 97, 100)))
 
 
-if __name__ == "__main__": main(*map(int, sys.argv[1:2]))
+if __name__ == "__main__": main(*map(int, sys.argv[1:3]))
