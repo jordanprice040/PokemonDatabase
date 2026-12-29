@@ -10,7 +10,8 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go }) => {
     'Arcade pieces': '<path fill-rule="evenodd" d="M50 8a42 42 0 1 0 0 84 42 42 0 0 0 0-84zm0 12a30 30 0 1 1 0 60 30 30 0 0 1 0-60zm0 9a21 21 0 1 0 0 42 21 21 0 0 0 0-42z"/>', 'Discs and coins': '<path fill-rule="evenodd" d="M50 8a42 42 0 1 0 0 84 42 42 0 0 0 0-84zm0 9a33 33 0 1 1 0 66 33 33 0 0 1 0-66zm-6 15v36h12V32z"/>',
     Plush: '<path d="M26 12a16 16 0 0 0-10 28 38 38 0 1 0 68 0 16 16 0 0 0-22-23 38 38 0 0 0-24 0 16 16 0 0 0-12-5z"/>', 'Figures and toys': '<path d="M50 6a17 17 0 0 1 10 31c10 4 15 14 15 26v13h9a4 4 0 0 1 4 4v12H12V80a4 4 0 0 1 4-4h9V63c0-12 5-22 15-26A17 17 0 0 1 50 6z"/>', 'Other items': '<path d="M8 28h84v14a8 8 0 0 0 0 16v14H8V58a8 8 0 0 0 0-16z"/>'
   }
-  const tile = (i, o = {}) => `<span class="tile k-${slug(i.kind)}${o.mini ? ' mini' : ''}${i.ghost ? ' ghost' : ''}">${i.photo ? `<img src="${live ? '/mine/' + esc(i.photo) : esc(i.photo)}" alt="" loading="lazy">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPE[i.kind] || SHAPE['Other items']}</svg>${i.dex.length ? `<b>${i.dex[0]}</b>` : ''}<span>${esc(i.poke || '')}</span><small>${esc(i.title)}</small>`}${i.qty > 1 && !o.mini ? `<em>×${i.qty}</em>` : ''}</span>`
+  const src = i => i.photo ? (live ? '/mine/' + i.photo : i.photo) : i.ref ? '/api/reference?id=' + encodeURIComponent(i.id) : ''
+  const tile = (i, o = {}) => `<span class="tile k-${slug(i.kind)}${o.mini ? ' mini' : ''}${i.ghost ? ' ghost' : ''}">${src(i) ? `<img${i.photo ? '' : ' class="ref"'} src="${esc(src(i))}" alt="" loading="lazy">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPE[i.kind] || SHAPE['Other items']}</svg>${i.dex.length ? `<b>${i.dex[0]}</b>` : ''}<span>${esc(i.poke || '')}</span><small>${esc(i.title)}</small>`}${i.qty > 1 && !o.mini ? `<em>×${i.qty}</em>` : ''}</span>`
   const meta = i => [i.dex.length ? i.dex.slice(0, 3).map(d => `${names[d - 1]} #${d}`).join(', ') + (i.dex.length > 3 ? ` and ${i.dex.length - 3} more` : '') : '', i.kind, i.number ? 'No. ' + i.number : '', i.year || 'Year unknown'].filter(Boolean).map(esc).join(' · ')
 
   // ---- the active profile ----------------------------------------------------------------
@@ -204,7 +205,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go }) => {
 
   return {
     async start(c) {
-      sets = c.sets; names = c.names; kinds = c.kinds; items = Core.unpack(c); byId = new Map(items.map(i => [i.id, i])); profs = live ? await api('/api/profiles') : structuredClone(demo.profiles)
+      sets = c.sets; names = c.names; kinds = c.kinds; items = Core.unpack(c); byId = new Map(items.map(i => [i.id, i])); for (const id of c.private) byId.get(id).ref = true; profs = live ? await api('/api/profiles') : structuredClone(demo.profiles)
       let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; searchPage(); return items
     },
     show(v) { view = v; if (v !== 'binders') { open = null; moving = picked = null } draw() },

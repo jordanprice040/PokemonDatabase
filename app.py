@@ -2,6 +2,8 @@
 import json, sys, threading, traceback, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote
+from zipfile import BadZipFile
 from finder.service import ROOT, Service, unpack
 WEB = {"/library.css": "text/css; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8"}
 PROFILE = {"/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
@@ -24,6 +26,10 @@ class H(BaseHTTPRequestHandler):
         if p in WEB: return self._out((ROOT / "web" / p[1:]).read_bytes(), WEB[p])
         if p == "/api/profiles":
             with BOOK: return self._out(S.profiles.all())
+        if p == "/api/reference":           # the owner's private pictures, for this computer only
+            try: b = S.library.raw(unquote(self.path.partition("?id=")[2]))
+            except (KeyError, ValueError, OSError, BadZipFile): return self._out(dict(error="not found"), code=404)
+            return self._out(b, "image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
         if p == "/api/catalog": return self._out(S.catalog())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())

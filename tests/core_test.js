@@ -1,4 +1,4 @@
-// node tests/core_test.js   (tests/test_library.py runs it when Node is installed)
+// node tests/core_test.js   (tests/test_collection.py runs it when Node is installed)
 const assert = require('assert'), C = require('../web/core.js')
 const names = Array.from({ length: 1025 }, (_, i) => 'P' + (i + 1)), ja = names.map(() => 'x')
 names[24] = 'Pikachu'; ja[24] = 'ピカチュウ'; names[5] = 'Charizard'; names[150] = 'Mew'; names[149] = 'Mewtwo'

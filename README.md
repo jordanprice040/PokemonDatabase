@@ -16,6 +16,16 @@ python -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
 
 Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
 
+## Search, collection and binders
+
+- **Search** by Pokémon (English or Japanese name), item, set or number, and narrow it by Pokédex number, product type, brand, set, item number, year and language. `#25` means Pokédex number 25. A plain `25` also finds items numbered 25. Sort by any of these. Items with no known year or number are listed last and counted, never guessed.
+- **Profiles** keep separate collections on one computer. There are no passwords or online accounts.
+- **Collection**: copies, condition, price paid, date, notes and your own photo for each item, and how much of each set you have. Prices are only the ones you type.
+- **Wishlist**: priority and the most you'd pay. Tick an item to move it to the collection.
+- **Binders** fill and sort themselves from the collection, or hold only what you place. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets.
+
+Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. Location and camera details are removed from your photos.
+
 ## The four answers
 
 | Answer | Meaning |
@@ -56,12 +66,14 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 ## Layout
 
 - `finder/`: `vision.py` lines a photo up with a reference and compares it patch by patch, `engine.py` decides, `corrections.py` stores what you rejected, `schema.py` holds the records.
+- `finder/library.py`: matches photos against pictures you keep in `private/reference-images`, which is never published. Such a match is at best "probable", because it is held against artwork and not a printed copy. `python bench/check_library.py` measures it on your own pictures.
 - `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
 - `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 21,690 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
 - `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
-- `web/`: the page. `web/build_demo.py` rebuilds the examples.
+- `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders.
+- `web/`: the page. `core.js` holds the search, sorting and binder rules, and `library.js` draws those pages. `web/build_demo.py` rebuilds the examples, and `--page` rebuilds only the web demo.
 - `private/`: your listings, photos and corrections. Git ignores it, and `photos/`.
 
 ## Adding a real reference

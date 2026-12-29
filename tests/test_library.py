@@ -1,76 +1,58 @@
-import shutil, subprocess, sys
+import csv, io, sys, zipfile
 from pathlib import Path
-import pytest
-ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
-import io
-from PIL import Image
-from finder.profiles import Profiles
-from finder.browse import KINDS, rows
-from finder.schema import load_all
-
-ITEMS = {c.id: c for c in load_all(ROOT / "data")}; A, B = "topsun-pikachu-green", "topsun-charizard-blue"
+import cv2, numpy as np, pytest
+from PIL import ImageDraw
+ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT), str(ROOT / "bench")]
+import render                                       # noqa: E402
+from finder import library as L                     # noqa: E402
+from finder.engine import Engine                    # noqa: E402
+from finder.schema import load_all                  # noqa: E402
 
 
-@pytest.fixture
-def pr(tmp_path): return Profiles(tmp_path, ITEMS)
+def art(n, label="plain"):
+    im = render.art(f"sticker {n}", 400, 400); d = ImageDraw.Draw(im); dark = label == "dark"
+    d.rectangle((60, 330, 340, 390), fill=(60, 90, 200) if dark else (250, 250, 240)); d.text((80, 340), f"NAME {n}", font=render.font(36), fill=(255, 255, 255) if dark else (20, 20, 20)); return im
 
 
-def test_rows_carry_what_the_page_sorts_by():
-    r = rows(ITEMS.values()); by = {x[0]: x for x in r["items"]}; assert len(by) == len(ITEMS)
-    x = by[A]; assert x[4] == [25] and r["kinds"][x[5]] == "Cards" and r["lines"][x[6]] == "Topsun" and x[7] == 1997 and x[8] == "25" and r["languages"][x[9]] == "Japanese"
-    assert all(1 <= d <= 1025 for x in r["items"] for d in x[4]) and all(x[7] is None or 1995 < x[7] < 2030 for x in r["items"])
-    assert not any("none" in (x[8] or "") for x in r["items"])                       # "none printed" is not an item number
-    assert {r["kinds"][x[5]] for x in r["items"]} == set(KINDS)
+def shot(im, blur=1.):
+    q = np.float32([[180, 150], [610, 190], [580, 620], [150, 570]]); H = cv2.getPerspectiveTransform(np.float32([[0, 0], [400, 0], [400, 400], [0, 400]]), q)
+    o = cv2.warpPerspective(np.asarray(im)[..., ::-1], H, (800, 760), borderValue=(120, 125, 130)); return cv2.imencode(".jpg", cv2.GaussianBlur(o, (0, 0), blur))[1].tobytes()
 
 
-def test_wishlist_to_collection_and_back(pr):
-    p = pr.all()[0]; pid = p["id"]; assert [x["id"] for x in pr.all()] == [pid]       # the first profile is made once
-    p = pr.mark(dict(profile=pid, item=A, wanted=dict(priority="high", most="5000", note="for the binder"))); was = p["wanted"][A]; assert was["most"] == 5000 and was["title"]
-    p = pr.mark(dict(profile=pid, item=A, owned=dict(qty=2))); assert A not in p["wanted"] and p["owned"][A]["qty"] == 2 and p["owned"][A]["paid"] is None
-    p = pr.mark(dict(profile=pid, item=A, wanted=was)); assert p["wanted"][A] == was and not p["owned"]
+@pytest.fixture(scope="module")
+def setup(tmp_path_factory):
+    home = tmp_path_factory.mktemp("refs"); d = home / "stickers"; d.mkdir(); mp = pytest.MonkeyPatch(); mp.setattr(L, "_cache", lambda: home)
+    items = load_all(ROOT / "data"); ids = [c.id for c in items if c.id.startswith("daiichi")][:12]; rows = []
+    with zipfile.ZipFile(d / "a.zip", "w") as z:
+        for i, iid in enumerate(ids):               # 0 and 1 share their art and differ in the label, 2 and 3 are the same picture
+            b = io.BytesIO(); art({1: 0, 3: 2}.get(i, i), "dark" if i == 1 else "plain").save(b, "PNG"); z.writestr(f"{i}.png", b.getvalue()); rows.append((iid, f"{i}.png", "a.zip"))
+        z.writestr("bad.png", b"not a picture"); rows.append((items[-1].id, "bad.png", "a.zip"))
+    with open(d / "index.csv", "w", newline="", encoding="utf-8") as f: w = csv.writer(f); w.writerow(("entry_id", "file", "zip")); w.writerows([*rows, ("not-an-entry", "0.png", "a.zip")])
+    lib = L.Library(home, {c.id for c in items}); yield Engine(items, ROOT, lib), ids, lib; mp.undo()
 
 
-@pytest.mark.parametrize("bad", [dict(qty=0), dict(qty="x"), dict(paid="-1"), dict(paid="nan"), dict(currency="XXX"), dict(acquired="2999-01-01"), dict(acquired="soon")])
-def test_bad_details_change_nothing(pr, bad):
-    pid = pr.all()[0]["id"]; pr.mark(dict(profile=pid, item=A, owned=dict(qty=3)))
-    with pytest.raises(ValueError): pr.mark(dict(profile=pid, item=A, owned=bad))
-    assert pr.get(pid)["owned"][A]["qty"] == 3
+def test_private_picture_is_probable_at_best(setup):
+    e, ids, _ = setup; r = e.identify([shot(art(7))]); assert r["outcome"]["verdict"] == "probable" and r["outcome"]["id"] == ids[7]
+    assert any("not to a printed copy" in f for f in r["candidates"][0]["flags"]) and r["candidates"][0]["item"]["private_picture"]
 
 
-def test_adding_with_no_details_yet_still_adds(pr):
-    pid = pr.all()[0]["id"]; assert A in pr.mark(dict(profile=pid, item=A, owned={}))["owned"] and A in pr.mark(dict(profile=pid, item=A, wanted={}))["wanted"]
+def test_same_art_is_told_apart_by_its_label(setup):
+    e, ids, _ = setup
+    for label, i in (("plain", 0), ("dark", 1)):
+        r = e.identify([shot(art(0, label))]); assert r["outcome"]["id"] == ids[i] and {c["id"]: c["verdict"] for c in r["candidates"]}[ids[1 - i]] == "lookalike"
 
 
-def test_unknown_items_and_profiles_are_refused_but_retired_ones_stay(pr, tmp_path):
-    pid = pr.all()[0]["id"]
-    with pytest.raises(ValueError): pr.mark(dict(profile=pid, item="nope", owned={}, wanted=dict(note="x")))
-    for x in ("../../x", "0000000000", None):
-        with pytest.raises(ValueError): pr.get(x)
-    t = pr.mark(dict(profile=pid, item=A, owned=dict(qty=1)))["owned"][A]["title"]; later = Profiles(tmp_path, {})
-    assert later.mark(dict(profile=pid, item=A, owned=dict(qty=2)))["owned"][A]["title"] == t
+def test_identical_pictures_stay_undecided(setup):
+    e, ids, _ = setup; r = e.identify([shot(art(2))]); assert r["outcome"]["verdict"] == "insufficient" and set(r["outcome"]["options"]) == {ids[2], ids[3]}
 
 
-def test_photo_loses_its_location_and_old_files_go(pr, tmp_path):
-    pid = pr.all()[0]["id"]; im = Image.new("RGB", (60, 80), "red"); ex = im.getexif(); ex[0x010F] = "Maker"; ex.get_ifd(0x8825)[1] = "N"; b = io.BytesIO(); im.save(b, "JPEG", exif=ex)
-    with pytest.raises(ValueError): pr.photo(dict(profile=pid, item=A), [b.getvalue()])
-    pr.mark(dict(profile=pid, item=A, owned=dict(qty=1))); f = pr.photo(dict(profile=pid, item=A), [b.getvalue()])["owned"][A]["photo"]; out = tmp_path / "collection-photos" / f
-    assert not Image.open(out).getexif()
-    r = pr.get(pid)["owned"][A]; assert pr.mark(dict(profile=pid, item=A, owned=r))["owned"][A]["photo"] == f; assert pr.mark(dict(profile=pid, item=A, owned=r | dict(photo="../x.jpg")))["owned"][A]["photo"] is None
-    pr.mark(dict(profile=pid, item=A, owned=r)); pr.photo(dict(profile=pid, item=A), []); assert not out.exists()
+def test_unknown_sticker_and_two_stickers(setup):
+    e, ids, _ = setup; assert e.identify([shot(render.art("never seen", 400, 400))])["outcome"]["id"] is None
+    r = e.identify([shot(art(6)), shot(art(7))]); assert r["outcome"]["verdict"] == "insufficient" and "more than one card" in r["outcome"]["text"]
 
 
-def test_binders(pr):
-    pid = pr.all()[0]["id"]; b = pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, B, None, None])))["binders"][0]; assert b["slots"] == [A, None, B] and b["pockets"] == 9
-    assert [x["name"] for x in pr.binder(dict(profile=pid, binder=b | dict(name="Two")))["binders"]] == ["Two"]
-    for bad in (dict(name=" "), dict(name="x", pockets=7), dict(name="x", sort="price"), dict(name="x", slots=[A, A]), dict(name="x", id="../a")):
-        with pytest.raises(ValueError): pr.binder(dict(profile=pid, binder=bad))
-    assert not pr.remove_binder(dict(profile=pid, id=b["id"]))["binders"]; assert pr.binder(dict(profile=pid, binder=b))["binders"][0]["id"] == b["id"]      # undo
+def test_text_that_disagrees_is_said(setup):
+    e, ids, _ = setup; r = e.identify([shot(art(7))], "english"); assert r["candidates"][0]["verdict"] == "lookalike"
 
 
-def test_removed_profile_is_set_aside(pr, tmp_path):
-    a = pr.all()[0]["id"]; b = pr.save(dict(name="Second", colour="red"))["id"]; assert [p["id"] for p in pr.remove(a)] == [b] and (tmp_path / "profiles/removed" / f"{a}.json").exists()
-    assert len(pr.remove(b)) == 1
-
-
-@pytest.mark.skipif(not shutil.which("node"), reason="Node is not installed")
-def test_page_logic(): r = subprocess.run(["node", str(ROOT / "tests/core_test.js")], capture_output=True, text=True); assert r.returncode == 0, r.stderr
+def test_bad_rows_are_skipped(setup): assert len(setup[2]) == 13 and "not-an-entry" not in setup[2]

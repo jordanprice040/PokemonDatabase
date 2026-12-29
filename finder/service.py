@@ -1,11 +1,12 @@
 """Everything the page can ask for. Kept apart from HTTP so tests and the demo builder can call it."""
 from __future__ import annotations
-import base64, json, uuid
+import base64, json, threading, uuid
 from datetime import date
 from pathlib import Path
 from .browse import rows
 from .corrections import Corrections, fingerprint
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
+from .library import Library
 from .profiles import Profiles
 from .schema import Listing, load_all
 from .vision import decode
@@ -22,12 +23,13 @@ def unpack(urls) -> list[bytes]:
 
 class Service:
     def __init__(self, private: Path | None = None):
-        self.dir = private or ROOT / "private"; self.engine = Engine(load_all(ROOT / "data"), ROOT)
+        self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); self.library = Library(self.dir / "reference-images", {c.id for c in items}); self.engine = Engine(items, ROOT, self.library)
+        if len(self.library): threading.Thread(target=self.library.prepare, daemon=True).start()        # the first start works out every picture's points
         self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items)
 
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""
-        return rows(self.engine.items.values())
+        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in self.library])
 
     def unsure(self): return json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8"))
 

@@ -29,7 +29,8 @@ def name(field): return {"card_number": "card number", "printing": "printing", "
 
 
 class Engine:
-    def __init__(self, catalog: list[Collectible], root: Path):
+    def __init__(self, catalog: list[Collectible], root: Path, library=None):
+        self.library = library          # the owner's private pictures, see library.py
         self.items = {c.id: c for c in catalog}; self.refs = {}
         self.pictured = [c for c in catalog if c.images]; self.unpictured = [c for c in catalog if not c.images]
         self.who = {c.id: set(characters(c.get("character") or c.get("artwork") or "")) for c in catalog}
@@ -118,14 +119,41 @@ class Engine:
             if r: cands.append(r)
         near = self._neighbours(cands, fronts) if fronts else []
         cands.sort(key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"])); more = part = 0
-        if not fronts and not any("ink" not in v for v in used):
+        private = self._from_library(views, said) if images and not used and self.library else []
+        if private: cands = private
+        elif not fronts and not any("ink" not in v for v in used):
             rows, more, part = self._by_text(text, said, bool(images)); words = set(WORD.findall((text or "").lower())) - FEW
             for r in cands:          # scored like the entries without a picture, so the two kinds share one order
                 if not r["strength"]: r["strength"] = self._word_score(self.items[r["id"]], words, said)
             cands = sorted(cands + rows, key=lambda r: (ORDER[r["verdict"]], -r["strength"]))
         shifts = [v["shift"] for v in fronts if v["shift"]]
         return dict(candidates=cands, outcome=self._outcome(cands, images, used, more, part), more=more, part=part, unpictured=near, copy=self._copy(shifts), said=said,
-                    photos=[dict(face=v["face"], blur=v.get("blur"), number_read=(v.get("number") or [None])[0]) for v in views])
+                    photos=[dict(face=v["face"] or ("front" if v.get("private") else None), blur=v.get("blur"), number_read=(v.get("number") or [None])[0]) for v in views])
+
+    def _from_library(self, views, said):
+        """Photos that no card reference explains, held against the owner's private pictures. Never better than probable."""
+        won, open_, lost = {}, {}, {}
+        for v in views:
+            hits = self.library.find(v["photo"]); v["private"] = bool(hits)
+            for h in hits:
+                rivals = [o for o in hits if o is not h and o["id"] not in h["beats"]]; beaten = next((o for o in hits if h["id"] in o["beats"]), None)
+                if beaten: lost.setdefault(h["id"], (h["points"], beaten["id"]))
+                elif rivals: open_.setdefault(h["id"], (h["points"], rivals[0]["id"]))
+                else: won[h["id"]] = max(won.get(h["id"], 0), h["points"])
+        rows = []; mixed = {"mixed": dict(item="", fields=["artwork"], ask="photos of one card at a time")} if len(won) > 1 else {}
+        for iid, n in won.items():
+            c = self.items[iid]; flags = ["Matched to the maker's picture of the design, not to a printed copy. Print, foil, back and condition were not checked."]; contra = []
+            if said["character"] and self.who[iid] and said["character"] not in self.who[iid]: flags.append(f"The text names {said['character']}, but the photo shows {c.get('character')}.")
+            for f, x in said["fields"].items():
+                if c.get(f) and self._differs(f, c.get(f), x): contra.append(dict(field=f, text=f"The text says {x}; this item is {c.get(f)}.", source="text"))
+            rows.append(self._row(c, LOOKALIKE if contra else INSUFFICIENT if mixed else PROBABLE, n, [dict(field="artwork", text=f"Artwork lines up with the maker's picture ({n} matching points).", source="photo")], contra, dict(mixed), flags))
+        for iid, (n, other) in open_.items():
+            if iid not in won: rows.append(self._row(self.items[iid], INSUFFICIENT, n, [dict(field="artwork", text=f"Artwork lines up with the maker's picture ({n} matching points).", source="photo")], [],
+                                                     {other: dict(item=self.items[other].title, fields=["artwork"], ask="a sharp, straight photo of the whole sticker")}))
+        for iid, (n, other) in lost.items():
+            if iid not in won and iid not in open_: rows.append(self._row(self.items[iid], LOOKALIKE, n, [], [dict(field="artwork", text=f"Same or similar artwork, but the photo looks more like {self.items[other].title}.", source="photo")], {}))
+        for r in rows: r["item"]["private_picture"] = True
+        return sorted(rows, key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"]))
 
     def _neighbours(self, cands, fronts):
         """Entries with no picture that a photo match can't rule out. An exact claim must not hide them."""
