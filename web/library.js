@@ -37,6 +37,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     }
     if (path === '/api/photo') p.owned[b.item].photo = b.images[0] || null
     if (path === '/api/binder') { const x = { ...b.binder, id: b.binder.id || id() }, at = p.binders.findIndex(y => y.id === x.id); at < 0 ? p.binders.push(x) : p.binders[at] = x }
+    if (path === '/api/review') { const { [b.id]: _, ...rest } = p.reviews || {}; p.reviews = b.answer || b.note ? { ...rest, [b.id]: { name: b.name, answer: b.answer, note: b.note, on: today() } } : rest }
     if (path === '/api/binder/remove') p.binders = p.binders.filter(x => x.id !== b.id)
     if (path === '/api/profile') return p ? { ...p, name: b.name, colour: b.colour } : { id: id(), created: today(), name: b.name, colour: b.colour, owned: {}, wanted: {}, binders: [] }
     if (path === '/api/profile/remove') { const left = profs.filter(x => x.id !== b.id); return left.length ? left : [{ id: id(), created: today(), name: 'My collection', colour: 'blue', owned: {}, wanted: {}, binders: [] }] }
@@ -77,7 +78,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
 
   // ---- search ------------------------------------------------------------------------------
   const F = ['kind', 'line', 'set', 'number', 'dex_from', 'dex_to', 'year_from', 'year_to', 'lang', 'bulba', 'mine'], S = { sort: 'best', desc: false, q: '', scope: '' }
-  const pokemon = t => { const m = String(t).match(/^\s*#?0*(\d+)\b/); if (m) return +m[1] <= names.length ? +m[1] : null; const at = names.findIndex(x => Core.norm(x) === Core.norm(t).trim()); return at < 0 ? null : at + 1 }
+  const pokemon = t => { const m = String(t).match(/^\s*#?0*(\d+)\b/); if (m) return +m[1] <= names.length ? +m[1] : null; return Core.named(t, names, C.names_ja) }
   function searchPage() {
     const num = (id, ph, lab) => `<label><span class="vh">${lab}</span><input id="f-${id}" inputmode="numeric" maxlength="4" placeholder="${ph}"></label>`
     const scope = `<div class="seg" id="scope" role="group" aria-label="Which items to search">${[['', 'All'], ['tcg', 'TCG'], ['non', 'Non-TCG']].map(([v, t]) => `<button data-a="scope" data-id="${v}">${t}</button>`).join('')}</div>`
@@ -485,6 +486,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       sets = c.sets; C = c; items = items.concat(more); for (const i of more) byId.set(i.id, i); match = lines.all = PRESETS.all = null
       if (view === 'search') results(); else if (!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) draw()
     },
+    review: (profile, id, make) => inTurn(async () => take(await call('/api/review', { ...make(profs.find(x => x.id === profile)?.reviews?.[id]), profile, id }))), save, toast,
     reload
   }
 }

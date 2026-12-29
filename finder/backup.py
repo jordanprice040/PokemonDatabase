@@ -2,7 +2,7 @@
 from __future__ import annotations
 import base64, binascii, json, re, uuid
 from datetime import date
-from .profiles import ID, OWN_ID, Profiles, _day, _text
+from .profiles import ID, MAX_REVIEWS, OWN_ID, Profiles, _day, _text
 
 FORMAT, VERSION = "collection-backup", 1
 PHOTO, FIELD = re.compile(r"[0-9a-f]{32}\.jpg"), re.compile(r"[a-z][a-z0-9_]{0,39}", re.I)
@@ -62,7 +62,9 @@ def _profile(ps: Profiles, x, photos) -> dict:
         b = _obj(b) | dict(rule=_obj(_obj(b).get("rule")), picks=_obj(_obj(b).get("picks")), slots=[s or None for s in b["slots"]] if isinstance(_obj(b).get("slots"), list) else []); c = ps._binder(b)
         binders.append(_plus(b, c | dict(rule=_plus(b["rule"], c["rule"]), look=_plus(b.get("look"), c["look"]))))
     if len({b["id"] for b in binders}) != len(binders): raise ValueError("Unknown binder.")
-    pid = str(x.get("id")); return _plus(x, dict(id=pid if ID.fullmatch(pid) else uuid.uuid4().hex[:10], created=made, name=name, colour=ps.colour(x), owned=kept("owned", ps._owned), wanted=kept("wanted", ps._wanted), custom=own, binders=binders))
+    said = {i: _plus(d, ps._review(_obj(d) | dict(id=i)), "id") for i, d in _obj(x.get("reviews")).items()}
+    if len(said) > MAX_REVIEWS: raise ValueError("Unknown question.")
+    pid = str(x.get("id")); return _plus(x, (dict(reviews=said) if said else {}) | dict(id=pid if ID.fullmatch(pid) else uuid.uuid4().hex[:10], created=made, name=name, colour=ps.colour(x), owned=kept("owned", ps._owned), wanted=kept("wanted", ps._wanted), custom=own, binders=binders), "reviews")
 
 
 def _bare(p, name=None):
@@ -98,5 +100,5 @@ def restore(ps: Profiles, d) -> dict:
     except OSError:
         for f in made: f.unlink(missing_ok=True)
         raise
-    if add and len(here) == 1 and not any(here[0].get(k) for k in ("owned", "wanted", "custom", "binders")): ps.remove(here[0]["id"])         # the empty profile a new copy of the app starts with
+    if add and len(here) == 1 and not any(here[0].get(k) for k in ("owned", "wanted", "custom", "binders", "reviews")): ps.remove(here[0]["id"])         # the empty profile a new copy of the app starts with
     return dict(add=[dict(id=p["id"], name=p["name"], items=len(p["owned"])) for p in add], already=already)

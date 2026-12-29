@@ -17,8 +17,10 @@ LOOK = dict(pattern=["plain", "dots", "stripes", "checks", "rings", "band"], cov
 SORTS = ["hand", "dex", "pokemon", "name", "number", "year", "kind", "set", "added"]
 CURRENCIES = ["JPY", "USD", "EUR", "GBP"]
 COLS = {4: 2, 9: 3, 12: 4}        # binders saved before the page size could be chosen freely
+ANSWERS = ["", "own", "skip"]      # to the questions in data/unsure.json; "" is a note on its own
 ID, OWN_ID = re.compile(r"[0-9a-f]{10}"), re.compile(r"own-[0-9a-f]{10}")
 MAX_MARKS = 10_000
+ASKED, MAX_REVIEWS = re.compile(r"[a-z0-9][a-z0-9-]{0,79}"), 1000
 
 
 def _text(d, k, n): return str(d.get(k) or "").strip()[:n]
@@ -129,6 +131,17 @@ class Profiles:
 
     def _wanted(self, d):
         return dict(priority=_pick(d.get("priority") or "normal", ["high", "normal", "low"], "priority"), most=_money(d, "most", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"), note=_text(d, "note", 1000))
+
+    def review(self, d: dict) -> dict:
+        """Someone's answer to one question under "For your review". It is only kept here: the catalogue never reads it."""
+        p = self.get(d["profile"]); iid, mine, new = str(d.get("id")), p.pop("reviews", {}), self._review(d); mine.pop(iid, None)
+        if new["answer"] or new["note"]: mine[iid] = new
+        if len(mine) > MAX_REVIEWS: raise ValueError("Unknown question.")
+        return self._write(p | (dict(reviews=mine) if mine else {}))          # a profile without answers stays as it was before there were any
+
+    def _review(self, d):
+        if not ASKED.fullmatch(str(d.get("id"))): raise ValueError("Unknown question.")
+        return dict(name=_text(d, "name", 300), answer=_pick(d.get("answer") or "", ANSWERS, "answer"), note=_text(d, "note", 1000), on=_day(d, "on") or date.today().isoformat())
 
     def photo(self, d: dict, images: list[bytes]) -> dict:
         """Adds, replaces or removes the owner's photo. It is saved again as a plain JPEG, which drops the location and camera details."""
