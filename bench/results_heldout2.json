@@ -15,7 +15,7 @@
    "exact_claims": 4,
    "exact_right": 4,
    "verdict_as_expected": 10,
-   "seconds": 5.0
+   "seconds": 18.4
   },
   "baseline": {
    "answered": 11,
@@ -68,10 +68,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard #6, green back",
-   "seconds": 10.1,
+   "seconds": 27.5,
    "baseline": "topsun-charizard-green",
    "baseline_strict": "topsun-charizard-green",
-   "baseline_seconds": 3.1
+   "baseline_seconds": 15.0
   },
   {
    "id": "held2-02",
@@ -97,10 +97,10 @@
    "ok": true,
    "flags": [],
    "note": "PokéPark's Celebi 044/PCG-P, ride promo",
-   "seconds": 4.1,
+   "seconds": 11.8,
    "baseline": "pokepark-promo-celebi",
    "baseline_strict": "pokepark-promo-celebi",
-   "baseline_seconds": 2.4
+   "baseline_seconds": 8.9
   },
   {
    "id": "held2-03",
@@ -127,10 +127,10 @@
    "ok": true,
    "flags": [],
    "note": "Topsun Charizard, no number, blue back",
-   "seconds": 9.9,
+   "seconds": 57.8,
    "baseline": "topsun-charizard-nonum",
    "baseline_strict": null,
-   "baseline_seconds": 4.9
+   "baseline_seconds": 12.6
   },
   {
    "id": "held2-04",
@@ -158,10 +158,10 @@
    "ok": true,
    "flags": [],
    "note": "Carddass Part 1 Charizard, red version",
-   "seconds": 3.6,
+   "seconds": 10.1,
    "baseline": null,
    "baseline_strict": null,
-   "baseline_seconds": 0.5
+   "baseline_seconds": 2.5
   },
   {
    "id": "held2-05",
@@ -186,10 +186,10 @@
    "ok": true,
    "flags": [],
    "note": "Close, but every known version is contradicted. This may be a version that is not in the catalogue.",
-   "seconds": 4.9,
+   "seconds": 14.5,
    "baseline": "pokepark-forest-pikachu",
    "baseline_strict": null,
-   "baseline_seconds": 2.1
+   "baseline_seconds": 8.9
   },
   {
    "id": "held2-06",
@@ -218,10 +218,10 @@
     "The stamp or logo area is not visible, or missing from the card."
    ],
    "note": "Lugia 038/PCG-P, ride promo",
-   "seconds": 2.7,
+   "seconds": 18.9,
    "baseline": "pokepark-promo-lugia",
    "baseline_strict": "pokepark-promo-lugia",
-   "baseline_seconds": 1.3
+   "baseline_seconds": 9.1
   },
   {
    "id": "held2-07",
@@ -250,10 +250,10 @@
     "There is print or a mark in the rarity-symbol area that this version should not have."
    ],
    "note": "PokéPark's Munchlax 040/PCG-P, ride promo",
-   "seconds": 5.1,
+   "seconds": 18.4,
    "baseline": "pokepark-promo-munchlax",
    "baseline_strict": "pokepark-promo-munchlax",
-   "baseline_seconds": 1.7
+   "baseline_seconds": 5.3
   },
   {
    "id": "held2-08",
@@ -281,10 +281,10 @@
    "ok": false,
    "flags": [],
    "note": "Could be 434 different items. A clear photo is needed.",
-   "seconds": 1.2,
+   "seconds": 5.6,
    "baseline": "meiji98-prism-cracked-none",
    "baseline_strict": "meiji98-prism-cracked-none",
-   "baseline_seconds": 0.5
+   "baseline_seconds": 2.5
   },
   {
    "id": "held2-09",
@@ -314,10 +314,10 @@
     "The border colour is not visible, or missing from the card."
    ],
    "note": "Could be 2 different items. Add a photo showing all four edges to settle it.",
-   "seconds": 2.4,
+   "seconds": 6.6,
    "baseline": "friendap-p021",
    "baseline_strict": "friendap-p021",
-   "baseline_seconds": 0.7
+   "baseline_seconds": 1.6
   },
   {
    "id": "held2-10",
@@ -340,10 +340,10 @@
     "Something in the middle centre is not on the reference: possibly an unlisted stamp or version, or something covering the card."
    ],
    "note": "These photos show more than one card. Search one card at a time.",
-   "seconds": 6.2,
+   "seconds": 22.8,
    "baseline": "carddass96-charizard-green",
    "baseline_strict": null,
-   "baseline_seconds": 0.7
+   "baseline_seconds": 2.6
   },
   {
    "id": "held2-11",
@@ -367,10 +367,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 4.5,
+   "seconds": 14.3,
    "baseline": "jbase-charizard-norarity",
    "baseline_strict": "jbase-charizard-norarity",
-   "baseline_seconds": 1.3
+   "baseline_seconds": 3.5
   },
   {
    "id": "held2-12",
@@ -395,10 +395,10 @@
    "ok": true,
    "flags": [],
    "note": null,
-   "seconds": 5.1,
+   "seconds": 12.8,
    "baseline": "topsun-gengar-green",
    "baseline_strict": "topsun-gengar-green",
-   "baseline_seconds": 1.5
+   "baseline_seconds": 5.1
   }
  ]
 }
