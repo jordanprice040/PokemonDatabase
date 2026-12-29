@@ -65,7 +65,7 @@ def test_a_pc_backup_comes_in_with_nothing_lost(tmp_path):
 def test_split_catalogue_is_the_same_catalogue(dist):
     index = json.loads((dist / "data/index.json").read_text(encoding="utf-8")); parts = [json.loads((dist / f"data/{s['key']}.json").read_text(encoding="utf-8")) for s in index["sources"]]; last = parts[-1]["items"][-1][0]
     got = js(parts=parts, names=index, facts=[json.loads(max((dist / "data").glob("facts-others-*.json")).read_text(encoding="utf-8")), last]); want = rows(ITEMS.values()); c = got["catalog"]
-    flat = lambda r: {i[0]: (i[1], r["sets"][i[2]]["name"], *i[4:6], r["lines"][i[6]], *i[7:9], r["languages"][i[9]], i[10]) for i in r["items"]}
+    flat = lambda r: {i[0]: (i[1], r["sets"][i[2]]["name"], *i[4:6], r["lines"][i[6]], *i[7:9], r["languages"][i[9]], i[10], r["details"][i[11]]) for i in r["items"]}
     a, b = flat(c), flat(json.loads(json.dumps(want))); assert a == b and len(c["items"]) == len(ITEMS); assert sum(s["count"] for s in c["sets"]) == len(ITEMS) and len(c["sets"]) == len(want["sets"])
     two = next(c for c in ITEMS.values() if any(f.also for f in c.facts.values())); name = got["where_all"][two.id]; f = json.loads((dist / f"data/facts-{name}.json").read_text(encoding="utf-8")); assert js(facts=[f, two.id])["item"]["facts"] == {k: vars(f) for k, f in two.facts.items()}
     assert got["item"]["facts"] == {k: vars(f) for k, f in ITEMS[last].facts.items()} and got["where"] == {last: f"others-{(len(parts[-1]['items']) - 1) // site.CHUNK}"}
@@ -73,7 +73,7 @@ def test_split_catalogue_is_the_same_catalogue(dist):
 
 def test_sources_are_kept_apart(dist, tmp_path):
     for f in (dist / "data").glob("*.json"):
-        if f.name == "index.json" or "bulbapedia" in f.name: continue
+        if f.name in ("index.json", "guides.json") or "bulbapedia" in f.name: continue
         d = json.loads(f.read_text(encoding="utf-8")); links = [s["url"] for s in d["sets"]] if "sets" in d else [d["urls"][x[3]] for i in d["items"].values() for x in i[1]]
         assert links and not [u for u in links if "bulbagarden" in u], f.name          # another source may still list Bulbapedia as a second one that agrees
     tcg = json.loads((dist / "data/tcgdex.json").read_text(encoding="utf-8")); sw = (dist / "sw.js").read_text(encoding="utf-8"); assert {i[0].split("-")[0] for i in tcg["items"]} == {"tcg"} and tcg["late"] and "MIT" in (dist / tcg["licence"]).read_text(encoding="utf-8")

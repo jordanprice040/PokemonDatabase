@@ -8,9 +8,9 @@ const Core = (() => {
   // Rows from /api/catalog become items. The Pokémon's Japanese names are searchable too.
   function unpack(c) {
     const said = new Map, once = s => { let v = said.get(s); if (v === undefined) said.set(s, v = norm(s)); return v }        // thousands of entries share a set and a Pokémon
-    return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang, bulba]) => {
+    return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang, bulba, more]) => {
       const set = c.sets[s]
-      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba }, c, set.maker, once)
+      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba, more: c.details?.[more] }, c, set.maker, once)
     })
   }
   function make(i, c, maker = '', once = norm) {
@@ -182,6 +182,11 @@ const Core = (() => {
       return rest.length ? { state: 'choose', options: rest.slice(0, 25).map(h => h[0]), more: Math.max(0, rest.length - 25) } : { state: 'none', options: [] }
     }
   }
+  // How many of the items under each value of key (a line or a set) are in the collection: Map of value -> { have, all }.
+  function progress(items, has, key) {
+    const m = new Map; for (const i of items) if (i[key]) { let r = m.get(i[key]); if (!r) m.set(i[key], r = { have: 0, all: 0 }); r.all++; if (has(i) === 'owned') r.have++ }
+    return m
+  }
   // Every Pokémon a text names, as Pokédex numbers.
   const dexIn = (text, names) => { const s = ` ${norm(text)} `, out = names.map((x, i) => [s.search(new RegExp(`[^a-z0-9]${norm(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`)), i + 1, x.length]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || b[2] - a[2]); return out.filter((x, i) => !i || x[0] !== out[i - 1][0]).map(x => x[1]) }
 
@@ -225,6 +230,6 @@ const Core = (() => {
     put(rec(0x06054b50, [[0, 2], [0, 2], [list.length, 2], [list.length, 2], [at - start, 4], [start, 4], [0, 2]])); const all = new Uint8Array(at); let o = 0; for (const b of out) { all.set(b, o); o += b.length } return all
   }
 
-  return { stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { progress, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core

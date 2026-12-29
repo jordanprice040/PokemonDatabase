@@ -7,7 +7,7 @@ from urllib.parse import unquote
 from zipfile import BadZipFile
 from finder import backup, sheets
 from finder.service import ROOT, Service, unpack
-WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/contribute.js": "text/javascript; charset=utf-8"}
+WEB = {"/look.css": "text/css; charset=utf-8", "/library.css": "text/css; charset=utf-8", "/fonts/gabarito.woff2": "font/woff2", "/shell.js": "text/javascript; charset=utf-8", "/core.js": "text/javascript; charset=utf-8", "/library.js": "text/javascript; charset=utf-8", "/guide.css": "text/css; charset=utf-8", "/guide.js": "text/javascript; charset=utf-8", "/contribute.js": "text/javascript; charset=utf-8"}
 PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/binder", "/api/binder/remove", "/api/profile", "/api/profile/remove"}
 PORT = 8765; LOCK, BOOK, OFFERED = threading.Lock(), threading.Lock(), threading.Lock(); S: Service
 
@@ -38,6 +38,7 @@ class H(BaseHTTPRequestHandler):
             except (KeyError, ValueError, OSError, BadZipFile): return self._out(dict(error="not found"), code=404)
             return self._out(b, "image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
         if p == "/api/catalog": return self._out(S.catalog())
+        if p == "/api/guides": return self._out((ROOT / "data/guides.json").read_bytes())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())
         if p == "/api/contributions":

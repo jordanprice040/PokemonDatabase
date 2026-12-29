@@ -1,0 +1,321 @@
+{
+ "about": "Histories, lookalike tips and question wording for the set pages and the version guide. Written in our own words. Every text names the sources that were read for it (by), so nothing here rests on memory. 'on' says which product a text is about. 'disputed' means sources disagree or that only collectors say so. Nothing here may rest on Bulbapedia alone.",
+ "sources": {
+  "sleeveno-topsun": ["Sleeve No Card Behind: Topsun guide", "https://sleevenocardbehind.com/a-guide-to-topsun-pokemon-cards/"],
+  "sleeveno-carddass": ["Sleeve No Card Behind: Carddass guide", "https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/"],
+  "dittodan-carddass": ["Dittodan: Carddass and Sealdass", "https://dittodan.neocities.org/carddass"],
+  "dittodan-lamin": ["Dittodan: Lamincards", "https://dittodan.neocities.org/lamincard"],
+  "folio-meiji": ["Folio: Meiji Pokémon cards", "https://folio.fyi/blog/meiji-pokemon-cards"],
+  "folio-park": ["Folio: PokéPark cards", "https://folio.fyi/blog/pokepark-pokemon-cards"],
+  "sticker-seal1": ["Pokémon Stickerpedia: Top seal gum", "https://www.pokemonstickerpedia.com/toppusealgum1"],
+  "sticker-seal2": ["Pokémon Stickerpedia: Topsun seal gum 2", "https://www.pokemonstickerpedia.com/topsunsealgum2"],
+  "sticker-amada1": ["Pokémon Stickerpedia: Amada collection 1", "https://www.pokemonstickerpedia.com/retsudenhyperstickercollection1"],
+  "sticker-waza": ["Pokémon Stickerpedia: Amada attack stickers", "https://www.pokemonstickerpedia.com/amada1998waza"],
+  "sticker-deco": ["Pokémon Stickerpedia: Meiji Window Deco Seal", "https://www.pokemonstickerpedia.com/meiji-window-deco-seal"],
+  "ns-tv1": ["Non-Sport Lists: Topps TV series 1", "https://www.nslists.com/poketv1.htm"],
+  "ns-tv2": ["Non-Sport Lists: Topps TV series 2", "https://www.nslists.com/poketv2.htm"],
+  "ns-movie": ["Non-Sport Lists: Topps First Movie", "https://www.nslists.com/pokemov1.htm"],
+  "ns-stk": ["Non-Sport Lists: Artbox stickers", "https://www.nslists.com/pokestk1.htm"],
+  "ns-flip1": ["Non-Sport Lists: Action Flipz Series One", "https://www.nslists.com/pokflip1.htm"],
+  "ns-flipp": ["Non-Sport Lists: Action Flipz Premier Edition", "https://www.nslists.com/pokeflip.htm"],
+  "ns-adv": ["Non-Sport Lists: Advanced Action Cards", "https://www.nslists.com/pokadvac.htm"],
+  "ns-flippo": ["Non-Sport Lists: 3D Flippos", "https://www.nslists.com/pok3dflp.htm"],
+  "wiki-battrio": ["Japanese Wikipedia: Battrio", "https://ja.wikipedia.org/wiki/ポケモンバトリオ"],
+  "wiki-tretta": ["Japanese Wikipedia: Tretta", "https://ja.wikipedia.org/wiki/ポケモントレッタ"],
+  "wiki-gaole": ["Japanese Wikipedia: Ga-Olé", "https://ja.wikipedia.org/wiki/ポケモンガオーレ"],
+  "wiki-mezastar": ["Japanese Wikipedia: Mezastar", "https://ja.wikipedia.org/wiki/ポケモンメザスタ"],
+  "serebii-frienda": ["Serebii: Frienda", "https://serebii.net/frienda/"],
+  "serebii-pcgp": ["Serebii: PCG-P promos", "https://www.serebii.net/card/pcgpromos/"],
+  "psa-bk": ["PSA Set Registry: Burger King 1999", "https://www.psacard.com/psasetregistry/tcg/english-company-sets/1999-pokemon-burger-king/composition/23573"],
+  "cgc-rarity": ["CGC: the Charizard without a rarity symbol", "https://www.cgccards.com/news/article/11258/no-rarity-charizard/"],
+  "wiki-tcg": ["Wikipedia: Pokémon Trading Card Game", "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game"],
+  "wiki-bk": ["Wikipedia: Burger King container recall", "https://en.wikipedia.org/wiki/Burger_King_Pok%C3%A9mon_container_recall"],
+  "wiki-merlin": ["Wikipedia: Merlin Publishing", "https://en.wikipedia.org/wiki/Merlin_Publishing"],
+  "loosepacks": ["Loose Packs: Base Set print runs", "https://loosepacks.com/blogs/guides/pokemon-base-set-print-runs-how-to-tell-1st-edition-shadowless-unlimited-and-4th-print-apart"],
+  "tomy-2013": ["Takara Tomy press release, 2013", "https://kyodonewsprwire.jp/release/201310025103"],
+  "kotaku-cuties": ["Kotaku: Alolan Sitting Cuties", "https://kotaku.com/pokemon-sitting-cuties-alola-generation-7-center-order-2000624487"]
+ },
+ "lines": {
+  "Topsun": {
+   "history": [
+    {"text": "Top Seika, a Japanese sweet maker that sold under the name Topsun, packed these cards with green apple gum. They were sold only in Japan, from March 1997, two cards to a pack.", "by": ["sleeveno-topsun"]},
+    {"text": "The main set has 150 cards, one for each Pokémon except Mew. Another 16 prism cards were packed about one to a box of 20.", "by": ["sleeveno-topsun"]},
+    {"text": "The cards say 1995 at the bottom. That is the copyright date of Pokémon itself, not the year of the cards. PSA changed its labels from 1995 to 1997 in March 2024, so older labels still show 1995.", "by": ["sleeveno-topsun"]}
+   ],
+   "tips": [
+    {"title": "Blue back or green back", "text": "Turn the card over. The big Topsun lettering on the back is either blue or green. The fronts are the same, so a photo of the front alone can't settle it.", "by": ["sleeveno-topsun"]},
+    {"title": "No number", "text": "On some blue-back cards the Pokédex number is missing from the front. About 50 of the 150 cards are known this way. No green-back card is known without its number.", "by": ["sleeveno-topsun"]},
+    {"title": "The prism patterns", "text": "Prism cards come in three foils: cracked ice, plain squares, and squares split into four small ones. Their backs also differ from the normal cards, with a smaller picture, stats and a short text.", "by": ["sleeveno-topsun"]},
+    {"title": "Which came first", "text": "Blue backs are widely believed to be the first print, but nobody has proved it. Record the colour, and treat “first print” in a listing as an opinion.", "by": ["sleeveno-topsun"], "disputed": true},
+    {"title": "Signs of a fake", "text": "Real cards are about 58.7 × 85.7 mm, thick, glossy on both sides and very round at the corners. One the size of a normal Pokémon card is fake.", "by": ["sleeveno-topsun"]}
+   ],
+   "unknown": ["Which of the 16 prism cards exist in which foil.", "Whether the number stamped on some packs says anything about the back colour."],
+   "ask": {
+    "back": {"q": "What colour is the big lettering on the back?", "help": "The fronts are the same, so look at the back.", "labels": {"blue": "Blue", "green": "Green"}, "by": ["sleeveno-topsun"]},
+    "number": {"q": "Which number is printed on the front?", "help": "If there is no number at all, choose “No number on it”. That is a known version of some blue-back cards.", "by": ["sleeveno-topsun"]}
+   }
+  },
+  "Carddass": {
+   "history": [
+    {"text": "Bandai sold Carddass cards from vending machines in Japan, at 20 yen a card or 100 yen for five. The machines date from 1988, long before Pokémon.", "by": ["dittodan-carddass", "sleeveno-carddass"]},
+    {"text": "Pokémon Part 1 came out in September 1996 and Part 2 in October 1996. That makes them older than the first Trading Card Game set, and probably the first Pokémon cards of all.", "by": ["sleeveno-carddass", "dittodan-carddass"]},
+    {"text": "Part 3 followed in April 1997 and Part 4 in June 1997, with new pictures and new backs.", "by": ["sleeveno-carddass", "dittodan-carddass"]}
+   ],
+   "tips": [
+    {"title": "Parts 1 and 2 against Parts 3 and 4", "text": "Parts 1 and 2 say “MONSTERS COLLECTION” in large letters on the lower front, and have a Game Boy picture on the back. Parts 3 and 4 say “POCKET MONSTERS” at the bottom, show the Pokémon using a move, and mention the Blue version on the back.", "by": ["sleeveno-carddass", "dittodan-carddass"]},
+    {"title": "Red or green version", "text": "In Parts 1 and 2 every Pokémon has a red card and a green card, after the two games. Parts 3 and 4 have only one card for each Pokémon.", "by": ["sleeveno-carddass"]},
+    {"title": "Part 1 or Part 2", "text": "Nothing on the card says which of the two parts it came from. You need a checklist to tell.", "by": ["sleeveno-carddass"]},
+    {"title": "Prism cards", "text": "Parts 1 and 2 have 24 prism cards (12 Pokémon, each in red and green). Parts 3 and 4 have 16. The foil face is a sticker that can be peeled off.", "by": ["sleeveno-carddass"]},
+    {"title": "The odd Mew", "text": "Mew in Part 4 has a rainbow foil that no other card in these four parts has. It isn't a prism card.", "by": ["sleeveno-carddass"]}
+   ],
+   "unknown": ["Which number is printed on most Part 1 and Part 2 cards. Our source for them gives a list position only."],
+   "ask": {
+    "border": {"q": "Is it the red or the green version?", "help": "Only Parts 1 and 2 have two versions. If the front says “POCKET MONSTERS” at the bottom, choose “None of these”.", "labels": {"red": "Red", "green": "Green"}, "by": ["sleeveno-carddass"]},
+    "finish": {"q": "Is the front foil?", "labels": {"prism": "Prism foil", "rainbow foil": "Rainbow foil (Mew only)"}, "by": ["sleeveno-carddass"]},
+    "set": {"q": "Which part does it look like?", "help": "Large “MONSTERS COLLECTION” on the front means Part 1 or 2. “POCKET MONSTERS” at the bottom means Part 3 or 4. The card doesn't name its part.", "by": ["sleeveno-carddass"]}
+   }
+  },
+  "Sealdass": {
+   "history": [
+    {"text": "Sealdass are stickers on thin card, sold by Bandai from the same kind of vending machines and at the same price as Carddass: 20 yen each, or five for 100 yen.", "by": ["dittodan-carddass"]},
+    {"text": "Parts 1 and 2 are dated 1997, and Parts 3 and 4 are dated 1998. More Sealdass sets followed, up to the Diamond & Pearl years. No official list of names and dates is known.", "by": ["dittodan-carddass"]}
+   ],
+   "tips": [
+    {"title": "Sealdass or Carddass", "text": "A Sealdass is a sticker on a thin card backing, with stats, evolutions and moves on the back. A normal Carddass is a card. Take care with prism Carddass, because their foil face peels off too.", "by": ["dittodan-carddass", "sleeveno-carddass"]}
+   ],
+   "unknown": ["Which part 46 of these stickers belong to.", "The names of the type cards and evolution seals."]
+  },
+  "Meiji": {
+   "history": [
+    {"text": "Meiji, a Japanese chocolate maker, put one random card in each box of its Pokémon chocolate snack. Its own “Get Cards” ran from 1997 to 2002, in eight series with 324 cards.", "by": ["folio-meiji"]},
+    {"text": "From 2004 to 2008 the boxes held real Trading Card Game promos instead, 97 cards in eight waves. In this catalogue those are under “Japanese card game promos”.", "by": ["folio-meiji"]},
+    {"on": "Window Deco Seal", "text": "These 30 reusable window stickers from 1997 came with cheese snacks from Meiji's dairy company. They can be stuck, peeled off and stuck again.", "by": ["sticker-deco"]}
+   ],
+   "tips": [
+    {"title": "Which series", "text": "Look at the foil. The 1999 series is embossed (raised metal designs). Gold, Silver and Blue from 2000 are named after their foil. Rainbow Silver from 2001 has streaks of rainbow. The 2002 VS cards show two Pokémon in a fight.", "by": ["folio-meiji"]},
+    {"title": "Two kinds of gold", "text": "The 1997 series has three gold cards of its own: Pikachu 152, Mewtwo 153 and Mew 154. The Gold series of 2000 has no Mewtwo and no Mew. So a gold Mew or Mewtwo isn't from the 2000 series.", "by": ["folio-meiji"]},
+    {"title": "The movie cards", "text": "Each movie picture exists in more than one foil pattern. Hold the card under a light and compare the pattern, not the picture.", "by": ["folio-meiji"]},
+    {"title": "Meiji or Carddass", "text": "Sellers sometimes call Meiji cards Carddass. Carddass came from Bandai's vending machines, and Meiji cards came with chocolate.", "by": ["folio-meiji"]}
+   ],
+   "unknown": ["The year of the movie cards. Our catalogue has 1998, from its checklist, but Folio lists the set under 1999."],
+   "ask": {
+    "finish": {"q": "What does the foil look like?", "help": "Tilt it under a light. Cracked ice looks like broken glass. Prism square is a grid of small squares."},
+    "printing": {"q": "Is it a normal card or a golden one?", "help": "In the 1997 series only Pikachu 152, Mewtwo 153 and Mew 154 are golden.", "labels": {"regular": "Normal", "golden": "Golden"}, "by": ["folio-meiji"]}
+   }
+  },
+  "Seal gum": {
+   "history": [
+    {"text": "Topsun also sold square stickers, 50 × 50 mm, in card packs with gum. The brand changed its name from Topsun (トップサン) to Top (トップ) at the end of 1998.", "by": ["sticker-seal1", "sticker-seal2"]},
+    {"text": "The first of these two sets has 88 stickers. The Top edition grew to 196, including 20 holo stickers.", "by": ["sticker-seal1", "sticker-seal2"]}
+   ],
+   "tips": [
+    {"title": "Topsun or Top edition", "text": "A sticker with a blue border, or a holo one, is from the later Top edition. The Topsun edition has neither. A plain sticker without a blue border could be from either.", "by": ["sticker-seal1", "sticker-seal2"]}
+   ],
+   "unknown": ["How to tell a plain Topsun sticker from the same sticker in the Top edition."],
+   "ask": {
+    "printing": {"q": "Which brand name is on it or its pack?", "help": "A blue border or holo foil also means the later Top edition.", "labels": {"brand トップ": "Top (トップ)", "brand トップサン": "Topsun (トップサン)"}, "by": ["sticker-seal1", "sticker-seal2"]}
+   }
+  },
+  "Amada and Ensky": {
+   "history": [
+    {"text": "Amada's first Pokémon stickers, Hyper Sticker Collection 1, are from 1996: 203 stickers, 53 of them holo. They came in booster packs and lottery packs, with an album called Perfect Album 1.", "by": ["sticker-amada1"]},
+    {"text": "The 1998 attack (waza) stickers number 194, with 44 holos. Many of their pictures were used again outside Japan, on Topps cards and other goods.", "by": ["sticker-waza"]}
+   ],
+   "tips": [
+    {"title": "Holos that don't look alike", "text": "Collection 1 was printed more than once, and the holo foil can differ between print runs. A holo that doesn't match a picture online isn't wrong for that reason alone.", "by": ["sticker-amada1"]},
+    {"title": "Same picture, other product", "text": "A picture from the attack stickers can also be on a Topps card. Check the maker's name before you go by the artwork.", "by": ["sticker-waza"]}
+   ],
+   "unknown": ["Which stickers in several of the sets are holo. The lists give only a total."]
+  },
+  "Topps": {
+   "history": [
+    {"text": "Topps made Pokémon cards for the United States from 1999, starting with the TV Animation series. The First Movie cards came out the same year, and TV series 2 in 2000.", "by": ["ns-tv1", "ns-movie", "ns-tv2"]},
+    {"text": "Packs held one extra foil card, so most sets also exist as a full foil set.", "by": ["ns-tv1", "ns-tv2", "ns-movie"]}
+   ],
+   "tips": [
+    {"title": "TV series 1: look at the logo", "text": "The colour of the Topps logo gives the printing: blue is the first, black the second, green the third and red the fourth. Some text on the backs also changed after the first.", "by": ["ns-tv1"]},
+    {"title": "First Movie: two printings", "text": "A blue Topps logo means the first printing and a black one the second. The packs follow the same rule.", "by": ["ns-movie"]},
+    {"title": "Foil cards", "text": "Foil cards of TV series 1 from the second to the fourth printing all have a black logo. So the logo on a foil card can't tell those three apart.", "by": ["ns-tv1"]},
+    {"title": "US or UK edition", "text": "The UK edition of TV series 1 has a round Nintendo seal. The US one is oval.", "by": ["ns-tv1"]}
+   ],
+   "ask": {
+    "printing": {"q": "What colour is the Topps logo, or what kind of card is it?", "help": "The logo colour gives the printing: blue first, then black, green and red.", "by": ["ns-tv1", "ns-movie"]},
+    "finish": {"q": "Is it foil?", "help": "Tilt it under a light and compare it with a plain card."}
+   }
+  },
+  "Merlin": {
+   "history": [
+    {"text": "Merlin was a British sticker maker. Topps bought it in 1995 but kept the Merlin name on products until 2008, so a sticker can carry both names.", "by": ["wiki-merlin"]}
+   ],
+   "tips": [],
+   "unknown": ["The snowflake and pixel foils that some collectors report on series 1. No second source confirms them."]
+  },
+  "Artbox": {
+   "history": [
+    {"text": "Artbox sold its first Pokémon stickers in 1999, nine to a pack plus one special sticker. The special ones are 45 prism and 18 gold stickers.", "by": ["ns-stk"]},
+    {"text": "Action Flipz, which change picture when you tilt them, came out the same year in a Premier Edition and a Series One.", "by": ["ns-flipp", "ns-flip1"]}
+   ],
+   "tips": [
+    {"title": "Action Flipz: look at the back", "text": "Common cards of the Premier Edition have orange backs. Series One has grey to light purple backs.", "by": ["ns-flipp", "ns-flip1"]}
+   ],
+   "ask": {
+    "set": {"q": "Which set does it look like?", "help": "Action Flipz with an orange back are the Premier Edition. A grey or light purple back means Series One.", "by": ["ns-flipp", "ns-flip1"]}
+   }
+  },
+  "Panini": {
+   "history": [
+    {"text": "The Advanced Action Cards came out in 2004 from Cards Inc. and Panini. They are close in style to Artbox's Action Flipz and measure about 2 × 3 inches.", "by": ["ns-adv"]}
+   ],
+   "tips": [
+    {"title": "Two kinds in one set", "text": "Cards 1 to 69 show a Pokémon's evolutions on a solid background. Cards 70 to 108 are see-through and show one Pokémon in two scenes.", "by": ["ns-adv"]}
+   ]
+  },
+  "Burger King": {
+   "history": [
+    {"text": "Burger King ran a 56-day promotion for Pokémon: The First Movie from late 1999, with 57 toys packed in plastic Poké Balls.", "by": ["wiki-bk"]},
+    {"on": "Safety", "text": "The plastic balls were recalled on December 27, 1999, after a child had suffocated. Keep the halves away from young children. The toys inside could be kept.", "by": ["wiki-bk"]}
+   ],
+   "tips": [
+    {"title": "Perforated or clean edges", "text": "The same cards exist with perforated edges and with clean ones, and graders list them apart. Look closely at all four sides.", "by": ["psa-bk"]}
+   ],
+   "unknown": ["A sure way to tell a factory-cut card from a perforated one that someone has trimmed."],
+   "ask": {
+    "printing": {"q": "What do the edges look like?", "help": "Perforated cards were torn from a sheet, so small bumps are left along the edge. A trimmed card can look clean, so clean edges alone don't prove it.", "labels": {"perforated edges": "Small bumps from tearing", "clean edges": "Smooth and clean"}, "by": ["psa-bk"]}
+   }
+  },
+  "Lamincards": {
+   "history": [
+    {"text": "Lamincards are thin plastic cards from Edibas, an Italian company. The Pokémon ones ran from 2004 until the licence ended in 2006, mostly in Italy, Spain, France, England and Germany.", "by": ["dittodan-lamin"]}
+   ],
+   "tips": [
+    {"title": "Telling the sets apart", "text": "Look at the coloured panel. In the 2004 Advanced set it runs down the left side. In the Rainbow sets it lies along the bottom, and the back is rainbow coloured. In the 2006 set of 386 cards the bottom panel has rounded top corners.", "by": ["dittodan-lamin"]},
+    {"title": "Reprints", "text": "Rainbow Advanced repeats the pictures of the 2004 set, and the square set repeats those of the 2005 Rainbow set. The picture alone doesn't tell you the set.", "by": ["dittodan-lamin"]}
+   ],
+   "ask": {
+    "set": {"q": "Which set does it look like?", "help": "A panel down the left side is the 2004 Vertical set. A panel along the bottom with a rainbow back is a Rainbow set. Rounded top corners on the panel mean Series 1, 2 & 3. Square cards are the Square set.", "by": ["dittodan-lamin"]}
+   }
+  },
+  "Tazos": {
+   "history": [
+    {"on": "3D Flippos", "text": "Smith's put these plastic discs in crisp packets in the Netherlands in 2001, in three groups: March, June and August. Similar ones were sold in Turkey and the United Kingdom.", "by": ["ns-flippo"]}
+   ],
+   "tips": [
+    {"title": "3D Flippo numbers", "text": "Numbers 1 to 25 are the first group, 26 to 45 Evolutions and 46 to 70 PowerPlay. The four slammers have letters, A to D.", "by": ["ns-flippo"]}
+   ],
+   "unknown": ["The years of the Indonesian tazos.", "Which country our Flippos are from. This source says the Netherlands, and the catalogue's checklist says France."]
+  },
+  "Arcade games": {
+   "history": [
+    {"on": "Battrio", "text": "The first Pokémon arcade game ran in Japan from July 2007 to 2012. It used round plastic pucks with metal inside.", "by": ["wiki-battrio"]},
+    {"on": "Tretta", "text": "Tretta replaced Battrio in July 2012 and ran until 2016, with square tiles.", "by": ["wiki-tretta"]},
+    {"on": "Ga-Olé", "text": "Ga-Olé ran from July 2016 to autumn 2020. The machine gives out a flat disk for each Pokémon you catch.", "by": ["wiki-gaole", "wiki-tretta"]},
+    {"on": "Mezastar", "text": "Mezastar started on September 17, 2020, and ended in Japan in July 2024. It uses tags. It opened outside Japan in April 2025.", "by": ["wiki-mezastar"]},
+    {"on": "Frienda", "text": "Frienda started on July 11, 2024. Its pieces are called picks.", "by": ["serebii-frienda", "wiki-mezastar"]}
+   ],
+   "tips": [
+    {"title": "Which game is it from", "text": "A round puck about 4 cm across is Battrio. A square tile of about 41 mm is Tretta. A tag with a QR code on the back is Mezastar, and Ga-Olé disks have no QR code.", "by": ["wiki-battrio", "wiki-tretta", "wiki-mezastar"]},
+    {"title": "Battrio colours", "text": "In the first Battrio series the colour is the rank: red Normal, blue Super, yellow Hyper and purple Master. The later V series uses stars instead.", "by": ["wiki-battrio"]},
+    {"title": "Older and newer Battrio pucks", "text": "The attack and defence marks are square on older pucks and round on newer ones.", "by": ["wiki-battrio"]},
+    {"title": "Tretta ranks", "text": "One star is Normal, two Super, three Hyper and four Master. Rarer ones have a word instead: LEGEND, SECRET or ULTIMATE.", "by": ["wiki-tretta"]}
+   ],
+   "ask": {
+    "set": {"q": "Which game and set is it from?", "help": "Round puck: Battrio. Small square tile: Tretta. Flat disk without a QR code: Ga-Olé. Tag with a QR code on the back: Mezastar.", "by": ["wiki-battrio", "wiki-tretta", "wiki-mezastar"]},
+    "marks": {"q": "Which rank, grade or rarity does it have?", "help": "On a Battrio puck the colour gives the rank: red Normal, blue Super, yellow Hyper, purple Master. Tretta tiles use one to four stars.", "by": ["wiki-battrio", "wiki-tretta"]},
+    "printing": {"q": "Does it come from one of these events or special sets?"}
+   }
+  },
+  "Figures and models": {
+   "history": [
+    {"on": "Monster Collection", "text": "The Moncolle figures have been on sale since 1997. By 2013 there were about 500 kinds, and more than 50 million had been sold in Japan and Asia. A new series began in Japan and the United States on the same day, October 12, 2013.", "by": ["tomy-2013"]}
+   ],
+   "tips": [],
+   "unknown": ["Which year most early Moncolle figures came out. The lists give no dates."]
+  },
+  "Plush toys": {
+   "history": [
+    {"on": "Sitting Cuties", "text": "This line gives every Pokémon a small sitting plush, released one generation at a time. The Alola group came out on September 9, 2025.", "by": ["kotaku-cuties"]}
+   ],
+   "tips": []
+  },
+  "PokéPark": {
+   "history": [
+    {"text": "PokéPark was a Pokémon theme park in Nagoya, open from March 18 to September 25, 2005. A second one ran in Taipei in the summer of 2006.", "by": ["folio-park"]},
+    {"text": "The park's 14 attractions each had their own card. Two folders of nine cards, Forest and Blue, were sold there for 735 yen each.", "by": ["folio-park"]}
+   ],
+   "tips": [
+    {"title": "The blue oval", "text": "Cards from Nagoya have a blue PokéPark 2005 oval at the bottom right of the text box. English cards with the same Blue pictures don't.", "by": ["folio-park"]},
+    {"title": "Ride card or folder card", "text": "A ride card has a black star, a PCG-P number and the ride's logo where the artist's name would be. A folder card is numbered out of 009, with a tree (Forest) or a mountain (Blue) beside the number.", "by": ["folio-park"]},
+    {"title": "Two PokéPark's Pikachu", "text": "004/009 is the Forest folder card. 043/PCG-P is the ride card.", "by": ["folio-park"]},
+    {"title": "Cards from Taipei", "text": "Those are in Traditional Chinese and numbered like English promos. English cards with the same numbers have nothing to do with the park.", "by": ["folio-park"]}
+   ],
+   "ask": {
+    "marks": {"q": "Is there a ride logo where the artist's name would be?", "help": "Ride cards also have a black star and a PCG-P number. Folder cards are numbered out of 009.", "labels": {"ride logo": "Yes, a ride logo", "no ride logo": "No, an artist's name"}, "by": ["folio-park"]}
+   }
+  },
+  "Japanese card game promos": {
+   "history": [
+    {"text": "These are real Trading Card Game cards given out in Japan with snacks, at shops and at events. The PCG-P group ran from March 2004 to September 2006 and has 154 cards.", "by": ["serebii-pcgp"]},
+    {"on": "Meiji", "text": "Eight waves came in Meiji chocolate boxes from February 2004 to March 2008, 97 cards in all.", "by": ["folio-meiji"]}
+   ],
+   "tips": [
+    {"title": "Go by the number", "text": "The same Pokémon was often given out twice in one summer. Mew 069/PCG-P is from Meiji and 085/PCG-P is from McDonald's. Aura's Lucario is 075 from Meiji and 090 from McDonald's.", "by": ["folio-meiji"]},
+    {"title": "The Meiji logo", "text": "Meiji promos have a small red Meiji logo at the bottom left, beside the copyright line.", "by": ["folio-meiji"]}
+   ],
+   "ask": {
+    "marks": {"q": "Which shop, brand or event is it from?", "help": "Meiji cards have a small red Meiji logo at the bottom left. If you aren't sure, go by the number.", "by": ["folio-meiji"]}
+   }
+  },
+  "Pokémon Trading Card Game": {
+   "history": [
+    {"text": "The game started in Japan on October 20, 1996, published by Media Factory. The English Base Set followed on January 9, 1999, from Wizards of the Coast.", "by": ["wiki-tcg"]},
+    {"text": "The Pokémon Company took over the English cards from Wizards of the Coast in the middle of 2003.", "by": ["wiki-tcg"]}
+   ],
+   "tips": [
+    {"on": "English Base Set", "title": "1st Edition, Shadowless or Unlimited", "text": "Look at the right-hand edge of the picture frame. No shadow plus a 1st Edition stamp is 1st Edition. No shadow and no stamp is Shadowless. A shadow and no stamp is Unlimited.", "by": ["loosepacks"]},
+    {"on": "English Base Set", "title": "The Machamp trap", "text": "The Machamp from the starter deck always has the 1st Edition stamp, so on that card the stamp alone says little.", "by": ["loosepacks"]},
+    {"on": "English Base Set", "title": "The 1999-2000 print", "text": "A later print reads “1999-2000” in the copyright line at the bottom instead of “1999”.", "by": ["loosepacks"]}
+   ],
+   "unknown": ["Most Japanese sets from the Diamond & Pearl to XY years are missing from our list, so a Japanese card from then may not come up."],
+   "ask": {
+    "printing": {"q": "Does it have any of these printing details?", "help": "On the English Base Set, Shadowless cards have no shadow at the right of the picture frame. The 1st Edition stamp is at the lower left of the picture.", "by": ["loosepacks"]},
+    "finish": {"q": "Which part of the card shines?", "help": "On a holo card the picture shines. On a reverse holo the rest of the card does.", "labels": {"not holo": "Nothing (not holo)", "holo": "The picture (holo)", "reverse holo": "Around the picture (reverse holo)"}},
+    "marks": {"q": "Is one of these stamped on it?"}
+   }
+  },
+  "Japanese Base Set": {
+   "history": [
+    {"text": "The first Trading Card Game set came out in Japan on October 20, 1996.", "by": ["wiki-tcg"]}
+   ],
+   "tips": [
+    {"title": "No rarity symbol", "text": "The first print has no rarity symbol at the bottom right of the card. Later prints have a circle, diamond or star there.", "by": ["cgc-rarity"]}
+   ],
+   "ask": {
+    "printing": {"q": "Is there a small circle, diamond or star at the bottom right?", "help": "That is the rarity symbol. Look at the corner of the card itself. A blurred photo isn't enough.", "labels": {"rarity symbol": "Yes, there is a symbol", "no rarity symbol": "No, that corner has no symbol"}, "by": ["cgc-rarity"]}
+   }
+  },
+  "Playing cards and hanafuda": {
+   "history": [],
+   "tips": [],
+   "ask": {
+    "back": {"q": "What is on the back?"},
+    "number": {"q": "Which card is it?", "help": "The suit and value, or the month for hanafuda."}
+   }
+  },
+  "Tomy scratch cards": {
+   "history": [],
+   "tips": [],
+   "unknown": ["The rules of the game, and any difference between print runs. We found no source that settles either."]
+  }
+ },
+ "ask": {
+  "lang": {"q": "Which language is on it?"},
+  "number": {"q": "Which number is printed on it?", "help": "Look for a small number on the front or back. Don't use a number from a listing or a grading label."},
+  "back": {"q": "What does the back look like?"},
+  "border": {"q": "What colour is the border?"},
+  "finish": {"q": "What does the surface look like?", "help": "Tilt it under a light. Foil is hard to judge from a photo."},
+  "printing": {"q": "Which of these printing details does it have?"},
+  "marks": {"q": "Does it have one of these marks, stamps or features?"},
+  "size": {"q": "What size is it?"},
+  "set": {"q": "Which set is it from?", "help": "Only answer if the item, its pack or a checklist tells you."}
+ }
+}
