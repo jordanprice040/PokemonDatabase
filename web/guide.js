@@ -44,7 +44,7 @@ const Versions = (() => {
 const Guide = ({ $, esc, lib, go, texts }) => {
   const n = x => x.toLocaleString('en-US'), many = (c, w) => `${n(c)} ${w}${c === 1 ? '' : 's'}`, slug = s => Core.norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), low = s => s[0].toLowerCase() + s.slice(1)
   const about = l => ({ history: [], tips: [], unknown: [], ask: {}, ...texts.lines[l] })
-  const by = t => (t.by || []).map(k => texts.sources[k]).map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join(', ')
+  const by = t => (t.by || []).map(k => texts.sources[k]).map(([name, url]) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)).join(', ')
   const cite = t => t.by ? `<small class="by">${t.disputed ? 'Disputed. ' : ''}Source: ${by(t)}</small>` : ''
 
   // ---- every line, counted once for each catalogue ---------------------------------------------------

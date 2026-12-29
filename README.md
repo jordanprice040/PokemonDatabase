@@ -51,7 +51,7 @@ A contributor can take their photos back at any time; once their profile has bee
 
 - **Sets** has one page per product line: its history, how much of it you have, and how to tell its lookalikes apart. Every history note and tip names its source. A line without a source says so.
 - **Which version?** asks a few questions about the item in your hand and shortens the list. It never rules an item out over a detail the catalogue doesn't record, and it says when it can't tell.
-- The texts and question wording are in `data/guides.json`. A new history note or tip needs a source under `by`. The rules are in `web/guide.js`.
+- The texts and question wording are in `data/guides.json`. A new history note or tip needs a source under `by`. `owner` means it was read from a real item, and has no link. The rules are in `web/guide.js`.
 
 ## The website
 

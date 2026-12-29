@@ -1,6 +1,9 @@
 {
  "about": "Histories, lookalike tips and question wording for the set pages and the version guide. Written in our own words. Every text names the sources that were read for it (by), so nothing here rests on memory. 'on' says which product a text is about. 'disputed' means sources disagree or that only collectors say so. Nothing here may rest on Bulbapedia alone.",
  "sources": {
+  "owner": ["Read from a collector’s real cards", null],
+  "sticker-dx98": ["Pokémon Stickerpedia: Amada Super DX 1998", "https://www.pokemonstickerpedia.com/amadasuperdx1998"],
+  "yurutoreca-topsun": ["Yurutoreca: Topsun", "https://yurutoreca.com/collection/pokemon-topsun"],
   "sleeveno-topsun": ["Sleeve No Card Behind: Topsun guide", "https://sleevenocardbehind.com/a-guide-to-topsun-pokemon-cards/"],
   "sleeveno-carddass": ["Sleeve No Card Behind: Carddass guide", "https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/"],
   "dittodan-carddass": ["Dittodan: Carddass and Sealdass", "https://dittodan.neocities.org/carddass"],
@@ -68,6 +71,7 @@
     {"text": "The cards say 1995 at the bottom. That is the copyright date of Pokémon itself, not the year of the cards. PSA changed its labels from 1995 to 1997 in March 2024, so older labels still show 1995.", "by": ["sleeveno-topsun"]}
    ],
    "tips": [
+    {"on": "Pikachu", "title": "Three versions of one card", "text": "The picture is the same on all three. If there is no 025 on the front, it is the version with the missing number, and its back is blue. If there is a 025, turn the card over, because the back can be blue or green. All three say 1995, so the year doesn’t help.", "by": ["sleeveno-topsun", "yurutoreca-topsun", "owner"]},
     {"title": "Blue back or green back", "text": "Turn the card over. The big Topsun lettering on the back is either blue or green. The fronts are the same, so a photo of the front alone can't settle it.", "by": ["sleeveno-topsun"]},
     {"title": "No number", "text": "On some blue-back cards the Pokédex number is missing from the front. About 50 of the 150 cards are known this way. No green-back card is known without its number.", "by": ["sleeveno-topsun"]},
     {"title": "The prism patterns", "text": "Prism cards come in three foils: cracked ice, plain squares, and squares split into four small ones. Their backs also differ from the normal cards, with a smaller picture, stats and a short text.", "by": ["sleeveno-topsun"]},
@@ -77,7 +81,7 @@
    "unknown": ["Which of the 16 prism cards exist in which foil.", "Whether the number stamped on some packs says anything about the back colour."],
    "ask": {
     "back": {"q": "What colour is the big lettering on the back?", "help": "The fronts are the same, so look at the back.", "labels": {"blue": "Blue", "green": "Green"}, "by": ["sleeveno-topsun"]},
-    "number": {"q": "Which number is printed on the front?", "help": "If there is no number at all, choose “No number on it”. That is a known version of some blue-back cards.", "by": ["sleeveno-topsun"]}
+    "number": {"q": "Which number is printed on the front?", "help": "The card shows it with three digits, so 25 is 025. If there is no number at all, choose “No number on it”. That is a known version of some blue-back cards.", "by": ["sleeveno-topsun"]}
    }
   },
   "Carddass": {
@@ -147,10 +151,14 @@
     {"text": "The 1998 attack (waza) stickers number 194, with 44 holos. Many of their pictures were used again outside Japan, on Topps cards and other goods.", "by": ["sticker-waza"]}
    ],
    "tips": [
+    {"on": "Super DX 1998, D77 to D82", "title": "With or without the name in gold", "text": "Raichu, Arcanine, Magneton, Mr. Mime, Porygon and Mew each come in two rainbow holo versions with the same number. The rarer one has the Pokémon’s name on it in gold. On Arcanine, D78, that is WINDIE, up the side. The other version has no gold name.", "by": ["sticker-dx98", "owner"]},
     {"title": "Holos that don't look alike", "text": "Collection 1 was printed more than once, and the holo foil can differ between print runs. A holo that doesn't match a picture online isn't wrong for that reason alone.", "by": ["sticker-amada1"]},
     {"title": "Same picture, other product", "text": "A picture from the attack stickers can also be on a Topps card. Check the maker's name before you go by the artwork.", "by": ["sticker-waza"]}
    ],
-   "unknown": ["Which stickers in several of the sets are holo. The lists give only a total."]
+   "unknown": ["Whether “gold stamped” is the usual name for the Super DX 1998 stickers with a gold name. A collector has heard it, but we found no source that uses it.", "Which stickers in several of the sets are holo. The lists give only a total."],
+   "ask": {
+    "printing": {"q": "Is the Pokémon’s name on it in gold?", "help": "Look along the side of the picture. Arcanine’s says WINDIE.", "labels": {"gold name": "Yes, name in gold", "plain name": "No gold name"}, "by": ["sticker-dx98", "owner"]}
+   }
   },
   "Topps": {
    "history": [
@@ -350,9 +358,13 @@
     {"on": "Daiichi Pan bread stickers", "text": "A series has about 20 designs and is replaced after a month and a half to two months. The 100th series arrived in April 2009.", "by": ["wiki-pan"]}
    ],
    "tips": [
+    {"on": "Top Seika Advanced Generation, Skitty 061", "title": "Pink border or silver border", "text": "Both cards show Skitty and Zigzagoon and have the same number. The one with the pink border has a purple back. The one with the silver border is a 3D picture made for 3D glasses, and its back shows a logo on a landscape. The picture doesn’t move when you tilt it.", "by": ["owner"]},
     {"on": "Bread stickers", "title": "Japanese or Korean", "text": "Pokémon bread was also sold in South Korea, made by another company, SPC Samlip. It returned there in February 2022. Check which country a sticker came from before you match it with this list, which covers only the Japanese ones.", "by": ["wiki-pan"]}
    ],
-   "unknown": ["The year of most Japanese bread stickers. The maker lists them by series, without dates."]
+   "unknown": ["When the Top Seika cards for 3D glasses came out, and whether every card in that set has a 3D version. So far we have read this from one pair of real cards.", "The year of most Japanese bread stickers. The maker lists them by series, without dates."],
+   "ask": {
+    "finish": {"q": "What does the surface look like?", "help": "Tilt it under a light. A picture made for 3D glasses stays still when you tilt it.", "labels": {"3D for 3D glasses": "3D picture, made for 3D glasses"}, "by": ["owner"]}
+   }
   },
   "Trains and transit": {
    "history": [

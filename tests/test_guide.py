@@ -16,8 +16,8 @@ def texts():
 def test_every_history_and_tip_names_a_source_that_was_read():
     for where, t in texts(): assert t["by"] and t["text"], where
     used = {k for _, t in texts() for k in t["by"]} | {k for l in G["lines"].values() for a in l.get("ask", {}).values() for k in a.get("by", [])}
-    assert used == set(G["sources"]); assert all(u.startswith("https://") and "elitefourum" not in u and "hiddentemple" not in u for _, u in G["sources"].values())
-    assert not [w for w, t in texts() if all("bulbagarden" in G["sources"][k][1] for k in t["by"])]          # its licence bars commercial use, see Collectible.bulbapedia()
+    assert used == set(G["sources"]); assert all(u.startswith("https://") and "elitefourum" not in u and "hiddentemple" not in u for k, (_, u) in G["sources"].items() if k != "owner") and G["sources"]["owner"][1] is None          # "owner": read from a real item, as in the catalogue
+    assert not [w for w, t in texts() if all("bulbagarden" in (G["sources"][k][1] or "") for k in t["by"])]          # its licence bars commercial use, see Collectible.bulbapedia()
 
 
 def test_the_guide_only_speaks_of_lines_and_values_the_catalogue_has():
