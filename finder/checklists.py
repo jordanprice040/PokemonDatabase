@@ -32,8 +32,9 @@ def _backing(text: str) -> tuple:
         else: back.append(k)
     ranges = []
     for r in filter(None, (x.strip() for x in (rng[0] if rng else "").split(","))):
-        two = re.fullmatch(r"(.*?\d+)-(\D*\d+)", r); a, b = two.groups() if two else (r, r); m, n = (re.fullmatch(r"(.*?)(\d+)", x) for x in (a, b))
-        if not m or not n or m[1] != n[1]: raise ValueError(f"bad range {r!r}")
+        two = re.fullmatch(r"(?P<p>.*?)(\d+)-(?P=p)(\d+)", r)                                     # E1-E3, or 1-2-007-1-2-009
+        m, n = (re.fullmatch(r"(.*?)(\d+)", x) for x in ((two["p"] + two[2], two["p"] + two[3]) if two else (r, r)))
+        if not m or not two and re.fullmatch(r"\D*\d+-\D*\d+", r): raise ValueError(f"bad range {r!r}")
         ranges.append((m[1], int(m[2]), int(n[2])))
     return url, back, state, ranges
 
