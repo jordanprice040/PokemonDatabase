@@ -1042,3 +1042,67 @@ list order
 1: Pikachu, Ash, Chespin, Fennekin, Froakie
 ~ printing playset
 6: Mega Venusaur, Pancham vs. Eevee
+
+@ lego | toy | https://bulbapedia.bulbagarden.net/wiki/LEGO_Pok%C3%A9mon | LEGO Pokémon set
+= product LEGO Pokémon; maker LEGO
+~ year 2026
+72151: Eevee
+~
+72152: Pikachu and Poké Ball
+72153: Venusaur / Charizard and Blastoise
+~ year 2026
+40892: Kanto Region Badge Collection
+40911: Mini Pokémon Center
+72150: Munchlax
+~
+72160: Arcanine
+72168: Rayquaza
+30729: Premier Ball
+~ year 2026
+40868: Up-Scaled Red Minifigure
+~
+72154: Iconic Trainer Moments Poké Ball
+854332: Red Key Chain
+~ year 2026
+72155: Berry Bash with Bulbasaur and Bidoof
+~
+72156: Trainer's Buggy Adventure with Squirtle
+72157: Charmander and Geodude's Cavern Clash
+72158: Sprigatito / Fuecoco / and Quaxly Battle
+72159: Jigglypuff Concert
+72161: Drone Search for Mythical Mew
+72162: Eevee and Lapras's Treasure Hunt
+72163: Mewtwo's Lab Break
+72164: Training House with Pikachu
+72165: Umbreon vs. Garchomp Championship Battle
+72166: Cubone and Gengar's Spooky Showdown
+72167: Charizard vs. Jolteon Ultimate Battle
+30730: Trainer Supplies
+~ year 2026
+40887: Ditto as Squirtle: Movie Night
+
+@ bktoys99 | toy | https://bulbapedia.bulbagarden.net/wiki/1999_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King toy
+= product Burger King toy; maker Burger King; year 1999
+list order
+~ printing launcher
+1: Bulbasaur, Lapras, Rhyhorn, Slowpoke, Venusaur, Arcanine, Rapidash, Tauros, Nidoran♂
+~ printing light-up
+10: Charmander, Gengar, Mew, Mewtwo, Raichu
+~ printing key chain
+15: Cubone, Dragonite, Electabuzz, Geodude, Hitmonlee, Kangaskhan, Muk, Nidoking, Nidoqueen, Nidorino, Sandshrew, Sandslash, Vileplume
+~ printing Poké beanbag
+28: Butterfree, Golbat, Gyarados, Meowth, Oddish, Poliwhirl, Snorlax, Togepi
+~ printing spinner
+36: Chansey, Clefairy, Diglett, Ditto, Golem, Graveler, Koffing, Magnemite, Tangela, Venonat, Voltorb, Jigglypuff
+~ printing squirter
+48: Blastoise, Kabuto, Poliwag, Poliwrath, Psyduck, Seadra, Shellder, Squirtle, Tentacruel
+~ printing talking toy
+57: Pikachu A, Pikachu B, Pikachu C
+
+@ kfc98 | toy | https://bulbapedia.bulbagarden.net/wiki/1998_KFC_promotional_Pok%C3%A9mon_toys | KFC toy
+= product KFC toy; year 1998
+list order
+~ printing Kids' Meal toy
+1: Ivysaur Squirter, Pikachu Treasure Keeper, Pokémon Card Game, Pokémon Monster Matcher, Pokémon Puzzle Blocks, Pokémon Tattoos
+~ printing beanbag plush
+7: Vulpix, Dratini, Seel, Zubat
