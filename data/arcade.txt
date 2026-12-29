@@ -4434,10 +4434,9 @@ list order
 @ frienda12 | arcade | https://serebii.net/frienda/sets/set2/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
 ? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
-& https://bulbapedia.bulbagarden.net/wiki/Set_2_(Frienda) | name; card_number | 1-2-007
-? Serebii prints Tinkatuff for 1-2-007; Bulbapedia has Tinkaton, which fits the grade.
 ~ marks grade 5
-1-2-001: Rayquaza, Lugia, Ho-Oh, Ogerpon, Ogerpon, Melmetal, Tinkaton, Chesnaught, Delphox, Greninja, Wo-Chien, Chien-Pao, Ting-Lu, Chi-Yu, Meowscarada, Skeledirge, Quaquaval
+1-2-001: Rayquaza, Lugia, Ho-Oh, Ogerpon, Ogerpon, Melmetal
+1-2-008: Chesnaught, Delphox, Greninja, Wo-Chien, Chien-Pao, Ting-Lu, Chi-Yu, Meowscarada, Skeledirge, Quaquaval
 ~ marks grade 4
 1-2-018: Corviknight, Pawmot, Garganacl, Aggron, Bewear, Tauros, Revavroom, Houndstone
 ~ marks grade 2
@@ -4500,6 +4499,13 @@ list order
 1-2-065: Pancham
 ~ marks grade 3
 1-2-066: Pangoro, Skarmory, Pachirisu, Stunfisk, Klefki
+
+@ frienda12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Frienda) | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
+? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
+? Serebii prints Tinkatuff for 1-2-007; Bulbapedia has Tinkaton, which fits the grade.
+~ marks grade 5
+1-2-007: Tinkaton
 
 @ frienda13 | arcade | https://serebii.net/frienda/sets/set3/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 3; year 2024; maker Takara Tomy; language Japanese
@@ -4812,8 +4818,6 @@ list order
 @ frienda22 | arcade | https://serebii.net/frienda/sets/besttag2/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 2; year 2025; maker Takara Tomy; language Japanese
 ? Released on 18 September 2025. An A or a star after the number marks a second version of the same pick.
-& https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_2_(Frienda) | name; card_number | 2-2-048-2-2-050, 2-2-065-2-2-070
-? Serebii prints other names for 2-2-050, 2-2-067 and 2-2-068; the names here are Bulbapedia's.
 ~ marks grade 5
 2-2-001: Kyogre, Groudon, Giratina, Scizor, Gardevoir, Salamence, Ursaluna, Armarouge, Shaymin, Tapu Koko
 ~ marks grade 4
@@ -4849,7 +4853,6 @@ list order
 ~ marks grade 2
 2-2-048: Vanillite, Vanillish
 ~ marks grade 3
-2-2-050: Vanilluxe
 ~ marks grade 2
 2-2-051: Litwick, Lampent
 ~ marks grade 3
@@ -4879,15 +4882,23 @@ list order
 ~ marks grade 3
 2-2-066: Toxapex
 ~ marks grade 2
+~ marks grade 3
+2-2-069: Farfetch'd, Sableye
+
+@ frienda22 | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_2_(Frienda) | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 2; year 2025; maker Takara Tomy; language Japanese
+? Released on 18 September 2025. An A or a star after the number marks a second version of the same pick.
+? Serebii prints other names for 2-2-050, 2-2-067 and 2-2-068; the names here are Bulbapedia's.
+~ marks grade 3
+2-2-050: Vanilluxe
+~ marks grade 2
 2-2-067: Wimpod
 ~ marks grade 3
-2-2-068: Golisopod, Farfetch'd, Sableye
+2-2-068: Golisopod
 
 @ frienda23 | arcade | https://serebii.net/frienda/sets/besttag3/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 3; year 2025; maker Takara Tomy; language Japanese
 ? Released on 27 November 2025. An A or a star after the number marks a second version of the same pick.
-& https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_3_(Frienda) | name; card_number | 2-3-032-2-3-037, 2-3-057-2-3-070
-? Serebii prints Scizor for 2-3-034; the name here is Bulbapedia's.
 ~ marks grade 5
 2-3-001: Zacian, Zamazenta, Hoopa, Charizard, Metagross, Garchomp, Gallade, Alcremie, Archaludon, Palafin
 ~ marks grade 4
@@ -4909,7 +4920,6 @@ list order
 2-3-032A: Totodile
 2-3-033: Croconaw
 ~ marks grade 3
-2-3-034: Feraligatr
 ~ marks grade 2
 2-3-035: Fletchling, Fletchinder
 ~ marks grade 3
@@ -4968,6 +4978,13 @@ list order
 2-3-069: Tandemaus
 ~ marks grade 3
 2-3-070: Maushold
+
+@ frienda23 | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_3_(Frienda) | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 3; year 2025; maker Takara Tomy; language Japanese
+? Released on 27 November 2025. An A or a star after the number marks a second version of the same pick.
+? Serebii prints Scizor for 2-3-034; the name here is Bulbapedia's.
+~ marks grade 3
+2-3-034: Feraligatr
 
 @ frienda24 | arcade | https://serebii.net/frienda/sets/besttag4/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 4; year 2026; maker Takara Tomy; language Japanese
