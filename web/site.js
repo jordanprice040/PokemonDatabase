@@ -1,7 +1,7 @@
 // Starts the website: loads the catalogue files, opens the collection saved on this device, and adds the backup and credits pages.
 (async () => {
   const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), n = x => x.toLocaleString('en-US')
-  const VIEWS = ['search', 'sets', 'guide', 'mine', 'wish', 'binders', 'import', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
+  const VIEWS = ['search', 'sets', 'guide', 'mine', 'wish', 'binders', 'import', 'unsure', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
   const STATUS = { reported: 'collector report', hand_checked: 'checked in hand', documented: 'published reference' }
   let info, where, store, lib, guide, ready = false, shown = null
   const factsHtml = it => it.away ? '<p class="dim">Connect to the internet to see where this item’s facts came from.</p>' : `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>${f.also.map(u => `, <a href="${esc(u)}" target="_blank" rel="noopener">also ${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join('')})</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
@@ -74,7 +74,7 @@
     info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; const late = info.sources.some(s => s.late)
     store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge, () => lib?.sync())
     lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
-    await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
+    await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); Review({ $, esc, lib, list: await get('data/unsure.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
     if (late) more(m, titles); addEventListener('popstate', route); nudge(await store.status())
   } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }
   if ('serviceWorker' in navigator) {

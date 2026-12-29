@@ -3,7 +3,7 @@
 const Store = (() => {
   const COLOURS = ['blue', 'red', 'green', 'gold', 'violet', 'slate', 'teal', 'pink', 'brown', 'black'], SORTS = ['hand', 'dex', 'pokemon', 'name', 'number', 'year', 'kind', 'set', 'added'], CURRENCIES = ['JPY', 'USD', 'EUR', 'GBP'], COLS = { 4: 2, 9: 3, 12: 4 }
   const LOOK = { pattern: ['plain', 'dots', 'stripes', 'checks', 'rings', 'band'], cover: ['fan', 'one', 'title'], paper: ['auto', 'white', 'cream', 'black', 'tint'], pocket: ['soft', 'line', 'none'] }      // the first of each is the default
-  const ID = /^[0-9a-f]{10}$/, OWN = /^own-[0-9a-f]{10}$/, PHOTO = /^[0-9a-f]{32}\.jpg$/, MAX = 10000, FORMAT = 'collection-backup'
+  const ID = /^[0-9a-f]{10}$/, OWN = /^own-[0-9a-f]{10}$/, PHOTO = /^[0-9a-f]{32}\.jpg$/, MAX = 10000, ASKED = /^[a-z0-9][a-z0-9-]{0,79}$/, FORMAT = 'collection-backup'
   const fail = m => { throw Error(m) }, obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, none = v => v === null || v === undefined || v === ''
   const text = (d, k, n) => [...String(d[k] || '').trim()].slice(0, n).join('')
   const list = (d, k, n, most = 50) => [...new Set((Array.isArray(d[k]) ? d[k] : [d[k]]).filter(x => !none(x) && x !== false && typeof x !== 'object').map(x => [...String(x).trim()].slice(0, n).join('')))].slice(0, most)
@@ -30,6 +30,9 @@ const Store = (() => {
     const title = known ?? (own ? own.title : [...String(old.title ?? id)].slice(0, 300).join(''))
     for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) if (set(k)) { const r = clean(obj(d[k]), ctx); p[k][id] = { title, added: day(d[k], 'added') || today(), ...r } } else delete p[k][id]
   }
+  // An answer to one question under "For your review". It is only kept here: the catalogue never reads it.
+  const review = (id, d) => ({ ...extra(d, ['id', 'profile']), name: text(d, 'name', 300), answer: pick(typeof id === 'string' && ASKED.test(id) ? d.answer || '' : fail('Unknown question.'), ['', 'own', 'skip'], 'answer'), note: text(d, 'note', 1000), on: day(d, 'on') || today() })
+  const answers = (p, all) => { const n = Object.keys(all).length; if (n > 1000) fail('Unknown question.'); if (n) p.reviews = all; else delete p.reviews }       // a profile without answers stays as it was before there were any
   const look = d => { d = obj(d); return { ...extra(d, []), ...Object.fromEntries(Object.entries(LOOK).map(([k, v]) => [k, pick(d[k] || v[0], v, 'binder design')])), front: text(d, 'front', 200) || null, names: !!d.names, note: text(d, 'note', 120) } }
   function binder(b, dexes) {
     const dex = v => int(v, 1, dexes, 'Pokédex number')
@@ -55,6 +58,7 @@ const Store = (() => {
       for (const [id, c] of own) if (c === null) for (const k of ['custom', 'owned', 'wanted']) delete p[k][id]
     } else if (path === '/api/binder') { const b = binder(d.binder, ctx.dexes), i = p.binders.findIndex(x => x.id === b.id); i < 0 ? p.binders.push(b) : p.binders[i] = b }
     else if (path === '/api/binder/remove') p.binders = p.binders.filter(b => b.id !== d.id)
+    else if (path === '/api/review') { const { [d.id]: _, ...rest } = p.reviews || {}, r = review(d.id, d); answers(p, r.answer || r.note ? { ...rest, [d.id]: r } : rest) }
     else if (path === '/api/profile') Object.assign(p, named(d))
     else fail('Unknown request')
     return p
@@ -71,6 +75,7 @@ const Store = (() => {
       x = obj(x); const p = { ...extra(x, []), ...fresh(x), id: ID.test(x.id) ? x.id : hex(10) }; try { p.created = day(x, 'created') || today() } catch { p.created = today() }
       for (const [id, d] of Object.entries(obj(x.custom))) { if (!OWN.test(id)) fail('Unknown item.'); p.custom[id] = custom(d, c) }
       for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) for (const [id, r] of Object.entries(obj(x[k]))) { if (id.length > 200 || id in Object.prototype) fail('Unknown item.'); const d = obj(r); p[k][id] = { title: c.title(id) ?? (text(d, 'title', 300) || id), added: day(d, 'added') || today(), ...clean(d, c) } }
+      answers(p, Object.fromEntries(Object.entries(obj(x.reviews)).map(([id, r]) => [id, review(id, obj(r))])))
       p.binders = (Array.isArray(x.binders) ? x.binders : []).map(b => binder(b, c.dexes)); if (new Set(p.binders.map(b => b.id)).size !== p.binders.length) fail('Unknown binder.'); return p
     })
     return { profiles, photos }
@@ -86,7 +91,7 @@ const Store = (() => {
     }
     return { raw: done.join('') + text + read.decode(), got }
   }
-  const blank = p => ![p.owned, p.wanted, p.custom || {}].some(x => Object.keys(x).length) && !p.binders.length
+  const blank = p => ![p.owned, p.wanted, p.custom || {}, p.reviews || {}].some(x => Object.keys(x).length) && !p.binders.length
   const same = (a, b) => { const s = x => Array.isArray(x) ? x.map(s) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, s(x[k])])) : x; return JSON.stringify(s(a)) === JSON.stringify(s(b)) }
   // What makes two copies of a profile the same one: not its id, nor how the catalogue words an item's title, which can be corrected.
   const bare = p => { const cut = o => Object.fromEntries(Object.entries(o).map(([k, { title, ...r }]) => [k, r])); return { ...p, id: 0, custom: p.custom || {}, owned: cut(p.owned), wanted: cut(p.wanted) } }

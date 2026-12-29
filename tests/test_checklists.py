@@ -6,6 +6,7 @@ from finder import names
 from finder.checklists import load
 from finder.schema import Collectible, Fact, Listing, load_all
 from finder.engine import Engine, EXACT, PROBABLE, SHOWN
+from finder.profiles import ASKED
 import pytest
 LIST = [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(ROOT / f"data/{n}.txt")]
 
@@ -53,7 +54,7 @@ def test_listing_for_an_unpictured_item(eng):
 
 def test_pages_for_catalogue_and_review(svc):
     c = svc.catalog(); assert len(c["items"]) == len(svc.engine.items) and sum(s["count"] for s in c["sets"]) == len(c["items"])
-    u = svc.unsure(); assert u and all(set(r) >= {"group", "name", "known", "why", "settle", "url"} for r in u)
+    u = svc.unsure(); assert u and all(set(r) >= {"id", "group", "name", "known", "why", "settle", "url"} for r in u); assert len({r["id"] for r in u}) == len(u) and all(ASKED.fullmatch(r["id"]) for r in u)
     assert svc.item("tazo3d-1")["title"] and pytest.raises(ValueError, svc.item, "nope")
 
 

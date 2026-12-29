@@ -50,7 +50,7 @@ Photos aren't being accepted yet. The app has a trial form that saves only on yo
 - Give each real difference its own entry, such as a blue back and a green back.
 - A copyright year is not a release year. Record it as `copyright_year`.
 - If sources disagree, or only one collector reports something, say so in a `?` note.
-- If you can't settle something, put it in `data/unsure.json` with what is known, why it is unsure and what would settle it.
+- If you can't settle something, put it in `data/unsure.json` with an `id` of its own (lower case letters, digits and hyphens, never changed later), what is known, why it is unsure and what would settle it.
 - **Never change or reuse an entry's id.** Saved collections and shared links depend on it. Ids are built from the set's key, the number, the name and the version, so changing any of those can change the id.
 
 ### Adding a set

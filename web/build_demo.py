@@ -61,7 +61,7 @@ if __name__ == "__main__":
     js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), guides=json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")), profiles=sample_profile(s), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     h = (ROOT / "web/index.html").read_text(encoding="utf-8")
     h = h.replace('<script src="/contribute.js"></script>\n', "")          # offering photos needs the PC app
-    for f in ("shell.js", "core.js", "library.js", "guide.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
+    for f in ("shell.js", "core.js", "library.js", "guide.js", "review.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
     font = "data:font/woff2;base64," + base64.b64encode((ROOT / "web/fonts/gabarito.woff2").read_bytes()).decode()
     for f in ("look.css", "library.css", "guide.css"): h = h.replace(f'<link rel="stylesheet" href="/{f}">', "<style>\n" + (ROOT / "web" / f).read_text(encoding="utf-8").replace("fonts/gabarito.woff2", font) + "</style>")
     h = h.replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
