@@ -1,4 +1,4 @@
-import shutil, subprocess, sys
+import json, shutil, subprocess, sys
 from pathlib import Path
 import pytest
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
@@ -89,7 +89,7 @@ def test_page_logic(): r = subprocess.run(["node", str(ROOT / "tests/core_test.j
 
 
 def test_server_keeps_private_pictures_and_other_sites_apart(tmp_path):
-    import csv, json, threading, urllib.error, urllib.request, app
+    import csv, threading, urllib.error, urllib.request, app
     from finder.service import Service
     d = tmp_path / "reference-images/x"; d.mkdir(parents=True); b = io.BytesIO(); Image.new("RGB", (9, 9)).save(b, "PNG"); (d / "a.png").write_bytes(b.getvalue()); (d / "index.csv").write_text(f"entry_id,file,zip\n{A},a.png,\n{B},../../../secret,\n")
     app.S = Service(tmp_path); srv = app.ThreadingHTTPServer(("127.0.0.1", 0), app.H); old, app.PORT = app.PORT, srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -101,7 +101,39 @@ def test_server_keeps_private_pictures_and_other_sites_apart(tmp_path):
         assert go(f"/api/reference?id={A}") == (200, b.getvalue()) and go(f"/api/reference?id={B}")[0] == 404 and go("/api/reference?id=nope")[0] == 404 and set(json.loads(go("/api/catalog")[1])["private"]) == {A, B}
         pid = json.loads(go("/api/profiles")[1])[0]["id"]; mark = dict(profile=pid, item=A, owned={}); assert go("/api/mark", mark, Origin="https://evil.example")[0] == 403 and go("/api/mark", mark)[0] == 200 and go("/api/mark", dict(profile="../x", item=A))[0] == 400
         assert go("/mine/..%2f..%2fapp.py")[0] == 404 and go("/core.js")[0] == 200
+        h = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{app.PORT}/").headers; assert "frame-ancestors 'none'" in h["Content-Security-Policy"] and h["Cross-Origin-Resource-Policy"] == "same-origin"
+        import http.client
+        for n in ("-1", "x"): c = http.client.HTTPConnection("127.0.0.1", app.PORT, timeout=5); c.putrequest("POST", "/api/mark"); c.putheader("Content-Type", "application/json"); c.putheader("Content-Length", n); c.endheaders(); assert c.getresponse().status == 400; c.close()
     finally: srv.shutdown(); app.PORT = old
+
+
+
+def test_a_damaged_file_never_loses_a_collection(tmp_path):
+    p = Profiles(tmp_path, ITEMS); a = p.all()[0]["id"]; b = p.save({"name": "Second"})["id"]; f = p._path(a)
+    p.mark(dict(profile=a, item=A, owned={})); p.mark(dict(profile=a, item=B, owned={})); f.write_text('{"id": "', encoding="utf-8")       # the power went out half way
+    assert set(p.get(a)["owned"]) == {A} and {x["id"] for x in p.all()} == {a, b}         # the version before it
+    p.mark(dict(profile=a, item=B, owned={})); assert set(json.loads(f.read_text(encoding="utf-8"))["owned"]) == {A, B} and set(json.loads(f.with_suffix(".bak").read_text(encoding="utf-8"))["owned"]) == {A}        # a damaged file never replaces the good copy
+    f.unlink(); assert {x["id"] for x in p.all()} == {a, b}
+    (p.dir / f"{b}-LAPTOP.json").write_text("{}", encoding="utf-8"); assert {x["id"] for x in p.all()} == {a, b}         # OneDrive's name for a second copy
+    p._path(b).write_text("", encoding="utf-8"); p._path(b).with_suffix(".bak").unlink(missing_ok=True); assert [x["id"] for x in p.all()] == [a] and p._path(b).exists()
+    with pytest.raises(ValueError, match="damaged"): p.get(b)
+
+
+def test_a_removed_profile_stays_removed(tmp_path):
+    p = Profiles(tmp_path, ITEMS); a = p.all()[0]["id"]; b = p.save({"name": "Second"})["id"]; p.mark(dict(profile=b, item=A, owned={}))
+    p.remove(b); assert [x["id"] for x in p.all()] == [a] and set(json.loads((p.dir / "removed" / f"{b}.json").read_text(encoding="utf-8"))["owned"]) == {A}
+
+
+def test_saving_waits_for_a_file_that_is_in_use(tmp_path, monkeypatch):
+    from finder import files
+    real, left = Path.replace, [3]
+    def busy(self, to):
+        if left[0]: left[0] -= 1; raise PermissionError
+        return real(self, to)
+    monkeypatch.setattr(Path, "replace", busy); monkeypatch.setattr(files.time, "sleep", lambda s: None); f = tmp_path / "x.json"; files.write(f, "[1]"); assert files.read(f) == [1]
+    left[0] = 99
+    with pytest.raises(OSError, match="in use"): files.write(f, "[2]")
+    assert files.read(f) == [1]
 
 
 OWN = "own-0123456789"

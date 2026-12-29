@@ -1,6 +1,7 @@
 // Search, sorting and binder layout. No page code here, so tests/core_test.js can run it on its own.
 const Core = (() => {
-  const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  // Accents, quotes and apostrophes don't count: a phone types Misty’s where the catalogue may say Misty's.
+  const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘ʼ`´"“”]/g, '')
   const collate = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
   const REGIONS = [[151, 'Kanto'], [251, 'Johto'], [386, 'Hoenn'], [493, 'Sinnoh'], [649, 'Unova'], [721, 'Kalos'], [809, 'Alola'], [905, 'Galar and Hisui'], [1025, 'Paldea']]
   const region = d => REGIONS.find(r => d <= r[0])?.[1] ?? 'Newer Pokémon'
@@ -8,9 +9,9 @@ const Core = (() => {
   // Rows from /api/catalog become items. The Pokémon's Japanese names are searchable too.
   function unpack(c) {
     const said = new Map, once = s => { let v = said.get(s); if (v === undefined) said.set(s, v = norm(s)); return v }        // thousands of entries share a set and a Pokémon
-    return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang, bulba]) => {
+    return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang, bulba, more]) => {
       const set = c.sets[s]
-      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba }, c, set.maker, once)
+      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba, more: c.details?.[more] }, c, set.maker, once)
     })
   }
   function make(i, c, maker = '', once = norm) {
@@ -31,8 +32,10 @@ const Core = (() => {
     }
     return score
   }
-  const tokens = q => norm(q).split(/\s+/).filter(Boolean)
-  const sameNumber = (a, b) => { const f = x => norm(x).replace(/\s+/g, '').replace(/(^|[^0-9])0+(?=\d)/g, '$1'); return f(a) === f(b) || f(a).split('/')[0] === f(b) }
+  // Commas and other marks around a word are dropped, unless the mark is all there is.
+  const tokens = q => norm(q).split(/[\s,;]+/).filter(Boolean).map(t => t.replace(/^[([]+|[)\].:!?]+$/g, '') || t)
+  const plainNumber = new Map, numberKey = x => { let v = plainNumber.get(x); if (v === undefined) { if (plainNumber.size > 50000) plainNumber.clear(); plainNumber.set(x, v = norm(x).replace(/\s+/g, '').replace(/(^|[^0-9])0+(?=\d)/g, '$1')) } return v }      // importing a list compares the same numbers thousands of times
+  const sameNumber = (a, b) => { const x = numberKey(a), y = numberKey(b); return x === y || x.split('/')[0] === y }
 
   const spare = i => Math.max(0, (+i.qty || 1) - (+i.keep || 1))       // copies beyond the ones the owner means to keep
   const TCG = 'TCG cards'
@@ -72,7 +75,8 @@ const Core = (() => {
     return hits.map((h, i) => [...h, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(h => h[0])
   }
 
-  const GROUP = { dex: i => i.dex.length ? region(i.dex[0]) : 'No Pokémon named', pokemon: i => i.poke ? norm(i.poke)[0].toUpperCase() : 'No Pokémon named', name: i => norm(i.title)[0].toUpperCase(), year: i => i.year ? String(i.year) : 'Year unknown', kind: i => i.kind, set: i => i.set || 'No set' }
+  const initial = s => (norm(s)[0] || '#').toUpperCase()
+  const GROUP = { dex: i => i.dex.length ? region(i.dex[0]) : 'No Pokémon named', pokemon: i => i.poke ? initial(i.poke) : 'No Pokémon named', name: i => initial(i.title), year: i => i.year ? String(i.year) : 'Year unknown', kind: i => i.kind, set: i => i.set || 'No set' }
 
   // The pockets of a binder: items, or null for an empty pocket. mine and wanted are lists of items.
   // Filled automatically, everything that fits the rule goes in. Filled by hand, only what was placed. "hand" order keeps the saved pockets.
@@ -167,20 +171,26 @@ const Core = (() => {
   const SKIP = new Set('pokemon card cards the a an of and for with item no number'.split(' ')), stem = t => t.length > 3 ? t.replace(/s$/, '') : t
   // Finds each record in the catalogue. "sure" only when one entry holds every word and nothing contradicts it.
   function matcher(items, names) {
-    const post = new Map, byId = new Map(items.map(i => [i.id, i])), key = names.map(norm)
+    const post = new Map, byId = new Map(items.map(i => [i.id, i])), key = names.map(norm), score = new Uint16Array(items.length)      // score: how many of a record's words each item has, cleared after every record
     items.forEach((it, n) => { for (const w of new Set(it.w.trim().split(' ').map(stem))) { let l = post.get(w); if (!l) post.set(w, l = []); l.push(n) } })
     return x => {
       if (x.id && byId.has(x.id)) return { state: 'sure', options: [byId.get(x.id)] }
       const p = norm(x.pokemon), dex = x.dex ? +(x.dex.match(/\d{1,3}(,\d{3})(?!\d)|\d+/)?.[0] || '').replace(',', '') : p ? key.indexOf(p) + 1 : 0, text = norm([x.name, dex ? '' : x.pokemon, x.set, x.line].join(' ')), t = [...new Set(words(text).filter(w => !SKIP.has(w)).map(stem))], ja = text.match(/[^\x00-\u024f\s]{2,}/g) || [], total = t.length + ja.length
       const clash = it => dex && !it.dex.includes(dex) || x.number && it.number && !sameNumber(it.number, x.number) && !sameNumber(x.number, it.number) || x.year && it.year && x.year !== it.year || x.lang && it.lang && norm(x.lang).slice(0, 2) !== norm(it.lang).slice(0, 2)
-      const score = new Map; for (const w of t) for (const n of post.get(w) || []) score.set(n, (score.get(n) || 0) + 1)
-      if (!t.length && (dex || x.number || ja.length)) items.forEach((it, n) => { if (dex ? it.dex.includes(dex) : ja.length ? ja.some(j => it.k.includes(j)) : it.number && sameNumber(it.number, x.number)) score.set(n, 0) })
-      let hits = []; for (const [n, s] of score) { const it = items[n]; if (!clash(it)) hits.push([it, total ? (s + ja.filter(j => it.k.includes(j)).length) / total : 1, x.number && it.number ? 1 : 0]) }
+      const seen = []; for (const w of t) for (const n of post.get(w) || []) if (!score[n]++) seen.push(n)
+      if (!t.length && (dex || x.number || ja.length)) items.forEach((it, n) => { if (dex ? it.dex.includes(dex) : ja.length ? ja.some(j => it.k.includes(j)) : it.number && sameNumber(it.number, x.number)) seen.push(n) })
+      // Items with too few of the words are passed over first, because comparing the rest of the record is the slow part.
+      let hits = []; for (const n of seen) { const it = items[n], s = score[n]; score[n] = 0; if (total && (s + ja.length) / total < .6 || clash(it)) continue; hits.push([it, total ? (s + ja.filter(j => it.k.includes(j)).length) / total : 1, x.number && it.number ? 1 : 0]) }
       const full = hits.filter(h => h[1] === 1), same = full.filter(h => norm(h[0].title) === norm(x.name)); if (same.length === 1 && (!x.number || same[0][2])) return { state: 'sure', options: [same[0][0]] }
       const proven = x.number ? full.filter(h => h[2]) : full, rest = (full.length ? (proven.length ? proven : full) : hits.filter(h => h[1] >= .6)).sort((a, b) => b[1] - a[1] || b[2] - a[2])
       if (full.length === 1 && proven.length === 1 && total + !!dex + !!x.number > 1) return { state: 'sure', options: [full[0][0]] }
       return rest.length ? { state: 'choose', options: rest.slice(0, 25).map(h => h[0]), more: Math.max(0, rest.length - 25) } : { state: 'none', options: [] }
     }
+  }
+  // How many of the items under each value of key (a line or a set) are in the collection: Map of value -> { have, all }.
+  function progress(items, has, key) {
+    const m = new Map; for (const i of items) if (i[key]) { let r = m.get(i[key]); if (!r) m.set(i[key], r = { have: 0, all: 0 }); r.all++; if (has(i) === 'owned') r.have++ }
+    return m
   }
   // Every Pokémon a text names, as Pokédex numbers.
   const dexIn = (text, names) => { const s = ` ${norm(text)} `, out = names.map((x, i) => [s.search(new RegExp(`[^a-z0-9]${norm(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`)), i + 1, x.length]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || b[2] - a[2]); return out.filter((x, i) => !i || x[0] !== out[i - 1][0]).map(x => x[1]) }
@@ -225,6 +235,6 @@ const Core = (() => {
     put(rec(0x06054b50, [[0, 2], [0, 2], [list.length, 2], [list.length, 2], [at - start, 4], [start, 4], [0, 2]])); const all = new Uint8Array(at); let o = 0; for (const b of out) { all.set(b, o); o += b.length } return all
   }
 
-  return { stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core

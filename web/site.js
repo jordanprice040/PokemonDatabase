@@ -1,9 +1,9 @@
 // Starts the website: loads the catalogue files, opens the collection saved on this device, and adds the backup and credits pages.
 (async () => {
   const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), n = x => x.toLocaleString('en-US')
-  const VIEWS = ['search', 'mine', 'wish', 'binders', 'import', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
+  const VIEWS = ['search', 'sets', 'guide', 'mine', 'wish', 'binders', 'import', 'backup', 'credits'], get = async f => { const r = await fetch(f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r.json() }
   const STATUS = { reported: 'collector report', hand_checked: 'checked in hand', documented: 'published reference' }
-  let info, where, store, lib, ready = false, shown = null
+  let info, where, store, lib, guide, ready = false, shown = null
   const factsHtml = it => it.away ? '<p class="dim">Connect to the internet to see where this item’s facts came from.</p>' : `<details><summary>Catalogue facts and sources</summary><dl>${Object.entries(it.facts).map(([k, f]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(f.value)} <small>(<a href="${esc(f.source)}" target="_blank" rel="noopener">${STATUS[f.status]}</a>${f.also.map(u => `, <a href="${esc(u)}" target="_blank" rel="noopener">also ${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join('')})</small></dd>`).join('')}</dl><p class="dim">${esc(it.notes)}</p></details>`
   async function api(path, b) {
     if (path === '/api/item') return get(`data/facts-${where.get(b.id)}.json`).then(f => Catalogue.item(f, b.id), () => ({ away: true }))
@@ -13,19 +13,19 @@
 
   // ---- addresses: #page, and ?item=id for one item ---------------------------------------------------
   const itemNow = () => new URLSearchParams(location.search).get('item'), url = (item, page) => location.pathname + (item ? '?item=' + encodeURIComponent(item) : '') + (page ? '#' + page : ''), here = () => location.hash.slice(1)
-  function tab(t) {
-    const at = t === 'import' ? 'mine' : t; for (const v of VIEWS) { $(v).hidden = v !== t; const b = $('t-' + v); if (b) v === at ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }
-    $('t-' + at)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (here() !== t) history[here() ? 'pushState' : 'replaceState'](null, '', url(itemNow(), t))
-    if (t === 'backup') backupPage(); if (t === 'credits') credits(); lib.show(t)
+  function tab(to) {
+    const [t, ...rest] = to.split('/'), at = t === 'import' ? 'mine' : t; for (const v of VIEWS) { $(v).hidden = v !== t; const b = $('t-' + v); if (b) v === at ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }
+    $('t-' + at)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (here() !== to) history[here() ? 'pushState' : 'replaceState'](null, '', url(itemNow(), to))
+    if (t === 'backup') backupPage(); if (t === 'credits') credits(); guide.at(t, rest.join('/')); lib.show(t)
   }
   let waiting = false
   async function more(m, titles) {
     const l = $('loading'); l.textContent = 'Loading the official card list…'; l.hidden = false
-    try { const at = m.catalog.items.length; Catalogue.merge(await part(true), info, m); for (const i of m.catalog.items.slice(at)) titles.set(i[0], i[1]); lib.add(m.catalog); waiting = false; l.remove(); if (itemNow() !== shown) route() }
+    try { const at = m.catalog.items.length; Catalogue.merge(await part(true), info, m); for (const i of m.catalog.items.slice(at)) titles.set(i[0], i[1]); await lib.add(m.catalog); waiting = false; l.remove(); if (itemNow() !== shown) route() }
     catch (e) { console.error(e); waiting = false; l.innerHTML = 'The official card list didn’t load. <button>Try again</button>'; l.querySelector('button').onclick = () => { waiting = true; more(m, titles) }; if (itemNow() !== shown) route() }
   }
   function route() {
-    if (!ready) return; tab(VIEWS.includes(here()) ? here() : 'search'); const id = itemNow()
+    if (!ready) return; tab(VIEWS.includes(here().split('/')[0]) ? here() : 'search'); const id = itemNow()
     if (!id) { if ($('sheet').open) $('sheet').close() } else if (id !== shown || !$('sheet').open) { lib.open(id); if (shown === id) return; if (waiting && !where.has(id)) return; if ($('sheet').open) $('sheet').close(); history.replaceState(null, '', url(null, here())); say('That item is not in the catalogue.') }
   }
   const sheet = id => { if (!id && $('sheet').open) return; shown = id; if (id === itemNow()) return; if (id) history[itemNow() ? 'replaceState' : 'pushState'](null, '', url(id, here())); else history.replaceState(null, '', url(null, here())) }
@@ -72,9 +72,9 @@
   const part = late => Promise.all(info.sources.filter(s => !!s.late === late).map(s => get(`data/${s.key}.json`)))
   try {
     info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; const late = info.sources.some(s => s.late)
-    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge)
+    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge, () => lib?.sync())
     lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
-    await lib.start(m.catalog); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
+    await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
     if (late) more(m, titles); addEventListener('popstate', route); nudge(await store.status())
   } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }
   if ('serviceWorker' in navigator) {

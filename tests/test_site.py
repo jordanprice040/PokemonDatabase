@@ -61,11 +61,52 @@ def test_a_pc_backup_comes_in_with_nothing_lost(tmp_path):
     assert r["brought"] == want; f = pr.get(pid)["owned"][A]["photo"]; assert r["photos"] == [[f, (pr.photos / f).stat().st_size]]
 
 
+def filled(folder):
+    pr = Profiles(folder, ITEMS); pid = pr.all()[0]["id"]; b = io.BytesIO(); Image.new("RGB", (60, 80), "red").save(b, "JPEG")
+    pr.marks(dict(profile=pid, custom={OWN: dict(title="Odd one", dex=[25])}, marks=[dict(item=A, owned=dict(qty=2, paid=10, note="a\nb")), dict(item=B, wanted=dict(most=3)), dict(item=OWN, owned={})])); pr.photo(dict(profile=pid, item=A), [b.getvalue()]); pr.binder(dict(profile=pid, binder=dict(name="One", slots=[A, None, OWN]))); return pr, pid
+
+
+def test_a_backup_comes_into_the_pc_app_beside_what_is_there(tmp_path):
+    old, pid = filled(tmp_path / "old"); d = json.loads(backup.make(old)); new = Profiles(tmp_path / "new", ITEMS); new.all()
+    assert backup.restore(new, d)["add"] == [dict(id=pid, name="My collection", items=2)] and new.all() == old.all()           # the empty first profile makes way
+    shot = new.get(pid)["owned"][A]["photo"]; assert (new.photos / shot).read_bytes() == (old.photos / shot).read_bytes()
+    for i in range(2): assert backup.restore(new, d) == dict(add=[], already=1)
+    new.mark(dict(profile=pid, item=B, owned={})); mine = new.get(pid); [add] = backup.restore(new, d)["add"]; assert add["name"] == "My collection (imported)" and new.get(pid) == mine and len(new.all()) == 2 and backup.restore(new, d) == dict(add=[], already=1)
+    new.photo(dict(profile=add["id"], item=A), []); assert (new.photos / shot).is_file(); new.photo(dict(profile=pid, item=A), []); assert not (new.photos / shot).exists()        # two profiles, one photo
+    worded = json.loads(json.dumps(d)); worded["profiles"][0]["owned"][A]["title"] = "An older title"; worded["profiles"][0]["id"] = "00000000ee"; assert backup.restore(new, worded)["already"] == 0
+    p = next(p for p in new.all() if p["id"] == "00000000ee"); assert p["owned"][A]["title"] == ITEMS[A].title
+
+
+def test_a_harmful_or_damaged_backup_changes_nothing(tmp_path):
+    old, pid = filled(tmp_path / "old"); raw = backup.make(old).decode(); new = Profiles(tmp_path / "new", ITEMS); new.all(); files = lambda: {f: f.read_bytes() for f in (tmp_path / "new").rglob("*") if f.is_file()}; was = files()
+    def no(change, match="."):
+        d = json.loads(raw); change(d, d["profiles"][0])
+        with pytest.raises(ValueError, match=match): backup.restore(new, d)
+        assert files() == was, change
+    no(lambda d, p: d.update(format="x"), "not a backup"); no(lambda d, p: d.update(profiles={}), "not a backup"); no(lambda d, p: d.update(version=2), "newer version")
+    for n, b in (("../x.jpg", "/9g="), ("0" * 32 + ".jpg", "PHN2Zz4="), ("0" * 32 + ".jpg", 5), ("0" * 32 + ".jpg", "é")): no(lambda d, p: d["photos"].update({n: b}), "damaged")
+    for bad in (dict(colour='red"><img>'), dict(name=" "), dict(binders=[dict(name="x", id="../../x")]), dict(binders=[dict(name="x", id="00000000aa")] * 2), dict(owned=dict(x=dict(qty="many"))), dict(owned=dict(x=dict(paid=float("inf")))), dict(owned=dict(x=dict(qty=float("inf")))),
+                dict(owned=dict(__proto__={})), dict(owned={"y" * 201: {}}), dict(custom={"<b>": dict(title="x")}), dict(custom={OWN: dict(title="x", dex=5)}), dict(owned={A: dict(note="\ud800")})): no(lambda d, p: p.update(bad))
+    d = json.loads(raw); p = d["profiles"][0]; p |= dict(id="../../evil", theme="dark", nan=float("nan"), big="x" * 200_000); p["owned"][A] |= dict(photo="../../app.py", added="soon"[:0], sleeve="yes")
+    [a] = backup.restore(new, d)["add"]; q = new.get(a["id"]); assert q["theme"] == "dark" and q["owned"][A]["sleeve"] == "yes" and q["owned"][A]["photo"] is None and "nan" not in q and "big" not in q and all(f.parent.name in ("profiles", "removed", "collection-photos") for f in files())        # unknown small fields are kept for a newer version
+
+
+def test_a_full_disk_brings_nothing_in(tmp_path, monkeypatch):
+    old, pid = filled(tmp_path / "old"); old.save(dict(name="Second")); d = json.loads(backup.make(old)); new = Profiles(tmp_path / "new", ITEMS); was = new.all(); real, n = new._write, []
+    def full(p):
+        n.append(p)
+        if len(n) == 2: raise OSError("No space left")
+        return real(p)
+    monkeypatch.setattr(new, "_write", full)
+    with pytest.raises(OSError): backup.restore(new, d)
+    assert new.all() == was and not list(new.photos.glob("*"))
+
+
 @node
 def test_split_catalogue_is_the_same_catalogue(dist):
     index = json.loads((dist / "data/index.json").read_text(encoding="utf-8")); parts = [json.loads((dist / f"data/{s['key']}.json").read_text(encoding="utf-8")) for s in index["sources"]]; last = parts[-1]["items"][-1][0]
     got = js(parts=parts, names=index, facts=[json.loads(max((dist / "data").glob("facts-others-*.json")).read_text(encoding="utf-8")), last]); want = rows(ITEMS.values()); c = got["catalog"]
-    flat = lambda r: {i[0]: (i[1], r["sets"][i[2]]["name"], *i[4:6], r["lines"][i[6]], *i[7:9], r["languages"][i[9]], i[10]) for i in r["items"]}
+    flat = lambda r: {i[0]: (i[1], r["sets"][i[2]]["name"], *i[4:6], r["lines"][i[6]], *i[7:9], r["languages"][i[9]], i[10], r["details"][i[11]]) for i in r["items"]}
     a, b = flat(c), flat(json.loads(json.dumps(want))); assert a == b and len(c["items"]) == len(ITEMS); assert sum(s["count"] for s in c["sets"]) == len(ITEMS) and len(c["sets"]) == len(want["sets"])
     two = next(c for c in ITEMS.values() if any(f.also for f in c.facts.values())); name = got["where_all"][two.id]; f = json.loads((dist / f"data/facts-{name}.json").read_text(encoding="utf-8")); assert js(facts=[f, two.id])["item"]["facts"] == {k: vars(f) for k, f in two.facts.items()}
     assert got["item"]["facts"] == {k: vars(f) for k, f in ITEMS[last].facts.items()} and got["where"] == {last: f"others-{(len(parts[-1]['items']) - 1) // site.CHUNK}"}
@@ -73,11 +114,11 @@ def test_split_catalogue_is_the_same_catalogue(dist):
 
 def test_sources_are_kept_apart(dist, tmp_path):
     for f in (dist / "data").glob("*.json"):
-        if f.name == "index.json" or "bulbapedia" in f.name: continue
+        if f.name in ("index.json", "guides.json") or "bulbapedia" in f.name: continue
         d = json.loads(f.read_text(encoding="utf-8")); links = [s["url"] for s in d["sets"]] if "sets" in d else [d["urls"][x[3]] for i in d["items"].values() for x in i[1]]
         assert links and not [u for u in links if "bulbagarden" in u], f.name          # another source may still list Bulbapedia as a second one that agrees
     tcg = json.loads((dist / "data/tcgdex.json").read_text(encoding="utf-8")); sw = (dist / "sw.js").read_text(encoding="utf-8"); assert {i[0].split("-")[0] for i in tcg["items"]} == {"tcg"} and tcg["late"] and "MIT" in (dist / tcg["licence"]).read_text(encoding="utf-8")
-    assert not any(i[0].startswith("tcg-") for f in ("bulbapedia", "others") for i in json.loads((dist / f"data/{f}.json").read_text(encoding="utf-8"))["items"]) and "facts-tcgdex-0" not in sw and "data/tcgdex.json" in sw
+    assert not any(i[0].startswith("tcg-") for f in ("bulbapedia", "stickerpedia", "daiichi", "others") for i in json.loads((dist / f"data/{f}.json").read_text(encoding="utf-8"))["items"]) and "facts-tcgdex-0" not in sw and "data/tcgdex.json" in sw
     assert json.loads((dist / "data/bulbapedia.json").read_text(encoding="utf-8"))["licence_name"].startswith("CC BY-NC-SA")
     r = site.build(tmp_path / "d", without=["bulbapedia"]); assert "bulbapedia" not in r["sources"] and not list((tmp_path / "d/data").glob("*bulbapedia*")) and r["entries"] > 5000
     with pytest.raises(SystemExit): site.build(tmp_path / "d", without=["typo"])
@@ -86,7 +127,7 @@ def test_sources_are_kept_apart(dist, tmp_path):
 def test_nothing_private_or_borrowed_is_published(dist):
     names = {p.relative_to(dist).as_posix() for p in dist.rglob("*") if p.is_file()}; assert not [n for n in names if n.endswith((".jpg", ".jpeg", ".webp", ".zip", ".csv", ".pdf"))] and {n for n in names if n.endswith(".png")} == {"icon-180.png", "icon-192.png", "icon-512.png"}
     assert "noindex" in (dist / "index.html").read_text(encoding="utf-8") and "{{" not in (dist / "index.html").read_text(encoding="utf-8") + (dist / "sw.js").read_text(encoding="utf-8")
-    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith("data/facts-tcgdex-")} - {"index.html", "sw.js", "_headers"} | {"./"}
+    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-"))} - {"index.html", "sw.js", "_headers"} | {"./"}
 
 
 def test_a_folder_with_other_things_in_it_is_left_alone(tmp_path):
@@ -111,3 +152,5 @@ def test_in_a_real_browser(dist, tmp_path):
         z.writestr("xl/sharedStrings.xml", f"<sst {ns}><si><t>Name</t></si><si><t>Topsun Charizard #6, blue back</t></si><si><r><t>漢</t></r><r><t>字</t></r><rPh><t>かんじ</t></rPh></si></sst>")
         z.writestr("xl/worksheets/sheet1.xml", f'<worksheet {ns}><sheetData><row><c r="A1" t="s"><v>0</v></c><c r="C1" t="inlineStr"><is><t>Qty</t></is></c></row><row><c r="A2" t="s"><v>1</v></c><c r="C2"><v>2</v></c></row><row><c r="A3" t="s"><v>2</v></c></row></sheetData></worksheet>')
     r = subprocess.run(["node", str(ROOT / "tests/site_browser.js"), str(dist), str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=180); assert r.returncode == 0, r.stdout + r.stderr
+    made = json.loads(next(tmp_path.glob("collection-backup-*.json")).read_text(encoding="utf-8")); pc = Profiles(tmp_path / "pc", ITEMS); pc.all(); got = backup.restore(pc, made)["add"]          # a file the website really made
+    assert [p["id"] for p in got] == [p["id"] for p in made["profiles"]] and pc.all() == made["profiles"] and any((pc.photos / n).read_bytes()[:2] == b"\xff\xd8" for n in made["photos"])
