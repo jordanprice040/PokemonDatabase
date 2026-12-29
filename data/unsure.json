@@ -342,5 +342,29 @@
   "why": "No maker's list found.",
   "settle": "Photos of any you own.",
   "url": null
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Sitting Cuties plush, Kalos and later regions except Alola",
+  "known": "Kanto to Unova and Alola are in the catalogue.",
+  "why": "The Kalos page could not be opened, and no list was found for later regions.",
+  "settle": "The Pokémon Center product list.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Tomy Zukan figures, all editions",
+  "known": "The edition and set numbers.",
+  "why": "The source lists the sets, not the Pokémon in them.",
+  "settle": "The leaflet from the box, or photos of figure bases.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Zukan_figures"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Bean-filled Hasbro plush and Pikachu Around the World plush",
+  "known": "Both lines exist.",
+  "why": "The source pages could not be opened.",
+  "settle": "Photos of any you own, with their tags.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Category:Plush_toys"
  }
 ]
