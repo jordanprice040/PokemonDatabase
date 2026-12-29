@@ -69,4 +69,12 @@ assert.deepEqual([v[2].currency, v[2].acquired, v[2].bad.length], ['USD', null, 
 assert.equal(C.records([['45000']], ['acquired'])[0].acquired, '2023-03-15')
 assert.deepEqual(C.dexIn('Mewtwo and Mew with Pikachu', names), [150, 151, 25])
 const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other items', own: true }, cat); assert.equal(S({ mine: 'own' }), ''); assert.equal(C.search([...I, mineOwn], { mine: 'own' })[0].id, 'own-1'); C.sort([...I, mineOwn], 'set')
+{ // stats keep currencies apart, and an exported list can be read back in
+  const names = ['Bulbasaur', 'Ivysaur', 'Venusaur'], it = (id, dex, o = {}) => ({ id, title: id, dex, kind: 'Cards', line: 'Topsun', set: 'S', number: '10/12', year: 1997, lang: 'Japanese', ...o })
+  const R = [{ item: it('=cmd', [1, 3]), list: 'owned', rec: { qty: 3, keep: 1, paid: 1200, value: 0, currency: 'JPY', acquired: '2024-02-01', note: 'a "b",\nc' } }, { item: it('two', [1], { year: null, line: null }), list: 'owned', rec: { qty: 1, paid: 5.5, currency: 'USD' } }], s = C.stats(R, 3)
+  assert.deepEqual([s.items, s.copies, s.spare, s.dex, s.paid, s.value, s.priced, s.valued], [2, 4, 2, 2, { JPY: 1200, USD: 5.5 }, { JPY: 0 }, 2, 1]); assert.deepEqual(s.regions, [['Kanto', 2, 3]]); assert.deepEqual(s.years, [['1995 to 1999', 1], ['Year unknown', 1]]); assert.deepEqual(s.spent, [['JPY', [['2024', 1200]]], ['USD', [['No date noted', 5.5]]]])
+  const w = { item: it('three', [2]), list: 'wanted', rec: { priority: 'high', most: 9, currency: 'EUR' } }, rows = C.parse(C.csv(C.table([...R, w], names))), c = C.columns(rows); assert(c.head && c.map.every(Boolean)); const back = C.records(rows.slice(1), c.map)
+  assert.deepEqual(back.map(x => [x.id, x.name, x.list, x.qty, x.paid, x.value, x.currency, x.acquired, x.most, x.bad.length]), [['=cmd', '=cmd', 'owned', 3, 1200, 0, 'JPY', '2024-02-01', null, 0], ['two', 'two', 'owned', 1, 5.5, null, 'USD', null, null, 0], ['three', 'three', 'wanted', null, null, null, 'EUR', null, 9, 0]]); assert.equal(back[0].note, 'a "b",\nc'); assert.equal(back[0].pokemon, 'Bulbasaur, Venusaur')
+  assert.deepEqual(C.stats([], 3).paid, {})
+}
 console.log('ok')
