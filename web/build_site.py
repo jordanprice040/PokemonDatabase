@@ -66,10 +66,11 @@ def build(out: Path, public=False, without=()) -> dict:
         items = groups[s["key"]]
         if s["key"] in without or not items: continue
         r = rows(items); kinds = r["kinds"]; credit = {k: s[k] for k in ("key", "name", "url", "note", "licence", "licence_name", "late") if k in s}
-        files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages")})); sources.append(credit | dict(count=len(items)))
+        files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages", "details")})); sources.append(credit | dict(count=len(items)))
         if s.get("licence", "").startswith("data/"): files[s["licence"]] = (ROOT / s["licence"]).read_bytes()
         for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
-    for n in ("core.js", "library.js", "library.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    for n in ("core.js", "library.js", "library.css", "guide.js", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    files["data/guides.json"] = js(json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")))
     files["base.css"] = re.search(r"<style>\n(.*?)</style>", web("index.html"), re.S)[1].encode()            # the PC app and the website share one look
     page = web("site.html").replace("{{NAME}}", NAME).replace("{{ROBOTS}}", "" if public else '\n<meta name="robots" content="noindex">')
     files["index.html"] = page.encode()
