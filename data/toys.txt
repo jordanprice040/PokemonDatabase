@@ -932,14 +932,14 @@ R13: Mega Charizard Y
 
 @ mininano | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Nanoblocks | Pokémon Mini Nanoblock
 = product Pokémon Mini Nanoblock; maker Kawada; year 2017
-? Each series also had a secret model that the source doesn't name. The list of the third series is not complete.
+? Each series also had a secret model that the source doesn't name.
 list order
 ~ printing first series
 1: Pikachu, Charmander, Bulbasaur, Squirtle, Nidoran♂, Nidoran♀, Diglett, Cubone, Porygon, Magikarp, Poké Ball
 ~ printing second series
 12: Charizard, Caterpie, Rattata, Eevee, Doduo, Psyduck, Raichu, Mewtwo, Magnemite, Lapras, Great Ball
 ~ printing third series
-23: Blastoise, Venusaur, Weedle, Pidgey, Jolteon, Flareon
+23: Blastoise, Venusaur, Weedle, Pidgey, Jolteon, Flareon, Vaporeon, Tentacool, Dratini, Bellsprout, Ultra Ball
 
 @ megaconstrux | toy | https://bulbapedia.bulbagarden.net/wiki/Mega_Construx_Pok%C3%A9mon | Mega Construx Pokémon set
 = product Mega Construx Pokémon; maker Mega
@@ -1049,7 +1049,7 @@ list order
 72151: Eevee
 ~
 72152: Pikachu and Poké Ball
-72153: Venusaur / Charizard and Blastoise
+72153: Venusaur/Charizard/Blastoise
 ~ year 2026
 40892: Kanto Region Badge Collection
 40911: Mini Pokémon Center
@@ -1068,7 +1068,7 @@ list order
 ~
 72156: Trainer's Buggy Adventure with Squirtle
 72157: Charmander and Geodude's Cavern Clash
-72158: Sprigatito / Fuecoco / and Quaxly Battle
+72158: Sprigatito/Fuecoco/Quaxly Battle
 72159: Jigglypuff Concert
 72161: Drone Search for Mythical Mew
 72162: Eevee and Lapras's Treasure Hunt
@@ -1088,3 +1088,385 @@ list order
 1: Ivysaur Squirter, Pikachu Treasure Keeper, Pokémon Card Game, Pokémon Monster Matcher, Pokémon Puzzle Blocks, Pokémon Tattoos
 ~ printing beanbag plush
 7: Vulpix, Dratini, Seel, Zubat
+
+@ mininano2 | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Nanoblocks | Pokémon Mini Nanoblock
+= product Pokémon Mini Nanoblock; maker Kawada
+? Later series exist but aren't listed here: the part of the page that names them could not be read.
+list order
+~ year 2018; printing fourth series
+1: Gengar, Chansey, Snorlax, Zapdos, Articuno, Moltres
+~ year 2018; printing fifth series
+7: Eevee, Flareon, Jolteon, Vaporeon, Espeon, Umbreon
+~ year 2020; printing sixth series (Type: Electric)
+13: Pikachu, Magnemite, Alolan Raichu, Charjabug, Flaaffy, Rotom
+~ year 2020; printing seventh series (Type: Fire)
+19: Charmander, Charizard, Fennekin, Cyndaquil, Chimchar, Tepig
+~ year 2020; printing eighth series (Type: Normal)
+25: Eevee, Swablu, Munchlax, Bewear, Porygon, Chatot
+
+@ megaconstruxo | toy | https://bulbapedia.bulbagarden.net/wiki/Mega_Construx_Pok%C3%A9mon | Mega Construx Pokémon set
+= product Mega Construx Pokémon; maker Mega
+~ year 2017
+FPM10: Pokémon Multi Pack
+FNF08: Volcano Rivals
+~ year 2018
+FPM11: Snorlax & Munchlax
+FVR55: Onix Super Battle
+FVK80: Tropical Frost Showdown
+FVK81: Jumbo Pikachu
+~ year 2019
+GCN21: Kanto Partners
+GFV85: Every Eevee Evolution!
+GHP85: Poké Ball Pack
+~ year 2020
+GMD35: Pokémon Building Box
+GMD34: Jumbo Eevee
+GNV47: Trainer Team Challenge
+GPV08: Holiday Calendar
+~ year 2021
+GWY76: Celebration Pikachu
+HDN57: Kanto Region Trainer Team
+GYH06: Build & Show Pikachu Evolution Trio
+~ year 2022
+HGC21: Umbreon & Espeon
+~ year 2024
+HYM37: Kanto Region Pokédex
+
+@ megaconstruxn | toy | https://bulbapedia.bulbagarden.net/wiki/Mega_Construx_Pok%C3%A9mon | Mega Construx Pokémon set
+= product Mega Construx Pokémon; maker Mega
+? The source gives no usable item number. It prints HTH77 for the Ash & Pikachu set, the same number it gives Pixel Squirtle.
+list order
+~ year 2018
+1: Gengar (San Diego Comic-Con exclusive)
+~ year 2024
+2: Ash & Pikachu: Path to Victory
+
+@ bktoys00 | toy | https://bulbapedia.bulbagarden.net/wiki/2000_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King toy
+= product Burger King Pokémon toys; year 2000; maker Burger King
+? The page gives no numbers.
+list order
+~ marks action toy
+1: Exeggcute, Marill, Marowak, Meowth, Mr. Mime, Pidgeot, Scyther, Venonat, Lugia
+~ marks glow-in-the-dark
+10: Porygon, Snorlax
+~ marks light-up
+12: Bulbasaur, Charmander, Elekid, Jigglypuff, Togepi
+~ marks squirting
+17: Golduck, Kingler, Lapras, Squirtle
+~ marks talking
+21: Articuno, Moltres, Zapdos, Pikachu
+
+@ bktoys08 | toy | https://bulbapedia.bulbagarden.net/wiki/2008_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King toy
+= product Burger King Pokémon toys; year 2008; maker Burger King
+? The page gives no numbers.
+list order
+~ marks card caddy
+1: Darkrai, Dialga, Manaphy, Palkia
+~ marks plastic figure
+5: Chimchar, Happiny, Pachirisu, Pikachu, Piplup, Turtwig
+~ marks plush
+11: Mantyke, Pikachu
+
+@ bktoys09 | toy | https://bulbapedia.bulbagarden.net/wiki/2009_Burger_King_promotional_Pok%C3%A9mon_toys | Burger King toy
+= product Burger King Pokémon toys; year 2009; maker Burger King
+? The page gives no numbers.
+list order
+~ marks lenticular rocker
+1: Giratina, Shaymin
+~ marks card holder
+3: Pikachu, Regigigas
+~ marks card frame
+5: Blue frame, Red frame
+
+@ mctoys01 | toy | https://bulbapedia.bulbagarden.net/wiki/2001_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2001; maker McDonald's
+? The page gives no numbers.
+list order
+~ printing Japan; marks air-pump toy
+1: Pichu, Chikorita, Meowth, Phanpy, Pikachu, Wobbuffet, Totodile, Togepi
+~ printing Japan; marks plush
+9: Pikachu, Phanpy, Charmander, Larvitar
+~ printing France; marks spinning top
+13: Marill, Jigglypuff, Ledyba, Togepi, Hoothoot, Pikachu
+
+@ mctoys06 | toy | https://bulbapedia.bulbagarden.net/wiki/2006_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2006; maker McDonald's
+? The page gives no numbers.
+list order
+~ marks disc shooter
+1: Minun, Lucario, Pikachu, Plusle
+~ marks pull-string runner
+5: Munchlax
+~ marks wind-up
+6: Mew, Blastoise
+~ marks flapping wings and light-up tail
+8: Charizard
+
+@ mctoys11 | toy | https://bulbapedia.bulbagarden.net/wiki/2011_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2011; maker McDonald's
+? The page gives no numbers.
+? Zoroark and Zorua were not sold in Europe; Pikachu, Zoroark and Zorua were not sold in Australia and New Zealand.
+list order
+~ printing main set
+1: Pikachu, Reshiram, Oshawott, Zoroark, Tepig, Zekrom, Snivy, Zorua
+~ printing Japan
+9: Pikachu with Surfboard, Pikachu atop Poké Ball, Oshawott lying on back, Snivy atop Leaf Boat, Tepig atop Fruit Boat, Victini atop Beach, Reshiram Vehicle, Zekrom Vehicle
+
+@ mctoys12 | toy | https://bulbapedia.bulbagarden.net/wiki/2012_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2012; maker McDonald's
+? The page gives no numbers.
+? Woobat and Axew were not sold in Australia.
+list order
+~ printing US, Canada and Australia
+1: Pikachu, Dewott, Woobat, Servine, Axew, Pignite
+~ printing Latin America
+7: Pikachu, Oshawott, Snivy, Tepig, Woobat, Axew, Emolga, Dwebble
+~ printing Japan
+15: Pikachu, Meloetta, Tepig, Victini, Emolga, Lucario, Keldeo, Kyurem, White Kyurem, Black Kyurem, Oshawott, Piplup, Snivy, Eevee, Hydreigon
+
+@ mctoys13 | toy | https://bulbapedia.bulbagarden.net/wiki/2013_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2013; maker McDonald's
+? The page gives no numbers.
+? The page doesn't say what kind of toy each one is.
+list order
+~ printing France
+1: Pikachu, Mewtwo, Eevee, Charizard, Venusaur, Blastoise
+
+@ mctoys14 | toy | https://bulbapedia.bulbagarden.net/wiki/2014_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2014; maker McDonald's
+? The page gives no numbers.
+? Blastoise, Venusaur, Charizard and Mewtwo were not sold in Australia.
+list order
+~ marks launcher
+1: Chespin, Pikachu, Blastoise, Fennekin, Pancham, Venusaur, Froakie, Xerneas, Charizard, Helioptile, Yveltal, Mewtwo
+
+@ mctoys15 | toy | https://bulbapedia.bulbagarden.net/wiki/2015_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2015; maker McDonald's
+? The page gives no numbers.
+list order
+~ printing North America
+1: Pikachu, Primal Groudon, Primal Kyogre, Lugia, Rayquaza, Mega Latios, Hoopa, Wobbuffet
+~ printing France
+9: Pikachu, Chespin, Fennekin, Froakie
+
+@ mctoys16 | toy | https://bulbapedia.bulbagarden.net/wiki/2016_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2016; maker McDonald's
+? The page gives no numbers.
+list order
+~
+1: Vulpix, Shiny Magikarp, Pikachu, Meowth, Squirtle, Psyduck, Torchic, Totodile, Fennekin, Scraggy, Jigglypuff, Togepi, Dedenne, Eevee, Piplup, Snivy
+
+@ mctoys17 | toy | https://bulbapedia.bulbagarden.net/wiki/2017_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2017; maker McDonald's
+? The page gives no numbers.
+list order
+~
+1: Rowlet, Litten, Popplio, Solgaleo, Lunala
+~ printing Australia, Europe, Israel and US
+6: Pikachu, Yungoos, Grubbin
+~ printing Australia and Latin America
+9: Rotom Pokédex, Pikipek
+~ printing Latin America
+11: Pikachu, Pikachu Attack, Komala
+
+@ mctoys18 | toy | https://bulbapedia.bulbagarden.net/wiki/2018_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2018; maker McDonald's
+? The page gives no numbers.
+? The page doesn't say what kind of toy each one is.
+list order
+~
+1: Dialga, Palkia, Latias, Latios, Reshiram, Zekrom, Thundurus, Tornadus
+~ printing UK
+9: Groudon, Kyogre
+
+@ mctoys21 | toy | https://bulbapedia.bulbagarden.net/wiki/2021_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2021; maker McDonald's
+? The page gives no numbers.
+list order
+~
+1: Pokémon Card Holder, Deck Box, Small Sticker Set, Large Sticker Set
+
+@ mctoys22 | toy | https://bulbapedia.bulbagarden.net/wiki/2022_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2022; maker McDonald's
+? The kit holds a spinner, a coin and instructions.
+list order
+~
+1: Pokémon Match Battle kit
+
+@ mctoys23 | toy | https://bulbapedia.bulbagarden.net/wiki/2023_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2023; maker McDonald's
+? The page gives no numbers.
+list order
+~ marks Match Battle envelope; printing scarlet
+1: Cetitan, Fuecoco, Klawf, Pikachu, Quaxly, Sprigatito
+~ marks Match Battle envelope; printing violet
+7: Cetitan, Fuecoco, Klawf, Pikachu, Quaxly, Sprigatito
+
+@ mctoys24 | toy | https://bulbapedia.bulbagarden.net/wiki/2024_McDonald%27s_promotional_Pok%C3%A9mon_toys | McDonald's toy
+= product McDonald's Pokémon toys; year 2024; maker McDonald's
+? The page gives no numbers.
+list order
+~ marks poster and sticker pack
+1: Charizard, Rayquaza, Hatenna, Eevee, Dragapult, Drampa, Roaring Moon, Umbreon
+
+@ wendys03 | toy | https://bulbapedia.bulbagarden.net/wiki/2003_Wendy%27s_promotional_Pok%C3%A9mon_toys | Wendy's toy
+= product Wendy's Pokémon toys; year 2003; maker Wendy's
+? The page gives no numbers.
+list order
+~
+1: Pikachu clock, Pikachu key chain, Kecleon key chain, Celebi compass, Charizard card caddy
+
+@ subway05 | toy | https://bulbapedia.bulbagarden.net/wiki/2005_Subway_promotional_Pok%C3%A9mon_toys | Subway toy
+= product Subway Pokémon toys; year 2005; maker Subway
+? The page gives no numbers.
+list order
+~
+1: Crazy Poké Ball, Deoxys Whirl, Pokémon Lacrosse Stick, Rayquaza Disc
+
+@ jollibee | toy | https://bulbapedia.bulbagarden.net/wiki/Jollibee | Jollibee toy
+= product Jollibee Pokémon toys; maker Jollibee
+? The page gives no numbers.
+list order
+~ year 2016; printing Battle Gear
+1: Pikachu Electro Launcher, Tepig Fireball Blaster, Oshawott Water Cannon
+~ year 2017; printing Starters Squad
+4: Pikachu, Popplio, Rowlet, Litten
+~ year 2018; printing Battle Squad
+8: Togedemaru, Pikachu, Rockruff, Vulpix, Bounsweet
+~ year 2026; printing Evolution Surprise Poké Ball set
+13: Pichu, Riolu, Vulpix, Psyduck, Munchlax
+~ year 2026; printing Evolution Surprise Great Ball set
+18: Pikachu, Lucario, Ninetales, Golduck, Snorlax
+
+@ buildnbattle | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Build_%27n_Battle | Pokémon Build 'n Battle set
+= product Pokémon Build 'n Battle; maker Mega Bloks
+? Sold in the early 2000s; the source gives no exact year. A Treecko/Grovyle set was advertised but never released.
+list order
+~
+1: Pikachu/Pichu | Torchic/Combusken | Mudkip/Swampert
+
+@ hasbroelec | toy | https://bulbapedia.bulbagarden.net/wiki/Hasbro_electronic_figures | Hasbro electronic figure
+= product Hasbro electronic figure; maker Hasbro
+? Only the figures the source names are listed; there were ten releases.
+list order
+~ year 1998
+1: Meowth, Pikachu
+~ printing Ultra Electronic Figure
+3: Lugia
+
+@ keeppley | toy | https://bulbapedia.bulbagarden.net/wiki/Keeppley | Keeppley Pokémon set
+= product Keeppley Pokémon; maker Keeppley
+? Names in brackets are the source's Chinese names. The English in front is our own translation.
+~ year 2019
+A0101: Pikachu (皮卡丘)
+B0101: Mini Pikachu (迷你皮卡丘)
+B0102: Mini Eevee (迷你伊布)
+B0103: Mini Meowth (迷你喵喵)
+B0104: Mini Bulbasaur (迷你妙蛙种子)
+B0105: Mini Charmander (迷你小火龙)
+B0106: Mini Squirtle (迷你杰尼龟)
+B0107: Venusaur (妙蛙花)
+B0108: Charizard (喷火龙)
+B0109: Blastoise (水箭龟)
+S0101: Large Pikachu (大型皮卡丘)
+~
+A0102: Eevee (伊布)
+A0103: Psyduck (可达鸭)
+A0104: Bulbasaur (妙蛙种子)
+A0105: Charmander (小火龙)
+A0106: Squirtle (杰尼龟)
+~ year 2020
+B0110: Gyarados (暴鲤龙)
+B0111: Mewtwo (超梦)
+K20201: Pikachu dressed as Team Rocket (皮卡丘COS火箭队)
+K20202: Pikachu dressed as Team Aqua (皮卡丘COS水舰队)
+K20203: Pikachu dressed as Team Galactic (皮卡丘COS银河队)
+K20204: Pikachu dressed as Team Flare (皮卡丘COS闪焰队)
+K20205: Pikachu mini car (皮卡丘款迷你车)
+K20206: Pikachu bus (皮卡丘款巴士)
+K20207: Bulbasaur dessert house (妙蛙种子主题甜品屋)
+K20208: Squirtle swimwear shop (杰尼龟主题泳具店)
+K20209: Pikachu doll shop (皮卡丘主题娃娃店)
+K20210: Charmander hotpot restaurant (小火龙主题火锅店)
+K20211: Pokémon music box (宝可梦音乐盒)
+K20212: Pokémon Center (宝可梦中心)
+K20213: Pikachu mini food truck (皮卡丘款迷你美食车)
+K20214: Pikachu mini Poké Ball car (皮卡丘款迷你精灵球车)
+~ year 2022
+K20215: Greninja (小智的甲贺忍蛙)
+K20216: Mega Charizard X (超级喷火龙X)
+K20217: Pikachu (皮卡丘款盆栽 宝石花)
+K20218: Charmander (小火龙款盆栽)
+K20219: Squirtle (杰尼龟款盆栽)
+K20220: Bulbasaur (妙蛙种子款盆栽 仙人掌)
+K20221: Jigglypuff (胖丁款盆栽 贝壳锦)
+73011: 宝可梦大探险第一弹
+73012: 宝可梦大探险第二弹
+73013: 宝可梦大探险第三弹
+73014-1: Pikachu (皮卡丘拱門)
+73014-2: Snorlax (卡比兽长椅)
+73014-3: Lapras (拉普拉斯泳池)
+73014-4: Poké Ball (精灵球小车)
+~ year 2023
+K20222: 酣畅日光浴
+K20223: 悠闲堆沙堡
+K20224: 慵懒小憩
+K20225: 指间心意
+K20226: 甜蜜布置
+K20227: 烘焙时光
+~ year 2024
+K20228: Pikachu (皮卡丘)
+K20229: Jigglypuff (胖丁)
+K20230: Snorlax (卡比兽)
+K20231: Togepi (波克比)
+K20232: Piplup (波加曼)
+K20233: Gengar (耿鬼)
+K20234: Poké Ball (精灵球款热气球)
+K20238: Togepi (盆栽第二弹 波克比款盆栽)
+K20239: Sylveon (盆栽第二弹 仙子伊布款盆栽)
+K20240: Sprigatito (盆栽第二弹 新叶喵款盆栽)
+K20241: Fuecoco (盆栽第二弹 呆火鳄款盆栽)
+K20242: Quaxly (盆栽第二弹 润水鸭款盆栽)
+K20243: Pikachu (盆栽第二弹 皮卡丘款盆栽)
+K20244: 伙伴 溪岸摘果
+K20245: 伙伴 阳光花田
+K20246: 伙伴 呆萌海滩
+~ year 2025
+K20236: Pikachu (乖巧版皮卡丘)
+K20247-1: Lucario (战斗吧！宝可梦 路卡利欧)
+K20247-2: Cinderace (战斗吧！宝可梦 闪焰王牌)
+K20247-3: Metagross (战斗吧！宝可梦 巨金怪)
+K20247-4: Greninja (战斗吧！宝可梦 甲贺忍蛙)
+K20247-5: Meowth (战斗吧！宝可梦 喵喵)
+K20247-6: Pikachu (战斗吧！宝可梦 皮卡丘)
+K20248: Squirtle & Blastoise (冒险吧！宝可梦 杰尼龟&水箭龟)
+K20249: Mew & Mewtwo (冒险吧！宝可梦 梦幻&超梦)
+K20250: Bulbasaur & Venusaur (冒险吧！宝可梦 妙蛙种子&妙蛙花)
+K20251: Charmander & Charizard (冒险吧！宝可梦 小火龙&喷火龙)
+K20254: Pikachu (甜筒 皮卡丘款甜筒)
+K20255: Charmander (甜筒 小火龙款甜筒)
+K20256: Squirtle (甜筒 杰尼龟款甜筒)
+K20257: Bulbasaur (甜筒 妙蛙种子款甜筒)
+K20258: Jigglypuff (甜筒 胖丁款甜筒)
+K20259: Eevee (甜筒 伊布款甜筒)
+K20260-1: Gengar (战斗吧！宝可梦第二弹 耿鬼)
+K20260-2: Eevee (战斗吧！宝可梦第二弹 伊布)
+K20260-3: Charizard (战斗吧！宝可梦第二弹 喷火龙)
+K20260-4: Dragonite (战斗吧！宝可梦第二弹 快龙)
+K20260-5: Garchomp (战斗吧！宝可梦第二弹 烈咬陆鲨)
+K20260-6: Gardevoir (战斗吧！宝可梦第二弹 沙奈朵)
+K20261: Pikachu (派对巡游车 皮卡丘巡游小火车)
+K20262: Fuecoco (派对巡游车 呆火鳄动感音乐车)
+K20263: Quaxly (派对巡游车 润水鸭清爽花车)
+K20264: Sprigatito (派对巡游车 新叶喵礼物盒子车)
+K20265: Togepi (派对巡游车 波克比蛋糕车)
+K20266: Eevee (伊布家族星球 伊布)
+K20267: Flareon (伊布家族星球 火伊布)
+K20268: Jolteon (伊布家族星球 雷伊布)
+K20269: Espeon (伊布家族星球 太阳伊布)
+K20270: Umbreon (伊布家族星球 月亮伊布)
+K20271: Sylveon (伊布家族星球 仙子伊布)
+K20272: Vaporeon (伊布家族星球 水伊布)
+K20273: Leafeon (伊布家族星球 叶伊布)
+K20274: Glaceon (伊布家族星球 冰伊布)
+K20278: 盆栽四合一套装
