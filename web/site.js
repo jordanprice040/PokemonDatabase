@@ -40,6 +40,11 @@
 
   // ---- backup --------------------------------------------------------------------------------------------
   let told = ''
+  // An app on the home screen of a phone can't download, so it opens the share sheet, which has "Save to Files".
+  async function save(file) {
+    if (matchMedia('(display-mode:standalone)').matches && matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file] }).catch(e => { if (e.name === 'AbortError') throw e; throw Error('This phone would not save the file. Try again.') })
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+  }
   async function backupPage() {
     const s = await store.status(), kept = await navigator.storage?.persisted?.().catch(() => false)
     $('backup').innerHTML = `<div><h2>Backup</h2><p>Your collection, wishlist, binders and photos are saved in this browser on this device, and nowhere else. ${kept ? 'The browser has agreed to keep them, but clearing its data still deletes them.' : 'Clearing the browser’s data deletes them, and some browsers clear sites you haven’t opened for a while.'}</p><p role="status"><b>${esc(told)}</b></p>
@@ -47,8 +52,7 @@
     <div class="sec"><h3>Bring in a backup</h3><p>Use this to move to a new phone or computer, or to bring in a collection from the PC app. Nothing here is replaced: a profile that differs is added beside the one you have.</p><label>Backup file<input type="file" id="b-file" accept=".json,application/json"></label></div><p class="err" id="b-err" role="alert"></p></div>`
     const run = async (el, f) => { el.disabled = true; told = ''; $('b-err').textContent = ''; try { await f(); await backupPage() } catch (e) { if (e.name !== 'AbortError') $('b-err').textContent = e.message; el.disabled = false } }
     $('b-save').onclick = e => run(e.target, async () => {
-      const b = await store.backup(), app = matchMedia('(display-mode:standalone)').matches && matchMedia('(pointer:coarse)').matches
-      if (app && navigator.canShare?.({ files: [b.file] })) await navigator.share({ files: [b.file] }); else { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b.file), download: b.file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000) }
+      const b = await store.backup(); await save(b.file)
       await b.done(); told = 'Backup file made. Check that it is where you want it.'; say('')
     })
     $('b-file').onchange = e => e.target.files[0] && run(e.target, async () => {
@@ -62,14 +66,14 @@
   }
 
   // A tap while the catalogue is still loading is remembered, and route() opens that page once it is ready.
-  document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'), t = b?.id.startsWith('t-') && b.id.slice(2); if (t) ready ? tab(t) : history.replaceState(null, '', url(itemNow(), t)) })
+  Shell.listening = true; document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'), t = b?.id.startsWith('t-') && b.id.slice(2); if (t) ready ? tab(t) : history.replaceState(null, '', url(itemNow(), t)) })
 
   // ---- start ---------------------------------------------------------------------------------------------
   const part = late => Promise.all(info.sources.filter(s => !!s.late === late).map(s => get(`data/${s.key}.json`)))
   try {
     info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; const late = info.sources.some(s => s.late)
     store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge)
-    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
+    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
     if (late) more(m, titles); addEventListener('popstate', route); nudge(await store.status())
   } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }

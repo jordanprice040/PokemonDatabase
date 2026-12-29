@@ -34,7 +34,9 @@ STEPS = [
     ("mark", dict(item=A, owned=dict(qty=4, keep="2"))), ("mark", dict(item=A, owned=dict(keep=0))),
     ("binder", dict(binder=dict(id="00000000cc", name="Dex", fill="dex", pockets=20, cols=5, missing=1, picks={"25": A, "6": ""}, rule=dict(kind=["Cards", "Cards", " Coins "], line="Topsun", set=[], lang=["Japanese"], q=" x ", spare=True, dex=[25, "6", 25], dex_from="1", dex_to=151)))),
     *[("binder", dict(binder=dict(id="00000000bb", name="x") | x)) for x in (dict(pockets=12), dict(pockets=8), dict(pockets=8, cols=1), dict(pockets=37), dict(pockets=9, cols=7), dict(picks={"0": A}), dict(fill="magic"), dict(rule=dict(dex=[1026])), dict(rule=dict(dex_from="a")), dict(rule=dict(kind=[str(i) for i in range(60)])))],
-    ("profile", dict(name="Renamed 漢字", colour="red")), ("profile", dict(name=" ")), ("profile", dict(name="x", colour="pink")), ("binder/remove", dict(id="00000000aa")), ("marks", dict(custom={OWN: None})),
+    ("mark", dict(item=A, owned=dict(value="250.5"))), *[("mark", dict(item=A, owned=dict(value=x))) for x in ("lots", -1)],
+    *[("binder", dict(binder=dict(id="00000000dd", name="Look", colour="teal", look=x))) for x in (None, "x", dict(pattern="dots", cover="one", paper="tint", pocket="line", front=" " + A, names=1, note="n" * 130), dict(front="", names=0), dict(pattern="flowers"), dict(paper="red"))],
+    ("profile", dict(name="Renamed 漢字", colour="red")), ("profile", dict(name=" ")), ("profile", dict(name="x", colour="beige")), ("binder/remove", dict(id="00000000aa")), ("marks", dict(custom={OWN: None})),
 ]
 
 

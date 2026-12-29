@@ -1,4 +1,5 @@
 // The menu and its icons, shared by the app and the website. The page writes <nav> with its main buttons, then <div class="extra"> with the rest.
+// It loads right after the menu, before the rest of the page. Until the page sets Shell.listening, a tap on the menu is kept in the address, and the page opens it once it is ready.
 // On a phone the main buttons sit along the bottom. The rest are always behind "More".
 const Shell = (() => {
   const D = {
@@ -8,13 +9,15 @@ const Shell = (() => {
   }
   const icon = k => D[k] ? `<svg class="ic ic-${k}" viewBox="0 0 24 24" aria-hidden="true">${D[k]}</svg>` : ''
   const mark = '<svg class="mark" viewBox="0 0 30 30" aria-hidden="true">' + Array.from({ length: 9 }, (_, i) => { const x = 1 + i % 3 * 10, y = 1 + (i / 3 | 0) * 10; return i === 5 ? `<rect class="odd" x="${x}" y="${y}" width="8" height="8" rx="1.6" transform="rotate(18 ${x + 4} ${y + 4})"/>` : `<rect x="${x}" y="${y}" width="8" height="8" rx="1.6"/>` }).join('') + '</svg>'
+  const shell = { icon, listening: false }
   function start() {
     const h = document.querySelector('h1'), nav = document.querySelector('nav'), extra = nav?.querySelector('.extra'); if (h) h.insertAdjacentHTML('afterbegin', mark); if (!nav) return
+    nav.addEventListener('click', e => { const b = e.target.closest('[id^=t-]'); if (b && !shell.listening) history.replaceState(null, '', location.pathname + location.search + '#' + b.id.slice(2)) })
     nav.querySelectorAll(':scope>button').forEach(b => { b.innerHTML = icon(b.id.slice(2)) + `<span>${b.textContent}</span>` }); if (!extra) return
-    const more = Object.assign(document.createElement('button'), { id: 'more', type: 'button', innerHTML: icon('more') + '<span>More</span>' }), set = on => { extra.hidden = !on; more.setAttribute('aria-expanded', on) }
+    const more = Object.assign(document.createElement('button'), { id: 'more', type: 'button', innerHTML: icon('more') + '<span>More</span>' }), set = on => { extra.hidden = !on; if (on) { const t = document.getElementById('toast'); if (t?.matches(':popover-open')) t.hidePopover() } more.setAttribute('aria-expanded', on) }
     extra.id = 'extra'; more.setAttribute('aria-controls', 'extra'); extra.before(more); set(false)
     document.addEventListener('click', e => set(more.contains(e.target) && extra.hidden)); nav.addEventListener('keydown', e => { if (e.key === 'Escape' && !extra.hidden) { set(false); more.focus(); e.stopPropagation() } })
   }
   if (typeof document !== 'undefined') start()
-  return { icon }
+  return shell
 })()
