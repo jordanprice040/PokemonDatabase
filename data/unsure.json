@@ -478,5 +478,13 @@
   "why": "The one list found seems to give the wrong Pokémon for both.",
   "settle": "A photo of either pick.",
   "url": "https://serebii.net/frienda/sets/"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Japanese official cards, 2003 to 2016 and some later sets",
+  "known": "Japanese cards are on file for 1996 to 2002, ADV Expansion Pack, most of 2004 to 2006, and most sets from late 2016 on.",
+  "why": "The open card database used here has no Japanese names yet for most Diamond & Pearl, Platinum, LEGEND, Black & White and XY sets, or for a few 2020 and 2021 sets.",
+  "settle": "The database filling the gap, or another list that may be copied.",
+  "url": "https://github.com/tcgdex/cards-database"
  }
 ]
