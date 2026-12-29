@@ -3,6 +3,7 @@
 
 @ mezastar1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Mezastar) | Pokémon Mezastar tag, set 1,
 = product Pokémon Mezastar; set_name set 1; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2020; product; set_name; maker
 ~ marks grade 6
 1-001: Zacian, Zamazenta, Kyogre, Groudon, Rayquaza, Venusaur, Charizard, Blastoise, Alolan Ninetales, Pikachu
 ~ marks grade 5
@@ -92,6 +93,7 @@
 
 @ mezastar2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Mezastar) | Pokémon Mezastar tag, set 2,
 = product Pokémon Mezastar; set_name set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2020; product; set_name; maker
 ~ marks grade 6
 2-001: Mewtwo, Mew, Zygarde, Darkrai, Keldeo, Mimikyu, Hydreigon, Lucario, Gardevoir, Scizor
 ~ marks grade 5
@@ -183,6 +185,7 @@
 
 @ mezastar4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Mezastar) | Pokémon Mezastar tag, set 4,
 = product Pokémon Mezastar; set_name set 4; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
 ~ marks grade 6
 4-001: Eternatus, Eternatus, Xerneas, Yveltal, Giratina, Calyrex, Calyrex, Grimmsnarl, Dragapult, Lycanroc
 ~ marks grade 5
@@ -272,6 +275,7 @@
 
 @ mezastar2-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_1_(Mezastar) | Pokémon Mezastar tag, Super Tag set 1,
 = product Pokémon Mezastar; set_name Super Tag set 1; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
 ~ marks grade 6
 2-1-001: Solgaleo, Lunala, Urshifu, Urshifu, Ho-Oh, Rillaboom, Cinderace, Inteleon, Dragonite, Salamence
 ~ marks grade 5
@@ -365,6 +369,7 @@
 
 @ mezastar2-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_2_(Mezastar) | Pokémon Mezastar tag, Super Tag set 2,
 = product Pokémon Mezastar; set_name Super Tag set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
 ~ marks grade 6
 2-2-001: Kyurem, Kyurem, Galarian Articuno, Galarian Zapdos, Galarian Moltres, Kommo-o, Snorlax, Greninja, Zeraora, Kangaskhan
 ~ marks grade 5
@@ -456,6 +461,7 @@
 
 @ mezastar2-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_3_(Mezastar) | Pokémon Mezastar tag, Super Tag set 3,
 = product Pokémon Mezastar; set_name Super Tag set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
 ~ marks grade 6
 2-3-001: Dialga, Palkia, Regigigas, Xerneas, Yveltal, Torterra, Infernape, Empoleon, Gengar, Mimikyu
 ~ marks grade 5
@@ -543,6 +549,7 @@
 
 @ mezastar2-4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_4_(Mezastar) | Pokémon Mezastar tag, Super Tag set 4,
 = product Pokémon Mezastar; set_name Super Tag set 4; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
 ~ marks grade 6
 2-4-001: Arceus, Giratina, Calyrex, Calyrex, Zygarde, Latias, Latios, Darkrai, Lugia, Keldeo
 ~ marks grade 5
@@ -620,6 +627,7 @@
 
 @ mezastar2-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_5_(Mezastar) | Pokémon Mezastar tag, Super Tag set 5,
 = product Pokémon Mezastar; set_name Super Tag set 5; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
 ~ marks grade 6
 2-5-001: Rayquaza, Mewtwo, Eternatus, Naganadel, Zarude, Decidueye, Incineroar, Primarina, Lucario, Garchomp
 ~ marks grade 5
@@ -715,6 +723,7 @@ L: Diancie
 
 @ mezastar3-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_3_(Mezastar) | Pokémon Mezastar tag, Double Chain set 3,
 = product Pokémon Mezastar; set_name Double Chain set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
 ~ marks grade 6
 3-3-001: Venusaur, Charizard, Blastoise, Orbeetle, Xerneas, Yveltal, Regigigas, Eternatus, Marshadow, Melmetal
 ~ marks grade 5
@@ -778,6 +787,7 @@ L: Diancie
 
 @ mezastar3-4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_4_(Mezastar) | Pokémon Mezastar tag, Double Chain set 4,
 = product Pokémon Mezastar; set_name Double Chain set 4; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
 ~ marks grade 6
 3-4-001: Dialga, Palkia, Kleavor, Corviknight, Machamp, Reshiram, Zekrom, Latias, Latios, Salamence
 ~ marks grade 5
@@ -809,6 +819,7 @@ L: Diancie
 
 @ mezastar3-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_5_(Mezastar) | Pokémon Mezastar tag, Double Chain set 5,
 = product Pokémon Mezastar; set_name Double Chain set 5; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
 ~ marks grade 6
 3-5-001: Rayquaza, Deoxys, Giratina, Giratina, Lapras, Grimmsnarl, Galarian Articuno, Galarian Zapdos, Galarian Moltres, Hisuian Goodra
 ~ marks grade 5
@@ -886,6 +897,7 @@ L: Diancie
 
 @ mezastar4-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_2_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 2,
 = product Pokémon Mezastar; set_name Gorgeous Star set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
 ~ marks grade 6
 4-2-001: Armarouge, Ceruledge, Baxcalibur, Lucario, Raikou, Entei, Suicune, Primal Kyogre, Primal Groudon, Zarude
 ~ marks grade 5
@@ -931,6 +943,7 @@ L: Diancie
 
 @ mezastar4-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_3_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 3,
 = product Pokémon Mezastar; set_name Gorgeous Star set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
 ~ marks grade 6
 4-3-001: Necrozma, Necrozma, Dialga, Palkia, Urshifu, Urshifu, Darkrai, Tyranitar
 ~
@@ -968,6 +981,7 @@ L: Diancie
 
 @ mezastar4-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_5_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 5,
 = product Pokémon Mezastar; set_name Gorgeous Star set 5; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2024; product; set_name; maker
 ~ marks grade 6
 4-5-001: Calyrex, Calyrex, Zacian, Zamazenta, Mewtwo, Mewtwo, Mew, Giratina, Giratina, Rayquaza
 ~ marks grade 5
@@ -1013,6 +1027,7 @@ L: Diancie
 
 @ ga-ole01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 1,
 = product Pokémon Ga-Olé; set_name set 1; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 01-001: Bulbasaur
 ~ marks grade 2
@@ -1125,6 +1140,7 @@ L: Diancie
 
 @ ga-ole02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 2,
 = product Pokémon Ga-Olé; set_name set 2; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 02-001: Turtwig
 ~ marks grade 2
@@ -1206,6 +1222,7 @@ L: Diancie
 
 @ ga-ole03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 3,
 = product Pokémon Ga-Olé; set_name set 3; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 03-001: Rowlet
 ~ marks grade 2
@@ -1286,6 +1303,7 @@ L: Diancie
 
 @ ga-ole04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 4,
 = product Pokémon Ga-Olé; set_name set 4; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 04-001: Fomantis
 ~ marks grade 2
@@ -1360,6 +1378,7 @@ L: Diancie
 
 @ ga-ole05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 5,
 = product Pokémon Ga-Olé; set_name set 5; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 05-001: Eevee
 ~ marks grade 2
@@ -1433,6 +1452,7 @@ L: Diancie
 
 @ ga-oled1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 1,
 = product Pokémon Ga-Olé; set_name Dash set 1; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D1-001: Bulbasaur
 ~ marks grade 2
@@ -1578,6 +1598,7 @@ D1-049★: Luxray
 
 @ ga-oled2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 2,
 = product Pokémon Ga-Olé; set_name Dash set 2; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D2-001: Bulbasaur
 ~ marks grade 2
@@ -1734,6 +1755,7 @@ D2-021★: Chandelure
 
 @ ga-oled3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 3,
 = product Pokémon Ga-Olé; set_name Dash set 3; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D3-001: Snivy
 ~ marks grade 2
@@ -1864,6 +1886,7 @@ D3-067★: Lycanroc
 
 @ ga-oled4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 4,
 = product Pokémon Ga-Olé; set_name Dash set 4; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 3
 D4-001: Dhelmise, Oricorio, Oricorio, Oricorio, Oricorio
 ~ marks grade 1
@@ -1975,6 +1998,7 @@ D4-032★: Krookodile
 
 @ ga-oled5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 5,
 = product Pokémon Ga-Olé; set_name Dash set 5; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 D5-001: Alolan Grimer
 ~ marks grade 2
@@ -2091,6 +2115,7 @@ D5-029★: Skarmory
 
 @ battrio01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dialga_and_Palkia_Clash_(Battrio) | Pokémon Battrio puck, Dialga and Palkia Clash,
 = product Pokémon Battrio; set_name Dialga and Palkia Clash; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2007; product; set_name; maker
 ~ marks rank Master
 01-001: Dialga, Palkia
 ~ marks rank Hyper
@@ -2102,6 +2127,7 @@ D5-029★: Skarmory
 
 @ tretta1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tretta_League_Opening!_(Tretta) | Pokémon Tretta, Pokémon Tretta League Opening!,
 = product Pokémon Tretta; set_name Pokémon Tretta League Opening!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2012; product; set_name; maker
 ~ marks rank Master
 1-01: Keldeo, Kyurem
 ~ marks rank Hyper
@@ -2113,6 +2139,7 @@ D5-029★: Skarmory
 
 @ mezastar3-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_1_(Mezastar) | Pokémon Mezastar tag, Double Chain set 1,
 = product Pokémon Mezastar; set_name Double Chain set 1; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
 ~ marks grade 6
 3-1-001: Rillaboom, Cinderace, Inteleon, Pikachu, Zacian, Zamazenta, Solgaleo, Lunala, Obstagoon, Hisuian Zoroark
 ~ marks grade 5
@@ -2120,6 +2147,7 @@ D5-029★: Skarmory
 
 @ mezastar3-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_2_(Mezastar) | Pokémon Mezastar tag, Double Chain set 2,
 = product Pokémon Mezastar; set_name Double Chain set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
 ~ marks grade 6
 3-2-001: Duraludon, Alcremie, Lugia, Ho-Oh
 ~
@@ -2127,6 +2155,7 @@ D5-029★: Skarmory
 
 @ mezastar4-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_1_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 1,
 = product Pokémon Mezastar; set_name Gorgeous Star set 1; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
 ~ marks grade 6
 4-1-001: Koraidon, Miraidon, Lugia, Ho-Oh, Reshiram, Zekrom, Charizard, Meowscarada, Skeledirge, Quaquaval
 ~ marks grade 5
@@ -2136,6 +2165,7 @@ D5-029★: Skarmory
 
 @ battrio02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Darkrai_Invasion_(Battrio) | Pokémon Battrio puck, Darkrai Invasion,
 = product Pokémon Battrio; set_name Darkrai Invasion; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2007; product; set_name; maker
 ~ marks rank Master
 02-001: Dialga, Palkia, Darkrai
 ~ marks rank Hyper
@@ -2147,6 +2177,7 @@ D5-029★: Skarmory
 
 @ battrio03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Mewtwo's_Challenge_(Battrio) | Pokémon Battrio puck, Mewtwo's Challenge,
 = product Pokémon Battrio; set_name Mewtwo's Challenge; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2008; product; set_name; maker
 ~ marks rank Master
 03-001: Mewtwo, Darkrai
 ~ marks rank Hyper
@@ -2158,6 +2189,7 @@ D5-029★: Skarmory
 
 @ battrio04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Mysterious_Mew_(Battrio) | Pokémon Battrio puck, Mysterious Mew,
 = product Pokémon Battrio; set_name Mysterious Mew; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2008; product; set_name; maker
 ~ marks rank Master
 04-001: Mew, Mewtwo
 ~ marks rank Hyper
@@ -2170,6 +2202,7 @@ D5-029★: Skarmory
 
 @ battrio05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Giratina_Tremor_(Battrio) | Pokémon Battrio puck, Giratina Tremor,
 = product Pokémon Battrio; set_name Giratina Tremor; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2008; product; set_name; maker
 ~ marks rank Master
 05-001: Giratina, Dialga, Celebi
 ~ marks rank Hyper
@@ -2181,6 +2214,7 @@ D5-029★: Skarmory
 
 @ battrio06 | arcade | https://bulbapedia.bulbagarden.net/wiki/Encounter_with_Shaymin_(Battrio) | Pokémon Battrio puck, Encounter with Shaymin,
 = product Pokémon Battrio; set_name Encounter with Shaymin; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2008; product; set_name; maker
 ~ marks rank Master
 06-001: Giratina, Shaymin, Lugia
 ~ marks rank Hyper
@@ -2192,6 +2226,7 @@ D5-029★: Skarmory
 
 @ battrio07 | arcade | https://bulbapedia.bulbagarden.net/wiki/Deoxys_Assault_(Battrio) | Pokémon Battrio puck, Deoxys Assault,
 = product Pokémon Battrio; set_name Deoxys Assault; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2008; product; set_name; maker
 ~ marks rank Master
 07-001: Shaymin, Palkia, Deoxys
 ~ marks rank Hyper
@@ -2206,6 +2241,7 @@ D5-029★: Skarmory
 
 @ battrio08 | arcade | https://bulbapedia.bulbagarden.net/wiki/Jirachi's_Wish_(Battrio) | Pokémon Battrio puck, Jirachi's Wish,
 = product Pokémon Battrio; set_name Jirachi's Wish; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2009; product; set_name; maker
 ~ marks rank Master
 08-001: Giratina, Shaymin, Jirachi
 ~ marks rank Hyper
@@ -2220,6 +2256,7 @@ D5-029★: Skarmory
 
 @ battriobs | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Selection_(Battrio) | Pokémon Battrio puck, Best Selection,
 = product Pokémon Battrio; set_name Best Selection; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2009; product; set_name; maker
 ~ marks rank Master
 P BS: Darkrai
 01-001 BS: Dialga
@@ -2324,6 +2361,7 @@ P BS: Leafeon
 
 @ battrio09 | arcade | https://bulbapedia.bulbagarden.net/wiki/Arceus_Advent_(Battrio) | Pokémon Battrio puck, Arceus Advent,
 = product Pokémon Battrio; set_name Arceus Advent; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2009; product; set_name; maker
 ~ marks rank Master
 09-001: Arceus, Dialga, Palkia
 ~ marks rank Hyper
@@ -2337,6 +2375,7 @@ P BS: Leafeon
 
 @ battriov01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Black_Thunder_-_White_Fire_(Battrio) | Pokémon Battrio puck, Black Thunder - White Fire,
 = product Pokémon Battrio; set_name Black Thunder - White Fire; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2011; product; set_name; maker
 ~ marks rarity Triple
 v01-001: Victini, Reshiram, Zekrom
 ~ marks rarity Double
@@ -2367,6 +2406,7 @@ v01-022★: Pikachu
 
 @ tretta2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Search_for_the_Legendary_Pok%C3%A9mon!_(Tretta) | Pokémon Tretta, Search for the Legendary Pokémon!,
 = product Pokémon Tretta; set_name Search for the Legendary Pokémon!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2012; product; set_name; maker
 ~ marks rank Legend
 2-00: Kyurem
 ~ marks rank Master
@@ -2380,6 +2420,7 @@ v01-022★: Pikachu
 
 @ ga-oleul1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 1,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 1; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 UL1-001: Chikorita
 ~ marks grade 2
@@ -2529,6 +2570,7 @@ D2-080☆: Lunala
 
 @ ga-olegr1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 1,
 = product Pokémon Ga-Olé; set_name Grand Rush set 1; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
 ~ marks grade 1
 GR1-001: Bulbasaur
 ~ marks grade 2
@@ -2664,6 +2706,7 @@ UL4-064☆: Melmetal
 
 @ battrio10 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ho-Oh_and_Lugia_Soar_(Battrio) | Pokémon Battrio puck, Ho-Oh and Lugia Soar,
 = product Pokémon Battrio; set_name Ho-Oh and Lugia Soar; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2009; product; set_name; maker
 ~ marks rank Master
 10-001: Ho-Oh, Lugia, Mew
 ~ marks rank Hyper
@@ -2677,6 +2720,7 @@ UL4-064☆: Melmetal
 
 @ battrio11 | arcade | https://bulbapedia.bulbagarden.net/wiki/Decisive_Battle!_Kyogre_and_Groudon_(Battrio) | Pokémon Battrio puck, Decisive Battle! Kyogre and Groudon,
 = product Pokémon Battrio; set_name Decisive Battle! Kyogre and Groudon; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2009; product; set_name; maker
 ~ marks rank Master
 11-001: Kyogre, Groudon, Jirachi
 ~ marks rank Hyper
@@ -2690,6 +2734,7 @@ UL4-064☆: Melmetal
 
 @ battrio12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Sky-Tearing_Rayquaza_(Battrio) | Pokémon Battrio puck, Sky-Tearing Rayquaza,
 = product Pokémon Battrio; set_name Sky-Tearing Rayquaza; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2010; product; set_name; maker
 ~ marks rank Master
 12-001: Rayquaza, Celebi, Deoxys
 ~ marks rank Hyper
@@ -2705,6 +2750,7 @@ UL4-064☆: Melmetal
 
 @ battrio13 | arcade | https://bulbapedia.bulbagarden.net/wiki/Challenging_the_Myths_(Battrio) | Pokémon Battrio puck, Challenging the Myths,
 = product Pokémon Battrio; set_name Challenging the Myths; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2010; product; set_name; maker
 ~ marks rank Master
 13-001: Arceus, Dialga, Palkia, Lucario, Regigigas, Raikou, Entei, Suicune
 ~ marks rank Hyper
@@ -2718,6 +2764,7 @@ UL4-064☆: Melmetal
 
 @ battrio14 | arcade | https://bulbapedia.bulbagarden.net/wiki/Mewtwo_Awakening_(Battrio) | Pokémon Battrio puck, Mewtwo Awakening,
 = product Pokémon Battrio; set_name Mewtwo Awakening; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2010; product; set_name; maker
 ~ marks rank Master
 14-001: Mew, Mewtwo, Darkrai, Manaphy
 ~ marks rank Hyper
@@ -2733,6 +2780,7 @@ UL4-064☆: Melmetal
 
 @ battriov03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Fierce_Gale_-_Thundering_Thunderclaps_(Battrio) | Pokémon Battrio puck, Fierce Gale - Thundering Thunderclaps,
 = product Pokémon Battrio; set_name Fierce Gale - Thundering Thunderclaps; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2011; product; set_name; maker
 ~ marks rarity Fourth
 v03-001: Reshiram, Zekrom, Kyurem
 ~ marks rarity Triple
@@ -2765,6 +2813,7 @@ v03-047★: Emolga
 
 @ battrio16 | arcade | https://bulbapedia.bulbagarden.net/wiki/Endless_Fierce_Battle_(Battrio) | Pokémon Battrio puck, Endless Fierce Battle,
 = product Pokémon Battrio; set_name Endless Fierce Battle; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2010; product; set_name; maker
 ~ marks rank Master
 16-001: Arceus, Dialga
 16-002☆: Dialga
@@ -2783,6 +2832,7 @@ v03-047★: Emolga
 
 @ battriov02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Burning_Wings_-_Cold_Fangs_(Battrio) | Pokémon Battrio puck, Burning Wings - Cold Fangs,
 = product Pokémon Battrio; set_name Burning Wings - Cold Fangs; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2011; product; set_name; maker
 ~ marks rarity Triple
 v02-001: Kyurem, Volcarona, Reshiram, Zekrom
 ~ marks rarity Double
@@ -2813,6 +2863,7 @@ v02-034★: Oshawott
 
 @ battrio15 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Decisive_Battle!_Legendary_Pok%C3%A9mon_(Battrio) | Pokémon Battrio puck, Great Decisive Battle! Legendary Pokémon,
 = product Pokémon Battrio; set_name Great Decisive Battle! Legendary Pokémon; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2010; product; set_name; maker
 ~ marks rank Master
 15-001: Lugia, Ho-Oh, Kyogre, Groudon, Rayquaza
 15-005☆: Rayquaza
@@ -2828,6 +2879,7 @@ v02-034★: Oshawott
 
 @ battrio17 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Gathering_of_Legendary_%26_Mirage_Pok%C3%A9mon!_Explosive_Double_Moves_(Battrio) | Pokémon Battrio puck, Great Gathering of Legendary & Mirage Pokémon! Explosive Double Moves,
 = product Pokémon Battrio; set_name Great Gathering of Legendary & Mirage Pokémon! Explosive Double Moves; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2010; product; set_name; maker
 ~ marks rank Master
 17-001: Mewtwo, Mew, Ho-Oh, Lugia, Celebi, Kyogre, Groudon, Rayquaza, Lucario, Regigigas
 ~ marks rank Hyper
@@ -2839,6 +2891,7 @@ v02-034★: Oshawott
 
 @ battrio18 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Gathering_of_Legendary_%26_Mirage_Pok%C3%A9mon!_Transforming_Forme_Change_(Battrio) | Pokémon Battrio puck, Great Gathering of Legendary & Mirage Pokémon! Transforming Forme Change,
 = product Pokémon Battrio; set_name Great Gathering of Legendary & Mirage Pokémon! Transforming Forme Change; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2011; product; set_name; maker
 ~ marks rank Master
 18-001: Arceus, Dialga, Palkia, Giratina, Deoxys, Shaymin, Jirachi, Raikou, Entei, Suicune, Manaphy, Darkrai
 ~ marks rank Hyper
@@ -2856,6 +2909,7 @@ v02-034★: Oshawott
 
 @ battriov04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Sacred_Sword_Gathering_(Battrio) | Pokémon Battrio puck, Sacred Sword Gathering,
 = product Pokémon Battrio; set_name Sacred Sword Gathering; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2012; product; set_name; maker
 ~ marks rarity V
 v04-001: Cobalion, Terrakion, Virizion
 ~ marks rarity Fourth
@@ -2891,6 +2945,7 @@ v04-★: Arceus
 
 @ battriov05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Legendary_%26_Mirage_Shining_Victory_(Battrio) | Pokémon Battrio puck, Legendary & Mirage Shining Victory,
 = product Pokémon Battrio; set_name Legendary & Mirage Shining Victory; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2012; product; set_name; maker
 ~ marks rarity V
 v05-001: Reshiram, Zekrom
 ~ marks rarity Fourth
@@ -2929,6 +2984,7 @@ v05-★: Pichu
 
 @ ga-oleul2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 2,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 2; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 3
 UL2-001: Espeon
 ~ marks grade 4
@@ -3040,6 +3096,7 @@ D4-052☆: Poipole
 
 @ ga-oleul3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 3,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 3; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 UL3-001: Bulbasaur
 ~ marks grade 2
@@ -3155,6 +3212,7 @@ UL3-031★: Porygon-Z
 
 @ ga-oleul4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 4,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 4; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
 ~ marks grade 1
 UL4-001: Treecko
 ~ marks grade 2
@@ -3275,6 +3333,7 @@ UL4-030★: Dodrio
 
 @ ga-oleul5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 5,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 5; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
 ~ marks grade 1
 UL5-001: Turtwig
 ~ marks grade 2
@@ -3390,6 +3449,7 @@ UL5-031★: Mamoswine
 
 @ ga-olegr3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 3,
 = product Pokémon Ga-Olé; set_name Grand Rush set 3; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2020; product; set_name; maker
 ~ marks grade 1
 GR3-001: Chikorita
 ~ marks grade 2
@@ -3503,6 +3563,7 @@ GR3-029★: Haxorus
 
 @ ga-olegr4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 4,
 = product Pokémon Ga-Olé; set_name Grand Rush set 4; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2020; product; set_name; maker
 ~ marks grade 1
 GR4-001: Turtwig
 ~ marks grade 2
@@ -3627,6 +3688,7 @@ GR4-033★: Swoobat
 
 @ ga-olegr5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 5,
 = product Pokémon Ga-Olé; set_name Grand Rush set 5; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2020; product; set_name; maker
 ~ marks grade 1
 GR5-001: Grookey
 ~ marks grade 2
@@ -3741,6 +3803,7 @@ GR5-030★: Whimsicott
 
 @ tretta3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Black_Kyurem_%26_White_Kyurem_(Tretta) | Pokémon Tretta, Black Kyurem & White Kyurem,
 = product Pokémon Tretta; set_name Black Kyurem & White Kyurem; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2012; product; set_name; maker
 ~ marks rank Legend
 3-00: Reshiram
 ~ marks rank Master
@@ -3754,6 +3817,7 @@ GR5-030★: Whimsicott
 
 @ tretta4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Witness_Genesect!_(Tretta) | Pokémon Tretta, Witness Genesect!,
 = product Pokémon Tretta; set_name Witness Genesect!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2013; product; set_name; maker
 ~ marks rank Legend
 4-00: Zekrom
 ~ marks rank Master
@@ -3767,6 +3831,7 @@ GR5-030★: Whimsicott
 
 @ tretta5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Search_with_Meowth!_That_Trio!!_(Tretta) | Pokémon Tretta, Search with Meowth! That Trio!!,
 = product Pokémon Tretta; set_name Search with Meowth! That Trio!!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2013; product; set_name; maker
 ~ marks rank Legend
 5-00: Rayquaza
 ~ marks rank Master
@@ -3780,6 +3845,7 @@ GR5-030★: Whimsicott
 
 @ tretta6 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gather!_New_Leaguers_(Tretta) | Pokémon Tretta, Gather! New Leaguers,
 = product Pokémon Tretta; set_name Gather! New Leaguers; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2013; product; set_name; maker
 ~ marks rank Legend
 6-00: Mewtwo
 ~ marks rank Master
@@ -3793,6 +3859,7 @@ GR5-030★: Whimsicott
 
 @ tretta7 | arcade | https://bulbapedia.bulbagarden.net/wiki/Let's_Go_Everyone!_Let's_Catch_It!_(Tretta) | Pokémon Tretta, Let's Go Everyone! Let's Catch It!,
 = product Pokémon Tretta; set_name Let's Go Everyone! Let's Catch It!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2013; product; set_name; maker
 ~ marks rank Legend
 7-00: Arceus
 ~ marks rank Master
@@ -3806,6 +3873,7 @@ GR5-030★: Whimsicott
 
 @ tretta8 | arcade | https://bulbapedia.bulbagarden.net/wiki/Have_You_Seen_Them%3F!_The_New_Powers!!_(Tretta) | Pokémon Tretta, Have You Seen Them?! The New Powers!!,
 = product Pokémon Tretta; set_name Have You Seen Them?! The New Powers!!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2013; product; set_name; maker
 ~ marks rank Legend
 8-00: Mew
 ~ marks rank Master
@@ -3819,6 +3887,7 @@ GR5-030★: Whimsicott
 
 @ tretta9 | arcade | https://bulbapedia.bulbagarden.net/wiki/Chespin!_Fennekin!_Froakie!_(Tretta) | Pokémon Tretta, Chespin! Fennekin! Froakie!,
 = product Pokémon Tretta; set_name Chespin! Fennekin! Froakie!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2014; product; set_name; maker
 ~ marks rank Legend
 00-00: Xerneas
 ~ marks rank Master
@@ -3834,6 +3903,7 @@ GR5-030★: Whimsicott
 
 @ tretta10 | arcade | https://bulbapedia.bulbagarden.net/wiki/Experience_Mega_Evolution!_(Tretta) | Pokémon Tretta, Experience Mega Evolution!,
 = product Pokémon Tretta; set_name Experience Mega Evolution!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2014; product; set_name; maker
 ~ marks rank Legend
 01-00: Yveltal
 ~ marks rank Master
@@ -3849,6 +3919,7 @@ GR5-030★: Whimsicott
 
 @ tretta11 | arcade | https://bulbapedia.bulbagarden.net/wiki/Xerneas_%26_Yveltal_(Tretta) | Pokémon Tretta, Xerneas & Yveltal,
 = product Pokémon Tretta; set_name Xerneas & Yveltal; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2014; product; set_name; maker
 ~ marks rank Legend
 02-00: Darkrai
 ~ marks rank Master
@@ -3864,6 +3935,7 @@ GR5-030★: Whimsicott
 
 @ tretta12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Search!_Strongest_Friends_(Tretta) | Pokémon Tretta, Search! Strongest Friends,
 = product Pokémon Tretta; set_name Search! Strongest Friends; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2014; product; set_name; maker
 ~ marks rank Legend
 03-00: Dialga
 ~ marks rank Master
@@ -3879,6 +3951,7 @@ GR5-030★: Whimsicott
 
 @ tretta13 | arcade | https://bulbapedia.bulbagarden.net/wiki/Primal_Reversion's_Super_Power!_(Tretta) | Pokémon Tretta, Primal Reversion's Super Power!,
 = product Pokémon Tretta; set_name Primal Reversion's Super Power!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2014; product; set_name; maker
 ~ marks rank Legend
 04-00: Primal Groudon, Primal Kyogre
 ~ marks rank Master
@@ -3899,6 +3972,7 @@ GR5-030★: Whimsicott
 
 @ tretta14 | arcade | https://bulbapedia.bulbagarden.net/wiki/Invasion!_Mega_Rayquaza_(Tretta) | Pokémon Tretta, Invasion! Mega Rayquaza,
 = product Pokémon Tretta; set_name Invasion! Mega Rayquaza; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2015; product; set_name; maker
 ~ marks rank Legend
 05-00: Rayquaza
 ~ marks rank Master
@@ -3914,6 +3988,7 @@ GR5-030★: Whimsicott
 
 @ tretta15 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dragon_Ascent!_Black_Mega_Rayquaza_Flight_(Tretta) | Pokémon Tretta, Dragon Ascent! Black Mega Rayquaza Flight,
 = product Pokémon Tretta; set_name Dragon Ascent! Black Mega Rayquaza Flight; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2015; product; set_name; maker
 ~ marks rank Ultimate
 U1-XX: Rayquaza
 ~ marks rank Legend
@@ -3929,6 +4004,7 @@ U1-29: Goodra, Bulbasaur, Charmander, Squirtle, Togepi, Slowpoke, Farfetch'd, Ma
 
 @ tretta16 | arcade | https://bulbapedia.bulbagarden.net/wiki/Glaciate!_Kyurem_Assault_(Tretta) | Pokémon Tretta, Glaciate! Kyurem Assault,
 = product Pokémon Tretta; set_name Glaciate! Kyurem Assault; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2015; product; set_name; maker
 ~ marks rank Ultimate
 U2-XX: Kyurem
 ~ marks rank Legend
@@ -3946,6 +4022,7 @@ U2-??: Magikarp
 
 @ tretta17 | arcade | https://bulbapedia.bulbagarden.net/wiki/Judgment!_Arceus_Advent_(Tretta) | Pokémon Tretta, Judgment! Arceus Advent,
 = product Pokémon Tretta; set_name Judgment! Arceus Advent; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2015; product; set_name; maker
 ~ marks rank Ultimate
 U3-XX: Arceus
 ~ marks rank Legend
@@ -3963,6 +4040,7 @@ U3-??: Jirachi
 
 @ tretta18 | arcade | https://bulbapedia.bulbagarden.net/wiki/Hyperspace_Fury!_Hoopa_Transformation_(Tretta) | Pokémon Tretta, Hyperspace Fury! Hoopa Transformation,
 = product Pokémon Tretta; set_name Hyperspace Fury! Hoopa Transformation; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2015; product; set_name; maker
 ~ marks rank Ultimate
 U4-XX: Hoopa
 ~ marks rank Legend
@@ -3978,6 +4056,7 @@ U4-32: Croagunk, Eevee, Magnemite, Stunfisk, Scraggy, Psyduck, Emolga, Riolu, Fl
 
 @ tretta19 | arcade | https://bulbapedia.bulbagarden.net/wiki/Birth!_Z_Tretta!!_(Tretta) | Pokémon Tretta, Birth! Z Tretta!!,
 = product Pokémon Tretta; set_name Birth! Z Tretta!!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2015; product; set_name; maker
 ~ marks rank Ultimate
 Z1-XX: Zygarde
 Z1-RE: Rayquaza
@@ -3994,6 +4073,7 @@ Z1-31: Rotom, Pikachu, Foongus, Pumpkaboo, Inkay, Stunfisk, Staryu, Spoink, Bell
 
 @ tretta20 | arcade | https://bulbapedia.bulbagarden.net/wiki/Zygarde_Super_Power_Up,_Ash-Greninja_Comes_Calling_(Tretta) | Pokémon Tretta, Zygarde Super Power Up, Ash-Greninja Comes Calling,
 = product Pokémon Tretta; set_name Zygarde Super Power Up, Ash-Greninja Comes Calling; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2016; product; set_name; maker
 ~ marks rank Ultimate
 Z2-XX: Zygarde
 Z2-RE: Kyurem
@@ -4010,6 +4090,7 @@ Z2-30: Pikachu, Pancham, Munna, Scraggy, Pichu, Helioptile, Tyrunt, Sudowoodo, P
 
 @ tretta21 | arcade | https://bulbapedia.bulbagarden.net/wiki/The_Strongest_in_History!_Mewtwo_Max_Voltage!!_(Tretta) | Pokémon Tretta, The Strongest in History! Mewtwo Max Voltage!!,
 = product Pokémon Tretta; set_name The Strongest in History! Mewtwo Max Voltage!!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2016; product; set_name; maker
 ~ marks rank Ultimate
 Z3-XX: Mewtwo
 Z3-RE: Arceus
@@ -4029,6 +4110,7 @@ Z3-??: Charizard
 
 @ tretta22 | arcade | https://bulbapedia.bulbagarden.net/wiki/Great_Gathering!_Legendary!_Mirage!_Mega_Evolution!_(Tretta) | Pokémon Tretta, Great Gathering! Legendary! Mirage! Mega Evolution!,
 = product Pokémon Tretta; set_name Great Gathering! Legendary! Mirage! Mega Evolution!; maker Takara Tomy A.R.T.S
+& https://ja.wikipedia.org/wiki/ポケモントレッタ | year 2016; product; set_name; maker
 ~ marks rank Ultimate
 Z4-XX: Mew
 Z4-RE: Hoopa

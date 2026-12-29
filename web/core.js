@@ -7,9 +7,9 @@ const Core = (() => {
 
   // Rows from /api/catalog become items. The Pokémon's Japanese names are searchable too.
   function unpack(c) {
-    return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang]) => {
+    return c.items.map(([id, title, s, pic, dex, kind, line, year, number, lang, bulba]) => {
       const set = c.sets[s]
-      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name }, c, set.maker)
+      return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba }, c, set.maker)
     })
   }
   function make(i, c, maker = '') {
@@ -43,6 +43,7 @@ const Core = (() => {
       if (f.dex_from && !it.dex.some(d => d >= +f.dex_from && d <= +(f.dex_to || f.dex_from))) continue
       if (one.some(([k, v]) => !v.includes(it[k]))) continue
       if (f.year_from && !(it.year >= +f.year_from) || f.year_to && !(it.year && it.year <= +f.year_to)) continue
+      if (f.bulba && (f.bulba === 'only') !== (it.bulba === 2)) continue
       if (f.number && !(it.number && sameNumber(it.number, f.number))) continue
       if (f.mine) { const h = has(it); if (f.mine === 'own' ? !it.own : f.mine === 'neither' ? h : f.mine === 'missing' ? h === 'owned' : h !== f.mine) continue }
       const r = rank(it, t); if (r >= 0) out.push([it, r])

@@ -35,6 +35,7 @@ assert(C.layout(B({ wanted: true }), by('a'), by('ca')).filter(i => i.ghost).map
 assert.deepEqual(C.swap(['a', 'b'], 0, 3), [null, 'b', null, 'a']); assert.deepEqual(C.swap(['a', 'b'], 0, 1), ['b', 'a'])
 assert.equal(C.label(B({ sort: 'dex' }), by('ade')), 'Kanto')
 
+{ const [x, y, z] = [0, 1, 2].map(bulba => ({ ...I[0], id: 'n' + bulba, bulba })), own = { ...I[0], id: 'o', own: true }, ids = f => C.filter([x, y, z, own], f).map(r => r[0].id).join(); assert.equal(ids({ bulba: 'only' }), 'n2'); assert.equal(ids({ bulba: 'other' }), 'n0,n1,o') }
 // several brands in one binder, missing items, spare copies
 assert.equal(S({ kind: ['Stickers', 'Cards'] }), S({})); assert.equal(S({ dex: [150, 151] }), S({ dex: 150 }) + S({ dex: 151 }).replace(new RegExp(`[${S({ dex: 150 }) || ' '}]`, 'g'), ''))
 assert.equal(C.spare({ qty: 3 }), 2); assert.equal(C.spare({ qty: 3, keep: 2 }), 1); assert.equal(C.spare({ qty: 1, keep: 4 }), 0)

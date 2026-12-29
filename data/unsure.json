@@ -72,19 +72,11 @@
   "url": "https://bulbapedia.bulbagarden.net/wiki/Burger_King_trading_cards"
  },
  {
-  "group": "Versions",
-  "name": "Topps Chrome 75 to 78",
-  "known": "The set has 78 cards in Pokédex order, which would make these Graveler, Golem, Ponyta and Rapidash with 74 as Geodude.",
-  "why": "The names were cut off in the copy that could be read.",
-  "settle": "A look at the list, or the cards.",
-  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Chrome_Trading_Cards_Series_1"
- },
- {
   "group": "Numbers",
-  "name": "Carddass 1996 and 1997, number printed on the card",
-  "known": "The checklist order is on file for every card.",
+  "name": "Carddass 1996, number printed on the card",
+  "known": "The 1997 cards print the Pokédex number, so that is settled. For 1996 only the checklist order is on file.",
   "why": "No source says if the printed number is the same as the list number.",
-  "settle": "A photo of any Part 1 to 4 card you own.",
+  "settle": "A photo of any 1996 card you own.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Carddass_Part_1_%26_2"
  },
  {
@@ -161,7 +153,7 @@
  },
  {
   "group": "Sets without a list",
-  "name": "Carddass FILE NO.000 and other special cards, Jumbo Carddass 1996 and 1997",
+  "name": "Special cards of Carddass 1997, and Jumbo Carddass 1996 to 1998",
   "known": "Several special cards are known to exist.",
   "why": "No complete list found.",
   "settle": "Photos of any you own.",
@@ -298,8 +290,8 @@
  {
   "group": "Sets without a list",
   "name": "Daiichi Pan bread stickers, dates and printed numbers",
-  "known": "All 239 series in the maker's catalogue are on file, with every name.",
-  "why": "The catalogue gives no release dates and doesn't say whether a number is printed.",
+  "known": "All 239 series in the maker's catalogue are on file, with every name. News reports date 11 of the newest series.",
+  "why": "The catalogue gives no release dates and doesn't say whether a number is printed. No dated report was found for the older series.",
   "settle": "Photos of any you own.",
   "url": "https://www.daiichipan.co.jp/decochar/"
  },
@@ -366,5 +358,45 @@
   "why": "The source pages could not be opened.",
   "settle": "Photos of any you own, with their tags.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Category:Plush_toys"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Sealdass type cards, evolution seals, Orange Islands and Fancy Graffiti",
+  "known": "The 151 numbered seals are in the catalogue. The main set also has 26 type cards and 7 evolution seals; Orange Islands has 12 cards and Fancy Graffiti 24.",
+  "why": "No source lists these by name, and some of the years are disputed.",
+  "settle": "Photos of any you own, or of the list card in each part.",
+  "url": "https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass"
+ },
+ {
+  "group": "Numbers",
+  "name": "Sealdass, which part each seal belongs to",
+  "known": "Price lists place 105 of the numbered seals in parts 2 to 4.",
+  "why": "The lists are incomplete, and number 87 is in two of them.",
+  "settle": "Photos of the four printed list cards.",
+  "url": "https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass"
+ },
+ {
+  "group": "Numbers",
+  "name": "Action Flipz Premier gold stickers SG02 to SG04",
+  "known": "Bulbapedia names Butterfree, Chansey and Wartortle.",
+  "why": "The House of Checklists names Bulbasaur for SG02 and Squirtle for SG04, and leaves SG03 blank.",
+  "settle": "A photo of any of the three.",
+  "url": "https://www.nslists.com/pokeflip.htm"
+ },
+ {
+  "group": "Numbers",
+  "name": "Topps Johto series 3 (Europe), numbers 1 to 30",
+  "known": "The same 30 Pokémon are in both lists.",
+  "why": "Bulbapedia numbers them 1 to 30. The House of Checklists uses Pokédex numbers, 152 to 249.",
+  "settle": "A photo of one card back.",
+  "url": "https://www.nslists.com/pokjohuk.htm"
+ },
+ {
+  "group": "Versions",
+  "name": "Rainbow Lamincards Advanced, 2005 or 2006",
+  "known": "The set and its cards are in the catalogue as 2005.",
+  "why": "Bulbapedia gives 2005 and another site gives 2006.",
+  "settle": "The copyright line on a card or packet.",
+  "url": "https://dittodan.neocities.org/lamincard"
  }
 ]
