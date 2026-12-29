@@ -5,11 +5,11 @@ from finder.checklists import load
 from finder.schema import Collectible, Fact, Listing, load_all
 from finder.engine import Engine, EXACT, PROBABLE, SHOWN
 import pytest
-LIST = load(ROOT / "data/checklists.txt")
+LIST = load(ROOT / "data/checklists.txt") + load(ROOT / "data/daiichi.txt")
 
 
 def test_checklists_are_sound():
-    assert len(LIST) > 12_000 and len({c.id for c in LIST}) == len(LIST)
+    assert len(LIST) > 18_000 and len({c.id for c in LIST}) == len(LIST)
     assert not any(c.images for c in LIST)                                          # facts only, so never matched to a photo
     assert all(f.source.startswith("https://") for c in LIST for f in c.facts.values())
     assert not {f.status for c in LIST for f in c.facts.values()} - {"documented", "reported"}
@@ -56,5 +56,9 @@ def test_pages_for_catalogue_and_review(svc):
 
 
 def test_other_family_names_are_read():
-    for text, fam in [("Amada Pikachu", "amada"), ("Topps Pikachu", "topps"), ("Tazos Pikachu", "tazo"), ("Topsun Pikachu", "topsun")]: assert claims.parse(text)["family"] == fam
+    for text, fam in [("Amada Pikachu", "amada"), ("Topps Pikachu", "topps"), ("Tazos Pikachu", "tazo"), ("Topsun Pikachu", "topsun"), ("第一パン ピカチュウ", "snack"), ("ポケモンキッズ ミュウ", "figure")]: assert claims.parse(text)["family"] == fam
     assert claims.parse("Topps Ho-Oh")["character"] == "Ho-Oh" and names.character("Raichu 26") == "Raichu"
+
+
+def test_later_pokemon_are_read_in_both_languages():
+    assert names.character("ニャオハ") == "Sprigatito" and names.characters("Quaxly & Fuecoco") == ["Quaxly", "Fuecoco"] and names.character("ポリゴン2") == names.character("ポリゴン２") == "Porygon2"

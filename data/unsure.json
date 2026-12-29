@@ -136,6 +136,14 @@
   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stickers_(Topps)"
  },
  {
+  "group": "Numbers",
+  "name": "Moncollé L Size, ML-27",
+  "known": "The caption says White Zygarde, Complete Forme.",
+  "why": "The picture beside it is labelled Dialga, Origin Forme.",
+  "settle": "A photo of the box.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_L_Size"
+ },
+ {
   "group": "Sets without a list",
   "name": "Carddass Anime series, 1998 and 1999 (360 cards)",
   "known": "The set and its size are confirmed.",
@@ -206,6 +214,46 @@
   "why": "The page is too long to be read in full, so those lists are missing.",
   "settle": "The country and set of any you own.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Pokémon Kids figures from 172 on",
+  "known": "Figures 1 to 171, the Anime Kids and the Character Kids are on file.",
+  "why": "The page is too long to be read in full, so later sets are missing.",
+  "settle": "Someone opening the page and copying the rest.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Kids"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Monster Collection figures, 2003 to 2006 and 2013 on",
+  "known": "The first, second, fourth and fifth series are on file, with Moncolle plus, L size and Get.",
+  "why": "The pages for the third and sixth series and Moncollé-EX name the series but don't list the figures.",
+  "settle": "A packaging leaflet or a published list.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Monster_Collection"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Arcade pieces: Battrio pucks, Tretta, Ga-Olé discs and Mezastar tags",
+  "known": "Bulbapedia has a page for most sets.",
+  "why": "Many of the pages were cut off or empty when I read them, so none are on file yet.",
+  "settle": "Say if you collect these and want them added.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Mezastar"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Poképeace wafer placards, November 2026",
+  "known": "Bandai confirms 26 designs.",
+  "why": "Bandai's page doesn't list them. A fan site does, but nothing backs it up.",
+  "settle": "A photo of the leaflet or the back of the packet.",
+  "url": "https://www.bandai.co.jp/candy/products/2026/4570117934568000.html"
+ },
+ {
+  "group": "Sets without a list",
+  "name": "Daiichi Pan bread stickers, dates and printed numbers",
+  "known": "All 239 series in the maker's catalogue are on file, with every name.",
+  "why": "The catalogue gives no release dates and doesn't say whether a number is printed.",
+  "settle": "Photos of any you own.",
+  "url": "https://www.daiichipan.co.jp/decochar/"
  },
  {
   "group": "Existence",
