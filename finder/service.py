@@ -4,6 +4,7 @@ import base64, json, threading, uuid
 from datetime import date
 from pathlib import Path
 from .browse import rows
+from .contributions import Contributions
 from .corrections import Corrections, fingerprint
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .library import Library
@@ -26,6 +27,7 @@ class Service:
         self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); self.library = Library(self.dir / "reference-images", {c.id for c in items}); self.engine = Engine(items, ROOT, self.library)
         if len(self.library): threading.Thread(target=self.library.prepare, daemon=True).start()        # the first start works out every picture's points
         self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items)
+        self.contributions = Contributions(self.dir, self.engine.items, self.library, self.profiles)
 
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""

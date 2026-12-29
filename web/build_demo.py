@@ -60,6 +60,7 @@ if __name__ == "__main__":
     for e in ex: e["photos"] = [small(base64.b64decode(u.split(",")[1])) for u in e["photos"]]
     js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), profiles=sample_profile(s), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     h = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    h = h.replace('<script src="/contribute.js"></script>\n', "")          # offering photos needs the PC app
     for f in ("core.js", "library.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
     h = h.replace('<link rel="stylesheet" href="/library.css">', "<style>\n" + (ROOT / "web/library.css").read_text(encoding="utf-8") + "</style>").replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
     (ROOT / "web/demo.html").write_text(h, encoding="utf-8")
