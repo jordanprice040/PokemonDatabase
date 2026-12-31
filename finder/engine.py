@@ -16,6 +16,8 @@ import re
 
 EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
 FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the other) to be more than a close call
+ALIKE = .5       # below this, a front shares points with the reference but not its picture. Drawn photos of the right card gave .63 and more, real photos of another one .37 and less
+STRANGE = .2     # with more of the front than this unaccounted for, it is another picture. The right card gave up to .09, another card in the same frame .31 and more
 BORDER_OFF = 60  # a border this far from the reference colour (0 to 255) is another colour, not another light
 SHOWN = 40       # unpictured entries listed at once for a text search
 FEW = {"the", "and", "with", "for", "card", "cards", "sticker", "stickers", "pokemon", "pokémon", "japanese", "vintage", "rare", "version", "from", "set"}
@@ -330,6 +332,11 @@ class Engine:
             if v["face"] == "front":
                 odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if c.get("finish") else ())
                 if odd: flags.append("Something in the " + " and ".join(sorted(set(odd))) + " is not on the reference: possibly an unlisted stamp or version, or something covering the card.")
+        if pics and not contra and not any(self._alike(c, v) for v in pics):
+            need["unlike"] = dict(item="", fields=["artwork"], ask="a sharp, straight photo of the front without glare"); flags.append("Some points line up, but most of the front doesn't look like the reference. It may be another item with the same frame or logo.")
+        if pics and not set(V.regions(c.layout, "front")) - {"border", "art"}:       # a kind of card nobody has measured
+            if c.get("finish"): need["unchecked"] = dict(item="", fields=["printing"], ask="close-ups of the lettering and small print, and compare them with the reference yourself"); flags.append("On this foil, only the outline of the picture was compared. A version with other lettering would look the same here.")
+            else: flags.append("The number and small print were not checked, because nobody has measured where they are on this kind of card.")
         for f in neither - {"border", "back"}: flags.append(f"The {name(f)} matches none of the known versions.")
         soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
         if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
@@ -343,6 +350,11 @@ class Engine:
         if not front and not contra: need.setdefault("front", dict(item="", fields=["artwork"], ask="a photo of the front"))
         return self._row(c, verdict, strength, sig, contra, need, flags)
 
+    def _alike(self, c, v):
+        """False if only a shared frame, logo or outline lines up. Foil throws other colours at every angle, so there only the detail counts."""
+        reg, ref = v["regs"][c.id], self.refs[c.id, "front"]
+        return V.likeness(reg, ref, v["blur"]) >= ALIKE and (bool(c.get("finish")) or V.strange_share(reg, ref, c.layout, v["blur"]) <= STRANGE)
+
     def _check_front(self, c, pics, contra, flags, need):
         """Hold every named part of the front against this item's own reference, whether or not a lookalike is on file."""
         seen: dict[str, list] = {}; offs = []; own = V.norm_number(c.get("card_number"))
@@ -354,6 +366,7 @@ class Engine:
             if v["number"] and v["number"][1] > .5 and v["number"][0] != own and c.get("card_number"):       # with no number on file there is nothing to disagree with
                 n = v["number"][0]; x = res.get("card_number", {})
                 if own and n == own.split("/")[0]: continue           # half a number is not a different number
+                if c.get("card_number") == NO_NUMBER and x.get("state") == "extra": contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
                 if own and x.get("r", 1) < .97: contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
                 flags.append(f"The number was read as {n}, but this item has {self._val(c, 'card_number')}.")
         if offs and min(offs) > BORDER_OFF:
