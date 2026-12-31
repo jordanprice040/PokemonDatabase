@@ -9,10 +9,11 @@ from .schema import Collectible, Fact
 REPO = "https://github.com/tcgdex/cards-database/tree/master/"
 LANGUAGE = {"en": "English", "ja": "Japanese"}
 FINISH = {"normal": "not holo", "holo": "holo", "reverse": "reverse holo"}
-UNNUMBERED = re.compile(r"ja (?:PMCG\d|neo\d|DP\d[ab]?)|\w\w miscp")      # nothing but the Pokédex number is printed on these
+UNNUMBERED = re.compile(r"ja (?:PMCG\d|neo\d|DP[1-5][ab]?)|\w\w miscp")      # nothing but the Pokédex number is printed on these
 NOTE = "Card facts from TCGdex. "
 SEREBII = "The name and number come from a list on Serebii.net, which doesn't say which versions exist. "
 BULBAPEDIA = "The name and place in the set come from a list on Bulbapedia, which doesn't say which versions exist. Small symbols after a name (G, GL, EX) may be missing. "
+POKEWIKI = "The name and place in the set come from a list on PokéWiki, in German, which doesn't say which versions exist. "
 MISNAMED = " The Japanese name in this list looks machine translated, so it may differ from the card."
 SECOND = "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/{}.json"
 # TCGdex's Japanese names for these sets are machine translations (Weezing became "pee"), so a Pokémon is named from its Pokédex number and the words around it from this list.
@@ -71,7 +72,7 @@ def load(path: Path) -> list[Collectible]:
             label = name if lang == "en" or name == sid else f"{name} ({sid})"
             base = {"product": fact("Pokémon Trading Card Game"), "set_name": fact(label), "language": fact(LANGUAGE[lang])} | ({"year": fact(year)} if year else {})
             plain = bool(UNNUMBERED.fullmatch(f"{lang} {sid}")); of = "" if count == "0" or "Promo" in name else "/" + count
-            note = (NOTE if src.startswith(REPO) else SEREBII if "serebii" in src else BULBAPEDIA if "bulbagarden" in src else "Which versions exist isn't listed. ") + ("The number in this list is a place in the set and isn't printed on the card." if plain else "The card prints the number of the older card it copies, not its place in this set." if sid in printed else "")
+            note = (NOTE if src.startswith(REPO) else SEREBII if "serebii" in src else BULBAPEDIA if "bulbagarden" in src else POKEWIKI if "pokewiki" in src else "Which versions exist isn't listed. ") + ("The number in this list is a place in the set and isn't printed on the card." if plain else "The card prints the number of the older card it copies, not its place in this set." if sid in printed else "")
             continue
         num, name, dex, codes = (x.strip() for x in l.split("|")); who = [EN[int(d) - 1] for d in dex.split(",") if d and 0 < int(d) <= len(EN)] or characters(name)
         ok = bool(also) and re.sub(r"^([A-Za-z]*)0+(?=\d)", r"\1", num).upper() not in but

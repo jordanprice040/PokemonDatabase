@@ -8,6 +8,7 @@
 # ~ field value                                facts for the lines below only (an empty ~ clears them)
 # 1-9=1-9                                      card numbers = Pokédex numbers
 # 12: Name, Name                               names counted up from 12 (use | between names that contain a comma)
+# id prism                                     ids below end in this word, for entries whose finish was taken out after collections had saved them
 # skip 6, 25                                   already in the catalogue with more detail
 # list index                                   the number is the checklist position, not a number known to be printed on the card
 # list order                                   the source gives no number at all
@@ -67,6 +68,8 @@ list index
 & https://www.psacard.com/psasetregistry/non-sports/company-sets/1997-pocket-monsters-carddass/composition/18328 | name; card_number dex; product; year; language; maker
 & https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | artwork
 & https://sleevenocardbehind.com/bandai-carddass-pokemon-cards-detailed-collectors-guide/ | set_name; finish | 3, 6, 36, 40, 55, 57-58, 69
+& https://wiki.pokemoncentral.it/Carddass_Pok%C3%A9mon_Parte_3 | name; set_name; card_number dex; product; year; language; maker
+& https://wiki.pokemoncentral.it/Carddass_Pok%C3%A9mon_Parte_3 | finish | 3, 6, 36, 40, 55, 57-58, 69
 ? The number printed as "FILE No." is the Pokédex number, not the checklist position.
 skip 6
 list index
@@ -1200,11 +1203,17 @@ list order
 
 @ mc1 | figure | https://bulbapedia.bulbagarden.net/wiki/MC_First_Generation | Monster Collection first series figure
 = product Monster Collection; set_name first series; maker Tomy
+& https://toyzinger.com/en/pokemon/checklist-pokemon-tomy-kanto/ | name; product; maker | 1-28
 ? The page gives 1997 for the series as a whole, not for each figure.
 01: Charizard|Venusaur|Blastoise|Nidoking|Clefairy|Pikachu|Moltres|Articuno|Zapdos|Dragonite|Gyarados|Mewtwo|Snorlax|Electabuzz|Lapras|Squirtle|Raichu|Eevee|Mew|Vulpix|Jigglypuff|Charmander|Flareon|Poliwhirl|Chansey|Porygon|Gengar|Wigglytuff|Abra|Meowth|Clefable + Poké Doll|Cubone + Thick Club|Farfetch'd + Stick|Scyther + Poké Ball|Vaporeon + Great Ball|Jolteon + Master Ball|Omastar + Helix Fossil|Kabutops + Dome Fossil|Aerodactyl + Old Amber|Metapod + Butterfree|Kakuna + Beedrill|Geodude + Golem|Psyduck + Golduck|Seel + Dewgong|Sandshrew + Sandslash|Rattata + Raticate|Slowpoke + Slowbro|Growlithe + Arcanine|Horsea + Seadra|Poliwag + Poliwrath|Venonat + Venomoth|Hitmonchan + Hitmonlee|Gloom + Vileplume|Mankey + Primeape|Machop + Machamp|Pidgey + Pidgeot|Ekans + Arbok|Dratini + Dragonair|Drowzee + Hypno|Jynx + Mr. Mime|Surfing Pikachu|Kadabra + Alakazam|Goldeen + Seaking|Spearow + Fearow|Togepi|Charmeleon + Wartortle|Doduo + Dodrio|Starmie + Staryu|Bulbasaur + Ivysaur|Lickitung + Tangela|Koffing + Weezing|Rapidash + Ponyta|Krabby + Kingler|Caterpie + Weedle|Paras + Parasect|Pidgeotto + Marowak|Diglett + Dugtrio|Persian + Ninetales|Shellder + Cloyster|Kangaskhan + Tauros|Exeggutor + Exeggcute|Chikorita|Totodile|Cyndaquil|Snubbull|Mareep|Stantler|Wooper + Quagsire|Sunflora + Sunkern|Espeon + Umbreon|Bayleef + Meganium|Croconaw + Feraligatr|Quilava + Typhlosion|Lugia|Ho-Oh|Pikachu + Pichu
 
 @ mc2 | figure | https://bulbapedia.bulbagarden.net/wiki/MC_Second_Generation | Monster Collection second series figure
 = product Monster Collection; set_name second series; maker Tomy
+& https://w.atwiki.jp/pokemoncolle/pages/13.html | name; product | 1-50
+& https://w.atwiki.jp/pokemoncolle/pages/14.html | name; product | 51-100
+& https://w.atwiki.jp/pokemoncolle/pages/15.html | name; product | 101-151
+& https://w.atwiki.jp/pokemoncolle/pages/16.html | name; product | 152-200
+& https://w.atwiki.jp/pokemoncolle/pages/17.html | name; product | 202-251
 ? The page gives no years.
 skip 201
 1-251=1-251
@@ -1919,12 +1928,12 @@ suffix /PCG-P
 
 @ sealdass2 | sealdass | owner | Sealdass Part 1
 = product Bandai Sealdass stickers; set_name Part 1; year 1997; language Japanese; maker Bandai
-? The list card of Part 1 names this seal. One price list puts it in Part 2 (https://www.pokeinvest.io/set/japanese-sealdass-series-2).
+? The list card of Part 1 names this seal.
 6=6
 
 @ sealdass | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
 = product Bandai Sealdass stickers; language Japanese; maker Bandai
-? The number is the Pokédex number. The list card of Part 1 doesn't name this seal, so it is from Part 2, 3 or 4, and no source read says which. Two price lists put number 87 in different parts.
+? The number is the Pokédex number. The list card of Part 1 doesn't name this seal, so it is from Part 2, 3 or 4, and no source read says which.
 26=26; 39=39; 65=65; 87=87
 
 @ sealdassmini | sealdass | owner | Sealdass Part 1 mini seal sheet
@@ -1936,32 +1945,36 @@ mini 03: Slowpoke/Slowbro/Gastly/Haunter/Gengar
 mini 04: Magnemite/Magneton/Electabuzz/Jolteon/Zapdos
 mini 05: Pikachu/Raichu/Voltorb/Electrode
 
-@ sealdass2 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-2 | Sealdass Part 2
-= product Bandai Sealdass stickers; set_name Part 2; year 1997; language Japanese; maker Bandai
-& https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
-? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+@ sealdass2 | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
+= product Bandai Sealdass stickers; language Japanese; maker Bandai
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The list card of Part 1 doesn't name this seal, so it is from Part 2, 3 or 4, and no usable source says which. The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
 10=10; 11=11; 12=12; 13=13; 14=14; 15=15; 19=19; 20=20; 23=23; 24=24; 35=35; 36=36; 40=40; 41=41; 42=42; 46=46; 47=47; 48=48; 49=49; 50=50; 51=51; 63=63; 64=64; 66=66; 67=67; 68=68; 74=74; 75=75; 76=76; 95=95; 96=96; 97=97; 122=122; 124=124; 126=126; 132=132
-~ finish prism
+id prism
 25=25; 143=143
 
-@ sealdass3 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-3 | Sealdass Part 3
-= product Bandai Sealdass stickers; set_name Part 3; year 1998; language Japanese; maker Bandai
-& https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
-? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+@ sealdass3 | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
+= product Bandai Sealdass stickers; language Japanese; maker Bandai
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The list card of Part 1 doesn't name this seal, so it is from Part 2, 3 or 4, and no usable source says which. The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
 7=7; 8=8; 43=43; 44=44; 45=45; 54=54; 55=55; 59=59; 60=60; 61=61; 62=62; 69=69; 70=70; 71=71; 72=72; 73=73; 79=79; 80=80; 86=86; 90=90; 91=91; 98=98; 99=99; 116=116; 117=117; 118=118; 119=119; 120=120; 121=121; 129=129; 131=131; 147=147; 148=148; 149=149; 150=150
-~ finish prism
-9=9; 130=130; 144=144; 145=145; 146=146; 150=150
+id prism
+9=9; 130=130; 144=144; 145=145; 146=146
 
-@ sealdass4 | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-4 | Sealdass Part 4
-= product Bandai Sealdass stickers; set_name Part 4; year 1998; language Japanese; maker Bandai
-& https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | name; card_number; product; language; maker; year
-? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
+@ sealdass4 | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
+= product Bandai Sealdass stickers; language Japanese; maker Bandai
+? The number is the Pokédex number, and the name is printed in Roman letters (Fushigibana for Venusaur). The list card of Part 1 doesn't name this seal, so it is from Part 2, 3 or 4, and no usable source says which. The set has 186 pieces in four parts, with 26 type cards and 7 evolution seals that no source lists by name.
 16=16; 17=17; 18=18; 21=21; 22=22; 81=81; 82=82; 83=83; 84=84; 85=85; 88=88; 89=89; 92=92; 93=93; 94=94; 100=100; 101=101; 109=109; 110=110; 137=137; 138=138; 139=139; 140=140; 141=141; 142=142
-~ finish prism
+id prism
 151=151
 
-@ sealdass2sp | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-2 | Sealdass Part 2
-= product Bandai Sealdass stickers; set_name Part 2; year 1997; language Japanese; maker Bandai
+@ sealdass3 | sealdass | https://www.hiddentemplecollectibles.com/pages/codex-bandai-carddass-and-sealdass | Sealdass
+= product Bandai Sealdass stickers; language Japanese; maker Bandai
+? A second entry for the same Mewtwo seal, kept so that collections that saved it still work. No usable source says how the two differ.
+id prism
+150=150
+
+@ sealdass2sp | sealdass | https://www.pokeinvest.io/set/japanese-sealdass-series-2 | Sealdass
+= product Bandai Sealdass stickers; language Japanese; maker Bandai
+? Only a price list names this seal, so its part and finish are left out.
 list order
 1: Pikachu (Surfing)
 
@@ -2940,7 +2953,7 @@ list order
 
 @ topvs | snack | owner | Top Seika card
 = product Top Seika anime cards; language Japanese; maker Top Seika; back green
-? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card.
+? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card. The backs said トップサン until autumn 1998 and トップ after that (https://dittodan.neocities.org/topsun).
 ~ printing brand トップ; finish prism; artwork Pikachu and Squirtle
 025: Pikachu
 ~ printing brand トップサン; artwork Charizard and Gengar
@@ -2948,12 +2961,14 @@ list order
 
 @ topvsgs | snack | owner | Top Seika card
 = product Top Seika anime cards; language Japanese; maker Top Seika; printing brand トップ; back black; artwork Jumpluff and Wooper
-? The year is not printed on the card.
+& https://dittodan.neocities.org/topsun | year 2000; set_name Gold, Silver and Crystal VS cards; border brown
+? The year is not printed on the card. It comes from a collector's guide, which gives this border to the VS cards of 2000.
 189: Jumpluff
 
 @ topvsag | snack | owner | Top Seika Advanced Generation card
 = product Top Seika anime cards; set_name Advanced Generation; language Japanese; maker Top Seika; printing brand トップ
-? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card.
+& https://dittodan.neocities.org/topsun | border pink; year 2004
+? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card. A collector's guide gives pink borders to 2004, and green borders to a later run with no date (https://dittodan.neocities.org/topsun).
 ~ artwork Kirlia and Gengar; border green; back silver
 035: Kirlia
 ~ artwork Skitty and Zigzagoon
@@ -2962,5 +2977,74 @@ list order
 
 @ topvsdp | snack | owner | Top Seika Diamond & Pearl card
 = product Top Seika anime cards; set_name Diamond & Pearl; language Japanese; maker Top Seika; printing brand トップ; border blue; back blue; artwork Murkrow and Riolu
+& https://dittodan.neocities.org/topsun | set_name; border
 ? The front shows two Pokémon, and the number and name are of the first. The year is not printed on the card.
 042: Murkrow
+
+# Shogakukan's paper stamps, cut out of its school magazines and pasted in an album. Read on 2026-12-29.
+
+@ stamp97 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/original-campaign | Shogakukan stamp, Original campaign,
+= product Shogakukan Pokémon stamps; set_name Original campaign; year 1997; language Japanese; maker Shogakukan
+? Six sheets of 36 stamps came with the magazines from April to September 1997, so some Pokémon were printed more than once. The album had one space for each Pokémon.
+1-151=1-151
+
+@ stamp97b | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/blue-campaign | Shogakukan stamp, Blue campaign,
+= product Shogakukan Pokémon stamps; set_name Blue campaign; year 1997; language Japanese; maker Shogakukan
+? Five sheets sorted by type, from October 1997 to February 1998, and a small sheet for Mew. The album counted 151 stamps.
+list order
+1-150=1-150
+~ marks golden sheet
+151=151
+
+@ stamp03 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/ruby-sapphire-campaign | Shogakukan stamp, Ruby & Sapphire campaign,
+= product Shogakukan Pokémon stamps; set_name Ruby & Sapphire campaign; year 2003; language Japanese; maker Shogakukan
+? One stamp for each of the 201 Pokémon from Treecko to Jirachi in the Hoenn Pokédex. Several were printed more than once with the same picture.
+list order
+1-201=252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,63,64,65,290,291,292,293,294,295,296,297,118,119,129,130,298,183,184,74,75,76,299,300,301,41,42,169,72,73,302,303,304,305,306,66,67,68,307,308,309,310,311,312,81,82,100,101,313,314,43,44,45,182,84,85,315,316,317,318,319,320,321,322,323,218,219,324,88,89,109,110,325,326,27,28,327,227,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,174,39,40,349,350,351,120,121,352,353,354,355,356,357,358,359,37,38,172,25,26,54,55,360,202,177,178,203,231,232,127,214,111,112,361,362,363,364,365,366,367,368,369,222,170,171,370,116,117,230,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385
+
+@ stampsheet97 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/original-campaign | Shogakukan stamp sheet, Original campaign,
+= product Shogakukan Pokémon stamps; set_name Original campaign; year 1997; language Japanese; maker Shogakukan; size full sheet
+& https://sites.google.com/view/pokemonstamps/1997/red-version-set | name; product; set_name; year; language; maker
+? Named after its first stamp. 36 stamps.
+list order
+1: Bulbasaur, Charmander, Squirtle, Clefable, Raichu, Mew
+
+@ stampsheet97b | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/blue-campaign | Shogakukan stamp sheet, Blue campaign,
+= product Shogakukan Pokémon stamps; set_name Blue campaign; year 1997; language Japanese; maker Shogakukan; size full sheet
+? Named after its first stamp. The small golden Mew sheet came in March 1998 by one guide and in 1999 by another.
+list order
+1: Bulbasaur, Charmander, Squirtle, Eevee, Mewtwo, Mew
+
+@ stampsheet98 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/complete-campaign | Shogakukan stamp sheet, Complete campaign,
+= product Shogakukan Pokémon stamps; set_name Complete campaign; year 1998; language Japanese; maker Shogakukan; size full sheet
+? Named after its first stamp. The six sheets hold 243 different stamps, which no source lists by name.
+list order
+1: Venusaur, Charizard, Blastoise, Pikachu, Clefairy, Mew
+
+@ stampsheet98s | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/stadium-campaign | Shogakukan stamp sheet, Stadium campaign,
+= product Shogakukan Pokémon stamps; set_name Stadium campaign; year 1998; language Japanese; maker Shogakukan; size full sheet
+? Named after its first stamp. The sheets hold 160 different stamps, with four pictures of each Pokémon that can be used in the game. The Mew sheet came in April 1999.
+list order
+1: Pikachu, Scyther, Electrode, Pinsir, Cloyster, Mew
+
+@ stampsheet99 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/gs-presheets | Shogakukan stamp sheet, Gold & Silver pre-sheets,
+= product Shogakukan Pokémon stamps; set_name Gold & Silver pre-sheets; year 1999; language Japanese; maker Shogakukan; size full sheet
+list order
+1: Slowking/Marill, Bellossom/Hoothoot, Ledyba/Togepi, Lugia/Elekid
+
+@ stampsheet00 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/gold-silver-campaign | Shogakukan stamp sheet, Gold & Silver campaign,
+= product Shogakukan Pokémon stamps; set_name Gold & Silver campaign; year 2000; language Japanese; maker Shogakukan; size full sheet
+? Named after its large stamp. The eleven sheets hold 280 different stamps, which no source lists by name. The Celebi and Mew sheet came in January 2001.
+list order
+1: Meganium, Typhlosion, Feraligatr, Mewtwo, Togepi, Raikou, Entei, Suicune, Lugia, Ho-Oh, Celebi/Mew
+
+@ stampsheet03 | other | https://pokemonhistorian.com/shogakukan-pokemon-stamps/ruby-sapphire-campaign | Shogakukan stamp sheet, Ruby & Sapphire campaign,
+= product Shogakukan Pokémon stamps; set_name Ruby & Sapphire campaign; year 2003; language Japanese; maker Shogakukan; size full sheet
+& https://sites.google.com/view/pokemonstamps/2003/ruby-sapphire-set | name; product; set_name; year; language; maker
+list order
+1: Kyogre, Groudon, Latios, Latias, Jirachi/Rayquaza
+
+@ stampsheet06 | other | https://sites.google.com/view/pokemonstamps/2006/diamond-pearl-set | Shogakukan stamp sheet, Diamond & Pearl campaign,
+= product Shogakukan Pokémon stamps; set_name Diamond & Pearl campaign; year 2006; language Japanese; maker Shogakukan; size full sheet
+list order
+1: Palkia/Dialga, Infernape, Empoleon, Torterra, Lucario
