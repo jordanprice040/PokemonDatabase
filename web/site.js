@@ -50,20 +50,21 @@
     const s = await store.status(), kept = await navigator.storage?.persisted?.().catch(() => false)
     $('backup').innerHTML = `<div><h2>Backup</h2><p>Your collection, wishlist, binders and photos are saved in this browser on this device, and nowhere else. ${kept ? 'The browser has agreed to keep them, but clearing its data still deletes them.' : 'Clearing the browser’s data deletes them, and some browsers clear sites you haven’t opened for a while.'}</p><p role="status"><b>${esc(told)}</b></p>
     <div class="sec"><h3>Save a backup</h3><p>${s.at ? `Last backup: ${esc(s.at)}. ${s.unsaved ? `${n(s.unsaved)} ${s.unsaved === 1 ? 'change' : 'changes'} since then.` : 'Nothing has changed since then.'}` : 'You haven’t made a backup on this device yet.'} The file holds every profile and photo, so keep it somewhere private.</p><button class="main" id="b-save">Save a backup file</button></div>
-    <div class="sec"><h3>Bring in a backup</h3><p>Use this to move to a new phone or computer, or to bring in a collection from the PC app. Nothing here is replaced: a profile that differs is added beside the one you have.</p><label>Backup file<input type="file" id="b-file" accept=".json,application/json"></label></div><p class="err" id="b-err" role="alert"></p></div>`
-    const run = async (el, f) => { el.disabled = true; told = ''; $('b-err').textContent = ''; try { await f(); await backupPage() } catch (e) { if (e.name !== 'AbortError') $('b-err').textContent = e.message; el.disabled = false } }
+    <div class="sec"><h3>Bring in a backup</h3><p>Use this to move to a new phone or computer, or to bring in a collection from the PC app. Nothing here is replaced: a profile that differs is added beside the one you have.</p><label>Backup file<input type="file" id="b-file" accept=".json,application/json"></label></div><p class="err" id="b-err" role="alert"></p><p id="b-some" hidden><button type="button">Bring it in without the missing photos</button></p></div>`
+    const run = async (el, f) => { el.disabled = true; told = ''; $('b-err').textContent = ''; $('b-some').hidden = true; try { await f(); await backupPage() } catch (e) { if (e.name !== 'AbortError') { $('b-err').textContent = e.message; $('b-some').hidden = e.code !== 'missing-photos' } el.disabled = false } }
     $('b-save').onclick = e => run(e.target, async () => {
       const b = await store.backup(); await save(b.file)
-      await b.done(); told = 'Backup file made. Check that it is where you want it.'; say('')
+      await b.done(); told = `Backup file made. Check that it is where you want it.${b.lost.length ? ` ${n(b.lost.length)} ${b.lost.length === 1 ? 'photo is' : 'photos are'} no longer in this browser, so the file does not hold ${b.lost.length === 1 ? 'it' : 'them'}. The first is the photo of “${b.lost[0].item}”.` : ''}`; say('')
     })
-    $('b-file').onchange = e => e.target.files[0] && run(e.target, async () => {
-      const r = await store.restore(e.target.files[0]), items = r.add.reduce((a, p) => a + Object.keys(p.owned).length, 0); await lib.reload(r.add[0]?.id)
-      told = r.add.length ? `Brought in ${r.add.map(p => p.name).join(', ')}, with ${n(items)} ${items === 1 ? 'item' : 'items'}.` : 'Everything in that file is already here.'
+    let last = null; $('b-file').onchange = e => { last = e.target.files[0]; if (last) bringIn(e.target); e.target.value = '' }; $('b-some').querySelector('button').onclick = e => bringIn(e.target, true)
+    const bringIn = (el, without) => run(el, async () => {
+      const r = await store.restore(last, without), items = r.add.reduce((a, p) => a + Object.keys(p.owned).length, 0); await lib.reload(r.add[0]?.id).catch(() => say('The backup is saved here, but this page could not show it. Reload the page.'))
+      told = r.add.length ? `Brought in ${r.add.map(p => p.name).join(', ')}, with ${n(items)} ${items === 1 ? 'item' : 'items'}.` : 'Everything in that file is already here.'; if (r.lost) told += ` ${n(r.lost)} ${r.lost === 1 ? 'photo' : 'photos'} could not come along, because the backup file doesn’t hold ${r.lost === 1 ? 'it' : 'them'}.`
     })
   }
 
   function credits() {
-    $('credits').innerHTML = `<h2>Sources and credits</h2><p>The catalogue holds facts such as names, numbers and years. Each entry links to the page its facts came from, or says that they were read from a real item. It has no pictures taken from those pages.</p>${info.sources.map(s => `<div class="card"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${n(s.count)} entries. ${esc(s.note)}${s.licence ? ` <a href="${esc(s.licence)}" target="_blank" rel="noopener license">${esc(s.licence_name)}</a>` : ''}</p><p class="dim">File: <a href="data/${esc(s.key)}.json">${esc(s.key)}.json</a></p></div>`).join('')}<p class="dim" style="margin-top:18px">Catalogue version ${esc(info.version)}, made ${esc(info.made)}.</p>`
+    $('credits').innerHTML = `<h2>Sources and credits</h2><p>The catalogue holds facts such as names, numbers and years. Each entry links to the page its facts came from, or says that they were read from a real item. ${info.pictures ? `${n(info.pictures)} ${info.pictures === 1 ? 'entry has a picture' : 'entries have a picture'}, shown with permission or under an open licence and credited beside it.` : 'It has no pictures taken from those pages.'}</p>${info.sources.map(s => `<div class="card"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3><p>${n(s.count)} entries. ${esc(s.note)}${s.licence ? ` <a href="${esc(s.licence)}" target="_blank" rel="noopener license">${esc(s.licence_name)}</a>` : ''}</p><p class="dim">File: <a href="data/${esc(s.key)}.json">${esc(s.key)}.json</a></p></div>`).join('')}<p class="dim" style="margin-top:18px">Catalogue version ${esc(info.version)}, made ${esc(info.made)}.</p>`
   }
 
   // A tap while the catalogue is still loading is remembered, and route() opens that page once it is ready.
@@ -72,7 +73,7 @@
   // ---- start ---------------------------------------------------------------------------------------------
   const part = late => Promise.all(info.sources.filter(s => !!s.late === late).map(s => get(`data/${s.key}.json`)))
   try {
-    info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; const late = info.sources.some(s => s.late)
+    info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; if (info.pictures) m.catalog.display = await get('data/pictures.json'); const late = info.sources.some(s => s.late)
     store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge, () => lib?.sync())
     lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); Review({ $, esc, lib, list: await get('data/unsure.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();

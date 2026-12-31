@@ -6,6 +6,8 @@ python bench/real_photos.py --rehearse      the same steps on drawn cards, to ch
 The folder holds:
 - cards.csv: id, version, pair, layout, title, then any catalogue fields (card_number, back, border, marks, printing, ...).
   Two copies of the same version share a `version`. The first one's scan is the reference and the other copy only supplies photos.
+  `absent` = yes, optional: an item that has no reference on purpose. It needs photos and no scan, and any claim about it is wrong.
+  `family`, optional: how the results are grouped. Without it they are grouped by layout.
 - <id>_scan.jpg and, if the back matters, <id>_scan_back.jpg
 - <id>_photo1.jpg, <id>_photo2.jpg and so on; backs are <id>_photo_back.jpg
 - layouts.json, optional: where to look on a real card of each kind, as in finder/layouts.py. Measured on the scans only.
@@ -13,9 +15,10 @@ The folder holds:
 
 What it asks of each card: one photo at a time, all its photos together, and all its photos with its own scan taken away.
 In the last one any claim is wrong, because only lookalikes are left.
+A photo that is also a scan stops the run, so a card is never tested on the picture it is compared with.
 The first full run is kept as results_first.json and never replaced: changes made after it have seen the answers.
 """
-import csv, json, sys, tempfile
+import csv, hashlib, json, statistics, sys, tempfile, time
 from datetime import datetime
 from pathlib import Path
 import cv2, numpy as np
@@ -40,9 +43,10 @@ def read(d):
     (d / "prepared").mkdir(exist_ok=True); refs, shots = {}, []
     if len({r["id"] for r in rows}) != len(rows): bad.append("cards.csv uses an id twice")
     for r in rows:
-        i, ver = r["id"], r.get("version") or r["id"]
+        i, ver = r["id"], r.get("version") or r["id"]; absent = (r.get("absent") or "").strip().lower() in ("yes", "true", "1")
         if r["layout"] not in layouts.FRONT: layouts.FRONT[r["layout"]] = PLAIN; print(f"note: no measured layout for {r['layout']}, so only the picture and border are compared")
-        if ver not in refs:
+        if absent and (pictures(d, f"{i}_scan") or r.get("version")): bad.append(f"{i} is marked absent, so it can't have a scan or a version")
+        if not absent and ver not in refs:
             images = {}
             for face, stem in (("front", f"{i}_scan"), ("back", f"{i}_scan_back")):
                 p = next(iter(pictures(d, stem)), None)
@@ -58,18 +62,27 @@ def read(d):
             refs[ver] = Collectible(ver, r["title"], r["layout"], facts, images, r["layout"])
         ps = [p for p in pictures(d, f"{i}_photo*")]
         if not ps: bad.append(f"{i} has no photos")
-        shots.append(dict(id=i, version=ver, pair=r.get("pair", ""), copy=i if any(s["version"] == ver for s in shots) else "", photos=ps))
+        shots.append(dict(id=i, version=None if absent else ver, family=(r.get("family") or "").strip() or r["layout"], pair=r.get("pair", ""), copy=i if any(s["version"] == ver for s in shots) else "", photos=ps))
+    scans = {hashlib.sha256(p.read_bytes()).digest(): p.name for p in d.iterdir() if p.suffix.lower() in PICTURES and p.stem.endswith(("_scan", "_scan_back"))}
+    bad += [f"{p.name} is the same file as {scans[h]}. Take a separate photo" for s in shots for p in s["photos"] if (h := hashlib.sha256(p.read_bytes()).digest()) in scans]
     if bad: raise SystemExit("Fix these first:\n- " + "\n- ".join(bad))
     return refs, shots
 
 
 def ask(eng, how, s, ps, truth):
-    r = eng.identify([p.read_bytes() for p in ps]); o = r["outcome"]
+    data = [p.read_bytes() for p in ps]; began = time.perf_counter(); r = eng.identify(data); took = time.perf_counter() - began; o = r["outcome"]
     claims = {c["id"]: c["verdict"] for c in r["candidates"] if c["verdict"] in CLAIM}
     kind = "wrong" if set(claims) - {truth} else "right" if claims else "held back"
-    top = next((c for c in r["candidates"] if c["id"] == truth), None)
-    return dict(card=s["id"], pair=s["pair"], how=how, photos=[p.name for p in ps], truth=truth, result=kind, claims=claims, says=o["text"],
+    top = next((c for c in r["candidates"] if c["id"] == truth), None); level = "exact" if "exact" in claims.values() else "probable" if claims else "insufficient"
+    return dict(card=s["id"], pair=s["pair"], family=s["family"], how=how, level=level, rank=r["candidates"].index(top) + 1 if top else 0, seconds=round(took, 2), photos=[p.name for p in ps], truth=truth, result=kind, claims=claims, says=o["text"],
                 found_picture=[x["face"] for x in r["photos"]], number_read=[x["number_read"] for x in r["photos"]], points=top["strength"] if top else 0, flags=top["flags"] if top else [])
+
+
+def metrics(rows):
+    """The counts to judge the matcher by. `known` had its own reference on file, `unknown` had not, so for those holding back is the right answer."""
+    known, un = [r for r in rows if r["truth"]], [r for r in rows if not r["truth"]]; n = lambda rs, level, kind: sum(r["level"] == level and r["result"] == kind for r in rs)
+    return dict(known=len(known), exact_right=n(known, "exact", "right"), probable_right=n(known, "probable", "right"), exact_wrong=n(rows, "exact", "wrong"), probable_wrong=n(rows, "probable", "wrong"), held_back=n(known, "insufficient", "held back"),
+                ranked_first=sum(r["rank"] == 1 for r in known), ranked_top_3=sum(0 < r["rank"] <= 3 for r in known), unknown=len(un), unknown_held_back=n(un, "insufficient", "held back"), median_seconds=statistics.median(r["seconds"] for r in rows) if rows else 0)
 
 
 def run(d):
@@ -79,11 +92,12 @@ def run(d):
             if not p.stem.endswith("_back"): rows.append(ask(eng, "one photo", s, [p], s["version"]))
         rows.append(ask(eng, "all photos", s, s["photos"], s["version"]))
     for s in shots:
-        rows.append(ask(Engine([c for c in refs.values() if c.id != s["version"]], d), "own scan removed", s, s["photos"], None))
+        if s["version"]: rows.append(ask(Engine([c for c in refs.values() if c.id != s["version"]], d), "own scan removed", s, s["photos"], None))
     for r in rows: print(f"{r['result']:9} {r['how']:16} {r['card']:14} {r['claims'] or '-'}  {r['says'][:110]}")
     summary = {h: {k: sum(r["how"] == h and r["result"] == k for r in rows) for k in ("right", "held back", "wrong")} for h in ("one photo", "all photos", "own scan removed")}
-    print(json.dumps(summary, indent=1)); print(f"{len(refs)} versions in the test. The app's full catalogue holds many more, so it will answer 'exact' less often than this.")
-    out = json.dumps(dict(at=datetime.now().isoformat(timespec="seconds"), versions=len(refs), summary=summary, rows=rows), ensure_ascii=False, indent=1)
+    measured = {"all": metrics(rows), "by family": {f: metrics([r for r in rows if r["family"] == f]) for f in sorted({r["family"] for r in rows})}}
+    print(json.dumps(summary, indent=1)); print(json.dumps(measured, indent=1)); print(f"{len(refs)} versions in the test. The app's full catalogue holds many more, so it will answer 'exact' less often than this.")
+    out = json.dumps(dict(at=datetime.now().isoformat(timespec="seconds"), versions=len(refs), summary=summary, metrics=measured, rows=rows), ensure_ascii=False, indent=1)
     (d / "results.json").write_text(out, encoding="utf-8")
     if not (d / "results_first.json").exists(): (d / "results_first.json").write_text(out, encoding="utf-8")
     return summary, rows

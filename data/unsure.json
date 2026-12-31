@@ -144,15 +144,6 @@
   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stickers_(Topps)"
  },
  {
-  "id": "moncolle-l-size-ml-27",
-  "group": "Numbers",
-  "name": "Moncollé L Size, ML-27",
-  "known": "The caption says White Zygarde, Complete Forme.",
-  "why": "The picture beside it is labelled Dialga, Origin Forme.",
-  "settle": "A photo of the box.",
-  "url": "https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_L_Size"
- },
- {
   "id": "carddass-anime-series-1998-1999-360",
   "group": "Sets without a list",
   "name": "Carddass Anime series, 1998 and 1999 (360 cards)",
@@ -250,24 +241,6 @@
   "why": "The pages for the third and sixth series and Moncollé-EX name the series but don't list the figures.",
   "settle": "A packaging leaflet or a published list.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Monster_Collection"
- },
- {
-  "id": "mezastar-tags-sets-3-4-4",
-  "group": "Sets without a list",
-  "name": "Mezastar tags: sets 3 and 4-4, and the ends of 2-2, 2-3, 2-4, 3-1 to 3-5, 4-1 to 4-3 and 4-5",
-  "known": "The first part of most of these sets is in the catalogue, and all of the other sets read so far.",
-  "why": "The source pages are too long to read to the end, or have no list yet.",
-  "settle": "The checklist on the game's website, or photos of tags past the numbers listed.",
-  "url": "https://bulbapedia.bulbagarden.net/wiki/Set_3_(Mezastar)"
- },
- {
-  "id": "ga-ole-grand-rush-set-2",
-  "group": "Sets without a list",
-  "name": "Ga-Olé Grand Rush set 2",
-  "known": "The set exists. The sets around it are in the catalogue.",
-  "why": "The source page could not be opened.",
-  "settle": "The set list, or photos of any GR2 disks you own.",
-  "url": "https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_2_(Ga-Ol%C3%A9)"
  },
  {
   "id": "battrio-v05-star-pucks-two-snivy",
@@ -529,15 +502,6 @@
   "why": "The three advance designs are not described.",
   "settle": "Photos of any you own.",
   "url": "https://folio.fyi/blog/pokepark-pokemon-cards"
- },
- {
-  "id": "pokemon-frienda-2-5-040-3",
-  "group": "Numbers",
-  "name": "Pokémon Frienda 2-5-040 and 3-2-048",
-  "known": "The picks exist.",
-  "why": "The one list found seems to give the wrong Pokémon for both.",
-  "settle": "A photo of either pick.",
-  "url": "https://serebii.net/frienda/sets/"
  },
  {
   "id": "japanese-official-cards-2003-2016-some",

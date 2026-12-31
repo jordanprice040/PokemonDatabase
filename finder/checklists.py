@@ -102,6 +102,7 @@ def load(path: str | Path) -> list[Collectible]:
 
 
 def _entries(st, n, name):
+    was = re.fullmatch(r"(.*\S) \{was (.+)\}", name); name, first = (was[1], was[2]) if was else (name, name)       # the id keeps the name it was first saved under
     who = " / ".join(characters(name)); shown = name.replace("/", " / ")
     for v in st["vers"]:
         f = st["base"] | st["extra"] | v; notes = list(st["notes"])
@@ -122,5 +123,5 @@ def _entries(st, n, name):
                 if k in facts: facts[k].also.append(url)
                 elif k in state: facts[k] = Fact(state[k], "hand_checked" if url == OWNER else "documented", url)
         title = f"{st['title'].rstrip(',')} {shown}" + (f" {num}" if st["num"] == "card" else "") + (f" ({tail})" if tail else "")
-        yield Collectible(id="-".join(filter(None, [st["key"], _slug(n if re.search(r"\d[a-z]?$", n) else f"{n} {name}"), _slug(st["extra"].get("finish", "")), _slug(st["old"]), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
+        yield Collectible(id="-".join(filter(None, [st["key"], _slug(n if re.search(r"\d[a-z]?$", n) else f"{n} {first}"), _slug(st["extra"].get("finish", "")), _slug(st["old"]), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
                           facts=facts, notes=" ".join([*notes, NO_PHOTO]))

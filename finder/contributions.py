@@ -7,7 +7,7 @@ Two questions are kept apart: may the photo be shown, and does it prove the exac
 reviewer ticked, so a photo that leaves a lookalike standing can't be shown by mistake.
 """
 from __future__ import annotations
-import base64, json, re, uuid
+import base64, json, re, sys, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 import cv2, numpy as np
@@ -118,6 +118,10 @@ def look_hash(im) -> str:
 class Contributions:
     def __init__(self, folder: Path, items: dict[str, Collectible], library=(), profiles=None):
         self.dir, self.items, self.library, self.profiles = folder / "contributions", items, library, profiles; self._groups = None
+        for f in self.dir.glob("*/record.json"):          # a picture that was open somewhere when it was taken back
+            try:
+                if json.loads(f.read_text(encoding="utf-8")).get("status") == WITHDRAWN: self._clear(f.parent.name)
+            except (OSError, ValueError, AttributeError) as e: print(f"{f.parent.name}: {e}", file=sys.stderr)
 
     # ---- lookalikes ------------------------------------------------------------------
     def _key(self, c):
@@ -202,7 +206,9 @@ class Contributions:
         r = dict(id=sid, item=iid, title=c.title, by=by, credit=_text(d.get("credit"), 60), ai=boxes.get("ai") is True, note=_text(d.get("note"), 1000), sent=now(), status=WAITING, reason="",
                  agreed=dict(version=TERMS, at=now(), boxes=sorted(BOXES)), photos=[p for p, *_ in ready], reviews=[], test=old["test"] if old else True, history=(old["history"] + old["reviews"]) if old else [])
         self._write(r)
-        for p in old["photos"] if old else (): self._erase(sid, p)
+        try:
+            for p in old["photos"] if old else (): self._erase(sid, p)
+        except OSError as e: print("The new photos are saved. An earlier one could not be deleted:", e, file=sys.stderr)
         return self.view(r)
 
     # ---- the review ---------------------------------------------------------------------------
@@ -244,11 +250,15 @@ class Contributions:
         """Deletes the pictures. What was agreed, and that it ended, stays on record without them."""
         r = self.get(d["id"]); me = self._who(d.get("profile"))
         if r["by"]["id"] != me["id"] and self.profiles.has(r["by"]["id"]): raise ValueError("Only the person who sent these photos can take them back.")       # once that profile is removed, anyone here can, or the photos could never be deleted
-        if r["status"] == WITHDRAWN: return self.view(r)
+        if r["status"] == WITHDRAWN: self._clear(r["id"]); return self.view(r)          # a picture that could not be deleted then goes now
         r = {k: r[k] for k in ("id", "item", "title", "by", "sent", "agreed", "ai")} | dict(status=WITHDRAWN, withdrawn=now(), photos=[], reviews=[], history=[], credit="", note="", reason="", test=False)
         self._write(r)
-        for f in (self.dir / r["id"]).glob("*.jpg"): f.unlink()
-        return self.view(r)
+        self._clear(r["id"]); return self.view(r)
+
+    def _clear(self, sid):
+        try:
+            for f in (self.dir / sid).glob("*.jpg"): files.gone(f)
+        except OSError: raise ValueError("Those photos are taken back, but one is open in another program and could not be deleted yet. Close it and start Oddbinder again: it is deleted then.") from None
 
     # ---- records --------------------------------------------------------------------------------
     def all(self) -> list[dict]: return [self.view(r) for r in sorted(self._records(), key=lambda r: r["sent"], reverse=True)]

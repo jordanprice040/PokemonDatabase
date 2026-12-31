@@ -91,6 +91,14 @@ def test_page_logic(): r = subprocess.run(["node", str(ROOT / "tests/core_test.j
 def test_server_keeps_private_pictures_and_other_sites_apart(tmp_path):
     import csv, threading, urllib.error, urllib.request, app
     from finder.service import Service
+    display = tmp_path / "display"
+    display.mkdir()
+    key, filename = "amada1-1", "a" * 64 + ".webp"
+    Image.new("RGB", (12, 14)).save(display / filename)
+    (display / "index.csv").write_text(
+        f"entry_id,file,source,credit\n{key},{filename},https://example.org/item,Example\n"
+        f"{A},../{filename},https://example.org,Invalid\n{B},{filename},javascript:bad,Invalid\n"
+        f"unknown,{filename},https://example.org,Unknown\n")
     d = tmp_path / "reference-images/x"; d.mkdir(parents=True); b = io.BytesIO(); Image.new("RGB", (9, 9)).save(b, "PNG"); (d / "a.png").write_bytes(b.getvalue()); (d / "index.csv").write_text(f"entry_id,file,zip\n{A},a.png,\n{B},../../../secret,\n")
     app.S = Service(tmp_path); srv = app.ThreadingHTTPServer(("127.0.0.1", 0), app.H); old, app.PORT = app.PORT, srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
     def go(path, body=None, **h):
@@ -98,6 +106,10 @@ def test_server_keeps_private_pictures_and_other_sites_apart(tmp_path):
         try: r = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(q); return r.status, r.read()
         except urllib.error.HTTPError as e: return e.code, e.read()
     try:
+        assert json.loads(go("/api/catalog")[1])["display"] == {key: ["Example", "https://example.org/item"]}
+        assert go(f"/api/display?id={key}") == (200, (display / filename).read_bytes())
+        assert go("/api/display?id=../app.py")[0] == 404
+        assert go(f"/api/reference?id={key}")[0] == 404
         assert go(f"/api/reference?id={A}") == (200, b.getvalue()) and go(f"/api/reference?id={B}")[0] == 404 and go("/api/reference?id=nope")[0] == 404 and set(json.loads(go("/api/catalog")[1])["private"]) == {A, B}
         pid = json.loads(go("/api/profiles")[1])[0]["id"]; mark = dict(profile=pid, item=A, owned={}); assert go("/api/mark", mark, Origin="https://evil.example")[0] == 403 and go("/api/mark", mark)[0] == 200 and go("/api/mark", dict(profile="../x", item=A))[0] == 400
         assert go("/mine/..%2f..%2fapp.py")[0] == 404 and go("/core.js")[0] == 200
