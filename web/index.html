@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Oddbinder</title>
 <meta name="claude:search" content="A Pokémon collectible catalogue and collection tracker. Search by Pokémon, product type, item number, Pokédex number or year, mark items as owned or wanted, and see them in digital binders that sort themselves. It also checks which exact version of a card a photo shows, and compares marketplace listings with one chosen card.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <!--FONT-->
 <link rel="stylesheet" href="/look.css"><link rel="stylesheet" href="/library.css"><link rel="stylesheet" href="/guide.css"></head><body>
 <header class="band"><div class="in"><div class="top"><div><h1>Oddbinder</h1></div><button id="whoBtn" data-a="who" aria-label="Profiles"></button></div>
@@ -44,7 +45,7 @@ Shell.listening=true;const $=i=>document.getElementById(i),esc=s=>String(s??'').
 let demo=window.DEMO,cat=[],target='',unsure=[],photos=[],last=null,guide=null,exOn=null,mem=[],sample=false,ready=false,seen=null
 const V={exact:'Exact match',probable:'Probable match',insufficient:'Not enough evidence',lookalike:'Lookalike, not a match',unrelated:'Different item'}
 const F={back:'Back is different',border:'Border is different',card_number:'Number is different',printing:'Printing or symbol is different',marks:'Stamp or logo is different',finish:'Foil is different',language:'Language is different',artwork:'Artwork is different',cut:'Cut is different',condition:'Condition is not acceptable',other:'Something else'}
-const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:b instanceof Blob?b:JSON.stringify(b)}:{}).catch(()=>{throw Error('The app on this computer isn’t answering, so nothing was saved. Check that its window is still open, then try again.')}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:b instanceof Blob?b:JSON.stringify(b)}:{}).catch(()=>{throw Error(`The app on this computer isn’t answering${b?', so your last change may not be saved':''}. Check that its window is still open, then ${b?'look whether the change is there before you repeat it':'try again'}.`)}),j=await r.json();if(!r.ok)throw Object.assign(Error(j.error),{code:j.code});return j}
 const ref=(it,f)=>!it.images[f]?null:live?'/'+it.images[f]:demo.refs[it.images[f].split('/').pop()]
 const read=fs=>Promise.all([...fs].map(f=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(f)})))
 const li=(c,m,t)=>`<li class="${c}" data-m="${m}">${t}</li>`
@@ -80,7 +81,7 @@ const VIEWS=['search','sets','guide','find','mine','wish','binders','import','li
 function tab(to){const [t,...rest]=to.split('/'),at=t==='import'?'mine':t;for(const x of VIEWS){$(x).hidden=x!==t;const b=$('t-'+x);if(b)x===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}$('t-'+at).scrollIntoView({block:'nearest',inline:'nearest'});if(location.hash!=='#'+to)history[location.hash?'pushState':'replaceState'](null,'','#'+to)
  if(t==='find'&&exOn===null&&!photos.length&&!$('out').innerHTML&&demo.examples.length)pickEx(0);if(t==='list')groups();if(t==='fix')fixes();if(t==='photos'){if(!live)return tab('search');offer.show()}guide.at(t,rest.join('/'));lib.show(t)}
 const route=()=>{if(!ready)return;const h=location.hash.slice(1);tab(VIEWS.includes(h.split('/')[0])?h:'search')}
-const lib=Library({$,esc,api,live,demo,factsHtml:facts,go:tab,shot:()=>seen,host:live?{backup:'/api/backup',restore:f=>api('/api/restore',f),extra:id=>offer.extra(id)}:{}})
+const lib=Library({$,esc,api,live,demo,factsHtml:facts,go:tab,shot:()=>seen,host:live?{backup:'/api/backup',restore:(f,without)=>api('/api/restore'+(without?'/without-photos':''),f),extra:id=>offer.extra(id)}:{}})
 const offer=live?Contribute({$,esc,api,go:tab,me:lib.me,open:lib.open,redraw:lib.redraw}):null;$('t-photos').hidden=!live
 function aim(id){target=id;$('targetQ').value=cat.find(c=>c.id===id)?.title||'';$('targetHits').innerHTML=''}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset

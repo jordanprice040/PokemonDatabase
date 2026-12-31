@@ -17,8 +17,11 @@ from finder.tcg import load
 TOKEN = re.compile(r"""\s+|//[^\n]*|/\*.*?\*/|(?P<s>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(?P<n>-?\d+(?:\.\d+)?)|(?P<i>[A-Za-z_$][\w$]*)|(?P<p>[{}\[\]:,+])""", re.S)
 HAVE = {("PMCG1", 6)}       # the Japanese Base Set Charizard already has its own two entries, with pictures
 # Slips in the source: a Pokédex number or name that belongs to another card.
-DEX = {("2021swsh", "12"): [390], ("mfb", "22"): [101], ("mfb", "31"): [131], ("SV-P", "132"): [569]}
-NAME = {("xyp", "XY153"): "Ho-Oh", ("VS1", "087"): "Karen's Rapidash"}
+DEX = {("2021swsh", "12"): [390], ("mfb", "22"): [101], ("mfb", "31"): [131], ("SV-P", "132"): [569], ("S6K", "017"): [883], ("S6K", "072"): [883]}
+NAME = {("xyp", "XY153"): "Ho-Oh", ("VS1", "087"): "Karen's Rapidash",
+        # These four are in another order there. Pokumon, Card Rush and Yuyu-tei all give the numbers this way (read 31 December 2026).
+        ("S8", "126"): "パワータブレット", ("S8", "127"): "トレーニングコート", ("S8", "128"): "基本草エネルギー", ("S8", "129"): "基本炎エネルギー"}
+SIZE = {"SM7a": 60}         # printed over 060 on the cards, 50 there
 WORDS = {"true": True, "false": False, "undefined": None, "null": None}
 
 
@@ -90,7 +93,7 @@ def main(root: Path, out: Path):
                 if not (c.get("name") or {}).get(lang) or any((s["id"], d) in HAVE for d in c.get("dexId") or []): continue
                 name1 = NAME.get((s["id"], f.stem)) or " ".join(c["name"][lang].replace("|", "/").split()) + (" LV.X" if c.get("stage") == "LEVEL-UP" and "LV.X" not in c["name"][lang].upper() else ""); dex = DEX.get((s["id"], f.stem)) or c.get("dexId") or []
                 cards.append(" | ".join([f.stem, name1, ",".join(dict.fromkeys(str(int(d)) for d in dex)), ", ".join(versions(c.get("variants"), lang))]).rstrip())
-            if cards: n += len(cards); lines += ["", f"@ {lang} | {s['id']} | {name} | {(rel or '')[:4]} | {(s.get('cardCount') or {}).get('official') or 0} | {quote(str(sp.with_suffix('').relative_to(root).as_posix()))}", *cards]
+            if cards: n += len(cards); lines += ["", f"@ {lang} | {s['id']} | {name} | {(rel or '')[:4]} | {SIZE.get(s['id']) or (s.get('cardCount') or {}).get('official') or 0} | {quote(str(sp.with_suffix('').relative_to(root).as_posix()))}", *cards]
     new = out.with_suffix(".new"); new.write_text("\n".join(lines) + "\n", encoding="utf-8"); gone = {c.id for c in load(out)} - {c.id for c in load(new)} if out.exists() else set()
     if gone: raise SystemExit(f"Not replaced: {len(gone):,} entry ids would disappear, such as {', '.join(sorted(gone)[:5])}. Saved collections use them. The new list is in {new.name}.")
     new.replace(out); print(f"{n:,} cards"); print("Not read:", *bad, sep="\n  ") if bad else None

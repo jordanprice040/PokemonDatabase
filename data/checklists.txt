@@ -9,6 +9,7 @@
 # 1-9=1-9                                      card numbers = Pokédex numbers
 # 12: Name, Name                               names counted up from 12 (use | between names that contain a comma)
 # id prism                                     ids below end in this word, for entries whose finish was taken out after collections had saved them
+# 07-★: Name {was Name}                         a corrected name on a number that can't be counted up, whose id holds the first name and must not change
 # skip 6, 25                                   already in the catalogue with more detail
 # list index                                   the number is the checklist position, not a number known to be printed on the card
 # list order                                   the source gives no number at all
@@ -1780,9 +1781,121 @@ MP-01: Snivy, Tepig, Oshawott, Reshiram, Zekrom, Serperior, Emboar, Samurott, Vi
 
 @ mcl | figure | https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_L_Size | Moncollé L Size figure
 = product Moncollé L Size; size L; maker Takara Tomy
+& https://www.takaratomy.co.jp/products/pokemon/moncolle_ex/lineup/ | name; product; size; maker | ML-01-ML-27, ML-29-ML-31
 ? The page gives no dates.
-skip ML-27
 ML-01: Ho-Oh, Lugia, Groudon, Kyogre, Rayquaza, Dialga, Palkia, Reshiram, Zekrom, White Kyurem, Black Kyurem, Xerneas, Yveltal, Solgaleo, Lunala, Necrozma (Dusk Mane), Necrozma (Dawn Wings), Zacian, Zamazenta, Mewtwo, Necrozma (Ultra), Arceus, Giratina, White Zygarde (50% Forme), Eternatus, Zygarde (Complete Forme), White Zygarde (Complete Forme), Palkia (Origin Forme), Koraidon, Miraidon, Black Rayquaza
+
+@ mcms | figure | https://www.takaratomy.co.jp/products/pokemon/moncolle_ex/lineup/ | Moncollé MS figure
+= product Moncollé MS; maker Takara Tomy
+? Read on 31 December 2026 from the maker's own list of current figures. No year is given: some pages show the date of a later release.
+MS-01: Pikachu
+MS-02: Eevee
+MS-03: Sprigatito
+MS-04: Fuecoco
+MS-05: Quaxly
+MS-06: Metagross
+MS-07: Leafeon
+MS-08: Greninja
+MS-09: Zeraora
+MS-10: Lucario
+MS-11: Tinkaton
+MS-12: Captain Pikachu
+MS-13: Mimikyu
+MS-14: Venusaur
+MS-15: Charizard
+MS-16: Blastoise
+MS-17: Mew
+MS-18: Jigglypuff
+MS-19: Tyranitar
+MS-20: Baxcalibur
+MS-21: Umbreon
+MS-22: Garchomp
+MS-23: Pichu
+MS-24: Maushold (Family of Four)
+MS-25: Dragonite
+MS-26: Gengar
+MS-27: Raichu
+MS-28: Floragato
+MS-29: Snorlax
+MS-30: Lapras
+MS-31: Vaporeon
+MS-32: Jolteon
+MS-33: Terapagos (Normal Form)
+MS-34: Sableye
+MS-35: Cinderace
+MS-36: Chien-Pao
+MS-37: Glaceon
+MS-38: Slowpoke
+MS-39: Salamence
+MS-40: Flareon
+MS-41: Dragapult
+MS-42: Galarian Ponyta
+MS-43: Clodsire
+MS-44: Dedenne
+MS-45: Psyduck
+MS-46: Absol
+MS-47: Kilowattrel
+MS-48: Hattrem
+MS-49: Ditto
+MS-50: Sylveon
+MS-51: Espeon
+MS-52: Yellow Lucario
+MS-53: Piplup
+MS-54: Armarouge
+MS-55: Ceruledge
+MS-56: Meowscarada
+MS-57: Skeledirge
+MS-58: Quaquaval
+MS-59: Tatsugiri (Curly and Droopy and Stretchy Forms)
+MS-60: Alcremie (Vanilla Cream)
+
+@ mcex | figure | https://www.takaratomy.co.jp/products/pokemon/moncolle_ex/lineup/ | Moncollé figure
+= product Moncollé; maker Takara Tomy
+? Read on 31 December 2026 from the maker's own list of current figures. No year is given: some pages show the date of a later release.
+? The maker gives these figures no number.
+list order
+fig: Pikachu Selection 3 Pikachu (つづくピカチュウ)
+fig: Pikachu Selection 2 Pikachu (えらぶピカチュウ)
+fig: Pikachu Selection 1 Pikachu (つながるピカチュウ)
+fig: Gigantamax Pikachu
+fig: Gigantamax Charizard
+fig: Mega Garchomp
+fig: Mega Blaziken
+fig: Mega Altaria
+fig: Mega Charizard X
+fig: Mega Ampharos
+fig: Mega Tyranitar
+fig: Mega Gardevoir
+fig: Mega Mawile
+fig: Yellow Mega Lucario
+fig: Mega Sableye
+fig: Mega Gengar
+fig: Mega Gyarados
+fig: Mega Mewtwo X
+fig: Mega Lucario
+fig: Mega Mewtwo Y
+fig: Mega Absol
+fig: Mega Venusaur
+fig: Mega Charizard Y
+fig: Mega Blastoise
+fig: Mega Rayquaza
+fig: Black Mega Rayquaza
+fig: Mega Dragonite
+fig: Mega Raichu X
+fig: Mega Raichu Y
+fig: Mega Lucario Z
+fig: Flying Tera Pikachu
+fig: Dark Tera Charizard
+fig: Fire Tera Armarouge
+fig: Ghost Tera Ceruledge
+fig: Fighting Tera Koraidon
+fig: Electric Tera Miraidon
+fig: Slowpoke & Snorlax set
+fig: Magikarp & Gyarados set
+fig: Toxtricity set
+fig: Primal Kyogre
+fig: Primal Groudon
+fig: Terapagos (Terastal Form)
 
 @ mcget | figure | https://bulbapedia.bulbagarden.net/wiki/Moncoll%C3%A9_Get | Moncollé Get figure
 = product Moncollé Get; maker Takara Tomy

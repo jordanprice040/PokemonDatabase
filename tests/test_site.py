@@ -90,7 +90,8 @@ def test_a_harmful_or_damaged_backup_changes_nothing(tmp_path):
     for bad in (dict(colour='red"><img>'), dict(name=" "), dict(binders=[dict(name="x", id="../../x")]), dict(binders=[dict(name="x", id="00000000aa")] * 2), dict(owned=dict(x=dict(qty="many"))), dict(owned=dict(x=dict(paid=float("inf")))), dict(owned=dict(x=dict(qty=float("inf")))),
                 dict(owned=dict(__proto__={})), dict(owned={"y" * 201: {}}), dict(custom={"<b>": dict(title="x")}), dict(custom={OWN: dict(title="x", dex=5)}), dict(owned={A: dict(note="\ud800")}), dict(reviews={"../x": dict(answer="own")}), dict(reviews={"x": dict(answer="maybe")})): no(lambda d, p: p.update(bad))
     d = json.loads(raw); p = d["profiles"][0]; p |= dict(id="../../evil", theme="dark", nan=float("nan"), big="x" * 200_000); p["owned"][A] |= dict(photo="../../app.py", added="soon"[:0], sleeve="yes")
-    [a] = backup.restore(new, d)["add"]; q = new.get(a["id"]); assert q["theme"] == "dark" and q["owned"][A]["sleeve"] == "yes" and q["owned"][A]["photo"] is None and "nan" not in q and "big" not in q and all(f.parent.name in ("profiles", "removed", "collection-photos") for f in files())        # unknown small fields are kept for a newer version
+    with pytest.raises(backup.MissingPhotos, match="incomplete"): backup.restore(new, d)
+    assert files() == was; [a] = backup.restore(new, d, without_missing=True)["add"]; q = new.get(a["id"]); assert q["theme"] == "dark" and q["owned"][A]["sleeve"] == "yes" and q["owned"][A]["photo"] is None and "nan" not in q and "big" not in q and all(f.parent.name in ("profiles", "removed", "collection-photos") for f in files())        # unknown small fields are kept for a newer version
 
 
 def test_a_full_disk_brings_nothing_in(tmp_path, monkeypatch):

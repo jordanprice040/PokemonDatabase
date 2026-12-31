@@ -64,5 +64,6 @@ if __name__ == "__main__":
     for f in ("shell.js", "core.js", "library.js", "guide.js", "review.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
     font = "data:font/woff2;base64," + base64.b64encode((ROOT / "web/fonts/gabarito.woff2").read_bytes()).decode()
     for f in ("look.css", "library.css", "guide.css"): h = h.replace(f'<link rel="stylesheet" href="/{f}">', "<style>\n" + (ROOT / "web" / f).read_text(encoding="utf-8").replace("fonts/gabarito.woff2", font) + "</style>")
+    h = h.replace('<link rel="icon" href="/favicon.ico" sizes="any">\n', "")
     h = h.replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
     (ROOT / "web/demo.html").write_text(h, encoding="utf-8")

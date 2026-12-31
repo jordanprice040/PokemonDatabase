@@ -1,15 +1,32 @@
 """Saving small files so that a crash, a full disk or a syncing folder can't leave one half written."""
 from __future__ import annotations
-import json, os, time
+import json, os, time, uuid
 from pathlib import Path
 
 
 def write(f: Path, text: str, keep=False):
     """Writes beside the file first and then swaps it in. keep leaves the version before it as <name>.bak."""
-    f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8") as o: o.write(text); o.flush(); os.fsync(o.fileno())
-    if keep and f.exists() and _reads(f): _swap(f, f.with_suffix(".bak"))
-    _swap(tmp, f)
+    tmp = _beside(f, text.encode())
+    try:
+        if keep and f.exists() and _reads(f): swap(f, f.with_suffix(".bak"))
+        swap(tmp, f)
+    except OSError: tmp.unlink(missing_ok=True); raise
+
+
+def write_bytes(f: Path, b: bytes):
+    """The same for a photo, so a crash can't leave half of one under its real name."""
+    tmp = _beside(f, b)
+    try: swap(tmp, f)
+    except OSError: tmp.unlink(missing_ok=True); raise
+
+
+def _beside(f: Path, b: bytes) -> Path:
+    """A finished copy next to f, under a name no other writer uses."""
+    f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_name(f"{f.name}.{uuid.uuid4().hex[:8]}.tmp")
+    try:
+        with open(tmp, "wb") as o: o.write(b); o.flush(); os.fsync(o.fileno())
+    except OSError: tmp.unlink(missing_ok=True); raise
+    return tmp
 
 
 def _reads(f):
@@ -17,12 +34,21 @@ def _reads(f):
     except ValueError: return False
 
 
-def _swap(a: Path, b: Path):
+def swap(a: Path, b: Path):
     """OneDrive and virus scanners hold a file open for a moment, and Windows then refuses to replace it."""
     for wait in (.05, .1, .2, .4, .8, None):
         try: return a.replace(b)
         except PermissionError:
             if wait is None: raise OSError("That file is in use by another program, so nothing was saved. Try again in a moment.") from None
+            time.sleep(wait)
+
+
+def gone(f: Path):
+    """Deletes a file, waiting the same way for whatever holds it."""
+    for wait in (.05, .1, .2, .4, None):
+        try: return f.unlink(missing_ok=True)
+        except PermissionError:
+            if wait is None: raise
             time.sleep(wait)
 
 

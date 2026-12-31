@@ -225,15 +225,34 @@ def compare(reg: Registration, a: Ref, b: Ref, layout: str, face: str, blur: flo
     return out
 
 
-def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> list[str]:
-    """Patches of the front that the reference does not account for: an unlisted stamp, a thumb, damage."""
+def likeness(reg: Registration, ref: Ref, blur: float) -> float:
+    """How alike the fine detail of the whole front is, 1 for the same print. Shared frames and logos line up between different cards, but the rest of the front doesn't."""
+    g = lambda im: cv2.GaussianBlur(im.astype(np.float32).mean(2), (0, 0), max(blur, 1.2)); d = lambda x: x - cv2.GaussianBlur(x, (0, 0), 12)
+    x, y = d(g(reg.flat))[reg.seen], d(g(ref.img))[reg.seen]
+    return float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) if len(x) else 0.
+
+
+def _strange(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> np.ndarray | None:
+    """Where the front has something the reference does not account for. None when too little of it can be seen."""
     A = cv2.GaussianBlur(ref.img, (0, 0), max(blur, .4)).astype(np.float32)
-    if (reg.seen & (reg.flat.max(2) < 250)).sum() < 4000: return []
+    if (reg.seen & (reg.flat.max(2) < 250)).sum() < 4000: return None
     d = reg.flat - _light(reg.flat, A, reg.seen)(A); e = np.abs(d).max(2); e[~reg.seen] = 0
     e[(d.min(2) > 12) & (reg.flat.max(2) > 200)] = 0     # a white haze over everything is glare, not print
     for s in skip: e[_px(regions(layout, "front")[s])] = 0
     k = int(RIM * W * .5); e[:k] = e[-k:] = 0; e[:, :k] = e[:, -k:] = 0
-    bad = (cv2.blur(e, (15, 15)) > 38).astype(np.uint8)
+    return cv2.blur(e, (15, 15)) > 38
+
+
+def strange_share(reg: Registration, ref: Ref, layout: str, blur: float) -> float:
+    """How much of what can be seen of the front the reference does not account for, 0 to 1."""
+    bad = _strange(reg, ref, layout, blur); return 0. if bad is None else float(bad[reg.seen].mean())
+
+
+def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> list[str]:
+    """Patches of the front that the reference does not account for: an unlisted stamp, a thumb, damage."""
+    bad = _strange(reg, ref, layout, blur, skip)
+    if bad is None: return []
+    bad = bad.astype(np.uint8)
     n, _, st, ce = cv2.connectedComponentsWithStats(bad)
     out = []
     for i in range(1, n):

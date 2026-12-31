@@ -15,7 +15,8 @@ const Xlsx = (() => {
   async function read(buf) {
     try {
       const part = await unzip(buf), sheet = (await part('xl/workbook.xml')).getElementsByTagNameNS('*', 'sheet')[0], rid = [...sheet.attributes].find(a => a.localName === 'id').value, to = [...(await part('xl/_rels/workbook.xml.rels')).getElementsByTagNameNS('*', 'Relationship')].find(r => r.getAttribute('Id') === rid).getAttribute('Target')
-      const path = new URL(to, 'x://x/xl/').pathname.slice(1), st = await part('xl/sharedStrings.xml'), shared = st ? kids(st.documentElement, 'si').map(words) : [], rows = []
+      // http, because Chrome on Windows takes a one-letter scheme for a drive
+      const path = new URL(to, 'http://x/xl/').pathname.slice(1), st = await part('xl/sharedStrings.xml'), shared = st ? kids(st.documentElement, 'si').map(words) : [], rows = []
       for (const r of (await part(path)).getElementsByTagNameNS('*', 'row')) {
         const out = []
         for (const c of kids(r, 'c')) {

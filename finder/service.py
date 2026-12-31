@@ -1,7 +1,8 @@
 """Everything the page can ask for. Kept apart from HTTP so tests and the demo builder can call it."""
 from __future__ import annotations
-import base64, json, threading, uuid
+import base64, json, sys, threading, uuid
 from datetime import date
+from functools import cached_property
 from pathlib import Path
 from . import files
 from .browse import rows
@@ -9,6 +10,7 @@ from .contributions import Contributions
 from .corrections import Corrections, fingerprint
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .library import Library
+from .display import DisplayImages
 from .profiles import Profiles
 from .schema import Listing, load_all
 from .vision import decode
@@ -30,9 +32,13 @@ class Service:
         self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items)
         self.contributions = Contributions(self.dir, self.engine.items, self.library, self.profiles)
 
+    @cached_property
+    def display(self):
+        return DisplayImages(self.dir / "display", self.engine.items)
+
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""
-        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in (self.engine.library or ())])
+        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in (self.engine.library or ())], display=self.display.credits)
 
     def unsure(self): return json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8"))
 
@@ -69,11 +75,11 @@ class Service:
         self._write(self._rows() + [l.__dict__]); return l.__dict__
 
     def remove_listing(self, lid: str):
-        rows = self._rows()
-        for r in rows:
-            if r["id"] == lid:
-                for n in r["images"]: (self.dir / "photos" / Path(n).name).unlink(missing_ok=True)
-        self._write([r for r in rows if r["id"] != lid])
+        """The list is saved first. The other way round, a save that fails would leave a listing without its photos."""
+        rows = self._rows(); self._write([r for r in rows if r["id"] != lid])
+        for n in (n for r in rows if r["id"] == lid for n in r["images"]):
+            try: files.gone(self.dir / "photos" / Path(n).name)
+            except OSError as e: print("The listing is gone. Its photo could not be deleted:", e, file=sys.stderr)
 
     def compare(self, target: str, want=()) -> list[dict]:
         if target not in self.engine.items: raise ValueError("Unknown item.")

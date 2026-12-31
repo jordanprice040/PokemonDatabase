@@ -676,6 +676,7 @@ SP-137: Raihan
 
 @ scaleworld | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scale_World | Pokémon Scale World figure
 = product Pokémon Scale World; maker Bandai; size 1/20 scale
+& https://game.watch.impress.co.jp/docs/news/1193450.html | product; maker; size; language Japanese
 ? The year is the first release; some were reissued.
 list order
 ~ year 2019
@@ -697,6 +698,7 @@ list order
 
 @ scaleworldset | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scale_World | Pokémon Scale World set
 = product Pokémon Scale World; maker Bandai; size 1/20 scale
+& https://game.watch.impress.co.jp/docs/news/1193450.html | product; maker; size; language Japanese
 ? The figures inside each set aren't listed here yet.
 list order
 ~ year 2019
@@ -1663,8 +1665,17 @@ list order
 @ zukandp10 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 10,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 10; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+skip 4
 list order
 1: Regigigas | Tangela / Tangrowth | Rotom, Fan Rotom and Frost Rotom | Misdreavus / Mismagius | Mareep line | Bidoof / Bibarel / Pachirisu
+
+@ zukandp10 | figure | https://w.atwiki.jp/ultimatemessiah/pages/52.html | Zukan figure, Diamond/Pearl 10,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 10; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+? The maker's machine card and Bulbapedia put Shuckle in this capsule too; the collectors' wiki leaves it out.
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP10 | name; product; set_name
+list order
+4: Misdreavus / Mismagius / Shuckle
 
 @ zukandp11 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 11,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 11; maker Tomy; size 1/40 scale
@@ -1675,8 +1686,17 @@ list order
 @ zukandp12 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 12,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+skip 3
 list order
 1: Arceus | Heatran (1/40 remake) | Piplup / Gible / Pichu | Chikorita / Cyndaquil / Totodile | Bronzor / Bronzong
+
+@ zukandp12 | figure | https://w.atwiki.jp/ultimatemessiah/pages/55.html | Zukan figure, Diamond/Pearl 12,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+? The maker's machine card and Bulbapedia name Piplup, Pikachu and spiky-eared Pichu; the collectors' wiki has Gible in place of Pikachu.
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP12 | name; product; set_name
+list order
+3: Piplup / Pikachu / Pichu
 
 @ zukandp13 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 13,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 13; maker Tomy; size 1/40 scale
@@ -1713,8 +1733,16 @@ list order
 @ zukanbw3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 03,
 = product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+skip 2
 list order
 1: Tepig line | Pansage / Pansear | Purrloin / Liepard | Tornadus | Thundurus | Landorus
+
+@ zukanbw3 | figure | https://bulbapedia.bulbagarden.net/wiki/Zukan_BW03 | Zukan figure, Black/White 03,
+= product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+? Bulbapedia and the maker's flyer show Pansage with Simisage, which it evolves into; the collectors' wiki has Pansear.
+list order
+2: Pansage / Simisage
 
 @ zukanbw4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 04,
 = product Pokémon Zukan figures; set_name Black/White 04; maker Tomy; size 1/40 scale
