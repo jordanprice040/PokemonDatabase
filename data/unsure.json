@@ -156,7 +156,7 @@
   "id": "carddass-anime-series-1998-1999-360",
   "group": "Sets without a list",
   "name": "Carddass Anime series, 1998 and 1999 (360 cards)",
-  "known": "The set and its size are confirmed.",
+  "known": "Eight parts of 45 cards, 360 in all.",
   "why": "No published card list found that may be copied.",
   "settle": "A list, or scans of the backs.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Bandai_Pok%C3%A9mon_Carddass_Cards"
@@ -165,7 +165,7 @@
   "id": "carddass-anime-gold-silver-2000-136",
   "group": "Sets without a list",
   "name": "Carddass Anime Gold & Silver, 2000 (136 cards)",
-  "known": "The set and its size are confirmed.",
+  "known": "Three parts of 45 cards by one wiki, 136 cards by another.",
   "why": "No published card list found that may be copied.",
   "settle": "A list, or scans of the backs.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Bandai_Pok%C3%A9mon_Carddass_Cards"
@@ -553,7 +553,7 @@
   "group": "Sets without a list",
   "name": "Mini Carddass, Animation Version",
   "known": "Small cards with a gold back. One has been seen, Ditto 132.",
-  "why": "No list was found outside sales pages, and the cards name no maker.",
+  "why": "Searched again on 2026-12-29. Neither the Japanese product list nor the two collector guides name this set, and the cards name no maker.",
   "settle": "Photos of any others you own, or of a list card.",
   "url": null
  },
@@ -562,7 +562,7 @@
   "group": "Sets without a list",
   "name": "Televi-kun magazine card game",
   "known": "A February issue supplement. Clefairy in green has been seen. Mew, Meowth and Jigglypuff are remembered, each in green, blue, red and yellow.",
-  "why": "The issue's year and the full list are not confirmed.",
+  "why": "Searched again on 2026-12-29. Only sales pages name a likely match, a 45-card game from the February 1999 issue. The magazine also had a menko set (May 1998) and a poker deck (October 1998).",
   "settle": "Photos of any others you own, or of the box or rules.",
   "url": null
  },
@@ -570,7 +570,7 @@
   "id": "pokemon-mega-get-cards",
   "group": "Sets without a list",
   "name": "Pokémon Mega Get! cards",
-  "known": "The arcade game gives out random cards, and its 2023 set has 24. One from 2019 has been seen, Rowlet 14, which is probably from this game.",
+  "known": "The arcade game gives one random card for each play. The cards are called Pocket Monsters Carnival Cards, and all 24 got new designs in November 2023. One from 2019 has been seen, Rowlet 14, which is probably from this game.",
   "why": "No list of the cards was found.",
   "settle": "Photos of any others you own, front and back.",
   "url": "https://prtimes.jp/main/html/rd/p/000001181.000033062.html"
@@ -580,8 +580,35 @@
   "group": "Sets without a list",
   "name": "Pokémon Center Online door stickers",
   "known": "Stickers shaped like an open door, said to exist with and without the holo. Lucario with the holo has been seen.",
-  "why": "The year, the official name and the list are not known.",
+  "why": "Searched again on 2026-12-29. Sales pages date the Lucario to 2024. The announcements that could be read name other stickers from the shop, not this one.",
   "settle": "Photos of any others you own, or the order they came with.",
   "url": null
+ },
+ {
+  "id": "pokemon-snack-stickers-bandai-1996",
+  "group": "Sets without a list",
+  "name": "Bandai Pokémon Snack stickers, 1996",
+  "known": "Each sheet shows two Pokémon, and all 151 are included. There are holo and normal copies, Game Boy frames and plain ones, and more than one background colour.",
+  "why": "No list says which two Pokémon share a sheet.",
+  "settle": "Photos of any you own.",
+  "url": "https://yurutoreca.com/column/pokemon-snack"
+ },
+ {
+  "id": "shogakukan-stamps-single-designs",
+  "group": "Sets without a list",
+  "name": "Shogakukan stamps: Complete, Stadium, Gold & Silver and Diamond & Pearl",
+  "known": "The sheets are in the catalogue. They hold 243, 160 and 280 different stamps, and the Diamond & Pearl count is not known. Top also gave 28 Gold & Silver sheets with candy.",
+  "why": "No source names the single stamps.",
+  "settle": "Photos of whole sheets or a filled album.",
+  "url": "https://pokemonhistorian.com/shogakukan-pokemon-stamps/"
+ },
+ {
+  "id": "top-vs-cards-later-series",
+  "group": "Sets without a list",
+  "name": "Top VS cards, 2000 to the XY games",
+  "known": "Gold & Silver has brown borders (2000), Advanced Generation pink (2004) and then green, Diamond & Pearl blue or none. The Black & White and XY cards have a clear layer on top.",
+  "why": "No list that may be copied was found, and the later years are not known.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://dittodan.neocities.org/topsun"
  }
 ]

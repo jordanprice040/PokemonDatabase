@@ -81,7 +81,7 @@ def load(path: str | Path) -> list[Collectible]:
             if line[0] == "@":
                 close()
                 key, fam, url, title = (x.strip() for x in line[1:].split("|"))
-                st = dict(key=key, fam=fam, url=url, title=title, base={}, notes=[], vers=[{}], extra={}, skip=set(), num="card", suffix="", status="hand_checked" if url == OWNER else "documented", backing=[], used=set()); continue
+                st = dict(key=key, fam=fam, url=url, title=title, base={}, notes=[], vers=[{}], extra={}, old="", skip=set(), num="card", suffix="", status="hand_checked" if url == OWNER else "documented", backing=[], used=set()); continue
             c, rest = line[0], line[1:].strip()
             if c == "=": st["base"] = _facts(rest)
             elif c == "?": st["notes"].append(rest)
@@ -90,6 +90,7 @@ def load(path: str | Path) -> list[Collectible]:
             elif c == "~": st["extra"] = _facts(rest)
             elif line.startswith("skip "): st["skip"] = {x.strip() for x in line[5:].split(",")}
             elif line.startswith("list "): st["num"] = line[5:].strip()
+            elif line.startswith("id "): st["old"] = line[3:].strip()
             elif line.startswith("suffix "): st["suffix"] = line[7:].strip()
             elif line.startswith("status "): st["status"] = line[7:].strip()
             else:
@@ -121,5 +122,5 @@ def _entries(st, n, name):
                 if k in facts: facts[k].also.append(url)
                 elif k in state: facts[k] = Fact(state[k], "hand_checked" if url == OWNER else "documented", url)
         title = f"{st['title'].rstrip(',')} {shown}" + (f" {num}" if st["num"] == "card" else "") + (f" ({tail})" if tail else "")
-        yield Collectible(id="-".join(filter(None, [st["key"], _slug(n if re.search(r"\d[a-z]?$", n) else f"{n} {name}"), _slug(st["extra"].get("finish", "")), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
+        yield Collectible(id="-".join(filter(None, [st["key"], _slug(n if re.search(r"\d[a-z]?$", n) else f"{n} {name}"), _slug(st["extra"].get("finish", "")), _slug(st["old"]), *(_slug(x) for x in v.values())])), title=title, family=st["fam"],
                           facts=facts, notes=" ".join([*notes, NO_PHOTO]))
