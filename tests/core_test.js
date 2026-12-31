@@ -94,4 +94,10 @@ const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other
   const plain = (x, by, desc) => [...x].sort((a, b) => { for (const k of [by, ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name'])]) { const p = K[k](a), q = K[k](b), r = p == null ? (q == null ? 0 : 1) : q == null ? -1 : (k === by && desc ? -1 : 1) * cmp(p, q); if (r) return r } return 0 })
   for (const x of [big.slice(0, 700), big, big.slice(300)]) for (const by of Object.keys(K)) for (const desc of [false, true]) assert.deepEqual(C.sort(x, by, desc).map(i => i.id), plain(x, by, desc).map(i => i.id), by)
 }
+{ // a trade list says what the item is and nothing private
+  const it = (id, title, o = {}) => ({ id, title, dex: [], set: 'S', number: null, ...o }), priv = { paid: 11111, value: 22222, most: 33333, currency: 'JPY', note: 'SECRET', acquired: '2024-02-03', photo: 'x.jpg' }
+  const t = C.trade([{ item: it('a', 'Topsun Pikachu 25', { number: '25' }), list: 'owned', rec: { qty: 4, keep: 1, condition: 'Near\nmint', ...priv } }, { item: it('b', 'Mew', { set: null, number: '7/9' }), list: 'owned', rec: { qty: 2, keep: 1, ...priv } }, { item: it('c', 'Eevee'), list: 'wanted', rec: { priority: 'high', ...priv } }, { item: it('d', 'Ditto'), list: 'wanted', rec: { priority: 'low' } }])
+  assert.equal(C.tradeText(t, 'Trade list', 'Hello'), 'Trade list\nHello\n\nFOR TRADE\n\nS\n- Topsun Pikachu 25 (3 spare, Near mint)\n\nOther items\n- Mew, No. 7/9\n\nLOOKING FOR\n\nS\n- Eevee (most wanted)\n- Ditto\n')
+  assert(!/11111|22222|33333|SECRET|2024|x\.jpg/.test(JSON.stringify(t))); assert.equal(C.tradeText(C.trade([]), 'T'), 'T\n')
+}
 console.log('ok')

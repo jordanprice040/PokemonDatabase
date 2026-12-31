@@ -38,6 +38,7 @@ Your browser opens http://127.0.0.1:8765. After the first setup, double-click `S
 - **Binders** fill and sort themselves from the collection, or hold only what you place. A binder can mix several brands, types, sets and Pokémon, with your own page size, and can show what you're missing as faded pockets. Presets cover products such as Topsun, Carddass and Meiji, and "One of every Pokémon" gives each Pokémon one pocket. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets. **Design** gives each binder its own cover, colour, page and pocket style.
 - **Stats** on the collection page show totals, what you paid, your own estimates, and progress by region and set. Currencies are never added together, and no price comes from anywhere but you.
 - **Export or print** saves the collection or wishlist as Excel or CSV, which can be imported again, or lays out a list with your photos to print or save as PDF.
+- **Trade list** turns your spare copies and wishlist into text to copy, share, save or print for other collectors. You choose what goes in and see the exact text first. Prices, estimates, limits and notes are never included, and photos only go in the printed list if you tick the box.
 
 - **Photos for the catalogue** (first step, on this computer only): open an item and choose "Add a photo to the catalogue". See below.
 
