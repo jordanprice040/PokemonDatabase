@@ -2,6 +2,8 @@
 
 python web/check_public.py                             the build in dist/
 python web/check_public.py --out FOLDER                another build
+python web/check_public.py --pictures FOLDER           a build with pictures, held against the approval records in FOLDER
+python web/check_public.py --pictures FOLDER --commercial    the same for a commercial build
 python web/check_public.py --code FOLDER               a folder of code, such as a release candidate
 Add --against FOLDER (more than once if needed) to compare every file with what is in FOLDER, for example private or photos.
 
@@ -10,7 +12,8 @@ build_site.py runs the same check on every build and stops if it finds something
 from __future__ import annotations
 import argparse, hashlib, json, os, re, sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT / "web")]
+from icons import icons, is_ours
 
 PLAIN = {"index.html", "favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js", "_headers", "data/index.json", "data/unsure.json", "data/guides.json", "data/pictures.json", "data/tcg-LICENSE.txt",
          "fonts/gabarito.woff2", "fonts/gabarito-LICENSE.txt", "shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"}
@@ -41,8 +44,9 @@ def seen(folders) -> dict:
     return out
 
 
-def look(folder: Path, build=True, against=(), pictures=None) -> list[str]:
-    """Everything wrong with a folder. pictures: the addresses in a build that approval records allow, with their fingerprints."""
+def look(folder: Path, build=True, against=(), pictures=None, shown=None, commercial=False) -> list[str]:
+    """Everything wrong with a folder. pictures: the addresses in a build that approval records allow, with their fingerprints.
+    shown: what the build must say about them, entry by entry. commercial: the build must leave out what bars commercial use."""
     folder = Path(folder); bad = []; private = seen(against); pictures = pictures or {}
     for f in sorted(p for p in folder.rglob("*") if not p.is_dir() or p.is_symlink()):
         name = f.relative_to(folder).as_posix()
@@ -54,31 +58,40 @@ def look(folder: Path, build=True, against=(), pictures=None) -> list[str]:
             if name.startswith("pictures/"):
                 if not allowed: bad.append(f"{name}: a picture without an approval record")
             elif name not in PLAIN and not re.fullmatch(r"data/(?:facts-)?[a-z]+(?:-\d+)?\.json", name): bad.append(f"{name}: not a file the website is made of")
-            elif b.startswith(PICTURE) and name not in ("favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png"): bad.append(f"{name}: a picture under another name")
+            elif name in icons(): bad += [] if b == icons()[name] else [f"{name}: not the website's own icon"]
+            elif b.startswith(PICTURE): bad.append(f"{name}: a picture under another name")
+            if commercial and re.fullmatch(r"data/(?:facts-)?bulbapedia[a-z]*(?:-\d+)?\.json", name): bad.append(f"{name}: its licence bars commercial use")
         elif re.search(r"(?:^|/)(?:private|photos|profiles|mine|display|reference-images|overnight|__pycache__|dist|\.git|\.venv|node_modules|Oddbinder-backups[^/]*|_to_delete)(?:/|$)", name): bad.append(f"{name}: a folder that stays on the owner's computer")
-        elif b.startswith(PICTURE) and name != "web/favicon.ico" and not name.startswith("data/refs/"): bad.append(f"{name}: a picture")
+        elif name == "web/favicon.ico": bad += [] if is_ours(b) else [f"{name}: not the website's own icon"]
+        elif b.startswith(PICTURE) and not name.startswith("data/refs/"): bad.append(f"{name}: a picture")
         if f.suffix.lower() in TEXT and name not in ("web/check_public.py",):
             for what, rule in PRIVATE.items():
                 if not build and name.startswith("tests/"): continue     # tests make up examples of these
                 if not build and (name, what) in MEANT: continue
                 if m := re.search(rule, b): bad.append(f"{name}: {what} ({m[0][:60].decode('utf-8', 'replace')})")
     if build:
-        listed = folder / "data/pictures.json"
-        shown = {v[3] for v in json.loads(listed.read_text(encoding="utf-8")).values()} if listed.exists() else set()
-        if shown - set(pictures): bad.append(f"data/pictures.json: names {len(shown - set(pictures))} pictures without an approval record")
+        want, got = shown or {}, {}
+        try: got = json.loads((folder / "data/pictures.json").read_text(encoding="utf-8")) if (folder / "data/pictures.json").exists() else {}
+        except ValueError: pass
+        if not isinstance(got, dict): got = {}
+        for k in sorted({*want, *got}):       # the right picture beside the wrong entry, or with another credit, is as wrong as an unknown one
+            if k not in want: bad.append(f"data/pictures.json: {k} has a picture without an approval record")
+            elif got.get(k) != want[k]: bad.append(f"data/pictures.json: {k} is not shown the way its approval record says" if k in got else f"data/pictures.json: the approved picture of {k} is missing")
+        bad += [f"{n}: an approved picture that is missing from the build" for n in sorted(pictures) if not (folder / n).is_file()]
     return bad
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("--out", type=Path, default=ROOT / "dist"); a.add_argument("--code", type=Path); a.add_argument("--against", type=Path, action="append", default=[]); a.add_argument("--pictures", type=Path)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("--out", type=Path, default=ROOT / "dist"); a.add_argument("--code", type=Path); a.add_argument("--against", type=Path, action="append", default=[]); a.add_argument("--pictures", type=Path); a.add_argument("--commercial", action="store_true")
     a = a.parse_args(); where = a.code or a.out
     for f in (where, *a.against):
         if not f.is_dir(): raise SystemExit(f"{f} is not a folder.")
-    allow = {}
+    allow, shown = {}, {}
     if a.pictures:
-        sys.path[:0] = [str(ROOT), str(ROOT / "web")]
+        sys.path[:0] = [str(ROOT)]
         from finder.schema import load_all
         from pictures import approved
-        allow = {n: hashlib.sha256(b).hexdigest() for n, b in approved(a.pictures, {c.id for c in load_all(ROOT / "data")})[1].items()}
-    bad = look(where, not a.code, a.against, allow)
+        there = {k for f in (where / "data").glob("facts-*.json") for k in json.loads(f.read_text(encoding="utf-8"))["items"]}       # a build can leave sources out, and their entries with them
+        shown, files, _ = approved(a.pictures, there & {c.id for c in load_all(ROOT / "data")}, a.commercial); allow = {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}
+    bad = look(where, not a.code, a.against, allow, shown, a.commercial)
     print(f"{sum(1 for p in where.rglob('*') if p.is_file()):,} files looked at in {where}. " + (f"{len(bad)} problems:" if bad else "Nothing private found.")); print("\n".join(bad)); sys.exit(bool(bad))

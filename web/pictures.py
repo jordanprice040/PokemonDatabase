@@ -7,6 +7,10 @@ that has a gap, stays out and is named in the build's output. Nothing in private
 A record has two halves, because a photo and the thing in it have different owners:
   photo_*    who took the photo or made the scan, and on what ground it may be shown
   artwork_*  the artwork, characters and logos in it, and on what ground they may be shown
+
+To take a permission back, add "withdrawn": true to its record, or add a second record with the same picture and "withdrawn": true. Either way
+the picture stays out, whatever any other record says, until no record marks it as withdrawn. When a permission changes, change its record:
+two records that say different things about one picture keep it out.
 """
 from __future__ import annotations
 import hashlib, io, json, re
@@ -61,18 +65,43 @@ def problem(r: dict, folder: Path, known, today: date):
     except Exception: return "the file can't be opened as a picture"
 
 
+TERMS = [k for k in NEEDED if k not in ("entry_id", "file", "sha256")] + ["licence", "licence_name", "ends_on"]
+
+
+def private(folder: Path) -> bool:
+    """Whether the folder is private or photos, or anywhere inside one. A Mac keeps its own temporary files in /private/tmp and /private/var."""
+    for p in (folder.absolute(), folder.resolve()):
+        parts = [x.lower() for x in p.parts]
+        if parts[1:3] in (["private", "tmp"], ["private", "var"]): parts = parts[2:]
+        if {"private", "photos"} & set(parts): return True
+    return False
+
+
+def disputed(records: list) -> dict[int, str]:
+    """Records that another record speaks against: the place in the list, and why. The order of the records makes no difference."""
+    text = lambda r, k: str(r.get(k) or "").strip().lower(); out = {}; by = {}; gone = [r for r in records if r.get("withdrawn")]
+    prints, names = {text(r, "sha256") for r in gone} - {""}, {text(r, "file") for r in gone if not text(r, "sha256")} - {""}
+    entries = {text(r, "entry_id") for r in gone if not text(r, "sha256") and not text(r, "file")}
+    for n, r in enumerate(records):
+        if text(r, "sha256") in prints or text(r, "file") in names or text(r, "entry_id") in entries: out[n] = "the approval was withdrawn"
+        elif text(r, "sha256"): by.setdefault(text(r, "sha256"), []).append(n)
+    for at in by.values():
+        if len({json.dumps([records[n].get(k) or None for k in TERMS]) for n in at}) > 1: out |= {n: "another record says something else about the same picture" for n in at}
+    return out
+
+
 def approved(folder: Path, known, commercial=False, today: date | None = None) -> tuple[dict, dict, list]:
     """What may go in: {entry id: what the page shows}, {address in the build: bytes}, and why the rest stays out."""
     folder = Path(folder); today = today or date.today()
-    if {"private", "photos"} & {p.lower() for p in folder.resolve().parts[-3:]}: raise SystemExit("The folder of approved pictures must not be part of private or photos.")
+    if private(folder): raise SystemExit("The folder of approved pictures must not be part of private or photos.")
     try: records = json.loads((folder / "approvals.json").read_text(encoding="utf-8-sig"))
     except FileNotFoundError: raise SystemExit(f"{folder} has no approvals.json, so no picture in it may be published.") from None
     except ValueError: raise SystemExit("approvals.json can't be read, so no picture may be published.") from None
     if not isinstance(records, list): raise SystemExit("approvals.json must be a list of records.")
-    shown, files, out, named = {}, {}, [], set()
+    records = [r if isinstance(r, dict) else {} for r in records]; against = disputed(records); shown, files, out, named = {}, {}, [], set()
     for n, r in enumerate(records, 1):
-        r = r if isinstance(r, dict) else {}; at = f"record {n} ({r.get('entry_id') or 'no entry'})"; named.add(r.get("file"))
-        p = problem(r, folder, known, today)
+        at = f"record {n} ({r.get('entry_id') or 'no entry'})"; named.add(r.get("file"))
+        p = against.get(n - 1) or problem(r, folder, known, today)
         if isinstance(p, str): out.append(f"{at}: {p}"); continue
         if commercial and r["commercial_use"] != "yes": out.append(f"{at}: its permission doesn't cover commercial use"); continue
         if r["entry_id"] in shown: out.append(f"{at}: this entry already has an approved picture"); continue

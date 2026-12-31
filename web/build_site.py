@@ -20,6 +20,7 @@ from finder.names import EN, JA
 from finder.schema import load_all
 sys.path.insert(0, str(ROOT / "web"))
 from check_public import look
+from icons import icons
 from pictures import approved
 
 NAME = "Oddbinder"
@@ -62,18 +63,6 @@ def facts_file(items) -> dict:
     return out
 
 
-def icon(size: int) -> bytes:
-    """Nine binder pockets, one of them the odd one out. The same mark as in shell.js."""
-    from PIL import Image, ImageDraw
-    n = 1024; im = Image.new("RGB", (n, n), "#1b1d23"); d = ImageDraw.Draw(im); w, g = 158, 40; at = (n - 3 * w - 2 * g) // 2
-    for i in range(9):
-        x, y = at + i % 3 * (w + g), at + i // 3 * (w + g)
-        if i != 5: d.rounded_rectangle((x, y, x + w, y + w), 32, fill="#ffffff")
-        else:
-            t = Image.new("RGBA", (w * 2, w * 2)); ImageDraw.Draw(t).rounded_rectangle((w // 2, w // 2, w * 3 // 2, w * 3 // 2), 32, fill="#ff8a1f"); t = t.rotate(-18, Image.BICUBIC); im.paste(t, (x - w // 2, y - w // 2), t)
-    b = io.BytesIO(); im.resize((size, size), Image.LANCZOS).save(b, "PNG", optimize=True); return b.getvalue()
-
-
 def build(out: Path, public=False, without=(), pictures: Path | None = None, commercial=False) -> dict:
     if commercial: without = {*without, "bulbapedia"}       # its licence bars commercial use
     without = {*without, *(["bulbapediatcg"] if "bulbapedia" in without else [])}; unknown = set(without) - {s["key"] for s in SOURCES}
@@ -96,8 +85,7 @@ def build(out: Path, public=False, without=(), pictures: Path | None = None, com
     if shown: files.update(pics); files["data/pictures.json"] = js(shown)
     page = web("site.html").replace("{{NAME}}", NAME).replace("{{ROBOTS}}", "" if public else '\n<meta name="robots" content="noindex">')
     files["index.html"] = page.encode()
-    files["favicon.ico"] = (ROOT / "web/favicon.ico").read_bytes()
-    for n in (180, 192, 512): files[f"icon-{n}.png"] = icon(n)
+    files.update(icons())
     files["manifest.webmanifest"] = js(dict(name=NAME, short_name=NAME, id="./", start_url="./", scope="./", display="standalone", background_color="#ffffff", theme_color="#ffffff",
                                             icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png", purpose=p) for n in (192, 512) for p in ("any", "maskable")]))
     version = hashlib.sha256(b"".join(k.encode() + hashlib.sha256(v).digest() for k, v in sorted(files.items()))).hexdigest()[:12]
@@ -109,7 +97,7 @@ def build(out: Path, public=False, without=(), pictures: Path | None = None, com
         if any(out.iterdir()) and not (out / "sw.js").exists(): raise SystemExit(f"{out} holds something else, so it was left alone.")
         shutil.rmtree(out)
     for n, b in files.items(): f = out / n; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b)
-    if bad := look(out, pictures={n: hashlib.sha256(b).hexdigest() for n, b in pics.items()}):
+    if bad := look(out, pictures={n: hashlib.sha256(b).hexdigest() for n, b in pics.items()}, shown=shown, commercial=commercial):
         shutil.rmtree(out); raise SystemExit("The build was thrown away, because it held something private:\n" + "\n".join(bad))
     return dict(version=version, entries=sum(s["count"] for s in sources), sources={s["key"]: s["count"] for s in sources}, files=len(files), size=sum(map(len, files.values())), pictures=len(shown), kept_out=kept_out)
 

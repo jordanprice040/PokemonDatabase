@@ -16,6 +16,7 @@ from .layouts import RIM, boxes, regions
 
 W, H = 590, 860
 MIN_ART_INLIERS = 12
+PATCH = 31               # pixels of a flattened card that are compared at a time
 PATTERN_POINTS, PATTERN_SHARE = 120, .65       # the best wrong picture out of 518 scored 235 points and a .56 share, and none passed both
 INK = {"blue": (185, 260), "green": (90, 170)}  # hue in degrees, with a gap left between the two
 _sift = cv2.SIFT_create(nfeatures=2500, contrastThreshold=.02)
@@ -230,6 +231,30 @@ def likeness(reg: Registration, ref: Ref, blur: float) -> float:
     g = lambda im: cv2.GaussianBlur(im.astype(np.float32).mean(2), (0, 0), max(blur, 1.2)); d = lambda x: x - cv2.GaussianBlur(x, (0, 0), 12)
     x, y = d(g(reg.flat))[reg.seen], d(g(ref.img))[reg.seen]
     return float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) if len(x) else 0.
+
+
+def held_against(p: Photo, reg: Registration, ref: Ref) -> tuple[float, float]:
+    """The fine detail of the front against the reference, patch by patch, so that a shared frame can't make up for another picture.
+
+    Returns (differs, unseen). differs is the largest connected part that shows other detail, as a share of what the photo shows.
+    unseen is the share of the front with nothing to compare: outside the photo, or blank where the reference has detail, as under glare or a cover.
+    Every patch is measured in its own light, so a shadow is not a difference. Glare is not taken out first, because that would also take out another picture.
+    """
+    on = (cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), reg.M, (W, H), flags=cv2.INTER_NEAREST) > 0).astype(np.float32)
+    soft = lambda im, s: cv2.GaussianBlur(im, (0, 0), s); box = lambda a: cv2.boxFilter(a, -1, (PATCH, PATCH)); n = box(on) + 1e-6
+    def spread(a): m = box(a * on) / n; return m, np.sqrt(np.maximum(box(a * a * on) / n - m * m, 0))
+    k = int(RIM * W * .5); inside = np.zeros((H, W), bool); inside[k:-k, k:-k] = True; whole = float(inside.sum()); inside &= (on > 0) & (n > .6)
+    if inside.sum() < 5000: return 0., 1.
+    q0, r0 = (im.astype(np.float32).mean(2) for im in (reg.flat, ref.img)); q = soft(q0, 1.2); mq, sq = spread(q); best = None
+    for s in (.4, .8, 1.2, 1.7, 2.3, 3, 4, 5.5, 7.5):       # as blurred as the photo is, judged by the detail that does agree
+        r = soft(r0, float(np.hypot(s, 1.2))); mr, sr = spread(r); c = (box(q * r * on) / n - mq * mr) / (sq * sr + 1e-3); use = inside & (sr > 5)
+        fit = float(np.median(c[use])) if use.sum() > 2000 else 0.
+        if best is None or fit > best[0] + .002: best = fit, c, sr
+    _, c, sr = best; blank = inside & (sr > 9) & (sq <= .25 * sr); near = cv2.dilate(blank.astype(np.uint8), np.ones((PATCH, PATCH))) > 0
+    other = inside & (sq > 7) & (c < .5); blank |= other & near; other &= ~near          # the rim of a glare spot is part of the spot
+    other = cv2.morphologyEx(other.astype(np.uint8), cv2.MORPH_OPEN, np.ones((PATCH + 10, PATCH + 10)))         # a strip one patch wide is only the edge of a shadow
+    _, _, st, _ = cv2.connectedComponentsWithStats(other)
+    return max((int(x[4]) for x in st[1:]), default=0) / float(inside.sum()), 1 - float((inside & ~blank).sum()) / whole
 
 
 def _strange(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> np.ndarray | None:
