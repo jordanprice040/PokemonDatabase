@@ -142,6 +142,8 @@ const Guide = ({ $, esc, lib, go, texts }) => {
     is: d => add({ f: d.f, how: 'is', v: d.v }), other: d => add({ f: d.f, how: 'other' }), skip: d => add({ f: d.f, how: 'skip' })
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) G[b.dataset.g](b.dataset) })
+  // In WebKit, Enter only closes the open list of names, so a name that is already complete is sent from here.
+  $('guide').addEventListener('keydown', e => { const f = e.target.form; if (e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT' && f?.id === 'g-poke' && lib.pokemon(e.target.value.trim())) { e.preventDefault(); f.requestSubmit() } })
   $('guide').addEventListener('submit', e => {
     e.preventDefault(); const t = e.target
     if (t.id === 'g-pick') { const v = t.elements.v.value; if (v) add({ f: t.dataset.f, how: 'is', v }) }

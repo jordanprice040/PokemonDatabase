@@ -574,5 +574,68 @@
   "why": "No list that may be copied was found, and the later years are not known.",
   "settle": "Photos of any you own, front and back.",
   "url": "https://dittodan.neocities.org/topsun"
+ },
+ {
+  "id": "panini-kraks-2005",
+  "group": "Sets without a list",
+  "name": "Panini Pokémon Kraks, Spain",
+  "known": "120 Kraks and 8 shooters in 6 colours, 2005.",
+  "why": "The pages found give the size and year but not the names; those are only on photos of the printed checklist.",
+  "settle": "A photo of the checklist or of any Kraks you own.",
+  "url": "https://draco-collectors.blogspot.com/2024/02/coleccion-tazos-panini-pokemon-kraks.html"
+ },
+ {
+  "id": "panini-staks-2006",
+  "group": "Sets without a list",
+  "name": "Panini Pokémon Staks, 2006",
+  "known": "240 magnets of 5 x 5 cm, 80 of them shiny \"Mega\" ones. The numbers don't follow the Pokédex.",
+  "why": "The pages found give the size and year but not the names; those are only on photos of the printed checklist.",
+  "settle": "A photo of the album's checklist or of any you own.",
+  "url": "https://draco-collectors.blogspot.com/2025/10/coleccion-staks-panini-pokemon-staks.html"
+ },
+ {
+  "id": "panini-staks-2002-letters",
+  "group": "Sets without a list",
+  "name": "Panini Johto League Champions Staks A to J, and the shiny ones",
+  "known": "Ten lettered Staks, all shiny, showing characters such as Ash, Pikachu, Misty, Brock, Team Rocket, Chikorita and Entei. 70 of the numbered ones are shiny too.",
+  "why": "The source doesn't say which letter shows whom, or which numbers are shiny.",
+  "settle": "A photo of the checklist or of any you own.",
+  "url": "https://draco-collectors.blogspot.com/2025/10/coleccion-staks-panini-pokemon-johto_28.html"
+ },
+ {
+  "id": "matutano-nox-2005",
+  "group": "Sets without a list",
+  "name": "Matutano Pokémon Nox, Spain and Portugal",
+  "known": "150 pieces, 2005.",
+  "why": "The pages found give the size and year but not the names; those are only on photos of the printed checklist.",
+  "settle": "A photo of the checklist or of any you own.",
+  "url": "https://draco-collectors.blogspot.com/2023/10/coleccion-tazos-matutano-pokemon-nox.html"
+ },
+ {
+  "id": "magicbox-pickers-2005",
+  "group": "Sets without a list",
+  "name": "Magic Box Pokémon Pickers",
+  "known": "240 numbers, 2005. The last 38 come in silver, gold and green, 316 in all.",
+  "why": "The pages found don't name the Pokémon.",
+  "settle": "A photo of the album's checklist or of any you own.",
+  "url": "https://draco-collectors.blogspot.com/2021/11/coleccion-tazos-magic-box-int-pokemon.html"
+ },
+ {
+  "id": "emax-metal-tags-2006",
+  "group": "Sets without a list",
+  "name": "e-max Pokémon Metal Tags",
+  "known": "150 metal tags, 2006, with the Pokédex number on the back.",
+  "why": "The pages found give the size and year but not the names; those are only on photos of the printed checklist.",
+  "settle": "A photo of the checklist or of any you own.",
+  "url": "https://draco-collectors.blogspot.com/2024/04/coleccion-tazos-e-max-pokemon-metal-tags.html"
+ },
+ {
+  "id": "tazos-league-1-under-sticker",
+  "group": "Sets without a list",
+  "name": "Matutano Tazos League, the pictures under the stickers",
+  "known": "50 tazos, 2002: 38 show one Pokémon and 12 show two fighting. The 50 stickers are in the catalogue.",
+  "why": "The source doesn't say which tazos show two Pokémon.",
+  "settle": "Photos of any without the sticker, front and back.",
+  "url": "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html"
  }
 ]

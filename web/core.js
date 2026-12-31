@@ -247,12 +247,23 @@ const Core = (() => {
     put(rec(0x06054b50, [[0, 2], [0, 2], [list.length, 2], [list.length, 2], [at - start, 4], [start, 4], [0, 2]])); const all = new Uint8Array(at); let o = 0; for (const b of out) { all.set(b, o); o += b.length } return all
   }
 
+  // A list to send to other collectors. Only the item, its condition, the spare copies and a high priority go in: never prices, notes, dates or photos.
+  // rows are { item, rec, list }, already in the order they should appear. Sets keep that order, each named once.
+  function trade(rows) {
+    const part = list => { const m = new Map; for (const { item: i, rec: r, list: l } of rows) if (l === list) { const k = i.set || i.line || 'Other items'; if (!m.has(k)) m.set(k, []); const no = i.number && !norm(i.title).includes(norm(i.number)) ? `, No. ${i.number}` : '', c = spare(r); m.get(k).push({ id: i.id, text: String(i.title).replace(/\s+/g, ' ') + no, note: (list === 'owned' ? [c > 1 && `${c} spare`, String(r.condition || '').replace(/\s+/g, ' ')] : [r.priority === 'high' && 'most wanted']).filter(Boolean).join(', ') }) } return [...m] }
+    return { have: part('owned'), want: part('wanted') }
+  }
+  function tradeText(t, head, note = '') {
+    const part = (name, sets) => sets.length ? `\n${name}\n` + sets.map(([s, l]) => `\n${s}\n${l.map(x => `- ${x.text}${x.note ? ` (${x.note})` : ''}\n`).join('')}`).join('') : ''
+    return `${head}\n${note ? note + '\n' : ''}${part('FOR TRADE', t.have)}${part('LOOKING FOR', t.want)}`
+  }
+
   // The Pokémon a typed name means, in English or Japanese, or null.
   function named(t, names, ja = []) {
     const q = norm(t).trim(); if (!q) return null; let at = names.findIndex(x => norm(x) === q); if (at < 0) at = ja.findIndex(x => norm(x) === q)
     if (at < 0) { const j = joined(t), hits = j ? names.map((x, i) => joined(x) === j ? i : -1).filter(i => i >= 0) : []; if (hits.length === 1) at = hits[0] }        // "nidoran" could be either one
     return at < 0 ? null : at + 1
   }
-  return { named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core

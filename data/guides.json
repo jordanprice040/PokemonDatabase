@@ -1,6 +1,24 @@
 {
  "about": "Histories, lookalike tips and question wording for the set pages and the version guide. Written in our own words. Every text names the sources that were read for it (by), so nothing here rests on memory. 'on' says which product a text is about. 'disputed' means sources disagree or that only collectors say so. Nothing here may rest on Bulbapedia alone.",
  "sources": {
+  "pokepolis-m1": ["PokePolis: Merlin series 1", "https://pokepolis.com/en/pokemon-merlin-stickers-series-1/"],
+  "pokepolis-m2": ["PokePolis: Merlin series 2", "https://pokepolis.com/en/pokemon-merlin-stickers-series2/"],
+  "psa-merlin-pikachu": ["PSA Set Registry: Pikachu", "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"],
+  "klebe-merlin": ["klebebildchen.net: Merlin/Topps TV Animation series 2 (German)", "https://klebebildchen.net/serie/info/merlin-topps/pokemon-tv-animation-edition-series-2"],
+  "lj-bootleg": ["Pkmncollectors: a word about bootlegs", "https://pkmncollectors.livejournal.com/15312516.html"],
+  "atlantic-info": ["Atlantic Pokémon Store: spotting fakes", "https://atlantic-pokemon-store.weebly.com/information.html"],
+  "toyzinger-ditto": ["Toyzinger: Tomy Ditto", "https://toyzinger.com/en/pokemon/checklist-pokemon-tomy-kanto/132-ditto/"],
+  "dream-kids97": ["Dream Hobby: Bandai Pokémon Kids 1997", "https://dream-hobby.hatenablog.com/entry/2022/12/10/091141"],
+  "dream-kids98": ["Dream Hobby: Bandai Pokémon Kids 1998", "https://dream-hobby.hatenablog.com/entry/2022/12/19/223218"],
+  "dream-kids01": ["Dream Hobby: Bandai Pokémon Kids 2001", "https://dream-hobby.hatenablog.com/entry/2023/08/01/083636"],
+  "dengeki-kids30": ["Dengeki Online: Pokémon Kids 30th anniversary", "https://dengekionline.com/article/202608/83303"],
+  "inside-kids30": ["Inside Games: Pokémon Kids 30th anniversary", "https://www.inside-games.jp/article/2026/12/17/192876.html"],
+  "japamart-feet": ["Japamart: vintage toys and reissues", "https://japamart.com/ja/showa-toys/guide/"],
+  "pkmnc-zukan": ["Pkmncollectors Wiki: Zukan", "https://pkmncollectors.fandom.com/wiki/Zukan"],
+  "sleeveno-coins": ["Sleeve No Card Behind: Pokémon coins", "https://sleevenocardbehind.com/pokemon-coin-collecting-for-beginners/"],
+  "nido-cards": ["Nidoran collection: playing cards", "https://nbnidoranpkmn.weebly.com/pokerplaying-cards.html"],
+  "pcn-goldsilver": ["Pokémon Joho Nakayama: Gold and Silver playing cards", "https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500"],
+  "gamewatch-mario": ["Game Watch: Mario Pikachu goods", "https://game.watch.impress.co.jp/docs/news/1026163.html"],
   "owner": ["Read from a collector’s real cards", null],
   "sticker-dx98": ["Pokémon Stickerpedia: Amada Super DX 1998", "https://www.pokemonstickerpedia.com/amadasuperdx1998"],
   "yurutoreca-topsun": ["Yurutoreca: Topsun", "https://yurutoreca.com/collection/pokemon-topsun"],
@@ -180,8 +198,12 @@
    "history": [
     {"text": "Merlin was a British sticker maker. Topps bought it in 1995 but kept the Merlin name on products until 2008, so a sticker can carry both names.", "by": ["wiki-merlin"]}
    ],
-   "tips": [],
-   "unknown": ["The snowflake and pixel foils that some collectors report on series 1. No second source confirms them."]
+   "tips": [
+    {"on": "Series 1", "title": "Five numbers with two foils", "text": "S1, S2, S6, S29 and S30 are Pikachu stickers, and each is listed in two foils: prism, and cracked ice. The number is the same on both, so tilt the sticker and look at the foil itself.", "by": ["psa-merlin-pikachu"]},
+    {"on": "Series 1 and 2", "title": "The number is not the Pokédex number", "text": "The number on a sticker is its place in the album. The first two series both start again at 1, so the same number is on two different stickers. Match the picture and the series as well as the number.", "by": ["pokepolis-m1", "pokepolis-m2"]},
+    {"title": "Sticker or trading card", "text": "Merlin’s name is also on trading cards made with Topps. In their second TV Animation series, all 72 normal cards also came in a glitter version. If yours is a card that doesn’t peel, look for it with the trading cards, not here.", "by": ["klebe-merlin"]}
+   ],
+   "unknown": ["The snowflake and pixel foils that some collectors report on series 1. No second source confirms them.", "What to look for on a loose sticker to tell which series it is from. The one guide we found that covers it is on Bulbapedia, and no second source confirms it."]
   },
   "Artbox": {
    "history": [
@@ -261,8 +283,19 @@
    "history": [
     {"on": "Monster Collection", "text": "The Moncolle figures have been on sale since 1997. By 2013 there were about 500 kinds, and more than 50 million had been sold in Japan and Asia. A new series began in Japan and the United States on the same day, October 12, 2013.", "by": ["tomy-2013"]}
    ],
-   "tips": [],
-   "unknown": ["Which year most early Moncolle figures came out. The lists give no dates."]
+   "tips": [
+    {"on": "Monster Collection", "title": "Real Tomy or a copy", "text": "Many real figures are made of two halves, with a seam along the body. On a copy the seam is often faint or gone, the TOMY logo is shallow and blurred, and the paint is worse. No single sign is proof, and some real figures have no seam.", "by": ["lj-bootleg", "atlantic-info"]},
+    {"on": "Monster Collection", "title": "A Tomy stamp is not enough", "text": "Some copies carry the Tomy stamp too. One collector warns most about Ditto, Nidoqueen, Nidorino, Gastly, Magmar, Kingdra, Mantine, Swinub, Corsola and Crobat.", "by": ["atlantic-info"]},
+    {"on": "Monster Collection", "title": "A different shade can still be real", "text": "The paint on some figures changed a little between releases. A slightly darker Ditto, for example, can be real. Check the seam and the logo before you call it a copy.", "by": ["lj-bootleg"]},
+    {"on": "Monster Collection", "title": "Auldey or C.G.T.S.J. instead of Tomy", "text": "One guide says real figures can also be marked Auldey or C.G.T.S.J., because other companies sold them in other countries. We found nothing from Tomy that confirms it.", "by": ["toyzinger-ditto"], "disputed": true},
+    {"on": "Pokémon Kids", "title": "First release or reissue", "text": "Bandai sold the early figures again from December 1998. The colours seem hardly changed, so a loose figure may not show which release it is from. The box or a dated receipt helps more than the figure.", "by": ["dream-kids98"]},
+    {"on": "Pokémon Kids", "title": "1996 or 2026", "text": "Bandai brought the 1996 figures back on December 28, 2026, with a box and cards modelled on the originals. There are 11: Charizard, Pikachu, Raichu, Gengar, Chansey, Ditto, Eevee, Dragonair, Dragonite, Mew and a clear Pikachu. Take extra care when one of these is sold as an original.", "by": ["dengeki-kids30", "inside-kids30"]},
+    {"on": "Pokémon Kids", "title": "Same Pokémon, new pose", "text": "A Pokémon can come back in another pose. Pikachu did in part 4, in August 1998. Compare the pose, not only the name.", "by": ["dream-kids98"]},
+    {"on": "Pokémon Kids", "title": "Clear figures", "text": "A see-through figure is a separate version. In 1997 they came in sets of 11, and in 2001 a few were mixed in with the normal reissues.", "by": ["dream-kids97", "dream-kids01"]},
+    {"title": "The year under the foot", "text": "A year moulded into a toy is usually the copyright date of the character, not the year the toy was made. A reissue can carry the old year.", "by": ["japamart-feet"]},
+    {"on": "Zukan", "title": "Look at the base colour", "text": "The base shows which games a set belongs to: green for Gold, Silver and Crystal, brown for Ruby, Sapphire and Emerald, black for Diamond and Pearl, purple for Black and White. X and Y bases are black with a Poké Ball sticker. Some special sets use other colours.", "by": ["pkmnc-zukan"]}
+   ],
+   "unknown": ["Which year most early Moncolle figures came out. The lists give no dates.", "How to tell a loose Pokémon Kids figure from 1996 from the 2026 reissue. The new one has only just come out, and we found no comparison yet."]
   },
   "Plush toys": {
    "history": [
@@ -338,14 +371,22 @@
   "Playing cards and hanafuda": {
    "history": [
     {"on": "Red and green decks", "text": "Nintendo made the red and green decks during the first Pokémon boom, with Pokémon from the Red and Green games. The package shows Charizard and Venusaur.", "by": ["rareitem-trump"]},
-    {"on": "Hanafuda", "text": "The hanafuda deck with Pokémon from Red and Green came out in Japan on November 29, 2013. It has 48 picture cards and one blank white card.", "by": ["inside-hana"]}
+    {"on": "Hanafuda", "text": "The hanafuda deck with Pokémon from Red and Green came out in Japan on November 29, 2013. It has 48 picture cards and one blank white card.", "by": ["inside-hana"]},
+    {"on": "Gold and Silver decks", "text": "The Gold and Silver decks came out on February 1, 2000. A shop in Tokyo was still selling them in 2020 for the original 500 yen, so a clean deck in its box isn’t suspicious by itself.", "by": ["pcn-goldsilver"]}
    ],
-   "tips": [],
+   "tips": [
+    {"on": "Decks from 1996 to 2000", "title": "Turn the card over first", "text": "The back shows which deck a card is from. The fronts can be the same: one collector found the same Nidoran family pictures in the red, green, blue and yellow decks.", "by": ["nido-cards"]},
+    {"on": "Decks from 1996 to 2000", "title": "1996 deck or Gold and Silver deck", "text": "The red, green, blue and yellow cards have a small type symbol on the front. The Gold and Silver cards don’t. Red and green cards also have a small text box under the picture, which Gold and Silver cards don’t have.", "by": ["nido-cards"]},
+    {"on": "Gold and Silver decks", "title": "Gold or Silver", "text": "The back shows the same picture as the box. That is Ho-Oh for the Gold deck and Lugia for the Silver deck.", "by": ["nido-cards", "pcn-goldsilver"]},
+    {"title": "3D pictures", "text": "If the Pokémon looks like a 3D computer model, the card is from the 1998 decks based on the Nintendo 64 games, not from the 1996 decks.", "by": ["nido-cards"]},
+    {"on": "Mini playing cards", "title": "Mini decks", "text": "The 1999 decks sold in the United States are much smaller than normal playing cards. Their aces and jokers show a logo instead of a Pokémon.", "by": ["nido-cards"]},
+    {"on": "Hanafuda", "title": "Red and Green Pokémon or Mario Pikachu", "text": "There are two decks. The one from 2013 shows Pokémon from the Red and Green games. The one from October 2016 has Pikachu in Mario’s cap and overalls, with a moustache.", "by": ["inside-hana", "gamewatch-mario"]}
+   ],
    "ask": {
     "back": {"q": "What is on the back?"},
     "number": {"q": "Which card is it?", "help": "The suit and value, or the month for hanafuda."}
    },
-   "unknown": ["How the backs of the Gold and Silver decks differ. We found no source we could read that describes them."]
+   "unknown": ["Which cards differ between the Gold and Silver decks, apart from the back. Our list for these two decks is incomplete."]
   },
   "Tomy scratch cards": {
    "history": [],
@@ -380,8 +421,10 @@
    "history": [
     {"text": "Hasbro sold this coin-spinning game in 1999. The brass coins came three to a pack, chosen at random, each with a picture of a Pokémon.", "by": ["noble-coin", "serebii-coin"]}
    ],
-   "tips": [],
-   "unknown": ["Whether a Mew coin exists. Our list has 150 coins and no Mew."]
+   "tips": [
+    {"title": "Battling coin or card game coin", "text": "A battling coin is brass, with a picture of a Pokémon on a sticker. Early coins from the English card game were cardboard with a foil pattern. Metal ones followed by 2000, so metal alone doesn’t settle it. Look for the sticker.", "by": ["serebii-coin", "sleeveno-coins"]}
+   ],
+   "unknown": ["Whether a Mew coin exists. Our list has 150 coins and no Mew.", "Whether any coin was made in more than one version, and how to spot a copy. We found no source on either."]
   },
   "Capsule toys": {
    "history": [
