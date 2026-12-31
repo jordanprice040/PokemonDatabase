@@ -42,6 +42,58 @@ def test_the_right_card_is_still_found_but_never_exact_without_measured_places(o
     r = one().identify([photo(art(1))]); assert r["outcome"]["verdict"] == "probable" and r["outcome"]["id"] == "a" and any("nobody has measured" in f for f in r["candidates"][0]["flags"])
 
 
+def swapped(a, b, x, y, side): im = a.copy(); im[y:y + side, x:x + side] = b[y:y + side, x:x + side]; return im
+
+
+def spot(im, x, y, r): im = im.copy(); cv2.circle(im, (x, y), r, (255,) * 3, -1); return im
+
+
+def shade(im, k): im = im.astype(float); im[:, :320] *= k; return im.astype(np.uint8)
+
+
+def of(r): return next((c for c in r["candidates"] if c["id"] == "a"), None)
+
+
+# from the review of the merged code, 2026-12-31. The other seeds were not looked at when the limits were chosen
+@pytest.mark.parametrize("seed,x,y,side", [(2, 120, 200, 400), (31, 120, 200, 400), (32, 300, 420, 340), (33, 90, 330, 300), (34, 250, 180, 480)])
+def test_another_picture_in_part_of_the_card_is_not_averaged_away(one, seed, x, y, side):
+    r = one().identify([photo(swapped(art(1), art(seed), x, y, side))]); assert r["outcome"]["verdict"] == "insufficient" and "unlike" in of(r)["unresolved"]
+
+
+@pytest.mark.parametrize("facts", [{}, dict(finish="not holo"), dict(finish="holo")], ids=str)
+def test_two_different_cards_are_told_apart_in_either_order(one, facts):
+    shots = [photo(art(1)), photo(art(2))]
+    for s in (shots, shots[::-1]): r = one(**facts).identify(s)["outcome"]; assert r["verdict"] == "insufficient" and "one at a time" in r["text"]
+
+
+def test_the_same_photo_twice_is_still_the_right_card(one): assert one().identify([photo(art(1))] * 2)["outcome"]["verdict"] == "probable"
+
+
+@pytest.mark.parametrize("finish", ["not holo", "no foil", "not holo, cosmos pattern", "embossed"])
+def test_a_finish_that_does_not_shine_is_not_foil(one, finish):
+    assert one(finish=finish).identify([photo(art(1))])["outcome"]["verdict"] == "probable"
+    r = one(finish=finish).identify([photo(art(2))]); assert r["outcome"]["verdict"] == "insufficient" and "unlike" in of(r)["unresolved"]
+
+
+@pytest.mark.parametrize("finish", ["holo", "reverse holo", "holo, cosmos pattern", "cracked ice", "metal", "something new"])
+def test_any_other_finish_is_taken_for_foil(one, finish): assert "unchecked" in of(one(finish=finish).identify([photo(art(1))]))["unresolved"]
+
+
+def test_glare_is_missing_evidence_and_not_agreement(one):
+    r = one().identify([photo(spot(art(1), 360, 480, 300))]); assert r["outcome"]["verdict"] == "insufficient" and "hidden" in of(r)["unresolved"] and "without glare" in of(r)["ask"]
+    assert one().identify([photo(spot(art(1), 360, 480, 100))])["outcome"]["verdict"] == "probable"                        # a small spot hides little
+    assert one().identify([photo(spot(art(1), 360, 480, 300)), photo(art(1))])["outcome"]["verdict"] == "probable"         # and a second photo settles it
+
+
+@pytest.mark.parametrize("change", [lambda im: shade(im, .3), lambda im: cv2.GaussianBlur(im, (0, 0), 11)], ids=["deep shadow", "heavy blur"])
+def test_a_poor_photo_of_the_right_card_asks_for_another(one, change):
+    r = one().identify([photo(change(art(1)))]); assert r["outcome"]["verdict"] == "insufficient" and of(r) and "photo of the" in of(r)["ask"]
+
+
+def test_a_light_shadow_or_some_blur_is_no_obstacle(one):
+    for im in (shade(art(1), .6), cv2.GaussianBlur(art(1), (0, 0), 6)): assert one().identify([photo(im)])["outcome"]["verdict"] == "probable"
+
+
 def test_foil_of_an_unmeasured_kind_is_never_claimed(one):
     r = one(finish="holo").identify([photo(art(1))]); assert r["outcome"]["verdict"] == "insufficient" and "unchecked" in r["candidates"][0]["unresolved"]
 

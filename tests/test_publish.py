@@ -7,6 +7,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT), str(ROOT / "web")]
 import build_site as site
 import check_public as check
+import icons
 import pictures
 A, B, LATE = "topsun-pikachu-green", "topsun-charizard-blue", "tcg-en-base1-1-holo-unlimited"
 KNOWN = {A, B, LATE}
@@ -64,6 +65,34 @@ def test_the_private_library_cant_be_the_approved_folder(tmp_path):
         with pytest.raises(SystemExit): pictures.approved(f, KNOWN)
 
 
+# from the review of the merged code, 2026-12-31
+@pytest.mark.parametrize("deep", ["private/a", "private/a/b/c/d/e", "Photos/2026/12/31/kept"])
+def test_no_folder_inside_the_private_ones_will_do(tmp_path, deep):
+    f = tmp_path / deep; f.mkdir(parents=True); write(f, record(f, A, "a.webp", drawn("teal")))
+    with pytest.raises(SystemExit, match="must not be part"): pictures.approved(f, KNOWN)
+
+
+@pytest.mark.parametrize("last", [False, True])
+@pytest.mark.parametrize("gone", [{}, dict(entry_id=B), dict(file="other.webp"), dict(photo_proof=None, approved_on="soon"), dict(sha256=None), dict(sha256=None, file=None)], ids=str)
+def test_a_withdrawal_counts_wherever_it_stands(folder, last, gone):
+    ok = record(folder, A, "a.webp", drawn("teal")); no = ok | dict(withdrawn=True) | gone; write(folder, *([ok, no] if last else [no, ok]))
+    shown, files, out = pictures.approved(folder, KNOWN); assert not shown and not files and sum("withdrawn" in x for x in out) == 2
+
+
+@pytest.mark.parametrize("change", [dict(commercial_use="no"), dict(ends_on="2026-01-03"), dict(photo_owner="Somebody else"), dict(photo_proof=None)], ids=str)
+def test_records_that_disagree_about_a_picture_keep_it_out(folder, change):
+    ok = record(folder, A, "a.webp", drawn("teal"), commercial_use="yes")
+    for rs in ([ok, ok | change], [ok | change, ok]):
+        write(folder, *rs)
+        for commercial in (False, True): shown, files, out = pictures.approved(folder, KNOWN, commercial); assert not shown and not files and len(out) == 2
+
+
+def test_a_withdrawn_picture_doesnt_stop_another_one_of_the_same_entry(folder):
+    write(folder, record(folder, A, "a.webp", drawn("teal"), withdrawn=True), record(folder, A, "b.webp", drawn("navy"))); shown, files, out = pictures.approved(folder, KNOWN)
+    assert set(shown) == {A} and list(files.values()) == [drawn("navy")] and len(out) == 1
+    b = drawn("teal"); write(folder, record(folder, A, "a.webp", b), record(folder, B, "a.webp", b)); assert set(pictures.approved(folder, KNOWN)[0]) == {A, B}      # one picture may show two entries
+
+
 def test_commercial_builds_need_a_permission_that_covers_it(folder):
     write(folder, record(folder, A, "a.webp", drawn("teal")), record(folder, B, "b.webp", drawn("red"), commercial_use="yes"))
     assert set(pictures.approved(folder, KNOWN)[0]) == {A, B} and set(pictures.approved(folder, KNOWN, commercial=True)[0]) == {B}
@@ -113,6 +142,31 @@ def test_the_check_finds_what_was_planted(builds, tmp_path, what):
     out = tmp_path / "copy"; shutil.copytree(builds["plain"][0], out); name, data = PLANTED[what]; f = out / name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(data)
     assert any(x.startswith(name) for x in check.look(out)), what
     r = subprocess.run([sys.executable, str(ROOT / "web/check_public.py"), "--out", str(out)], capture_output=True, text=True, encoding="utf-8"); assert r.returncode == 1 and name in r.stdout
+
+
+@pytest.mark.parametrize("name", ["favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png"])
+def test_a_card_cant_pass_as_an_icon(builds, tmp_path, name):
+    out = tmp_path / "copy"; shutil.copytree(builds["plain"][0], out); (out / name).write_bytes(drawn("red", "ICO" if name.endswith("ico") else "PNG")); assert check.look(out) == [f"{name}: not the website's own icon"]
+    (out / name).write_bytes((builds["plain"][0] / name).read_bytes() + b"hidden"); assert len(check.look(out)) == 1
+
+
+def test_a_favicon_put_in_the_code_never_reaches_a_build(monkeypatch, tmp_path):
+    (tmp_path / "code").mkdir(); own = (ROOT / "web/favicon.ico").read_bytes(); assert icons.is_ours(own) and not icons.is_ours(drawn("red", "ICO")) and not icons.is_ours(own + b"x" * 9000)
+    (tmp_path / "code/web").mkdir(); (tmp_path / "code/web/favicon.ico").write_bytes(own); assert check.look(tmp_path / "code", build=False) == []
+    (tmp_path / "code/web/favicon.ico").write_bytes(drawn("red", "ICO")); assert check.look(tmp_path / "code", build=False) == ["web/favicon.ico: not the website's own icon"]
+    assert "favicon.ico\")" not in (ROOT / "web/build_site.py").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("what", ["swapped entries", "another credit", "an entry left out", "a file left out", "no list"])
+def test_the_check_holds_every_picture_against_its_own_entry(builds, tmp_path, what):
+    src, _ = builds["some"]; out = tmp_path / "copy"; shutil.copytree(src, out); approvals = src.parent / "approved"; f = out / "data/pictures.json"; m = json.loads(f.read_text(encoding="utf-8")); a, b = sorted(m)
+    run = lambda *k: subprocess.run([sys.executable, str(ROOT / "web/check_public.py"), "--out", str(out), "--pictures", str(approvals), *k], capture_output=True, text=True, encoding="utf-8")
+    if what == "no list": assert run().returncode == 0; r = run("--commercial"); assert r.returncode == 1 and "bars commercial use" in r.stdout and "without an approval record" in r.stdout; f.unlink()
+    elif what == "swapped entries": f.write_text(json.dumps({a: m[b], b: m[a]}))
+    elif what == "another credit": f.write_text(json.dumps(m | {a: ["Someone else", *m[a][1:]]}))
+    elif what == "an entry left out": f.write_text(json.dumps({a: m[a]}))
+    else: (out / m[a][3]).unlink()
+    assert run().returncode == 1
 
 
 def test_files_equal_to_private_ones_are_found_under_any_name(builds, tmp_path):

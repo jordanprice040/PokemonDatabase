@@ -87,7 +87,9 @@ There are three ways to use pictures, and the first two never mix:
 
 `FOLDER` is one you make outside `private` and `photos`, with the files and an `approvals.json`. Each record names the owner, the ground and the proof twice: once for the photo, once for the artwork in it. The fields are at the top of `web/pictures.py`. A picture with no record, a gap in its record, an ended permission, other bytes than the approved ones, or camera data stays out, and the build says why. Nothing is approved by the app, and an approval record is not legal advice.
 
-Every build ends with `web/check_public.py`, which stops it when private pictures, a saved collection, an address on somebody's computer or an unknown file is in there. `python web/check_public.py --code FOLDER` does the same for code you mean to share.
+To take a permission back, add `"withdrawn": true` to its record. That wins over every other record of the same picture, wherever it stands in the list. Two records that say different things about one picture keep it out, so change the record instead of adding another.
+
+Every build ends with `web/check_public.py`, which stops it when private pictures, a saved collection, an address on somebody's computer or an unknown file is in there. To check a finished build with pictures again, run `python web/check_public.py --pictures FOLDER`, and add `--commercial` for a commercial one: it holds each picture against the entry it was approved for. `python web/check_public.py --code FOLDER` does the same for code you mean to share.
 
 ## The four answers
 
