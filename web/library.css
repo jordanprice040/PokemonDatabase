@@ -64,3 +64,5 @@ body.papered>:not(#paper,#toast){display:none!important}#paper{color-scheme:ligh
 @media(max-width:760px){.edit,.judge{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:minmax(0,1fr)}.offer .acts{justify-content:start}}
 /* For your review, see review.js */
 .asked{max-width:76ch}.asked .chips{margin-block:10px 4px}.asked summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;text-decoration:underline;text-underline-offset:3px}.asked textarea,#u-text{display:block;width:100%}.asked details[open]{margin-bottom:8px}#unsure .say .chips{margin-bottom:0}#u-text{margin-top:12px}
+/* Trade list */
+.tradepick{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-s);padding:4px 10px}#t-out{font-size:14px;line-height:1.45}#paper h3{margin-top:14px}#paper .tradeout li{padding:3px 0;display:flex;gap:10px;align-items:center;break-inside:avoid}#paper .tradeout li::before{content:none}#paper .tradeout small{color:#444}
