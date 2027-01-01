@@ -19,11 +19,11 @@
     $('t-' + at)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (here() !== to) history[here() ? 'pushState' : 'replaceState'](null, '', url(itemNow(), to))
     if (t === 'backup') backupPage(); if (t === 'credits') credits(); guide.at(t, rest.join('/')); lib.show(t)
   }
-  let waiting = false
+  let waiting = false, loaded = null
   async function more(m, titles) {
     const l = $('loading'); l.textContent = 'Loading the official card list…'; l.hidden = false
     try { const at = m.catalog.items.length; Catalogue.merge(await part(true), info, m); for (const i of m.catalog.items.slice(at)) titles.set(i[0], i[1]); await lib.add(m.catalog); waiting = false; l.remove(); if (itemNow() !== shown) route() }
-    catch (e) { console.error(e); waiting = false; l.innerHTML = 'The official card list didn’t load. <button>Try again</button>'; l.querySelector('button').onclick = () => { waiting = true; more(m, titles) }; if (itemNow() !== shown) route() }
+    catch (e) { console.error(e); waiting = false; l.innerHTML = 'The official card list didn’t load. <button>Try again</button>'; l.querySelector('button').onclick = () => { waiting = true; loaded = more(m, titles) }; if (itemNow() !== shown) route() }
   }
   function route() {
     if (!ready) return; tab(VIEWS.includes(here().split('/')[0]) ? here() : 'search'); const id = itemNow()
@@ -75,9 +75,9 @@
   try {
     info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; m.catalog.merged = await get('data/merged.json'); if (info.pictures) m.catalog.display = await get('data/pictures.json'); const late = info.sources.some(s => s.late)
     store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length, moved: m.catalog.merged }, nudge, () => lib?.sync())
-    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
+    lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, all: () => loaded, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); Review({ $, esc, lib, list: await get('data/unsure.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
-    if (late) more(m, titles); addEventListener('popstate', route); nudge(await store.status())
+    if (late) loaded = more(m, titles); addEventListener('popstate', route); nudge(await store.status())
   } catch (e) { console.error(e); $('loading').textContent = ready ? e.message : `The site could not start. ${e.message}`; return }
   if ('serviceWorker' in navigator) {
     const first = !navigator.serviceWorker.controller, r = await navigator.serviceWorker.register('sw.js').catch(() => null); if (!r) return
