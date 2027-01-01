@@ -44,6 +44,12 @@ const Core = (() => {
   const spare = i => Math.max(0, (+i.qty || 1) - (+i.keep || 1))       // copies beyond the ones the owner means to keep
   const TCG = 'TCG cards'
   const some = v => [].concat(v || []).filter(Boolean)
+  // One item at random, never the one just shown. Official cards are most of the catalogue, so beside other items they come up at most one time in four.
+  const random = (items, last, roll = Math.random) => {
+    const two = [[], []]; for (const i of items) if (i.id !== last) two[+(i.kind === TCG)].push(i)
+    const [other, tcg] = two, from = roll() < (other.length ? Math.min(.25, tcg.length / (other.length + tcg.length)) : 1) ? tcg : other
+    return from[Math.floor(roll() * from.length)]
+  }
   // has(item) -> 'owned' | 'wanted' | ''. kind, line, set, lang and dex take one value or a list of them.
   function filter(items, f, has = () => '') {
     const t = tokens(f.q), out = [], one = ['kind', 'line', 'set', 'lang'].map(k => [k, some(f[k])]).filter(x => x[1].length), dex = some(f.dex).map(Number)
@@ -264,6 +270,6 @@ const Core = (() => {
     if (at < 0) { const j = joined(t), hits = j ? names.map((x, i) => joined(x) === j ? i : -1).filter(i => i >= 0) : []; if (hits.length === 1) at = hits[0] }        // "nidoran" could be either one
     return at < 0 ? null : at + 1
   }
-  return { az, trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { az, trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, random, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core
