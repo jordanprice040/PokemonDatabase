@@ -154,11 +154,11 @@ const Core = (() => {
     row.push(cell.trim()); rows.push(row); return rows.filter(r => r.some(Boolean))
   }
   const FIELDS = {
-    name: 'Item name', pokemon: 'Pokémon', dex: 'Pokédex number', set: 'Set', number: 'Item number', kind: 'Product type', line: 'Brand or line', year: 'Year', lang: 'Language', qty: 'Copies', condition: 'Condition', paid: 'Price paid', currency: 'Currency', acquired: 'Date you got it', value: 'Your estimate', note: 'Notes', list: 'Have or want', most: 'Most you’d pay', id: 'Catalogue id'
+    name: 'Item name', pokemon: 'Pokémon', dex: 'Pokédex number', set: 'Set', number: 'Item number', kind: 'Product type', line: 'Brand or line', year: 'Year', lang: 'Language', qty: 'Copies', keep: 'Copies to keep', condition: 'Condition', paid: 'Price paid', currency: 'Currency', acquired: 'Date you got it', value: 'Your estimate', note: 'Notes', list: 'Have or want', most: 'Most you’d pay', priority: 'Priority', id: 'Catalogue id'
   }
   const HEADS = {
     name: 'item name,name,item,title,card,card name,product,description', pokemon: 'pokemon,character,species,pokemon name', dex: 'dex,pokedex,pokedex number,dex number,dex no,national dex,pokedex no', set: 'set,set name,series,expansion', number: 'number,no,item number,card number,card no,item no,#', kind: 'type,product type,category,kind', line: 'brand,maker,line,manufacturer,brand or line,company',
-    year: 'year,release year,released,year of release', lang: 'language,lang', qty: 'copies,qty,quantity,count,amount,how many', condition: 'condition,grade,cond', paid: 'paid,price paid,price,cost,purchase price,paid in total,bought for', value: 'your estimate,estimate,estimated value,value,current value,worth', currency: 'currency', acquired: 'date you got it,date,acquired,date acquired,purchase date,date bought,bought', note: 'notes,note,comments,comment', list: 'have or want,status,list,owned', most: 'most youd pay,max price,target price,budget', id: 'catalogue id,catalog id,id'
+    year: 'year,release year,released,year of release', lang: 'language,lang', qty: 'copies,qty,quantity,count,amount,how many', keep: 'copies to keep,keep', condition: 'condition,grade,cond', paid: 'paid,price paid,price,cost,purchase price,paid in total,bought for', value: 'your estimate,estimate,estimated value,value,current value,worth', currency: 'currency', acquired: 'date you got it,date,acquired,date acquired,purchase date,date bought,bought', note: 'notes,note,comments,comment', list: 'have or want,status,list,owned', most: 'most youd pay,max price,target price,budget', priority: 'priority', id: 'catalogue id,catalog id,id'
   }
   const headOf = new Map(Object.entries(HEADS).flatMap(([f, l]) => l.split(',').map(x => [x, f])))
   // What each column means, from its heading. Without headings, the first column is the item name.
@@ -184,20 +184,20 @@ const Core = (() => {
     return rows.map(r => {
       const x = {}, bad = []; for (const f of ['id', 'name', 'pokemon', 'dex', 'set', 'number', 'kind', 'line', 'year', 'lang', 'condition']) x[f] = get(r, f)
       const miss = (f, v) => { bad.push(`${FIELDS[f]}: ${v}`); return null }, num = v => /^\d+(\.0+)?$/.test(v) ? Math.trunc(+v) : null; let v
-      x.qty = (v = get(r, 'qty')) ? num(v) || miss('qty', v) : null; x.acquired = (v = get(r, 'acquired')) ? day(v, dayFirst, o.today) || miss('acquired', v) : null; if (x.year) { const y = x.year.match(/\b(19|20)\d\d\b/); x.year = y ? +y[0] : miss('year', x.year) } else x.year = null
+      x.qty = (v = get(r, 'qty')) ? num(v) || miss('qty', v) : null; x.keep = (v = get(r, 'keep')) ? num(v) || miss('keep', v) : null; x.priority = (v = norm(get(r, 'priority'))) ? { h: 'high', n: 'normal', l: 'low' }[v[0]] || miss('priority', get(r, 'priority')) : null; if (x.condition.length > 60) x.condition = miss('condition', x.condition) || ''; x.acquired = (v = get(r, 'acquired')) ? day(v, dayFirst, o.today) || miss('acquired', v) : null; if (x.year) { const y = x.year.match(/\b(19|20)\d\d\b/); x.year = y ? +y[0] : miss('year', x.year) } else x.year = null
       const cur = (v = get(r, 'currency')) ? price('0' + v)?.[1] || miss('currency', v) : null
       for (const f of ['paid', 'value', 'most']) { v = get(r, f); const p = v && price(v); x[f] = v ? p ? p[0] : miss(f, v) : null; if (p && (p[1] || cur)) x.currency = p[1] || cur }
       const l = norm(get(r, 'list')); x.list = /^(want|wish|missing|need|no$|false$)/.test(l) ? 'wanted' : /^(have|own|got|yes$|true$|collection|x$)/.test(l) ? 'owned' : (l && miss('list', get(r, 'list')), o.list || 'owned')
-      x.note = [get(r, 'note'), ...bad].filter(Boolean).join('\n'); x.bad = bad; x.text = [x.name, x.pokemon, x.set, x.number && 'No. ' + x.number, x.year].filter(Boolean).join(', ') || x.id || 'Empty row'; return x
+      v = get(r, 'note'); x.note = (v.length + bad.join('\n').length < 1000 ? [v, ...bad] : [...bad, v]).filter(Boolean).join('\n'); x.bad = bad; x.text = [x.name, x.pokemon, x.set, x.number && 'No. ' + x.number, x.year].filter(Boolean).join(', ') || x.id || 'Empty row'; return x
     })
   }
   const SKIP = new Set('pokemon card cards the a an of and for with item no number'.split(' ')), stem = t => t.length > 3 ? t.replace(/s$/, '') : t
   // Finds each record in the catalogue. "sure" only when one entry holds every word and nothing contradicts it.
-  function matcher(items, names) {
+  function matcher(items, names, moved = {}) {        // moved: merged entries, old id to new, so a list saved before a merge still finds them
     const post = new Map, byId = new Map(items.map(i => [i.id, i])), key = names.map(norm), score = new Uint16Array(items.length)      // score: how many of a record's words each item has, cleared after every record
     items.forEach((it, n) => { for (const w of new Set(it.w.trim().split(' ').map(stem))) { let l = post.get(w); if (!l) post.set(w, l = []); l.push(n) } })
     return x => {
-      if (x.id && byId.has(x.id)) return { state: 'sure', options: [byId.get(x.id)] }
+      const known = x.id && (byId.get(x.id) || Object.hasOwn(moved || {}, x.id) && byId.get(moved[x.id])); if (known) return { state: 'sure', options: [known] }
       const p = norm(x.pokemon), dex = x.dex ? +(x.dex.match(/\d{1,3}(,\d{3})(?!\d)|\d+/)?.[0] || '').replace(',', '') : p ? key.indexOf(p) + 1 : 0, text = norm([x.name, dex ? '' : x.pokemon, x.set, x.line].join(' ')), t = [...new Set(words(text).filter(w => !SKIP.has(w)).map(stem))], ja = text.match(/[^\x00-\u024f\s]{2,}/g) || [], total = t.length + ja.length
       const clash = it => dex && !it.dex.includes(dex) || x.number && it.number && !sameNumber(it.number, x.number) && !sameNumber(x.number, it.number) || x.year && it.year && x.year !== it.year || x.lang && it.lang && norm(x.lang).slice(0, 2) !== norm(it.lang).slice(0, 2)
       const seen = []; for (const w of t) for (const n of post.get(w) || []) if (!score[n]++) seen.push(n)
@@ -232,9 +232,9 @@ const Core = (() => {
     }
   }
   // Headings are the ones the import reads, so an exported file can be brought back in. rows also carry list: 'owned' or 'wanted'.
-  const OUT = ['name', 'pokemon', 'dex', 'set', 'number', 'kind', 'line', 'year', 'lang', 'list', 'qty', 'condition', 'paid', 'value', 'currency', 'acquired', 'most', 'note', 'id']
+  const OUT = ['name', 'pokemon', 'dex', 'set', 'number', 'kind', 'line', 'year', 'lang', 'list', 'qty', 'keep', 'condition', 'paid', 'value', 'currency', 'acquired', 'most', 'priority', 'note', 'id']
   const table = (rows, names) => [OUT.map(k => FIELDS[k]), ...rows.map(({ item: i, rec: r, list }) => {
-    const own = list === 'owned', x = { name: i.title, pokemon: i.dex.map(d => names[d - 1]).join(', '), dex: i.dex.length === 1 ? i.dex[0] : i.dex.join(', '), set: i.set, number: i.number, kind: i.kind, line: i.line, year: i.year, lang: i.lang, list: own ? 'Have' : 'Want', qty: own ? +r.qty || 1 : null, condition: r.condition, paid: r.paid, value: r.value, currency: r.paid != null || r.value != null || r.most != null ? r.currency : null, acquired: r.acquired, most: r.most, note: r.note, id: i.id }
+    const own = list === 'owned', x = { name: i.title, pokemon: i.dex.map(d => names[d - 1]).join(', '), dex: i.dex.length === 1 ? i.dex[0] : i.dex.join(', '), set: i.set, number: i.number, kind: i.kind, line: i.line, year: i.year, lang: i.lang, list: own ? 'Have' : 'Want', qty: own ? +r.qty || 1 : null, keep: own && r.keep > 1 ? +r.keep : null, priority: { high: 'High', low: 'Low' }[!own && r.priority], condition: r.condition, paid: r.paid, value: r.value, currency: r.paid != null || r.value != null || r.most != null ? r.currency : null, acquired: r.acquired, most: r.most, note: r.note, id: i.id }
     return OUT.map(k => x[k] ?? '')
   })]
   // A cell that starts like a formula gets an apostrophe, so a spreadsheet shows it as text. The mark at the start tells Excel the file is UTF-8.

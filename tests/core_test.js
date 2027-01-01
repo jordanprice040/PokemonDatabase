@@ -74,6 +74,10 @@ const v = rec('Item,Qty,Price,Date,Status\nx,2,"¥1,500",25/12/2024,want\ny,two,
 assert.deepEqual([v[0].qty, v[0].paid, v[0].currency, v[0].acquired, v[0].list], [2, 1500, 'JPY', '2024-12-25', 'wanted']); assert.deepEqual([v[1].qty, v[1].paid, v[1].acquired, v[1].note], [null, 12.5, '2024-04-03', 'Copies: two'])
 assert.deepEqual([v[2].currency, v[2].acquired, v[2].bad.length], ['USD', null, 1])
 assert.equal(C.records([['45000']], ['acquired'])[0].acquired, '2023-03-15')
+// Copies to keep and priority survive a trip through a file, an id from before a merge finds the entry that took its place, and a condition too long for its field is kept in the notes.
+{ const t = C.table([{ item: I[0], list: 'owned', rec: { qty: 3, keep: 2 } }, { item: I[1], list: 'wanted', rec: { priority: 'high' } }, { item: I[2], list: 'wanted', rec: { priority: 'normal' } }], names), c = C.columns(t), r = C.records(t.slice(1).map(x => x.map(String)), c.map); assert.deepEqual(r.map(x => [x.list, x.qty, x.keep, x.priority]), [['owned', 3, 2, null], ['wanted', null, null, 'high'], ['wanted', null, null, null]])
+  const m = C.matcher(I, names, { gone: I[0].id })({ ...r[0], id: 'gone', name: 'something else' }); assert.deepEqual([m.state, m.options[0].id], ['sure', I[0].id])
+  const long = C.records([['x', 'worn '.repeat(20)]], ['name', 'condition'])[0]; assert.equal(long.condition, ''); assert.match(long.note, /worn worn/); assert.equal(long.bad.length, 1) }
 assert.deepEqual(C.dexIn('Mewtwo and Mew with Pikachu', names), [150, 151, 25])
 const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other items', own: true }, cat); assert.equal(S({ mine: 'own' }), ''); assert.equal(C.search([...I, mineOwn], { mine: 'own' })[0].id, 'own-1'); C.sort([...I, mineOwn], 'set')
 { // stats keep currencies apart, and an exported list can be read back in

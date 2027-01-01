@@ -73,3 +73,4 @@ body.papered>:not(#paper,#toast){display:none!important}#paper{color-scheme:ligh
 /* Small phones. A pocket this narrow has room for one text, and the item's name says which Pokémon it is. */
 @container(max-width:104px){.tile span{display:none}}@container(max-width:84px){.tile small{-webkit-line-clamp:4}}
 @media(max-width:360px){h1{font-size:20px;gap:8px}.mark{width:26px;height:26px}header .in{column-gap:10px}#whoBtn{max-width:40vw}.sheet{grid-template-columns:84px minmax(0,1fr)}}
+@media(pointer:coarse){#sheet dd button.quiet{min-height:28px!important;padding-block:2px!important}}        /* room for a finger where the links stand close together */
