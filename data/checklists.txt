@@ -286,11 +286,11 @@ suffix /PCG-P
 & https://folio.fyi/blog/meiji-pokemon-cards | year 2007; name; card_number; set_name; marks; language | 5-16, 34-45
 & https://folio.fyi/blog/meiji-pokemon-cards | year 2008; name; card_number; set_name; marks; language | 80-91
 suffix /DP-P
-~ marks CoroCoro Comic
+~ year 2006; marks CoroCoro Comic
 1: Riolu
 ~ year 2006; marks Battle Festa 2006
 2: Lucario, Manaphy
-~ marks Visual Book
+~ year 2006; marks Visual Book
 4: Lucario LV.X
 ~ year 2007; marks Meiji Chocolate
 5: Turtwig, Cherubi, Chimchar, Piplup, Buizel, Shinx, Pachirisu, Drifloon, Starly, Bidoof, Buneary, Chatot
@@ -298,23 +298,23 @@ suffix /DP-P
 17: Turtwig, Chimchar, Piplup, Pachirisu, Mime Jr., Staravia, Buneary, Glameow
 ~ year 2007; marks Battle Road Spring 2007
 25: Pikachu, Gible
-~ marks McDonald's
+~ year 2007; marks McDonald's
 27: Turtwig, Chimchar, Piplup, Palkia, Drifblim, Croagunk, Dialga
 ~ year 2007; marks Meiji Chocolate
 34: Grotle, Cherrim, Carnivine, Monferno, Prinplup, Palkia, Luxio, Croagunk, Dialga, Happiny, Aipom, Staravia
 ~ marks film release
 46: Darkrai
-~ marks Trade Please event
+~ year 2007; marks Trade Please event
 47: Cherrim, Pikachu, Luxio, Toxicroak, Lopunny
-~ marks Pokémon Center Trade Please event
+~ year 2007; marks Pokémon Center Trade Please event
 52: Grotle, Monferno, Prinplup
 ~ year 2007; marks Battle Road Summer 2007
 55: Plusle, Minun, Pikachu
-~ marks Visual Book
+~ year 2007; marks Visual Book
 58: Garchomp LV.X
-~ marks Trade Please event
+~ year 2007; marks Trade Please event
 59: Burmy Plant Cloak, Shellos West Sea, Shinx, Murkrow, Eevee
-~ marks Pokémon Center Trade Please event
+~ year 2007; marks Pokémon Center Trade Please event
 64: Magmar, Electabuzz, Riolu
 ~ marks DP Bingo Campaign
 67: Eevee, Cresselia
@@ -322,31 +322,31 @@ suffix /DP-P
 69: Leafeon, Glaceon, Infernape LV.X
 ~ marks Winter Challenge and Battle Road Spring 2008
 72: Turtwig, Chimchar, Piplup
-~ marks Visual Book
+~ year 2007; marks Visual Book
 75: Porygon-Z LV.X
 ~ marks Special Pack
 76: Torterra LV.X, Bronzong, Empoleon LV.X, Mothim
 ~ year 2008; marks Meiji Chocolate
 80: Burmy Sandy Cloak, Combee, Yanmega, Heatran, Shellos East Sea, Phione, Luxray, Chingling, Riolu, Stunky, Probopass, Munchlax
-~ marks Visual Book
+~ year 2008; marks Visual Book
 92: Heatran LV.X
 ~ year 2008; marks Battle Road Spring 2008
 93: Magnezone, Dusknoir, Pikachu
 ~ marks Pokémon Center satellite store
 96: Lucario
-~ marks World Championships Japan conference
+~ year 2008; marks World Championships Japan conference
 97: Gible
-~ marks Pokémon Center 10th Anniversary, Tokyo
+~ year 2008; marks Pokémon Center 10th Anniversary, Tokyo
 98: Pikachu
-~ marks Pokémon Center 10th Anniversary, Yokohama
+~ year 2008; marks Pokémon Center 10th Anniversary, Yokohama
 99: Pikachu
-~ marks Pokémon Center 10th Anniversary, Osaka
+~ year 2008; marks Pokémon Center 10th Anniversary, Osaka
 100: Pikachu
-~ marks Pokémon Center 10th Anniversary, Nagoya
+~ year 2008; marks Pokémon Center 10th Anniversary, Nagoya
 101: Pikachu
-~ marks Pokémon Center 10th Anniversary, Fukuoka
+~ year 2008; marks Pokémon Center 10th Anniversary, Fukuoka
 102: Pikachu
-~ marks World Championships Japan conference
+~ year 2008; marks World Championships Japan conference
 103: Gabite, Garchomp
 ~ marks Special Pack
 105: Palkia LV.X, Porygon-Z, Dialga LV.X, Gliscor
@@ -354,29 +354,29 @@ suffix /DP-P
 109: Real World's Giratina
 ~ marks Gym Challenge
 110: Magnemite
-~ marks Intense Fight Deck Box
+~ year 2008; marks Intense Fight Deck Box
 111: Regigigas
-~ marks Trade Please event
+~ year 2008; marks Trade Please event
 112: Pichu
-~ marks Pokémon Platinum Quiz Rally
+~ year 2008; marks Pokémon Platinum Quiz Rally
 113: Pikachu
-~ marks game software purchase
+~ year 2008; marks game software purchase
 114: Raichu
-~ marks Trade Please event
+~ year 2008; marks Trade Please event
 115: Buneary, Lopunny
-~ marks JR Stamp Rally
+~ year 2008; marks JR Stamp Rally
 117: Turtwig
-~ marks Uniqlo campaign
+~ year 2008; marks Uniqlo campaign
 118: Chimchar
-~ marks Challenge Hiroba
+~ year 2008; marks Challenge Hiroba
 119: Piplup
-~ marks Gym Challenge
+~ year 2008; marks Gym Challenge
 120: Buizel
-~ marks Pokémon Fan issue 4
+~ year 2008; marks Pokémon Fan issue 4
 121: Pachirisu
-~ marks film brochure
+~ year 2008; marks film brochure
 122: Croagunk
-~ marks Visual Book
+~ year 2008; marks Visual Book
 123: Drapion LV.X
 ~ year 2008; marks 10th Anniversary commemorative card
 124: Charmander
@@ -3040,8 +3040,18 @@ list order
 @ staks02 | panini | https://draco-collectors.blogspot.com/2025/10/coleccion-staks-panini-pokemon-johto_28.html | Panini Johto League Champions Stak
 = product Pokémon Staks magnets; set_name Johto League Champions; maker Panini; year 2002; language Spanish; size 4 x 4 cm
 & https://pokemania.es/item/checklist-pokemon-staks-2002 | product; year
-? Square magnets. The source says 1 to 250 follow the Pokédex; 70 of these are shiny "Mega" Staks, and it doesn't say which. Ten more are lettered A to J.
+? Square magnets. The source says 1 to 250 follow the Pokédex; 70 of these are shiny "Mega" Staks, and it doesn't say which. Ten more are lettered A to J; who is on F, H and J was read from the source's photo.
 1-250=1-250
+A: Pikachu
+B: Ash and Pikachu
+C: Misty
+D: Brock
+E: Team Rocket
+F: Pikachu/Pichu
+G: Chikorita
+H: Ash/Chikorita/Pikachu
+I: Entei
+J: Pikachu
 
 @ roksch | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-cheetos-pokemon-roks.html | Cheetos Pokémon Rok
 = product Pokémon Roks; set_name Cheetos Roks; maker PepsiCo; language Spanish
@@ -3065,6 +3075,11 @@ list order
 ? Shaped like a bottle cap. The set is numbered 1 to 40, but the source lists the names without their numbers. The names come from one collector's page.
 list order
 1: Ash, Donphan, Snorlax, Aipom, Charizard, May, Eevee, Squirtle, Blaziken, Munchlax, Brock, Marshtomp, Bonsly, Team Rocket, Mime Jr., Meowth, Wobbuffet, Noland, Articuno, Spenser, Shiftry, Venusaur, Claydol, Greta, Medicham, Hariyama, Tucker, Swampert, Arcanine, Lucy, Seviper, Milotic, Anabel, Alakazam, Metagross, Espeon, Brandon, Regirock, Registeel, Regice
+
+@ chapslaunch | tazo | https://draco-collectors.blogspot.com/2021/07/coleccion-tazos-chipicao-pokemon-chaps.html | Chipicao Battle Frontier Chaps launcher
+= product Pokémon Chaps; set_name Battle Frontier launchers; maker PepsiCo; year 2007; language Spanish
+? The number is on the front. The source gives no names; they were read from its photos by the drawing. The back shows another Pokémon.
+1: Donphan, Eevee, Bonsly, Wobbuffet, Articuno, Shiftry, Medicham, Swampert, Seviper, Alakazam, Registeel, Aipom
 
 @ blixes | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-chipicao-pokemon-blix.html | Chipicao Pokémon Blix
 = product Pokémon Blix; maker PepsiCo; year 2009; language Spanish
@@ -3143,9 +3158,28 @@ list order
 @ tazolg1 | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league.html | Matutano Tazos League, with sticker,
 = product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker on top
 & https://pokemania.es/item/pokemon-tazos-league-1-con | set_name; year
-? The set has 50 stickers of 38 Pokémon: Tyranitar has three, and Blastoise, Pikachu, Hitmonlee, Feraligatr, Ursaring, Entei, Steelix, Mewtwo, Skarmory and Lugia two each. The source doesn't say how the repeats differ. The tazo has no set number. The number printed on it is the Pokédex number.
+? The set has 50 stickers of 38 Pokémon: Tyranitar has three, and Blastoise, Pikachu, Hitmonlee, Feraligatr, Ursaring, Entei, Steelix, Mewtwo, Skarmory and Lugia two each. The repeats show two Pokémon fighting and are listed on their own. The tazo has no set number. The number printed on it is the Pokédex number. The source's list calls one of them 26 Raichu, but its photo shows 243 Raikou.
 list order
-6=6; 9=9; 24=24; 25=25; 26=26; 34=34; 57=57; 65=65; 68=68; 76=76; 78=78; 94=94; 95=95; 106=106; 112=112; 123=123; 125=125; 126=126; 130=130; 134=134; 135=135; 136=136; 141=141; 142=142; 150=150; 157=157; 160=160; 196=196; 197=197; 208=208; 214=214; 217=217; 227=227; 229=229; 244=244; 248=248; 249=249; 250=250
+26: Raikou
+6=6; 9=9; 24=24; 25=25; 34=34; 57=57; 65=65; 68=68; 76=76; 78=78; 94=94; 95=95; 106=106; 112=112; 123=123; 125=125; 126=126; 130=130; 134=134; 135=135; 136=136; 141=141; 142=142; 150=150; 157=157; 160=160; 196=196; 197=197; 208=208; 214=214; 217=217; 227=227; 229=229; 244=244; 248=248; 249=249; 250=250
+
+@ tazolg1b | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league.html | Matutano Tazos League, with sticker,
+= product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker on top
+? These 12 of the 50 show two Pokémon fighting. The source names one of the two.
+list order
+1: Hitmonlee (battle scene), Tyranitar (battle scene 1), Mewtwo (battle scene), Blastoise (battle scene), Entei (battle scene), Feraligatr (battle scene), Skarmory (battle scene), Pikachu (battle scene), Ursaring (battle scene), Steelix (battle scene), Lugia (battle scene), Tyranitar (battle scene 2)
+
+@ tazolg1un | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html | Matutano Tazos League, sticker removed,
+= product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker removed
+? The set has 50, without numbers of their own. The number on each is the Pokédex number. The source's list calls one of them 26 Raichu; a photo of the version with its sticker shows 243 Raikou, so check that one.
+list order
+6=6; 9=9; 24=24; 25=25; 34=34; 57=57; 65=65; 68=68; 76=76; 78=78; 94=94; 95=95; 106=106; 112=112; 123=123; 125=125; 126=126; 130=130; 134=134; 135=135; 136=136; 141=141; 142=142; 150=150; 157=157; 160=160; 196=196; 197=197; 208=208; 214=214; 217=217; 227=227; 229=229; 244=244; 248=248; 249=249; 250=250; 243=243
+
+@ tazolg1unb | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html | Matutano Tazos League, sticker removed,
+= product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker removed
+? These 12 of the 50 show two Pokémon fighting. The source names one of the two; both names were read from its photos.
+list order
+1: Hitmonlee/Skarmory | Tyranitar/Steelix | Mewtwo/Espeon | Blastoise/Feraligatr | Entei/Scizor | Feraligatr/Typhlosion | Skarmory/Typhlosion | Pikachu/Houndoom | Ursaring/Heracross | Steelix/Blastoise | Lugia/Charizard | Tyranitar/Feraligatr
 
 @ tazolg2 | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league-2.html | Matutano Tazos League 2, with sticker,
 = product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League 2; year 2002; marks sticker on top
@@ -3416,6 +3450,34 @@ list order
 list order
 023=23; 025=25; 035=35; 039=39; 054=54; 061=61; 107=107; 125=125; 133=133; 134=134; 149=149
 
+@ capuksmall | tazo | https://www.milkcapmania.co.uk/1100-Pok%C3%A9mon-small.html | UK small Pokémon pog
+= product Pokémon pogs; set_name UK small set of 152; size about 35 mm
+? Sold in the UK. The source says the set has the first 151 Pokémon and a Togepi without a number, and gives no maker or year.
+1-151=1-151
+
+@ capuksmallt | tazo | https://www.milkcapmania.co.uk/1100-Pok%C3%A9mon-small.html | UK small Pokémon pog
+= product Pokémon pogs; set_name UK small set of 152; size about 35 mm
+? Sold in the UK. The one pog of its set without a number.
+list order
+1: Togepi
+
+@ capball2 | tazo | https://www.milkcapmania.co.uk/1001-Pok%C3%A9mon-Pok%C3%A9ball-back-2.html | Pokémon cap, Poké Ball back 2,
+= product Pokémon caps; set_name Poké Ball back 2
+? The back has another Poké Ball than the other sets. The source shows 3 and gives no country, maker, year or set size.
+list order
+152=152; 158=158; 214=214
+
+@ capmovie1 | tazo | https://www.milkcapmania.co.uk/459-Pok%C3%A9mon-The-First-Movie-Caps.html | Pokémon The First Movie cap
+= product Pokémon caps; set_name The First Movie
+? Characters and scenes from the film. The source shows this one and gives no country, maker, year or set size.
+172: Mew
+
+@ capwpf | tazo | https://www.milkcapmania.co.uk/World-POG-Federation-WPF/458-Pok%C3%A9mon.html | World POG Federation Pokémon cap
+= product Pokémon caps; set_name World POG Federation; year 2001; language French
+? Sold in France. The back gives the French name. The source shows 2 and gives no set size.
+list order
+171=171; 218=218
+
 @ captwbattle | tazo | https://www.milkcapmania.co.uk/376-Pok%C3%A9mon-Pokeball-back.html | Taiwanese Pokémon Battle Ace cap
 = product Pokémon Battle Ace caps; set_name Poké Ball back; language Chinese
 ? Sold in Taiwan, about 151 in the set. The back says "Pokémon Battle Ace" over a large Poké Ball and comes in nine colours, and some fronts also exist in blue. The source gives no maker or year.
@@ -3630,3 +3692,47 @@ list order
 list order
 001=1; 004=4; 006=6; 007=7; 009=9; 010=10; 012=12; 018=18; 024=24; 025=25; 026=26; 027=27; 033=33; 036=36; 037=37; 039=39; 040=40; 046=46; 048=48; 050=50; 052=52; 054=54; 057=57; 058=58; 059=59; 072=72; 080=80; 082=82; 085=85; 090=90; 094=94; 098=98; 100=100; 103=103; 109=109; 110=110; 112=112; 116=116; 119=119; 122=122; 129=129; 130=130; 133=133; 135=135; 140=140; 143=143
 T1: Ash, Misty
+
+@ tazobaltic1 | tazo | https://pokepolis.com/pokemon-tazo-litwa-lotwa-estonia-seria1/ | Lay's Tazo, Lithuania, Latvia and Estonia, series 1,
+= product Pokémon Tazos; set_name Lithuania, Latvia and Estonia series 1; maker Lay's; year 2001; language Lithuanian, Latvian and Estonian
+? The set has 51; the source shows 39. The names and Pokédex numbers were read from its photos, where the types are written in Estonian, Latvian and Lithuanian. The set numbers come from the names of its picture files.
+list index
+1: Bulbasaur
+2: Ivysaur
+3: Exeggcute
+4: Charmander
+5: Ponyta
+6: Squirtle
+8: Staryu
+9: Blastoise
+13: Nidoran♂
+14: Jigglypuff
+15: Meowth
+16: Eevee
+17: Clefairy
+18: Snorlax
+21: Dratini
+23: Diglett
+24: Butterfree
+26: Oddish
+27: Bellsprout
+29: Drowzee
+30: Tentacool
+32: Krabby
+33: Horsea
+34: Magikarp
+35: Magnemite
+36: Voltorb
+37: Ekans
+38: Zubat
+39: Grimer
+41: Rattata
+42: Spearow
+43: Abra
+44: Mankey
+45: Cubone
+46: Rhyhorn
+47: Caterpie
+48: Venonat
+50: Geodude
+51: Kabuto
