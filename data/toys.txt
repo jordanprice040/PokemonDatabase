@@ -260,6 +260,7 @@ list order
 = product Bandai Friends plush; maker Bandai; size about 3 in
 & https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | character; year; maker | 1-10
 & https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | character; year; maker | 41-57
+& https://dream-hobby.hatenablog.com/entry/2024/05/24/235553 | character; year; maker | 81-84
 list order
 ~ printing series 1; year 1997
 1: Pikachu, Jigglypuff, Mew, Charmander, Clefairy
@@ -1610,12 +1611,14 @@ list order
 
 @ zukandp1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 1,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 1; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/32.html | year 2006
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Turtwig / Chimchar / Piplup | Sneasel / Weavile | Bonsly / Sudowoodo | Mime Jr. / Mr. Mime | Lucario | Palkia
 
 @ zukandp2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 2,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 2; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/33.html | year 2007
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Turtwig line | Starly line | Buizel / Floatzel | Mantyke / Mantine | Croagunk / Toxicroak | Manaphy
@@ -1628,12 +1631,14 @@ list order
 
 @ zukandp4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 4,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 4; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP04 | year 2007
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Piplup line | Magby line | Shinx line | Uxie / Mesprit / Azelf | Drifloon / Drifblim | Heatran
 
 @ zukandp5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 5,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 5; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP05 | year 2007
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Giratina (Altered Forme) | Lickitung / Lickilicky | Magnemite line | Togepi line | Burmy / Wormadam / Mothim | Skorupi / Drapion
@@ -1646,6 +1651,7 @@ list order
 
 @ zukandp7 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 7,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 7; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP07 | year 2008
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Darkrai | Nosepass / Probopass | Finneon / Lumineon | Duskull line | Snorunt line | Cubone / Marowak | Riolu / Lucario | Shellos / Gastrodon
@@ -1679,12 +1685,14 @@ list order
 
 @ zukandp11 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 11,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 11; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP11 | year 2009
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Giratina (Altered Forme) | Wash, Mow and Heat Rotom | Snover / Abomasnow | Hippopotas / Hippowdon | Cranidos / Rampardos | Slowpoke line
 
 @ zukandp12 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 12,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP12 | year 2009
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 skip 3
 list order
@@ -1694,18 +1702,20 @@ list order
 = product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 ? The maker's machine card and Bulbapedia name Piplup, Pikachu and spiky-eared Pichu; the collectors' wiki has Gible in place of Pikachu.
-& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP12 | name; product; set_name
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP12 | name; product; set_name; year 2009
 list order
 3: Piplup / Pikachu / Pichu
 
 @ zukandp13 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 13,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 13; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP13 | year 2009
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Chikorita line | Cyndaquil line | Totodile line | Glameow / Purugly | Chingling / Chimecho / Spiritomb
 
 @ zukandp14 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 14,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 14; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP14 | year 2010
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Entei | Suicune | Raikou | Cherubi / Cherrim | Carnivine | Unown V to Z, ! and ? | Porygon line
@@ -1725,6 +1735,7 @@ list order
 
 @ zukanbw2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 02,
 = product Pokémon Zukan figures; set_name Black/White 02; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_BW02 | year 2011
 & https://w.atwiki.jp/ultimatemessiah/pages/64.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 list order
@@ -1732,13 +1743,14 @@ list order
 
 @ zukanbw3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 03,
 = product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_BW03 | year 2011
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 skip 2
 list order
 1: Tepig line | Pansage / Pansear | Purrloin / Liepard | Tornadus | Thundurus | Landorus
 
 @ zukanbw3 | figure | https://bulbapedia.bulbagarden.net/wiki/Zukan_BW03 | Zukan figure, Black/White 03,
-= product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
+= product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale; year 2011
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 ? Bulbapedia and the maker's flyer show Pansage with Simisage, which it evolves into; the collectors' wiki has Pansear.
 list order
@@ -1746,6 +1758,7 @@ list order
 
 @ zukanbw4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 04,
 = product Pokémon Zukan figures; set_name Black/White 04; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_BW04 | year 2012
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 list order
 1: Landorus (Therian Forme) | Thundurus (Therian Forme) | Tornadus (Therian Forme) | Oshawott line | Dratini line | Rayquaza
@@ -1764,12 +1777,14 @@ list order
 
 @ zukanxy2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, XY 2,
 = product Pokémon Zukan figures; set_name XY 2; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_XY02 | year 2014
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black with a Poké Ball sticker.
 list order
 1: Chespin line | Fennekin line | Froakie line | Pancham / Pangoro
 
 @ zukanxy3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, XY 3,
 = product Pokémon Zukan figures; set_name XY 3; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_XY03 | year 2014
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black with a Poké Ball sticker.
 list order
 1: Mega Charizard X | Mega Venusaur | Honedge line | Litleo / Pyroar
@@ -1789,6 +1804,7 @@ list order
 
 @ zukanrsesp2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 2,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 2; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_SP02 | year 2004
 & https://w.atwiki.jp/ultimatemessiah/pages/41.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
@@ -1796,6 +1812,7 @@ list order
 
 @ zukanrsesp3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 3,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 3; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_SP03 | year 2005
 & https://w.atwiki.jp/ultimatemessiah/pages/43.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
@@ -1816,12 +1833,14 @@ list order
 
 @ zukanbwmz | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White movie, Black Hero Zekrom,
 = product Pokémon Zukan figures; set_name Black/White movie, Black Hero Zekrom; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_BW_Movie_Set_V1 | year 2011
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale.
 list order
 1: Zekrom (Overdrive) | Solosis line | Golurk | Sigilyph | Victini / Scraggy
 
 @ zukanbwmr | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White movie, White Hero Reshiram,
 = product Pokémon Zukan figures; set_name Black/White movie, White Hero Reshiram; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_BW_Movie_Set_V2 | year 2011
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale.
 list order
 1: Reshiram (Overdrive) | Gothita line | Hydreigon | Sigilyph | Victini / Scraggy
@@ -1834,6 +1853,7 @@ list order
 
 @ zukandparc | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Arceus special,
 = product Pokémon Zukan figures; set_name Diamond/Pearl Arceus special; maker Tomy; size 1/40 scale
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP_Special | year 2009
 ? Seventeen forms, one for each type of the time.
 list order
 1: Arceus (Normal type), Arceus (Fire type), Arceus (Water type), Arceus (Electric type), Arceus (Grass type), Arceus (Ice type), Arceus (Fighting type), Arceus (Poison type), Arceus (Ground type), Arceus (Flying type), Arceus (Psychic type), Arceus (Bug type), Arceus (Rock type), Arceus (Ghost type), Arceus (Dragon type), Arceus (Dark type), Arceus (Steel type)
@@ -3886,6 +3906,8 @@ list order
 
 @ fd01b | toy | https://dream-hobby.hatenablog.com/entry/2023/08/01/083636 | Bandai food toy, Pokémon Ugokuyo! wind-up figure, part 2,
 = product Bandai food toy; set_name Pokémon Ugokuyo! wind-up figure, part 2; year 2001; language Japanese; maker Bandai
+& https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | character; product; maker
+? The same writer dates these figures 2001 on one page and 2000 on another.
 list order
 1: Pikachu + Pichu, Pichu, Cyndaquil, Totodile
 
@@ -4238,18 +4260,6 @@ list order
 list order
 1: Raichu, Mr. Mime, Scyther, Alakazam, Golem, Wigglytuff, Caterpie, Beedrill, Hitmonchan, Mewtwo
 
-@ dh221210091107 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Friends, part 1,
-= product Bandai food toy; set_name Pokémon Friends, part 1; year 1997; language Japanese; maker Bandai
-? Looks like the same toy as Bandai Pokémon Friends plush, series 1: the same Pokémon, maker and year.
-list order
-1: Pikachu, Jigglypuff, Mew, Charmander, Clefairy
-
-@ dh221210091108 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Friends, part 2,
-= product Bandai food toy; set_name Pokémon Friends, part 2; year 1997; language Japanese; maker Bandai
-? Looks like the same toy as Bandai Pokémon Friends plush, series 2: the same Pokémon, maker and year.
-list order
-1: Pikachu, Raichu, Squirtle, Poliwhirl, Eevee
-
 @ dh221210091109 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Collection, sets A to D, 1997,
 = product Bandai food toy; set_name Pokémon Collection, sets A to D, 1997; year 1997; language Japanese; maker Bandai
 list order
@@ -4300,33 +4310,10 @@ list order
 list order
 1: Wooper (clock tower), Cleffa (slide), Pikachu (rolling tyre), Togepi (swing), Pichu (seesaw)
 
-@ dh230311154108 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 9,
-= product Bandai food toy; set_name Pokémon Friends, part 9; year 2000; language Japanese; maker Bandai
-? Looks like the same toy as Bandai Pokémon Friends plush, series 9: the same Pokémon, maker and year.
-list order
-1: Blissey, Totodile, Hoppip, Mareep, Smeargle
-
-@ dh230311154109 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 10,
-= product Bandai food toy; set_name Pokémon Friends, part 10; year 2000; language Japanese; maker Bandai
-? Looks like the same toy as Bandai Pokémon Friends plush, series 10: the same Pokémon, maker and year.
-list order
-1: Pichu, Cleffa, Wooper, Igglybuff, Ditto
-
-@ dh230311154110 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 11,
-= product Bandai food toy; set_name Pokémon Friends, part 11; year 2000; language Japanese; maker Bandai
-? Looks like the same toy as Bandai Pokémon Friends plush, series 11: the same Pokémon, maker and year.
-list order
-1: Pikachu, Noctowl, Wobbuffet, Togetic, Mareep, Totodile, Blissey
-
 @ dh230311154111 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Ugokuyo! wind-up figure, part 1,
 = product Bandai food toy; set_name Pokémon Ugokuyo! wind-up figure, part 1; year 2000; language Japanese; maker Bandai
 list order
 1: Pikachu, Pichu, Togepi, Bellossom
-
-@ dh230311154112 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Ugokuyo! wind-up figure 2, 2000,
-= product Bandai food toy; set_name Pokémon Ugokuyo! wind-up figure 2, 2000; year 2000; language Japanese; maker Bandai
-list order
-1: Pikachu and Pichu, Pichu, Cyndaquil, Totodile
 
 @ dh230311154113 | toy | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon de Pon W stamp and tape, part 2,
 = product Bandai food toy; set_name Pokémon de Pon W stamp and tape, part 2; year 2000; language Japanese; maker Bandai
@@ -4622,11 +4609,6 @@ list order
 = product Bandai food toy; set_name Pokémon Kids DX, August 2005; year 2005; language Japanese; maker Bandai
 list order
 1: Mewtwo, Sceptile, Blaziken, Swampert, Kyogre
-
-@ dh240524235514 | figure | https://dream-hobby.hatenablog.com/entry/2024/05/24/235553 | Bandai food toy, Pokémon Friends 4, 2005 The Movies,
-= product Bandai food toy; set_name Pokémon Friends 4, 2005 The Movies; year 2005; language Japanese; maker Bandai
-list order
-1: Pikachu, Mime Jr., Lucario, Mew
 
 @ dh240524235515 | figure | https://dream-hobby.hatenablog.com/entry/2024/05/24/235553 | Bandai food toy, Pallet Town diorama,
 = product Bandai food toy; set_name Pallet Town diorama; year 2005; language Japanese; maker Bandai
@@ -5943,3 +5925,272 @@ list order
 = product Takara Tomy Arts toy; set_name Kimi ni Kimeta! Pokémon Get plush, 2021; year 2021; language Japanese; maker Takara Tomy Arts
 list order
 1: Grookey, Fennekin, Popplio, Jolteon, Vaporeon, Flareon, Lapras, Gyarados, Ho-Oh, Luxray, Sirfetch'd, Salamence, Turtwig, Leafeon, Dedenne, Glaceon, Goomy, Charizard, Darkrai, Cresselia, Manaphy, Riolu, Wooloo, Blastoise, Typhlosion, Alcremie, Arceus, Rapidash (Galarian Form), Charmander, Oshawott, Pachirisu, Pancham, Blaziken, Corviknight, Venusaur, Giratina (Altered Forme)
+
+# More Zukan sets, read on 2027-01-01.
+
+@ zukanbwm13 | figure | https://w.atwiki.jp/ultimatemessiah/pages/69.html | Zukan figure, Black/White movie, 16th movie version,
+= product Pokémon Zukan figures; set_name Black/White movie, 16th movie version; maker Takara Tomy; size 1/40 scale; year 2013
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_BW_Movie_Set_V6 | name; product; year
+list order
+1: Mewtwo | Shiny Genesect | Flareon / Eevee / Umbreon | Glaceon / Leafeon / Jolteon | Vaporeon / Sylveon / Espeon
+
+@ zukanbwm12b | figure | https://w.atwiki.jp/ultimatemessiah/pages/72.html | Zukan figure, Black/White 2012 movie SP3,
+= product Pokémon Zukan figures; set_name Black/White 2012 movie SP3; maker Takara Tomy; size 1/40 scale
+? The source gives no release date for this set.
+list order
+1: Keldeo (Resolute Form, with stand) | Black Kyurem (Overdrive) | White Kyurem (Overdrive) | Meloetta (Pirouette Forme, with stand) | Emolga / Meowth / Squirtle / Piplup
+
+@ zukanbwsel | figure | https://w.atwiki.jp/ultimatemessiah/pages/71.html | Zukan figure, Black/White Special Selection,
+= product Pokémon Zukan figures; set_name Black/White Special Selection; maker Takara Tomy; size 1/40 scale
+? The source gives no release date for this set.
+list order
+1: Zekrom (Overdrive) | Reshiram (Overdrive) | Kyurem | Black Kyurem | White Kyurem
+
+@ zukanprize | figure | https://w.atwiki.jp/ultimatemessiah/pages/50.html | Zukan figure, campaign prize,
+= product Pokémon Zukan figures; set_name campaign prize; maker Tomy; size 1/40 scale
+? Not sold: 1,000 were given away by lottery. The Wailord is 36 cm long.
+list order
+1: Wailord
+
+@ zukanprize2 | figure | https://w.atwiki.jp/ultimatemessiah/pages/51.html | Zukan figure, campaign prize,
+= product Pokémon Zukan figures; set_name campaign prize, Lugia and Ho-Oh; maker Tomy; size 1/40 scale
+? Not sold: 1,000 sets of the two figures were given away by lottery.
+list order
+1: Lugia | Ho-Oh
+
+# Dated plush and figures from one collector's catalogue, read on 2027-01-01.
+
+@ pcstd | plush | https://pokemoncatalogue.weebly.com/pcstandard.html | Pokémon Center plush
+= maker The Pokémon Company; product Pokémon Center plush; set_name standard size
+? Each entry is one dated release. The source lists one collector's plush, so other releases of the same Pokémon exist.
+list order
+~ year 2010
+1: Minccino
+~ year 2012
+2: Glaceon
+~ year 2013
+3: Bulbasaur, Charmander, Squirtle, Chespin, Fennekin, Froakie
+~ year 2014
+9: Ralts
+~ year 2015
+10: Vulpix, Gengar, Vaporeon (2015), Jolteon (2015), Flareon (2015), Torchic, Zygarde Core
+~ year 2016
+17: Alolan Meowth, Psyduck, Growlithe, Alolan Marowak, Eevee (April 2016), Eevee (December 2016), Vaporeon (2016), Jolteon (2016), Flareon (2016), Chikorita, Totodile, Ampharos, Pumpkaboo, Rotom Pokédex, Rowlet, Litten, Popplio, Pikipek, Rockruff, Komala, Togedemaru, Mimikyu
+~ year 2017
+39: Alolan Persian, Mew, Charjabug, Shiny Mimikyu, Jangmo-o
+
+@ pclarge | plush | https://pokemoncatalogue.weebly.com/pclarge.html | Pokémon Center large plush
+= maker The Pokémon Company; product Pokémon Center plush; set_name large size
+? Each entry is one dated release. The source lists one collector's plush, so other releases of the same Pokémon exist.
+list order
+~ year 2006
+1: Deoxys
+~ year 2010
+2: Reshiram, Zekrom
+~ year 2013
+4: Mega Blaziken
+~ year 2014
+5: Shiny Mega Gengar, Wailord, Latios, Groudon, Mega Garchomp
+~ year 2015
+10: Ninetales, Arcanine, Mega Slowbro, Snorlax, Mewtwo, Mega Mawile, Mega Latios, Mega Gallade
+~ year 2016
+18: Venusaur, Charizard, Blastoise, Lapras (April 2016), Lapras (December 2016), Dragonair, Slowking, Shiny Mega Gardevoir, Solgaleo, Lunala, Magearna
+~ year 2017
+29: Alolan Dugtrio, Dartrix, Decidueye, Torracat, Brionne, Primarina, Lycanroc (Midday Form), Lycanroc (Midnight Form)
+
+@ pccanvas | plush | https://pokemoncatalogue.weebly.com/pccanvas.html | Pokémon Center canvas plush
+= maker The Pokémon Company; product Pokémon Center plush; set_name canvas plush
+list order
+~ year 2006
+1: Pikachu, Aipom, Turtwig
+~ year 2007
+4: Piplup, Buizel, Azelf
+~ year 2009
+7: Vaporeon, Chikorita, Totodile
+~ year 2010
+10: Dragonite, Pichu, Ampharos
+~ year 2011
+13: Cyndaquil, Mudkip, Chimchar
+
+@ pcpika | plush | https://pokemoncatalogue.weebly.com/pcpikachus.html | Pokémon Center plush
+= maker The Pokémon Company; product Pokémon Center plush; set_name Pikachu plush
+? Costume and monthly Pikachu from one collector's list, so others exist.
+list order
+~ year 2003
+1: Pikachu (monthly May 2003), Pikachu (monthly September 2003)
+~ year 2005
+3: Pikachu (monthly January 2005), Pikachu (monthly March 2005), Pikachu (monthly June 2005), Pikachu (monthly September 2005)
+~ year 2009
+7: Pikachu (Yokohama)
+~ year 2011
+8: Pikachu (Tohoku)
+~ year 2013
+9: Pikachu (Little Tales)
+~ year 2014
+10: Pikachu Libre
+~ year 2015
+11: Pikachu (flight attendant), Pikachu (Tokyo Station), Pikachu (Magikarp poncho), Pikachu (Gyarados poncho), Pikachu (monthly April 2015), Pikachu (monthly September 2015), Pikachu (monthly October 2015), Pikachu (Mega Charizard X poncho), Pikachu (Mega Lucario poncho)
+~ year 2016
+20: Pikachu (Mega Rayquaza poncho), Pikachu (Mega Gardevoir poncho), Pikachu (Ho-Oh poncho mascot), Pikachu (Team Aqua), Pikachu (Team Galactic), Pikachu (Team Plasma), Pikachu (Team Skull), Pikachu (blue college logo)
+~ year 2017
+28: Pikachu (Ash's hat)
+
+@ pcponcho | plush | https://pokemoncatalogue.weebly.com/pcpikachus.html | Pokémon Center plush
+= maker The Pokémon Company; product Pokémon Center plush; set_name Pikachu plush, Mega poncho
+? The list gives no year for these.
+list order
+1: Pikachu (Mega Charizard Y poncho) | Pikachu (Mega Sableye poncho) | Pikachu (Mega Altaria poncho) | Pikachu (Mega Audino poncho) | Pikachu (Mega Slowbro poncho) | Pikachu (Mega Ampharos poncho) | Pikachu (Mega Diancie poncho) | Pikachu (Mega Mawile poncho) | Pikachu (Mega Lopunny poncho) | Pikachu (Mega Gallade poncho)
+
+@ pcspecial | plush | https://pokemoncatalogue.weebly.com/pccampaign.html | Pokémon Center campaign plush
+= maker The Pokémon Company; product Pokémon Center plush; set_name special campaigns
+list order
+~ year 2010
+1: Mew (Walky), Ditto (jumbo as Pikachu), Audino (fluffy), Oshawott (Dream)
+~ year 2013
+5: Leafeon (sitting), Whimsicott's Substitute
+~ year 2014
+7: Pikachu (Onemuri tissue holder), Pikachu (Spooky Party)
+~ year 2015
+9: Mega Altaria (Dokidoki)
+~ year 2016
+10: Charmander (Pokémon Time), Alolan Vulpix (Snow Festival)
+
+@ pcdolldated | plush | https://pokemoncatalogue.weebly.com/pcpokedoll.html | Pokémon Dolls plush, dated release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name dated releases
+? One release each. The general Pokémon Dolls entry covers every release of that Pokémon.
+list order
+~ year 2004
+1: Kyogre (oversize 2004), Swampert (2004)
+~ year 2005
+3: Lucario (2005), Latios (2005), Groudon (2005), Ho-Oh (2005)
+~ year 2007
+7: Pachirisu (2007), Mismagius (2007), Riolu (2007), Gengar (2007)
+~ year 2008
+11: Giratina (2008)
+~ year 2009
+12: Arceus (2009), Magikarp (2009), Raikou (2009)
+~ year 2010
+15: Shiny Raikou (2010)
+~ year 2011
+16: Whimsicott (2011), Audino (2011), Pansage (2011), Panpour (2011), Ducklett (2011), Foongus (2011)
+~ year 2012
+22: Charizard (2012)
+~ year 2014
+23: Sylveon (2014)
+~ year 2017
+24: Eevee (2017), Vaporeon (2017), Jolteon (2017), Flareon (2017), Espeon (2017), Umbreon (2017), Leafeon (2017), Glaceon (2017), Sylveon (2017)
+
+@ bplater | plush | https://pokemoncatalogue.weebly.com/craneking.html | Banpresto prize plush,
+= maker Banpresto; product Banpresto prize
+? Prizes of 2009 and later. The source lists one collector's plush, so the series are not complete.
+list order
+~ year 2009
+1: Giratina (Origin Forme Super DX), Shaymin (Sky Forme DX)
+~ year 2010
+3: Pichu (DX), Snivy (DX), Zekrom (very big plush)
+~ year 2011
+6: Samurott, Cubchoo (Christmas)
+~ year 2012
+8: Charmander, Cyndaquil
+~ year 2013
+10: Glaceon (I Love Eevee 2), Pichu, Wailord (I Love Marine), Piplup (I Love Marine), Slowking (I Love Marine)
+~ year 2014
+15: Wobbuffet (DX), Inkay (DX), Wobbuffet (huge), Fletchling, Chespin (DX)
+~ year 2015
+20: Chansey (nurse), Eevee (I Love Eevee - sitting), Pancham (Serena's)
+~ year 2016
+23: Mew (I Love Mew - standing), Pikachu (Pokémon Life @Picnic), Shiny Mega Gardevoir, Charizard (huge - XY&Z), Popplio (Sun & Moon)
+~ year 2018
+28: Mimikyu (really big - Sun & Moon)
+~ year 2019
+29: Pikachu (female - Pokémon Focus), Squirtle (winking - really big - Sun & Moon), Pikachu (Hopepita - big)
+
+@ bphooh17 | plush | https://pokemoncatalogue.weebly.com/bp-movie-hooh.html | Banpresto prize plush,
+= maker Banpresto; product Banpresto prize; set_name I Choose You! movie; year 2017
+list order
+1: Ho-Oh (big)
+
+@ tomydated | plush | https://pokemoncatalogue.weebly.com/takaratomyplushies.html | Tomy plush,
+= product Tomy plush
+? Takara Tomy from 2006 on. The source lists one collector's plush, so the series are not complete.
+list order
+~ year 1999; maker Tomy
+1: Pikachu (big sleeping Kutakuta), Squirtle (Kutakuta), Eevee (Kutakuta)
+~ year 2002; maker Tomy
+4: Latias (fuzzy smiling)
+~ year 2003; maker Tomy
+5: Groudon (fuzzy Recall), Kyogre (fuzzy Recall)
+~ year 2004; maker Tomy
+7: Venusaur (Recall), Pikachu (Kutapoke), Munchlax (Kutapoke)
+~ year 2005; maker Tomy
+10: Mew (1/1 talking), Torchic, Lucario (fluffy)
+~ year 2006; maker Heartland
+13: Kyogre (Heartland giant)
+~ year 2006; maker Takara Tomy
+14: Minun (fluffy)
+~ year 2009; maker Takara Tomy Arts
+15: Pichu (hand puppet)
+~ year 2010; maker Takara Tomy
+16: Tepig
+~ year 2014; maker Takara Tomy
+17: Diancie (XY movie), Mega Blaziken (soft figure)
+~ year 2016; maker Takara Tomy
+19: Alolan Vulpix
+
+@ kujiold | plush | https://pokemoncatalogue.weebly.com/bpkuji.html | Ichiban Kuji lottery prize,
+= maker Banpresto; product Ichiban Kuji
+list order
+~ year 2000
+1: Croconaw (plush)
+~ year 2005
+2: Lucario (2005 movie plush)
+
+@ pckuji | plush | https://pokemoncatalogue.weebly.com/pckuji.html | Pokémon Center Ichiban Kuji prize,
+= maker The Pokémon Company; product Pokémon Center Ichiban Kuji
+list order
+~ year 2007
+1: Dialga
+~ year 2010
+2: Celebi
+
+@ pccapponcho1 | capsule | https://pokemoncatalogue.weebly.com/pcponchovol1.html | Pokémon Center capsule figure, Mega poncho Pikachu, part 1,
+= maker The Pokémon Company; product Pokémon Center capsule figures; set_name Mega poncho Pikachu, part 1; year 2016; size about 3.9 cm
+list order
+1: Pikachu (Mega Charizard Y poncho) | Pikachu (Mega Charizard X poncho) | Pikachu (Mega Sableye poncho) | Pikachu (Mega Lucario poncho) | Pikachu (Mega Slowbro poncho) | Pikachu (Mega Audino poncho) | Pikachu (Mega Altaria poncho)
+
+@ pccapponcho2 | capsule | https://pokemoncatalogue.weebly.com/pcponchovol2.html | Pokémon Center capsule figure, Mega poncho Pikachu, part 2,
+= maker The Pokémon Company; product Pokémon Center capsule figures; set_name Mega poncho Pikachu, part 2; year 2016; size about 3.9 cm
+list order
+1: Pikachu (Mega Rayquaza poncho) | Pikachu (Mega Ampharos poncho) | Pikachu (Mega Diancie poncho) | Pikachu (Mega Mawile poncho) | Pikachu (Mega Lopunny poncho) | Pikachu (Mega Gardevoir poncho) | Pikachu (Mega Gallade poncho)
+
+@ pccapboss | capsule | https://pokemoncatalogue.weebly.com/pcbosspikafigure.html | Pokémon Center capsule figure, Team Boss Pikachu,
+= maker The Pokémon Company; product Pokémon Center capsule figures; set_name Team Boss Pikachu; year 2018; size about 3.9 cm
+list order
+1: Pikachu (Giovanni) | Pikachu (Archie) | Pikachu (Maxie) | Pikachu (Cyrus) | Pikachu (Ghetsis) | Pikachu (Lysandre) | Pikachu (Guzma)
+
+@ pccapcare | capsule | https://pokemoncatalogue.weebly.com/pcoteirefig.html | Pokémon Center capsule figure, Oteire Please,
+= maker The Pokémon Company; product Pokémon Center capsule figures; set_name Oteire Please; year 2018; size about 3.9 cm
+? The source also shows a Porygon hair dryer, a Tyranitar comb and a cotton swab.
+list order
+1: Pikachu (wet) | Alolan Vulpix (needs grooming) | Shroomish (status condition) | Gengar (status condition) | Rowlet (needs grooming) | Whimsicott (needs grooming)
+
+@ pccapteam | capsule | https://pokemoncatalogue.weebly.com/pcteampikafigures.html | Pokémon Center capsule figure, Team Pikachu,
+= maker The Pokémon Company; product Pokémon Center capsule figures; set_name Team Pikachu; year 2016; size about 3.9 cm
+list order
+1: Pikachu (Team Rocket) | Pikachu (Team Aqua) | Pikachu (Team Magma) | Pikachu (Team Galactic) | Pikachu (Team Plasma) | Pikachu (Team Flare) | Pikachu (Team Skull)
+
+@ pccapnihon | capsule | https://pokemoncatalogue.weebly.com/pcnihonbashifigures.html | Pokémon Center capsule figure, Tokyo DX Nihonbashi,
+= maker The Pokémon Company; product Pokémon Center capsule figures; set_name Tokyo DX Nihonbashi; year 2018; size about 3.9 cm
+? Made for the opening of Pokémon Center Tokyo DX.
+list order
+1: Pikachu (hakama) | Pikachu (firefighter) | Pikachu (gentleman) | Pikachu (ninja) | Pikachu (sakura afro) | Pikachu (wrestler) | Pikachu (kabuki)
+
+@ kyunchara13 | figure | https://pokemoncatalogue.weebly.com/bpkuji.html | Ichiban Kuji prize figure, Kyun Chara,
+= maker Banpresto; product Ichiban Kuji; set_name Kyun Chara, January 2013; year 2013
+list order
+1: Jessie (prize F) | James (prize G) | Charizard (prize I) | Lucario (prize J) | Eevee (prize K) | Oshawott (prize M) | Ash and Pikachu (last one prize)
+
+@ kuji13 | plush | https://pokemoncatalogue.weebly.com/bpkuji.html | Ichiban Kuji lottery prize, January 2013,
+= maker Banpresto; product Ichiban Kuji; set_name January 2013; year 2013
+list order
+1: Pikachu (prize A) | Charmander (prize B)

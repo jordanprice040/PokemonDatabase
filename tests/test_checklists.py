@@ -5,6 +5,7 @@ from test_finder import CAT, ROOT, claims, eng, shot, svc  # noqa: F401
 from finder import names
 from finder.checklists import load
 from finder.schema import Collectible, Fact, Listing, load_all
+from finder.merged import load as load_merged
 from finder.engine import Engine, EXACT, PROBABLE, SHOWN
 from finder.profiles import ASKED
 import pytest
@@ -204,3 +205,14 @@ def test_polish_tazos_caps_and_the_years_of_the_bread_stickers():
     assert not cards["tazoplzap-17"].facts["character"].also and cards["tazoplzap-18"].facts["character"].value == "Swinub" and "card_number" not in cards["captwbattle-151"].facts
     assert {k: n("daiichi" + k) for k in ("pokepeace", "pokemaze", "25th", "brishifes", "20th2", "20th", "samuraiblue", "7th", "luckyseal")} == dict(pokepeace=25, pokemaze=25, brishifes=20, samuraiblue=12, luckyseal=20, **{"25th": 25, "20th2": 20, "20th": 8, "7th": 7})
     assert cards["daiichi1-1"].get("year") == "1998" and cards["daiichi158-1"].get("year") == "2017" and "the year follows from" in cards["daiichi74-1"].notes and "year" not in cards["daiichi2-1"].facts
+
+
+def test_merged_pairs_dated_plush_and_zukan_years():
+    """The 35 pairs the owner approved on 1 January 2027, and what was read that day. Each old id leads to the same Pokémon."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}; n = lambda key: sum(i.startswith(key + "-") for i in cards); moved = load_merged(ROOT / "data", set(cards))
+    assert len(moved) == 35 and not set(moved) & set(cards) and moved["dh230311154108-1"] == "bandaifriends-42" and moved["dh240524235514-1"] == "bandaifriends-84" and moved["dh230311154112-4"] == "fd01b-4"
+    assert cards["bandaifriends-42"].get("character") == "Blissey" and cards["bandaifriends-84"].get("character") == "Pikachu" and len(cards["bandaifriends-84"].facts["year"].also) == 1
+    assert n("bp00ae") == n("bp00t") == 7                                                                          # unclear pairs stay apart
+    assert {k: n(k) for k in ("pcstd", "pclarge", "pccanvas", "pcpika", "pcdolldated", "bplater", "tomydated", "kyunchara13")} == dict(pcstd=43, pclarge=36, pccanvas=15, pcpika=28, pcdolldated=32, bplater=31, tomydated=19, kyunchara13=7)
+    assert cards["zukandp1-1"].get("year") == "2006" and cards["zukanxy3-1"].get("year") == "2014" and cards["zukanbwm13-2"].get("character") == "Genesect" and "year" not in cards["zukandp6-1"].facts
+    assert sum("year" not in c.facts for c in cards.values() if c.family != "tcg") < 5_500

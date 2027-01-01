@@ -286,11 +286,11 @@ suffix /PCG-P
 & https://folio.fyi/blog/meiji-pokemon-cards | year 2007; name; card_number; set_name; marks; language | 5-16, 34-45
 & https://folio.fyi/blog/meiji-pokemon-cards | year 2008; name; card_number; set_name; marks; language | 80-91
 suffix /DP-P
-~ marks CoroCoro Comic
+~ year 2006; marks CoroCoro Comic
 1: Riolu
 ~ year 2006; marks Battle Festa 2006
 2: Lucario, Manaphy
-~ marks Visual Book
+~ year 2006; marks Visual Book
 4: Lucario LV.X
 ~ year 2007; marks Meiji Chocolate
 5: Turtwig, Cherubi, Chimchar, Piplup, Buizel, Shinx, Pachirisu, Drifloon, Starly, Bidoof, Buneary, Chatot
@@ -298,23 +298,23 @@ suffix /DP-P
 17: Turtwig, Chimchar, Piplup, Pachirisu, Mime Jr., Staravia, Buneary, Glameow
 ~ year 2007; marks Battle Road Spring 2007
 25: Pikachu, Gible
-~ marks McDonald's
+~ year 2007; marks McDonald's
 27: Turtwig, Chimchar, Piplup, Palkia, Drifblim, Croagunk, Dialga
 ~ year 2007; marks Meiji Chocolate
 34: Grotle, Cherrim, Carnivine, Monferno, Prinplup, Palkia, Luxio, Croagunk, Dialga, Happiny, Aipom, Staravia
 ~ marks film release
 46: Darkrai
-~ marks Trade Please event
+~ year 2007; marks Trade Please event
 47: Cherrim, Pikachu, Luxio, Toxicroak, Lopunny
-~ marks Pokémon Center Trade Please event
+~ year 2007; marks Pokémon Center Trade Please event
 52: Grotle, Monferno, Prinplup
 ~ year 2007; marks Battle Road Summer 2007
 55: Plusle, Minun, Pikachu
-~ marks Visual Book
+~ year 2007; marks Visual Book
 58: Garchomp LV.X
-~ marks Trade Please event
+~ year 2007; marks Trade Please event
 59: Burmy Plant Cloak, Shellos West Sea, Shinx, Murkrow, Eevee
-~ marks Pokémon Center Trade Please event
+~ year 2007; marks Pokémon Center Trade Please event
 64: Magmar, Electabuzz, Riolu
 ~ marks DP Bingo Campaign
 67: Eevee, Cresselia
@@ -322,31 +322,31 @@ suffix /DP-P
 69: Leafeon, Glaceon, Infernape LV.X
 ~ marks Winter Challenge and Battle Road Spring 2008
 72: Turtwig, Chimchar, Piplup
-~ marks Visual Book
+~ year 2007; marks Visual Book
 75: Porygon-Z LV.X
 ~ marks Special Pack
 76: Torterra LV.X, Bronzong, Empoleon LV.X, Mothim
 ~ year 2008; marks Meiji Chocolate
 80: Burmy Sandy Cloak, Combee, Yanmega, Heatran, Shellos East Sea, Phione, Luxray, Chingling, Riolu, Stunky, Probopass, Munchlax
-~ marks Visual Book
+~ year 2008; marks Visual Book
 92: Heatran LV.X
 ~ year 2008; marks Battle Road Spring 2008
 93: Magnezone, Dusknoir, Pikachu
 ~ marks Pokémon Center satellite store
 96: Lucario
-~ marks World Championships Japan conference
+~ year 2008; marks World Championships Japan conference
 97: Gible
-~ marks Pokémon Center 10th Anniversary, Tokyo
+~ year 2008; marks Pokémon Center 10th Anniversary, Tokyo
 98: Pikachu
-~ marks Pokémon Center 10th Anniversary, Yokohama
+~ year 2008; marks Pokémon Center 10th Anniversary, Yokohama
 99: Pikachu
-~ marks Pokémon Center 10th Anniversary, Osaka
+~ year 2008; marks Pokémon Center 10th Anniversary, Osaka
 100: Pikachu
-~ marks Pokémon Center 10th Anniversary, Nagoya
+~ year 2008; marks Pokémon Center 10th Anniversary, Nagoya
 101: Pikachu
-~ marks Pokémon Center 10th Anniversary, Fukuoka
+~ year 2008; marks Pokémon Center 10th Anniversary, Fukuoka
 102: Pikachu
-~ marks World Championships Japan conference
+~ year 2008; marks World Championships Japan conference
 103: Gabite, Garchomp
 ~ marks Special Pack
 105: Palkia LV.X, Porygon-Z, Dialga LV.X, Gliscor
@@ -354,29 +354,29 @@ suffix /DP-P
 109: Real World's Giratina
 ~ marks Gym Challenge
 110: Magnemite
-~ marks Intense Fight Deck Box
+~ year 2008; marks Intense Fight Deck Box
 111: Regigigas
-~ marks Trade Please event
+~ year 2008; marks Trade Please event
 112: Pichu
-~ marks Pokémon Platinum Quiz Rally
+~ year 2008; marks Pokémon Platinum Quiz Rally
 113: Pikachu
-~ marks game software purchase
+~ year 2008; marks game software purchase
 114: Raichu
-~ marks Trade Please event
+~ year 2008; marks Trade Please event
 115: Buneary, Lopunny
-~ marks JR Stamp Rally
+~ year 2008; marks JR Stamp Rally
 117: Turtwig
-~ marks Uniqlo campaign
+~ year 2008; marks Uniqlo campaign
 118: Chimchar
-~ marks Challenge Hiroba
+~ year 2008; marks Challenge Hiroba
 119: Piplup
-~ marks Gym Challenge
+~ year 2008; marks Gym Challenge
 120: Buizel
-~ marks Pokémon Fan issue 4
+~ year 2008; marks Pokémon Fan issue 4
 121: Pachirisu
-~ marks film brochure
+~ year 2008; marks film brochure
 122: Croagunk
-~ marks Visual Book
+~ year 2008; marks Visual Book
 123: Drapion LV.X
 ~ year 2008; marks 10th Anniversary commemorative card
 124: Charmander
