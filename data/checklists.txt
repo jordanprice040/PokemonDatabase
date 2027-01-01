@@ -3040,7 +3040,7 @@ list order
 @ staks02 | panini | https://draco-collectors.blogspot.com/2025/10/coleccion-staks-panini-pokemon-johto_28.html | Panini Johto League Champions Stak
 = product Pokémon Staks magnets; set_name Johto League Champions; maker Panini; year 2002; language Spanish; size 4 x 4 cm
 & https://pokemania.es/item/checklist-pokemon-staks-2002 | product; year
-? Square magnets. The source says 1 to 250 follow the Pokédex; 70 of these are shiny "Mega" Staks, and it doesn't say which. Ten more are lettered A to J; F, H and J show Pikachu, Pichu or Ash, and the photo doesn't settle which, so they are left out.
+? Square magnets. The source says 1 to 250 follow the Pokédex; 70 of these are shiny "Mega" Staks, and it doesn't say which. Ten more are lettered A to J; who is on F, H and J was read from the source's photo.
 1-250=1-250
 A: Pikachu
 B: Ash and Pikachu
