@@ -8565,7 +8565,7 @@ list order
 = maker Re-Ment; product A Little Tale of the Forest; set_name A Little Tale of the Forest; year 2024
 & https://dengekionline.com/article/202408/13373 | name; set_name; year; maker | 1-6
 list order
-1: Pikachu/Hoppip, Pawmot/Sunkern, Sentret, Sprigatito, Vileplume, Shroomish/Starly
+1: Pikachu/Hoppip, Pawmo/Sunkern, Sentret, Sprigatito, Vileplume, Shroomish/Starly
 
 @ remjourney3 | figure | https://www.inside-games.jp/article/2026/11/02/190278.html | Re-Ment Journey with You! Anniversary, The Road to Tomorrow
 = maker Re-Ment; product Journey with You! Anniversary; set_name Journey with You! Anniversary: The Road to Tomorrow; year 2026
