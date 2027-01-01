@@ -117,6 +117,7 @@ class H(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     """On Windows the usual setting would let a second copy share the address, and each would then write to the same collection."""
     allow_reuse_address = os.name != "nt"
+    request_queue_size = 128          # a collection page asks for all its photos at once. With the usual 5 in line, Windows turned some away and their pictures stayed empty
 
 
 if __name__ == "__main__":
