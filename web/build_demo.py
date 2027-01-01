@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT), str(ROOT / "bench")]
 import render as R
+from finder.browse import rows
 from finder.schema import Listing
 from finder.service import Service
 D = {c["id"]: c for s in ("dev", "heldout", "heldout2") for c in json.loads((ROOT / f"bench/cases_{s}.json").read_text(encoding="utf-8"))}
@@ -38,6 +39,20 @@ def sample_profile(s):
     return [pr.binder(dict(profile=pid, binder=dict(name="Carddass", sort="number", pockets=4, colour="green", rule=dict(line="Carddass"))))]
 
 
+EACH = 600          # about this many entries of each product line go into the page
+
+
+def sample(full, items, keep):
+    """A part of the catalogue, so the page stays well under the 16 MB a shared page may have however long the catalogue gets.
+    Only whole sets go in, spread evenly over each product line, with every set that holds an entry in keep. So "how much of this set" is right for each set shown."""
+    sets, lines = {}, {}
+    for r in full["items"]: sets.setdefault(r[2], []).append(r[0]); lines.setdefault(r[6], {})[r[2]] = None
+    use = {r[2] for r in full["items"] if r[0] in keep}
+    for of in lines.values(): n = sum(len(sets[x]) for x in of); use |= set(list(of)[::max(1, round(n / EACH))])
+    ids = {i for x in use for i in sets[x]}
+    return full | rows(c for c in items if c.id in ids) | dict(merged={a: b for a, b in full["merged"].items() if b in ids})
+
+
 def answers(s):
     cat = R.items(); ex = []
     for cid, label in EX:
@@ -58,12 +73,15 @@ if __name__ == "__main__":
     demo = json.loads((ROOT / "data/demo.json").read_text(encoding="utf-8")); ex = demo["examples"]
     refs = {p.name: small(p.read_bytes(), 300) for p in (ROOT / "data/refs").glob("*.png")}
     for e in ex: e["photos"] = [small(base64.b64decode(u.split(",")[1])) for u in e["photos"]]
-    js = json.dumps(demo | dict(refs=refs, catalog=s.catalog(), unsure=s.unsure(), guides=json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")), profiles=sample_profile(s), full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    full, mine = s.catalog(), sample_profile(s); cat = sample(full, s.engine.items.values(), {c.id for c in s.engine.pictured} | {i for p in mine for k in ("owned", "wanted") for i in p[k]})
+    js = json.dumps(demo | dict(refs=refs, catalog=cat, unsure=s.unsure(), guides=json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")), profiles=mine, full={c.id: c.to_dict() for c in s.engine.pictured}), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     h = (ROOT / "web/index.html").read_text(encoding="utf-8")
     h = h.replace('<script src="/contribute.js"></script>\n', "")          # offering photos needs the PC app
     for f in ("shell.js", "core.js", "library.js", "guide.js", "review.js"): h = h.replace(f'<script src="/{f}"></script>', "<script>\n" + (ROOT / "web" / f).read_text(encoding="utf-8") + "</script>")
     font = "data:font/woff2;base64," + base64.b64encode((ROOT / "web/fonts/gabarito.woff2").read_bytes()).decode()
     for f in ("look.css", "library.css", "guide.css"): h = h.replace(f'<link rel="stylesheet" href="/{f}">', "<style>\n" + (ROOT / "web" / f).read_text(encoding="utf-8").replace("fonts/gabarito.woff2", font) + "</style>")
     h = h.replace('<link rel="icon" href="/favicon.ico" sizes="any">\n', "")
+    note = f'<p class="dim" style="margin:0 0 14px">This demo holds a sample: {len(cat["items"]):,} of the {len(full["items"]):,} entries in the catalogue.</p>\n'
+    h = h.replace('<section id="search">', note + '<section id="search">')
     h = h.replace("/*DEMO*/", "window.DEMO=" + js).replace("<!--FONT-->", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">')
     (ROOT / "web/demo.html").write_text(h, encoding="utf-8")

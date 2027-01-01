@@ -1,0 +1,29 @@
+# Runs every test on Windows, only when asked: "Run workflow" on the Actions page, or the label "windows" on a pull request.
+# A full run took about 39 minutes on a Windows PC, and Windows minutes cost more of the free allowance than Linux ones.
+name: Tests on Windows
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'windows'
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }
+      - run: pip install -r requirements.txt pytest-xdist
+      - name: Get a browser for the browser tests
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.63
+          cd "$RUNNER_TEMP/browser" && npx playwright install --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP\\browser\\node_modules" >> "$GITHUB_ENV"
+      - run: python -m pytest -n auto --dist loadfile -rs --durations=10
