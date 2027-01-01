@@ -65,18 +65,23 @@ const Core = (() => {
   const cmp = (a, b) => typeof a === 'number' && typeof b === 'number' ? a - b : collate.compare(a, b)
   const az = texts => texts.sort(collate.compare)        // browsers sort much faster when they get their own comparison as it is, not inside another function
   // Each different text gets its place in the order once, and items are then compared by place. The places are kept while they cover the texts asked for.
+  // The quick plain sort first leaves the slow language-aware one a list that is nearly in order, which halves the work and can't change the result.
   const placed = {}
   function places(k, vs) {
     const was = placed[k]; if (was && vs.every(v => was.has(v))) return was
-    const all = az([...new Set(vs)]), m = new Map; let r = 0
+    const all = az([...vs].sort().filter((v, i, l) => !i || v !== l[i - 1])), m = new Map; let r = 0
     all.forEach((v, i) => m.set(v, i && collate.compare(all[i - 1], v) ? ++r : r)); if (all.length > 500) placed[k] = m; return m
   }
+  // Works out those places ahead of time, so the sort itself is quick.
+  const ready = (items, k) => { if (items.length > 500) places(k, items.map(KEY[k]).filter(v => typeof v === 'string')) }
   // Unknown values go last whichever way the order runs. Ties fall back to Pokédex number, set, item number, then name.
   function sort(items, by, desc = false) {
     const keys = [by, ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name']).filter(k => k !== by)], big = items.length > 500
-    const cols = keys.map((k, c) => { const vs = items.map(KEY[k]); if (!big || c && k === 'name') return vs; const t = vs.filter(v => typeof v === 'string'); if (!t.length) return vs; const m = places(k, t); return vs.map(v => typeof v === 'string' ? m.get(v) : v) })      // names only settle the last few ties, so they are compared as they are
+    const col = (k, c) => { const vs = items.map(KEY[k]); if (!big || c && k === 'name') return vs; const t = vs.filter(v => typeof v === 'string'); if (!t.length) return vs; const m = places(k, t); return vs.map(v => typeof v === 'string' ? m.get(v) : v) }      // names only settle the last few ties, so they are compared as they are
+    const few = big && by === 'name', cols = (few ? [by] : keys).map(col)      // hardly any two names are the same, so what settles a tie is read from those items alone
+    const at = (c, i) => cols[c] ? cols[c][i] : KEY[keys[c]](items[i])
     return items.map((_, i) => i).sort((a, b) => {
-      for (let c = 0; c < cols.length; c++) { const x = cols[c][a], y = cols[c][b]; if (x === y) continue; if (x == null) return 1; if (y == null) return -1; const r = cmp(x, y); if (r) return c || !desc ? r : -r }
+      for (let c = 0; c < keys.length; c++) { const x = at(c, a), y = at(c, b); if (x === y) continue; if (x == null) return 1; if (y == null) return -1; const r = cmp(x, y); if (r) return c || !desc ? r : -r }
       return a - b
     }).map(i => items[i])
   }
@@ -264,6 +269,6 @@ const Core = (() => {
     if (at < 0) { const j = joined(t), hits = j ? names.map((x, i) => joined(x) === j ? i : -1).filter(i => i >= 0) : []; if (hits.length === 1) at = hits[0] }        // "nidoran" could be either one
     return at < 0 ? null : at + 1
   }
-  return { az, trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { az, ready, trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core
