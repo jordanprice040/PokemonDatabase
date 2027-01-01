@@ -6659,7 +6659,8 @@ list order
 1: Latios (Flashlight Keychain), Blastoise (Squirtz)
 
 @ funkoday | figure | https://bulbapedia.bulbagarden.net/wiki/A_Day_With_Pikachu | A Day With Pikachu figure
-= product A Day With Pikachu; maker Funko; shop Pokémon Center (US)
+= product A Day With Pikachu; maker Funko
+? Sold by the US Pokémon Center's online shop.
 list order
 ~ year 2019
 1: One Lucky Day | Rainy Day Pokémon | Blooming Curiosity | Sweet Days Are Here | Sparking Up a Celebration | Splashing Away Summer | Charged Up for Game Day | Surprises to Fall For | Completely Thank-Full | A Cool New Friend | Ringing In the Fun
@@ -6667,7 +6668,8 @@ list order
 12: Surprising Weather Ahead
 
 @ funkoeevee | figure | https://bulbapedia.bulbagarden.net/wiki/An_Afternoon_With_Eevee_%26_Friends | An Afternoon With Eevee & Friends figure
-= product An Afternoon With Eevee & Friends; maker Funko; shop Pokémon Center (US); year 2020
+= product An Afternoon With Eevee & Friends; maker Funko; year 2020
+? Sold by the US Pokémon Center's online shop.
 list order
 1: Eevee, Vaporeon, Sylveon, Glaceon, Flareon, Espeon, Jolteon, Leafeon, Umbreon
 
