@@ -134,6 +134,8 @@ A first private try on real photos (three Topsun Pikachu versions photographed b
 
 **Foil is switched off.** The foil check worked on drawn foil but called a real square-prism Carddass "cracked ice", so the app now says it can't judge foil and asks you to look. Two tuning cases that depended on it were changed to expect "not enough evidence". The first-run blind scores above are unchanged.
 
+On foil, one thing is still used: a large piece of print that only one of two versions has, such as a gold name, rules the other version out. It never confirms an item, and print that isn't seen proves nothing, because foil print can vanish at some angles. Limits loose enough to confirm the real foil cards tried also let most altered copies through (`tests/test_versions_apart.py`).
+
 Known failures: a missing logo is reported as "not visible, or missing" rather than as a contradiction; blurred foil photos often can't be lined up; the text reader can't read kana.
 
 ## Automatic tests

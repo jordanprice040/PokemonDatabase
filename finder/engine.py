@@ -461,7 +461,7 @@ class Engine:
             if len(x) > 1 and len(set(x)) == 1 and x[0] in ("extra", "differs"):       # two photos agree that this part is not as it should be
                 need["part"] = dict(item="", fields=[REGION_FIELD.get(r, "artwork")], ask=f"a sharp close-up of the {LABEL[r]}, which doesn't match any version on file")
             read = r == "card_number" and own and any(v["number"] and v["number"][0] == own for v in pics)
-            if REGION_FIELD[r] in ("card_number", "printing", "marks") and not {"ok", "faint", "extra"} & set(x) and not read and not self._absent(c, REGION_FIELD[r]):       # this item has print here, and no photo shows it. Missing print looks much like print under shine
+            if REGION_FIELD[r] in ("card_number", "printing", "marks") and not {"ok", "faint"} & set(x) and not read and ("extra" in x or not self._absent(c, REGION_FIELD[r])):       # no photo shows this spot as it should be: print is missing, or there is some too much. Missing print looks much like print under shine
                 need.setdefault("part", dict(item="", fields=[REGION_FIELD[r]], ask=f"a sharp close-up of the {LABEL[r]}"))
             if "extra" in x: flags.append(f"There is print or a mark in the {LABEL[r]} that this version should not have.")
             elif "differs" in x: flags.append(f"The {LABEL[r]} does not look like the reference.")
