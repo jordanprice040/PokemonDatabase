@@ -62,7 +62,7 @@ def lines(folder: Path, name: str, sid: str, label: str | None, have: set[str]) 
     same = Counter(tuple(r[1:9]) for r in rows); pairs = Counter((*r[1:9], a) for r, a in zip(rows, who)); seen = set(); keep = []
     for r, artist in zip(rows, who):              # two cards that read the same: the artist printed on them tells them apart
         key = tuple(r[1:9])
-        if same[key] > 1 and (n := pairs[(*key, artist)]) > 1: why = f"{n} cards that the list doesn't tell apart"      # kept as one entry that says so
+        if same[key] > 1 and (n := pairs[(*key, artist)]) > 1: why = f"{n} different cards, kept as one entry"      # kept as one entry that says so
         else: why = f"art by {artist}" if same[key] > 1 and artist else ""
         r[8] = ", ".join(x for x in (r[8], why) if x)
         if tuple(r[1:9]) in seen: continue
