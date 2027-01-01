@@ -20,8 +20,8 @@ def art(seed):
     return im
 
 
-def photo(im, k=.8):
-    bed = np.full((1200, 1000, 3), 45, np.uint8); M = cv2.getPerspectiveTransform(np.float32([[0, 0], [720, 0], [720, 1000], [0, 1000]]), np.float32([[130, 90], [850, 110], [870, 1105], [115, 1090]]))
+def photo(im, k=.8, turn=0):
+    bed = np.full((1200, 1000, 3), 45, np.uint8); M = cv2.getPerspectiveTransform(np.float32([[0, 0], [720, 0], [720, 1000], [0, 1000]]), np.float32([[130, 90], [850, 110], [870, 1105], [115, 1090]]) + np.float32([[turn, 0], [0, turn], [-turn, 0], [0, -turn]]))
     w = cv2.warpPerspective(im, M, (1000, 1200)); on = cv2.warpPerspective(np.full(im.shape[:2], 255, np.uint8), M, (1000, 1200)) > 0; bed[on] = (w[on] * k + 12).astype(np.uint8)
     return cv2.imencode(".jpg", cv2.GaussianBlur(bed, (0, 0), .8))[1].tobytes()
 
@@ -86,12 +86,42 @@ def test_glare_is_missing_evidence_and_not_agreement(one):
 
 
 @pytest.mark.parametrize("change", [lambda im: shade(im, .3), lambda im: cv2.GaussianBlur(im, (0, 0), 11)], ids=["deep shadow", "heavy blur"])
-def test_a_poor_photo_of_the_right_card_asks_for_another(one, change):
-    r = one().identify([photo(change(art(1)))]); assert r["outcome"]["verdict"] == "insufficient" and of(r) and "photo of the" in of(r)["ask"]
+def test_a_poor_photo_finds_the_right_card_and_no_other(one, change):
+    """Until 2027-01-01 such photos of the right card were held back, because a shadow pulled the picture out of line."""
+    assert one().identify([photo(change(art(1)))])["outcome"]["verdict"] == "probable" and one().identify([photo(change(art(2)))])["outcome"]["verdict"] == "insufficient"
 
 
 def test_a_light_shadow_or_some_blur_is_no_obstacle(one):
     for im in (shade(art(1), .6), cv2.GaussianBlur(art(1), (0, 0), 6)): assert one().identify([photo(im)])["outcome"]["verdict"] == "probable"
+
+
+# small differences, 2027-01-01. Limits were chosen on other drawings (seeds 1 to 8)
+@pytest.mark.parametrize("seed,x,y,side", [(41, 300, 400, 100), (42, 150, 620, 100), (43, 480, 250, 130), (44, 220, 300, 130)])
+@pytest.mark.parametrize("light", [.8, .45])
+def test_a_small_change_in_the_picture_is_asked_about(one, seed, x, y, side, light):
+    r = one().identify([photo(swapped(art(1), art(seed), x, y, side), light)]); assert r["outcome"]["verdict"] == "insufficient" and {"detail", "unlike"} & set(of(r)["unresolved"])
+
+
+def test_added_print_is_asked_about_and_the_place_is_named(one):
+    im = art(1); cv2.putText(im, "No.25", (400, 740), 2, 1.8, (20, 20, 160), 5, cv2.LINE_AA)
+    for shots in ([photo(im)], [photo(im), photo(im, .6, 40)]):       # print is still there in a second photo
+        r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "detail" in of(r)["unresolved"] and "lower" in of(r)["ask"]
+
+
+def finger(im): im = im.copy(); cv2.circle(im, (200, 300), 45, (150, 180, 230), -1); return im
+
+
+def test_a_second_photo_clears_what_only_covered_the_card(one):
+    r = one().identify([photo(finger(art(1)))]); assert r["outcome"]["verdict"] == "insufficient" and "detail" in of(r)["unresolved"]
+    a, b, same = photo(finger(art(1))), photo(art(1), .7, 40), photo(art(1), .7)
+    for shots in ([a, b], [b, a]): r = one().identify(shots); assert r["outcome"]["verdict"] == "probable" and any("another photo doesn't" in f for f in of(r)["flags"])
+    for shots in ([a, same], [same, a]): r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "another angle" in of(r)["ask"]
+
+
+def test_a_shadow_across_most_of_the_right_card_is_no_difference(one):
+    for k in (.6, .45):
+        im = art(1).astype(float); m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([[0, 300], [720, 650], [720, 1000], [0, 1000]])], 255); im[m > 0] *= k
+        assert one().identify([photo(im.astype(np.uint8))])["outcome"]["verdict"] == "probable"
 
 
 def test_foil_of_an_unmeasured_kind_is_never_claimed(one):
