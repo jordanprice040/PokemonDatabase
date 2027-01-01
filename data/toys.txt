@@ -8236,6 +8236,7 @@ list order
 
 @ remterra14 | figure | https://www.inside-games.jp/article/2024/12/23/162666.html | Re-Ment Terrarium Collection 14
 = maker Re-Ment; product Terrarium Collection 14; set_name Terrarium Collection 14; year 2024
+& https://www.toy-people.com/jp/?p=92931 | name; set_name; year; maker | 1-6
 list order
 1: Leafeon, Pikachu/Raichu, Tepig, Azumarill, Zorua/Hisuian Zorua, Metagross
 
@@ -8655,4 +8656,14 @@ list order
 = maker Re-Ment; product Pokémon Town; set_name Pokémon Town: Back Alley at Night; year 2021
 list order
 1: Pikachu/Litwick, Grimer/Lampent, Umbreon, Murkrow/Honchkrow, Gengar, Mimikyu
+
+@ rembotanical | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Pocket_Botanical | Re-Ment Pocket Botanical
+= maker Re-Ment; product Pocket Botanical; set_name Pocket Botanical; year 2020
+list order
+1: Pikachu, Pidgeot, Bulbasaur, Scizor, Horsea/Dratini, Arcanine
+
+@ remfloralcup2 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Floral_Cup_Collection_2 | Re-Ment Floral Cup Collection 2
+= maker Re-Ment; product Floral Cup Collection 2; set_name Floral Cup Collection 2; year 2019
+list order
+1: Pikachu, Cleffa/Togepi, Ninetales, Bellossom, Piplup, Zorua
 # Re-Ment end
