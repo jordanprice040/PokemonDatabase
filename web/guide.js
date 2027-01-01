@@ -127,6 +127,12 @@ const Guide = ({ $, esc, lib, go, texts }) => {
     return part(rest.length ? `Fits everything you said (${n(sure.length)})` : `Still fits (${n(sure.length)})`, sure, more) + part(`Can’t be ruled out (${n(rest.length)})`, rest, more - a) + (rows.length > more ? `<p style="margin-top:12px"><button data-g="more">Show more</button></p>` : '')
   }
 
+  // When the page is drawn again by something else, such as the official cards arriving, what was typed, its message and the place on the page stay.
+  function redraw() {
+    const form = () => $('guide').querySelector('#g-poke, #g-num'), f = form(), was = f && { id: f.id, v: f.querySelector('input').value, err: f.querySelector('.err').textContent }, at = document.activeElement?.id
+    draw(); const t = form(); if (was && t?.id === was.id) { t.querySelector('input').value = was.v; t.querySelector('.err').textContent = was.err } if (at === 'g-q') focus('g-q')
+  }
+
   // ---- events ------------------------------------------------------------------------------------------------
   const focus = id => $(id)?.focus({ preventScroll: true })
   const add = a => { answers = [...answers.filter(x => x.f !== a.f), a]; more = 12; draw(); focus('g-q'); const y = $('guide').getBoundingClientRect().top; if (y < 0) scrollBy(0, y) }
@@ -150,7 +156,7 @@ const Guide = ({ $, esc, lib, go, texts }) => {
     if (t.id === 'g-num') { const v = t.elements.v.value.trim(), known = [...Versions.values(Versions.left(lib.items(), answers), 'number').m.keys()]; if (v && known.some(x => Versions.same('number', x, v))) add({ f: 'number', how: 'is', v }); else t.querySelector('.err').textContent = v ? 'No version in our list has that number. Check it once more. If it’s right, choose “None of these”.' : 'Type the number, or choose one of the buttons.' }
     if (t.id === 'g-poke') { typed = t.elements.p.value.trim(); const d = lib.pokemon(typed); if (!d) { t.querySelector('.err').textContent = typed ? `No Pokémon called “${typed}”. Pick one from the list, or use its Pokédex number.` : 'Type a name or a Pokédex number.'; return } begun = true; answers = [{ f: 'dex', how: 'is', v: d }, ...answers.filter(a => a.f !== 'dex')]; draw(); focus('g-q') }
   })
-  lib.also('sets', sets); lib.also('guide', draw)
+  lib.also('sets', sets); lib.also('guide', redraw)
   // Called before a page is shown, with what follows the page name in the address: #sets/topsun.
   return { at(page, rest) { if (page === 'sets') { if (line !== (rest || null)) all = false; line = rest || null } } }
 }
