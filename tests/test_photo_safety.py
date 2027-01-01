@@ -324,6 +324,17 @@ def test_a_second_copy_stops_before_it_opens_the_collection():
     text = (ROOT / "app.py").read_text(encoding="utf-8").split("__main__")[1]; assert text.index("Server((") < text.index("Service()")
 
 
+def test_many_pictures_asked_for_at_once_are_not_turned_away():
+    """A collection of 39 photos showed 35 on Windows: the others were refused while the app was busy."""
+    import app, socket
+    srv = app.Server(("127.0.0.1", 0), app.H); waiting = []          # it isn't answering yet, so all of them have to wait in line
+    try:
+        for _ in range(60): waiting.append(socket.create_connection(("127.0.0.1", srv.server_port), timeout=3))
+    finally:
+        for s in waiting: s.close()
+        srv.server_close()
+
+
 def test_the_page_is_told_when_a_backup_lacks_photos(tmp_path, made):
     import app, threading, urllib.request, urllib.error
     srv = app.Server(("127.0.0.1", 0), app.H); was = app.S if hasattr(app, "S") else None, app.PORT; app.S, app.PORT = SimpleNamespace(profiles=Profiles(tmp_path / "web", ITEMS)), srv.server_port; threading.Thread(target=srv.serve_forever, daemon=True).start(); made["photos"] = {}
@@ -336,14 +347,3 @@ def test_the_page_is_told_when_a_backup_lacks_photos(tmp_path, made):
         code, d = post("/api/restore"); assert code == 400 and d["code"] == "missing-photos" and "incomplete" in d["error"]; assert post("/api/restore/without-photos")["lost"] == 1
         icon = urllib.request.urlopen(f"http://127.0.0.1:{srv.server_port}/favicon.ico"); assert icon.headers["Content-Type"] == "image/x-icon" and icon.read(4) == b"\0\0\1\0"
     finally: srv.shutdown(); srv.server_close(); app.S, app.PORT = was
-
-
-def test_many_pictures_asked_for_at_once_are_not_turned_away():
-    """A collection of 39 photos showed 35 on Windows: the others were refused while the app was busy."""
-    import app, socket
-    srv = app.Server(("127.0.0.1", 0), app.H); waiting = []          # it isn't answering yet, so all of them have to wait in line
-    try:
-        for _ in range(60): waiting.append(socket.create_connection(("127.0.0.1", srv.server_port), timeout=3))
-    finally:
-        for s in waiting: s.close()
-        srv.server_close()
