@@ -99,7 +99,7 @@ const Guide = ({ $, esc, lib, go, texts }) => {
   function draw() {
     if (!begun) {
       $('guide').innerHTML = `<h2>Which version do I have?</h2><p class="lead">Answer a few questions about the item in your hand, and the list of versions gets shorter. If you can’t tell, say so. If the catalogue can’t tell either, you’ll see that too.</p>
-      <form id="g-poke" class="gform"><label>Which Pokémon is on it?<input name="p" list="dexlist" autocomplete="off" placeholder="Name or Pokédex number" value="${esc(typed)}"></label><p class="err" role="alert"></p><button class="main">Start</button> <button type="button" data-g="nopoke">There’s no Pokémon, or I don’t know</button></form>`; return
+      <form id="g-poke" class="gform"><label>Which Pokémon is on it?<input name="p" autocorrect="off" autocapitalize="none" spellcheck="false" list="dexlist" autocomplete="off" placeholder="Name or Pokédex number" value="${esc(typed)}"></label><p class="err" role="alert"></p><button class="main">Start</button> <button type="button" data-g="nopoke">There’s no Pokémon, or I don’t know</button></form>`; return
     }
     const rows = Versions.left(lib.items(), answers), l = lineNow(rows), f = Versions.next(rows, answers), v = Versions.verdict(rows, answers)
     $('guide').innerHTML = `<h2>Which version do I have?</h2><div class="chips said">${answers.map((a, k) => `<button data-g="drop" data-id="${k}" aria-label="${NAME[a.f]}: ${esc(said(a, l))}. Change this answer">${NAME[a.f]}: <b>${esc(said(a, l))}</b> ✕</button>`).join('')}<button class="quiet" data-g="over">Start over</button></div><div class="guide"><div aria-live="polite">${f ? question(f, rows, l) : answer(rows, v, l)}</div><div>${rows.length ? shortlist(rows, v, f) : ''}</div></div>`
