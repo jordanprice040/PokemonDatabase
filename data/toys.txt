@@ -6657,3 +6657,48 @@ list order
 = product Pokémon Keychain; maker Basic Fun; year 2005
 list order
 1: Latios (Flashlight Keychain), Blastoise (Squirtz)
+
+@ funkoday | figure | https://bulbapedia.bulbagarden.net/wiki/A_Day_With_Pikachu | A Day With Pikachu figure
+= product A Day With Pikachu; maker Funko; shop Pokémon Center (US)
+list order
+~ year 2019
+1: One Lucky Day | Rainy Day Pokémon | Blooming Curiosity | Sweet Days Are Here | Sparking Up a Celebration | Splashing Away Summer | Charged Up for Game Day | Surprises to Fall For | Completely Thank-Full | A Cool New Friend | Ringing In the Fun
+~ year 2020
+12: Surprising Weather Ahead
+
+@ funkoeevee | figure | https://bulbapedia.bulbagarden.net/wiki/An_Afternoon_With_Eevee_%26_Friends | An Afternoon With Eevee & Friends figure
+= product An Afternoon With Eevee & Friends; maker Funko; shop Pokémon Center (US); year 2020
+list order
+1: Eevee, Vaporeon, Sylveon, Glaceon, Flareon, Espeon, Jolteon, Leafeon, Umbreon
+
+@ gemseries | figure | https://bulbapedia.bulbagarden.net/wiki/G.E.M._Series | G.E.M. Series figure
+= product G.E.M. Series; maker MegaHouse
+? The year is that of the first release. Some came out again later.
+list order
+~ year 2016
+1: Jessie/Wobbuffet | James/Meowth | Ash/Pikachu/Charmander | Misty/Togepi/Psyduck | Brock/Geodude/Vulpix | Nurse Joy/Chansey
+~ year 2017
+7: May/Torchic/Skitty | Gary/Eevee | Ash/Pikachu/Charizard | Ash/Pikachu/Ash-Greninja | Lillie/Alolan Vulpix
+~ year 2018
+12: Ash/Pikachu/Lapras | Serena/Sylveon | Gary/Blastoise | Ash/Pikachu (Lively Pikachu Ver.)
+~ year 2020
+16: Mallow/Steenee
+~ year 2022
+17: Raihan/Duraludon
+
+@ gemex | figure | https://bulbapedia.bulbagarden.net/wiki/G.E.M._Series | G.E.M.EX Series figure
+= product G.E.M.EX Series; maker MegaHouse
+? Sold online only. The year is that of the first release.
+list order
+~ year 2018
+1: Mew/Mewtwo
+~ year 2019
+2: Eevee Friends | Ho-Oh/Lugia | Ghost Type Gathering!
+~ year 2020
+5: Electric Type: Electric Power!
+~ year 2021
+6: Bedtime with Snorlax | Water Type: DIVE TO BLUE
+~ year 2022
+8: Dialga/Palkia
+~ year 2026
+9: Mega Charizard X/Mega Charizard Y
