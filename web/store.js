@@ -16,16 +16,42 @@ const Store = (() => {
   // A field this version doesn't know may come from a newer one, so it is kept as it is. It has to be small, and it never replaces a checked field.
   const extra = (d, known) => Object.fromEntries(Object.entries(d).filter(([k, v]) => !known.includes(k) && /^[a-z][a-z0-9_]{0,39}$/i.test(k) && !(k in Object.prototype) && v !== undefined && JSON.stringify(v).length <= 100000))
 
-  // ctx: title(id) of a catalogue entry or undefined, kinds, dexes, hasPhoto(name)
+  // ctx: title(id) of a catalogue entry or undefined, moved (merged entries, old id to new), kinds, dexes, hasPhoto(name)
   const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, keep: int(d.keep, 1, 9999, 'number of copies to keep') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), value: money(d, 'value', 'estimate'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null })
   const wanted = d => ({ ...extra(d, ['title', 'added', 'item']), priority: pick(d.priority || 'normal', ['high', 'normal', 'low'], 'priority'), most: money(d, 'most', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), note: text(d, 'note', 1000) })
   function custom(d, ctx) {
     d = obj(d); const r = { ...extra(d, []), title: text(d, 'title', 300), kind: pick(d.kind || 'Other items', ctx.kinds, 'product type'), line: text(d, 'line', 60), set: text(d, 'set', 200), number: text(d, 'number', 60), year: int(d.year, 1990, new Date().getFullYear() + 1, 'year'), lang: text(d, 'lang', 40), note: text(d, 'note', 1000), dex: [...(Array.isArray(d.dex) ? d.dex : [])].slice(0, 20).map(x => int(x, 1, ctx.dexes, 'Pokédex number')) }
     return r.title ? r : fail('Give the item a name.')
   }
+  // Follows entries that were merged into another, as finder/merged.py does. Nothing is ever dropped: when both are saved and their details differ, both records stay, the old one under its old id.
+  function join(k, a, b) {
+    const rest = ({ title, added, qty, keep, priority, ...r }) => Object.fromEntries(Object.entries(r).filter(([, v]) => !none(v))); if (!same(rest(a), rest(b)) || k === 'owned' && ['photo', 'paid', 'value'].some(x => !none(a[x]))) return null
+    const first = a.added < b.added ? a.added : b.added, P = ['high', 'normal', 'low'], qty = (a.qty || 1) + (b.qty || 1)
+    return k === 'wanted' ? { ...a, added: first, priority: P[Math.min(P.indexOf(a.priority), P.indexOf(b.priority))] } : qty > 9999 ? null : { ...a, added: first, qty, keep: Math.max(a.keep || 1, b.keep || 1) }
+  }
+  function follow(p, { moved, title }) {
+    if (!moved || !Object.keys(moved).length) return p; p = { ...p }
+    for (const k of ['owned', 'wanted']) {
+      const was = { ...p[k] }, out = {}
+      for (const i of Object.keys(was)) {
+        const to = at(moved, i); if (!to) { out[i] = was[i]; continue }
+        const there = has(out, to) ? out : has(was, to) ? was : null, r = there ? join(k, there[to], was[i]) : was[i]
+        if (!r) out[i] = was[i]; else if (there) there[to] = r; else out[to] = { ...r, title: title(to) ?? r.title }
+      }
+      p[k] = out
+    }
+    const now = i => has(p.owned, i) || has(p.wanted, i) ? i : at(moved, i) || i
+    p.binders = p.binders.map(b => {
+      const have = new Set(b.slots.filter(i => i && now(i) === i)), slots = b.slots.map(i => { const to = i && now(i); if (to === i) return i; if (have.has(to)) return null; have.add(to); return to })       // an item that already has a pocket here leaves this one empty, so the others stay where they are
+      while (slots.length && !slots[slots.length - 1]) slots.pop()
+      return { ...b, slots, ...(b.picks ? { picks: Object.fromEntries(Object.entries(b.picks).map(([d, i]) => [d, now(i)])) } : {}), ...(b.look?.front ? { look: { ...b.look, front: now(b.look.front) } } : {}) }
+    })
+    return p
+  }
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k), at = (o, k) => has(o, k) ? o[k] : undefined
   function mark(p, d, ctx) {
-    const id = String(d.item), old = { ...at(p.wanted, id), ...at(p.owned, id) }, own = at(p.custom, id), known = ctx.title(id), set = k => d[k] !== null && d[k] !== undefined
+    const id = String(d.item), old = { ...at(p.wanted, id), ...at(p.owned, id) }; if (at(ctx.moved || {}, id) && !Object.keys(old).length) old.title = text(obj(d.owned || d.wanted), 'title', 300) || id       // undoing the removal of a record that had stayed under its old id
+    const own = at(p.custom, id), known = ctx.title(id), set = k => d[k] !== null && d[k] !== undefined
     if (known === undefined && !own && !Object.keys(old).length && (set('owned') || set('wanted')) || id in Object.prototype) fail('Unknown item.')
     const title = known ?? (own ? own.title : [...String(old.title ?? id)].slice(0, 300).join(''))
     for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) if (set(k)) { const r = clean(obj(d[k]), { ...ctx, hasPhoto: n => n === old.photo || ctx.hasPhoto(n) }); p[k][id] = { title, added: day(d[k], 'added') || today(), ...r } } else delete p[k][id]
@@ -56,6 +82,7 @@ const Store = (() => {
       for (const [id, c] of own) { if (!OWN.test(id)) fail('Unknown item.'); if (c !== null) p.custom[id] = custom(c, ctx) }
       for (const m of marks) mark(p, m, ctx)
       for (const [id, c] of own) if (c === null) for (const k of ['custom', 'owned', 'wanted']) delete p[k][id]
+      return follow(p, ctx)
     } else if (path === '/api/binder') { const b = binder(d.binder, ctx.dexes), i = p.binders.findIndex(x => x.id === b.id); i < 0 ? p.binders.push(b) : p.binders[i] = b }
     else if (path === '/api/binder/remove') p.binders = p.binders.filter(b => b.id !== d.id)
     else if (path === '/api/review') { const { [d.id]: _, ...rest } = p.reviews || {}, r = review(d.id, d); answers(p, r.answer || r.note ? { ...rest, [d.id]: r } : rest) }
@@ -98,7 +125,7 @@ const Store = (() => {
       for (const [id, d] of Object.entries(obj(x.custom))) { if (!OWN.test(id)) fail('Unknown item.'); p.custom[id] = custom(d, c) }
       for (const [k, clean] of [['owned', owned], ['wanted', wanted]]) for (const [id, r] of Object.entries(obj(x[k]))) { if (id.length > 200 || id in Object.prototype) fail('Unknown item.'); const d = obj(r); p[k][id] = { title: c.title(id) ?? (text(d, 'title', 300) || id), added: day(d, 'added') || today(), ...clean(d, c) } }
       answers(p, Object.fromEntries(Object.entries(obj(x.reviews)).map(([id, r]) => [id, review(id, obj(r))])))
-      p.binders = (Array.isArray(x.binders) ? x.binders : []).map(b => binder(b, c.dexes)); if (new Set(p.binders.map(b => b.id)).size !== p.binders.length) fail('Unknown binder.'); return p
+      p.binders = (Array.isArray(x.binders) ? x.binders : []).map(b => binder(b, c.dexes)); if (new Set(p.binders.map(b => b.id)).size !== p.binders.length) fail('Unknown binder.'); return follow(p, ctx)
     })
     return { profiles, photos, lost }
   }
@@ -162,7 +189,7 @@ const Store = (() => {
       const s = n => t.objectStore(n); let r; try { r = await work(s) } catch (e) { try { t.abort() } catch { } if (e instanceof DOMException) await done; throw e }       // when saving fails, the calls after it only say it was cancelled, and done knows why
       await done; return r
     }
-    const all = async s => (await req(s('profiles').getAll())).sort((a, b) => a.created < b.created ? -1 : a.created > b.created ? 1 : a.id < b.id ? -1 : 1)
+    const all = async s => (await req(s('profiles').getAll())).map(p => follow(p, ctx)).sort((a, b) => a.created < b.created ? -1 : a.created > b.created ? 1 : a.id < b.id ? -1 : 1)
     const count = async s => s('meta').put((await req(s('meta').get('changes')) || 0) + 1, 'changes')
     const show = (n, b) => { if (!urls.has(n)) urls.set(n, URL.createObjectURL(asBlob(b))) }
     // Safari's private windows can't store a photo as a file, only as plain bytes. Files are used wherever they work, because bytes are all read into memory at the start.
@@ -202,7 +229,7 @@ const Store = (() => {
       if (path === '/api/profile/remove') r = await tx(async s => { s('profiles').delete(d.id); let left = (await all(s)).filter(p => p.id !== d.id); if (!left.length) { left = [fresh({ name: 'My collection' })]; s('profiles').put(left[0]) } await count(s); return left })
       else if (path === '/api/profile' && !d.id) r = await tx(async s => { const p = fresh(d); s('profiles').put(p); await count(s); return p })
       else r = await tx(async s => {
-        const was = await req(s('profiles').get(d.profile || d.id || '')); if (!was) fail('That profile no longer exists.'); let p
+        const had = await req(s('profiles').get(d.profile || d.id || '')); if (!had) fail('That profile no longer exists.'); const was = follow(had, ctx); let p
         if (path === '/api/photo') { p = structuredClone(was); const o = at(p.owned, d.item); if (!o) fail('Add the item to the collection first.'); await swapPhoto(s, p, d, o, img && kept) }
         else { const have = new Set(await req(s('photos').getAllKeys())); p = change(was, path, d, { ...ctx, hasPhoto: n => have.has(n) }) }
         s('profiles').put(p); await count(s); return p
@@ -228,6 +255,6 @@ const Store = (() => {
     }
     return { call, backup, restore, status, pic: n => urls.get(n) || '' }
   }
-  return { open, change, fresh, readBackup, unpack, settle, combine, whole, today }
+  return { open, change, follow, fresh, readBackup, unpack, settle, combine, whole, today }
 })()
 if (typeof module !== 'undefined') module.exports = Store

@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 
 class DisplayImages:
-    def __init__(self, folder: Path, known):
+    def __init__(self, folder: Path, known, moved=None):
         self.paths = {}
         self.credits = {}
         index = folder / "index.csv"
@@ -17,8 +17,13 @@ class DisplayImages:
         with os.scandir(folder) as found:
             files = {e.name for e in found if e.is_file(follow_symlinks=False)}
         with index.open(encoding="utf-8-sig", newline="") as stream:
-            for row in csv.DictReader(stream):
+            # The picture of an entry that was merged into another shows there, unless that one has its own.
+            for row in sorted(csv.DictReader(stream), key=lambda r: r.get("entry_id") in (moved or {})):
                 key, name = row.get("entry_id"), row.get("file") or ""
+                if key in (moved or {}):
+                    key = moved[key]
+                    if key in self.paths:
+                        continue
                 if key not in known or not re.fullmatch(r"[a-f0-9]{64}\.webp", name):
                     continue
                 if name not in files:

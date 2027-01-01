@@ -18,11 +18,11 @@ def fingerprint(images: list[bytes]) -> list[str]: return sorted(hashlib.sha256(
 
 
 class Corrections:
-    def __init__(self, path: Path): self.path = path
+    def __init__(self, path: Path, moved: dict | None = None): self.path, self.moved = path, moved or {}
 
     def all(self) -> list[dict]:
         if not self.path.exists(): return []
-        return [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        rows = [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]; return [r | dict(item=self.moved.get(r["item"], r["item"])) for r in rows]
 
     def _save(self, rows):
         files.write(self.path, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
