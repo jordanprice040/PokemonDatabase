@@ -8893,6 +8893,11 @@ list order
 list order
 1: Sprigatito, Rockruff, Vaporeon
 
+@ bikkura14 | figure | https://www.inside-games.jp/article/2026/02/24/177756.html | Bandai Bikkura Tamago bath ball mascot, Poké Ball Collection, After the Fierce Battle,
+= product Bandai Bikkura Tamago bath ball mascot; set_name Poké Ball Collection, After the Fierce Battle; year 2026; language Japanese; maker Bandai
+list order
+1: Captain Pikachu, Dot's Tinkaton, Armarouge, Ceruledge, Mega Lucario (Shiny), Meowscarada, Skeledirge, Quaquaval, Dragonite, Rayquaza (black)
+
 # Gacha start
 @ gachagc1 | capsule | https://www.toy-people.com/jp/?p=95130 | Bandai capsule toy, Gashatto Collect 01,
 = product Bandai capsule toy; set_name Gashatto Collect 01; year 2024; language Japanese; maker Bandai
@@ -8975,6 +8980,7 @@ list order
 
 @ gachaathletic | capsule | https://www.famitsu.com/article/202603/66854 | Takara Tomy Arts capsule toy, Waku Waku Athletic,
 = product Takara Tomy Arts capsule toy; set_name Waku Waku Athletic; year 2026; language Japanese; maker Takara Tomy Arts
+& https://www.oricon.co.jp/special/74250/ | name; set_name; year; maker | 1-4
 list order
 1: Sprigatito, Litten, Meowth, Skitty
 
@@ -8990,6 +8996,7 @@ list order
 
 @ gachametal30 | capsule | https://www.toy-people.com/jp/?p=107966 | Takara Tomy Arts capsule toy, 30th Anniversary Metal Charm Mascot,
 = product Takara Tomy Arts capsule toy; set_name 30th Anniversary Metal Charm Mascot; year 2026; language Japanese; maker Takara Tomy Arts
+& https://www.oricon.co.jp/special/74250/ | name; set_name; year; maker | 1-7
 list order
 1: Bulbasaur, Charmander, Squirtle, Venusaur, Charizard, Blastoise, Pikachu
 
@@ -9015,6 +9022,7 @@ list order
 
 @ gachadiodark | capsule | https://www.toy-people.com/jp/?p=107279 | Takara Tomy Arts capsule toy, Diorama Collect, Dark & Dragon,
 = product Takara Tomy Arts capsule toy; set_name Diorama Collect, Dark & Dragon; year 2026; language Japanese; maker Takara Tomy Arts
+& https://www.oricon.co.jp/special/74250/ | name; set_name; year; maker | 1-4
 list order
 1: Mega Absol, Umbreon, Dragonite, Axew
 
@@ -9041,6 +9049,7 @@ list order
 
 @ gachahogeta | capsule | https://www.toy-people.com/jp/?p=103171 | Takara Tomy Arts capsule toy, Lots of Fuecoco Collection,
 = product Takara Tomy Arts capsule toy; set_name Lots of Fuecoco Collection; year 2025; language Japanese; maker Takara Tomy Arts
+& https://www.famitsu.com/article/202508/49609?page=1 | name; set_name; year; maker | 1-4
 list order
 1: Fuecoco (relaxed), Fuecoco (troubled), Fuecoco (happy), Fuecoco (blank look)
 
@@ -9093,4 +9102,50 @@ list order
 = product Takara Tomy Arts capsule toy; set_name Pixel Art Mascot; year 2026; language Japanese; maker Takara Tomy Arts
 list order
 1: Bulbasaur, Charmander, Squirtle, Pikachu, Gengar
+
+@ gachapetanko | capsule | https://www.oricon.co.jp/special/74250/ | Takara Tomy Arts capsule toy, Petanko Mascot Color: White,
+= product Takara Tomy Arts capsule toy; set_name Petanko Mascot Color: White; year 2026; language Japanese; maker Takara Tomy Arts
+list order
+1: Tandemaus, Alolan Vulpix, Hisuian Zorua, Absol, Floette (White Flower)
+
+@ gachashiranpuri | capsule | https://www.oricon.co.jp/special/74250/ | Takara Tomy Arts capsule toy, Uchi no Pokémon Mascot, Shiranpuri,
+= product Takara Tomy Arts capsule toy; set_name Uchi no Pokémon Mascot, Shiranpuri; year 2026; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Slowpoke, Wynaut, Dedenne
+
+@ gachakata3 | capsule | https://www.toy-people.com/jp/?p=79953 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 3,
+= product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 3; year 2023; language Japanese; maker Takara Tomy Arts
+list order
+1: Cleffa, Togepi, Psyduck, Slowpoke, Quagsire
+
+@ gachakata4 | capsule | https://www.toy-people.com/jp/?p=83446 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 4,
+= product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 4; year 2023; language Japanese; maker Takara Tomy Arts
+list order
+1: Fuecoco, Spheal, Mew, Pikachu (female), Oshawott
+
+@ gachakata8 | capsule | https://www.famitsu.com/article/202511/54952 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 8,
+= product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 8; year 2025; language Japanese; maker Takara Tomy Arts
+& https://www.toy-people.com/jp/?p=104590 | name; set_name; year; maker | 1-4
+list order
+1: Snorlax, Larvitar, Charmander, Helioptile
+
+@ gachanyaoha | capsule | https://www.toy-people.com/jp/?p=89616 | Takara Tomy Arts capsule toy, Lots of Sprigatito Collection,
+= product Takara Tomy Arts capsule toy; set_name Lots of Sprigatito Collection; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Sprigatito (washing its face), Sprigatito (surprised), Sprigatito (playing with a ball), Sprigatito (yawning)
+
+@ gachasweets1 | capsule | https://www.toy-people.com/jp/?p=96946 | Takara Tomy Arts capsule toy, Poképeace sweets shop Mascot Figure part 1,
+= product Takara Tomy Arts capsule toy; set_name Poképeace sweets shop Mascot Figure part 1; year 2025; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu (ice cream), Scorbunny (donut), Espurr (lollipop), Pichu (cotton candy)
+
+@ gachadiopaldea | capsule | https://www.toy-people.com/jp/?p=79732 | Takara Tomy Arts capsule toy, Diorama Collect, Paldea,
+= product Takara Tomy Arts capsule toy; set_name Diorama Collect, Paldea; year 2023; language Japanese; maker Takara Tomy Arts
+list order
+1: Sprigatito, Fuecoco, Quaxly, Pikachu
+
+@ gachamori2 | capsule | https://www.famitsu.com/news/202212/06282551.html | Takara Tomy Arts capsule toy, Pokémon in the Forest 2,
+= product Takara Tomy Arts capsule toy; set_name Pokémon in the Forest 2; year 2022; language Japanese; maker Takara Tomy Arts
+list order
+1: Bulbasaur, Butterfree, Treecko, Pinsir
 # Gacha end
