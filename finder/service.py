@@ -11,6 +11,7 @@ from .corrections import Corrections, fingerprint
 from .merged import load as load_merged
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .library import Library
+from .looks import Looks
 from .display import DisplayImages
 from .profiles import Profiles
 from .schema import Listing, load_all
@@ -37,6 +38,15 @@ class Service:
     @cached_property
     def display(self):
         return DisplayImages(self.dir / "display", self.engine.items, self.moved)
+
+    @cached_property
+    def looks(self):
+        return Looks(self.display, self.library)
+
+    def look(self, images: list[bytes]) -> list[dict]:
+        """Pictures like the photo, for the Scan page. Suggestions only, see looks.py."""
+        if len(images) != 1: raise ValueError("Use one photo.")
+        return self.looks.find(images[0])
 
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""

@@ -619,7 +619,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; if (live && await recover()) toast('What you were typing when the page closed is saved.'); try { S.scope = ['tcg', 'non'].find(x => x === localStorage.getItem('scope')) || '' } catch { } searchPage(); return items
     },
     show(v) { paperClose(); const moved = v !== view; if (moved && open) spots.binders = shelfAt; view = v; if (v !== 'binders') { open = null; moving = picked = null } draw(); if (moved) scrollTo(0, spots[v] || 0) },
-    sync, also: (v, f) => { also[v] = f }, items: () => items, all: every, names: () => names, names_ja: () => C.names_ja, shot: f => { pic = f }, describe: (d, photo) => editOwn(d, '', photo), pokemon, has, tile, meta, acts, filter: reset,
+    sync, also: (v, f) => { also[v] = f }, items: () => items, all: every, entry: get, names: () => names, names_ja: () => C.names_ja, shot: f => { pic = f }, describe: (d, photo) => editOwn(d, '', photo), pokemon, has, tile, meta, acts, filter: reset,
     find: q => Core.search(items, { q }), photo: photoActs, me: () => P, redraw: () => { if ($('sheet').open) sheetDraw() }, open: id => { const to = C.merged?.[id], kept = P.owned[id] || P.wanted[id]; if (to && !kept) id = to; if (get(id) || to && kept) sheet(id) },
     // More of the catalogue, loaded after the page opened. c is what start() got, with the new entries at the end of items and sets.
     async add(c) {

@@ -12,7 +12,7 @@ WEB = {"/favicon.ico": "image/x-icon", "/look.css": "text/css; charset=utf-8", "
 PROFILE = {"/api/sheet", "/api/marks", "/api/mark", "/api/photo", "/api/photo/earlier", "/api/binder", "/api/binder/remove", "/api/review", "/api/profile", "/api/profile/remove", "/api/restore", "/api/restore/without-photos"}
 # The page may only load from and talk to this server, so nothing on it could send a collection elsewhere, and no other site can show it in a frame.
 POLICY = "default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-PORT = 8765; LOCK, BOOK, OFFERED = threading.Lock(), threading.Lock(), threading.Lock(); S: Service
+PORT = 8765; LOCK, BOOK, OFFERED, LOOK = threading.Lock(), threading.Lock(), threading.Lock(), threading.Lock(); S: Service
 
 
 class H(BaseHTTPRequestHandler):
@@ -52,6 +52,8 @@ class H(BaseHTTPRequestHandler):
             except (KeyError, ValueError, OSError, BadZipFile): return self._out(dict(error="not found"), code=404)
             return self._out(b, "image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
         if p == "/api/catalog": return self._out(S.catalog())
+        if p == "/api/looks":
+            with LOOK: return self._out(S.looks.state())
         if p == "/api/guides": return self._out((ROOT / "data/guides.json").read_bytes())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())
@@ -82,6 +84,7 @@ class H(BaseHTTPRequestHandler):
 
     def _do(self, p, d):
         if p == "/api/search": return S.search(unpack(d.get("images")), d.get("text", ""))
+        if p == "/api/looks": return S.look(unpack(d.get("images")))
         if p == "/api/listings": return S.add_listing(d, unpack(d.get("images")))
         if p == "/api/listings/remove": S.remove_listing(d["id"]); return {}
         if p == "/api/item": return S.item(d["id"])
