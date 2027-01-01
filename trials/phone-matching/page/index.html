@@ -29,8 +29,8 @@ async function pixels(url,long){const b=await createImageBitmap(await(await fetc
 const score=(c,r)=>{const v=c.kind==='listing'?r.verdict:r.outcome.verdict,got=c.kind==='listing'?CLAIM.includes(v)?c.target:null:r.outcome.id,claim=CLAIM.includes(v),want=c.expect.map(x=>x==='exact'?'probable':x);return{verdict:v,got,ok:want.includes(v)&&(claim&&!c.never_exact?got===c.truth:true)}};
 async function run(list=cases,show=true){
  const T={},add=(k,t)=>(T[k]??=[]).push(t),time=async(k,f)=>{const t=performance.now(),r=await f();add(k,performance.now()-t);return r};
- keep('starting the matcher');const{phone,LONG}=await import('./phone.mjs'),{cap}=await import('./engine.mjs'),make=(await import('./match.mjs')).default,m=await time('start',()=>make()),rules=await json('rules.json');
- const e=await time('card list',async()=>phone(m,rules,new Uint8Array(await(await fetch('points.bin')).arrayBuffer()),k=>{const t=performance.now();return pixels(`ref-${k.replace('|','-')}.jpg`,860).then(p=>(add('open card picture',performance.now()-t),p))}));
+ keep('starting the matcher');const{phone,LONG}=await import('./phone.mjs'),{cap}=await import('./engine.mjs'),make=(await import('./match.mjs')).default,m=await time('start',()=>make()),rules=await time('card list',()=>json('rules.json'));
+ const e=phone(m,rules,k=>{const t=performance.now();return pixels(`ref-${k.replace('|','-')}.jpg`,860).then(p=>(add('open card picture',performance.now()-t),p))});
  const look=e.look.bind(e),judge=e._judge.bind(e);e.look=px=>time('photo',()=>look(px));let rule=0;e._judge=(...a)=>{const t=performance.now(),r=judge(...a);rule+=performance.now()-t;return r};
  const res=[];for(const[i,c]of list.entries()){keep('card '+(i+1));if(show){say(`Matching card ${i+1} of ${list.length}`);await pause()}const t=performance.now();rule=0;const ph=[];for(const f of files(c))ph.push(await time('open',()=>pixels(f,LONG)));
   const r=cap(c.kind==='listing'?await e.check_listing(c.target,c.text,ph,c.want):await e.identify(ph,c.text)),ms=performance.now()-t,s=score(c,r);add('rules',rule);add('whole card',ms);add('per photo',ms/ph.length);res.push({id:c.id,...s,ms});

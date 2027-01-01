@@ -3,7 +3,7 @@
 Run from the project folder: python trials/phone-matching/prepare.py            Everything it writes except ported.json is ignored by git.
                              python trials/phone-matching/prepare.py --ported   after copying a changed Python rule into page/engine.mjs, page/vision.mjs or match.cpp
 """
-import ast, hashlib, json, os, random, sys
+import base64, ast, hashlib, json, os, random, sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
@@ -71,12 +71,12 @@ def frame():
 
 
 def shortlist(eng, per=60):
-    """The ORB points that narrow the list, worked out here so that the phone needn't open every picture first. points.bin holds 32 bytes a point, picture after picture."""
+    """The ORB points that narrow the list, worked out here so that the phone needn't open every picture first: 32 bytes a point, picture after picture, as base64 because some hosts refuse a .bin file."""
     orb = cv2.ORB_create(per, 1.2, 10, 31, 0, 2, cv2.ORB_HARRIS_SCORE, 31, 8); keys, data = [], b""
     for (k, face), r in eng.refs.items():
         if face == "back" and eng.items[k].layout in L.PATTERN_BACK: continue
         d = orb.detectAndCompute(cv2.cvtColor(r.img, cv2.COLOR_BGR2GRAY), None)[1]; d = d[:per] if d is not None else np.zeros((0, 32), np.uint8); keys.append([f"{k}|{face}", len(d)]); data += d.tobytes()
-    (PAGE / "points.bin").write_bytes(data); return keys
+    return {"pictures": keys, "points": base64.b64encode(data).decode()}
 
 
 def start():
