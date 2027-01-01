@@ -53,7 +53,7 @@ class H(BaseHTTPRequestHandler):
             return self._out(b, "image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
         if p == "/api/catalog": return self._out(S.catalog())
         if p == "/api/looks":
-            with LOOK: return self._out(S.looks.state())
+            with LOOK: return self._out(S.looks_state())
         if p == "/api/guides": return self._out((ROOT / "data/guides.json").read_bytes())
         if p == "/api/unsure": return self._out(S.unsure())
         if p == "/api/demo": return self._out((ROOT / "data/demo.json").read_bytes())

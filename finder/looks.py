@@ -49,25 +49,28 @@ class Looks:
     def prepare(self):
         try: cache = library._cache() / f"looks-{self.where}.npz"
         except OSError as e: cache = self._unkept(e)
-        have = self._kept(cache) if cache else {}; self.done = len(have); todo = [n for n in self.names if n not in have]
+        have = self._kept(cache) if cache else {}; todo = [n for n in self.names if n not in have]; self.done = len(self.names) - len(todo); none = np.zeros((0, 32), np.uint8)
         with ThreadPoolExecutor(max(1, min(4, (os.cpu_count() or 2) // 2))) as pool:
             for at in range(0, len(todo), SAVE):
-                for name, d in zip(todo[at:at + SAVE], pool.map(self._one, todo[at:at + SAVE])): have[name] = d; self.done += 1
-                if cache: cache = self._keep(cache, have)
-        self._own = np.repeat(np.arange(len(self.names), dtype=np.int32), [len(have[n]) for n in self.names]); des = np.concatenate([have[n] for n in self.names]) if self.names else np.zeros((0, 32), np.uint8)
+                for name, d in zip(todo[at:at + SAVE], pool.map(self._one, todo[at:at + SAVE])):
+                    self.done += 1
+                    if d is not None: have[name] = d            # one that couldn't be read, perhaps still being copied, is tried again next time
+                if cache and have: cache = self._keep(cache, have)
+        self._own = np.repeat(np.arange(len(self.names), dtype=np.int32), [len(have.get(n, none)) for n in self.names]); des = np.concatenate([none] + [have[n] for n in self.names if n in have])
         self._des = [des[i:i + BLOCK] for i in range(0, len(des), BLOCK)]; self.ready = True
         return self
 
     def _one(self, name):
         try: return _points(_gray(self._read[name](), SIDE), KEPT, 5)
-        except (ValueError, KeyError, OSError, zipfile.BadZipFile, cv2.error): return np.zeros((0, 32), np.uint8)       # one bad picture must not stop the rest
+        except (ValueError, KeyError, OSError, zipfile.BadZipFile, cv2.error): return None       # one bad picture must not stop the rest
 
     def _kept(self, cache) -> dict:
+        """Pictures that left the list stay in, so a list caught half written costs nothing."""
         try:
             with np.load(cache) as z: names, sizes, des = z["names"].tolist(), z["sizes"], z["des"]
         except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile): return {}
         if des.dtype != np.uint8 or des.ndim != 2 or des.shape[1] != 32 or len(names) != len(sizes) or sizes.sum() != len(des): return {}
-        return {n: d for n, d in zip(names, np.split(des, np.cumsum(sizes)[:-1])) if n in self._ids} if names else {}
+        return {n: d for n, d in zip(names, np.split(des, np.cumsum(sizes)[:-1]))} if names else {}
 
     def _keep(self, cache, have):
         tmp = cache.with_name(f"{cache.stem}.{uuid.uuid4().hex[:8]}.tmp.npz")

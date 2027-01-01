@@ -78,3 +78,25 @@ def test_the_page_can_ask_and_no_verdict_comes_of_it(tmp_path):
         assert st == dict(ready=True, done=1, of=1); hit, = go({"images": ["data:," + b64encode(photo(art("one"))).decode()]}); assert set(hit) == {"id", "points"} and hit["id"] == iid
         assert s.library.rows == [] and not any(c["id"] == iid and c["verdict"] in ("exact", "probable") for c in s.search([photo(art("one"))], "")["candidates"])
     finally: srv.shutdown(); srv.server_close(); app.PORT = was
+
+
+def test_a_picture_that_could_not_be_read_is_tried_again(tmp_path):
+    rows = [(i, art(i)) for i in IDS[:2]]; folder(tmp_path / "display", rows); x = made(tmp_path, rows); bad = next(iter(x._read)); iid = x._ids[bad][0]; (tmp_path / "display" / bad).write_bytes(b"half"); x.prepare(); assert x.ready and x.find(photo(art(iid))) == []
+    assert [h["id"] for h in made(tmp_path, rows).prepare().find(photo(art(iid)))] == [iid]
+
+
+def test_pictures_added_while_the_app_is_open_are_picked_up(tmp_path, monkeypatch):
+    import os
+    from finder import service as V
+    a, b = "tcg-en-base1-4-holo-unlimited", "topsun-pikachu-blue"; d = tmp_path / "display"; folder(d, [(a, art("one"))]); s = V.Service(tmp_path)
+    def until(f):
+        end = time.time() + 30
+        while not f() and time.time() < end: s.looks_state(); time.sleep(.05)
+        assert f()
+    def found(x): return [h["id"] for h in s.look([photo(art(x))])]
+    until(lambda: s.looks and s.looks.ready); assert found("one") == [a] and found("two") == []
+    folder(d, [(a, art("one")), (b, art("two"))]); s.looks_state(); assert s._next is None                # only just written, so perhaps not finished
+    old = time.time() - 60; os.utime(d / "index.csv", (old, old)); monkeypatch.setattr(V, "DisplayImages", lambda *a: (_ for _ in ()).throw(PermissionError("in use"))); assert s.looks_state()["ready"] and found("one") == [a]
+    monkeypatch.undo(); monkeypatch.setattr(L, "_cache", lambda: tmp_path / "cache"); s.looks_state(); assert found("one") == [a]      # the earlier pictures keep answering
+    until(lambda: s._next is None and len(s.looks.names) == 2); assert found("two") == [b] and b in s.catalog()["display"]
+    next(p for p in d.glob("*.webp") if p.name in s.looks._read and s.looks._ids[p.name] == [b]).unlink(); assert found("two") == []      # a file that is gone is no error
