@@ -659,9 +659,9 @@
  {
   "id": "baltic-tazos-1",
   "group": "Sets without a list",
-  "name": "Lithuanian, Latvian and Estonian Tazos, series 1",
-  "known": "A set of 51 plastic Tazos from 2001, given away with Lay's and Cheetos.",
-  "why": "The page shows 39 of them as pictures without names.",
+  "name": "Lithuanian, Latvian and Estonian Tazos, series 1: 12 numbers",
+  "known": "A set of 51 plastic Tazos from 2001, given away with Lay's and Cheetos. 39 are in the catalogue.",
+  "why": "The page doesn't show numbers 7, 10, 11, 12, 19, 20, 22, 25, 28, 31, 40 and 49.",
   "settle": "Photos of any you own, or a list with numbers and names.",
   "url": "https://pokepolis.com/pokemon-tazo-litwa-lotwa-estonia-seria1/"
  },

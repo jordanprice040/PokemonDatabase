@@ -3692,3 +3692,47 @@ list order
 list order
 001=1; 004=4; 006=6; 007=7; 009=9; 010=10; 012=12; 018=18; 024=24; 025=25; 026=26; 027=27; 033=33; 036=36; 037=37; 039=39; 040=40; 046=46; 048=48; 050=50; 052=52; 054=54; 057=57; 058=58; 059=59; 072=72; 080=80; 082=82; 085=85; 090=90; 094=94; 098=98; 100=100; 103=103; 109=109; 110=110; 112=112; 116=116; 119=119; 122=122; 129=129; 130=130; 133=133; 135=135; 140=140; 143=143
 T1: Ash, Misty
+
+@ tazobaltic1 | tazo | https://pokepolis.com/pokemon-tazo-litwa-lotwa-estonia-seria1/ | Lay's Tazo, Lithuania, Latvia and Estonia, series 1,
+= product Pokémon Tazos; set_name Lithuania, Latvia and Estonia series 1; maker Lay's; year 2001; language Lithuanian, Latvian and Estonian
+? The set has 51; the source shows 39. The names and Pokédex numbers were read from its photos, where the types are written in Estonian, Latvian and Lithuanian. The set numbers come from the names of its picture files.
+list index
+1: Bulbasaur
+2: Ivysaur
+3: Exeggcute
+4: Charmander
+5: Ponyta
+6: Squirtle
+8: Staryu
+9: Blastoise
+13: Nidoran♂
+14: Jigglypuff
+15: Meowth
+16: Eevee
+17: Clefairy
+18: Snorlax
+21: Dratini
+23: Diglett
+24: Butterfree
+26: Oddish
+27: Bellsprout
+29: Drowzee
+30: Tentacool
+32: Krabby
+33: Horsea
+34: Magikarp
+35: Magnemite
+36: Voltorb
+37: Ekans
+38: Zubat
+39: Grimer
+41: Rattata
+42: Spearow
+43: Abra
+44: Mankey
+45: Cubone
+46: Rhyhorn
+47: Caterpie
+48: Venonat
+50: Geodude
+51: Kabuto
