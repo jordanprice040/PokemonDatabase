@@ -22,12 +22,33 @@ COLS = {4: 2, 9: 3, 12: 4}        # binders saved before the page size could be 
 ANSWERS = ["", "own", "skip"]      # to the questions in data/unsure.json; "" is a note on its own
 ID, OWN_ID = re.compile(r"[0-9a-f]{10}"), re.compile(r"own-[0-9a-f]{10}")
 MAX_MARKS = 10_000
+CHANGED = "That was changed in the meantime, so nothing was saved here. Check it and try again."
 ASKED, MAX_REVIEWS = re.compile(r"[a-z0-9][a-z0-9-]{0,79}"), 1000
 
 
 def _text(d, k, n): return str(d.get(k) or "").strip()[:n]
 def _list(d, k, n, most=50):
     v = d.get(k) or []; return list(dict.fromkeys(str(x).strip()[:n] for x in (v if isinstance(v, list) else [v]) if x not in (None, "")))[:most]
+def _same(a, b):
+    """Two records, or two fields, that say the same. An item's title doesn't count, because the catalogue can correct it."""
+    if isinstance(a, dict) and isinstance(b, dict): return all(k == "title" or _same(a.get(k), b.get(k)) for k in {*a, *b})
+    return a == b or a in (None, "") and b in (None, "")
+def _merge(now, was, new, over=False, exact=False):
+    """What to save when a window that last saw was wants new, and now is what is saved. What that window left alone stays as it is now.
+
+    When both changed the same thing nothing is saved, unless over says the new one was typed in just now. exact: now must be just what the window saw."""
+    if _same(was, new): return now
+    if not (now and was and new):
+        if _same(now, was): return new
+        raise ValueError(CHANGED)
+    if exact and not _same(now, was): raise ValueError(CHANGED)
+    out = dict(now)
+    for k in {*now, *was, *new} - {"title"}:
+        n = new.get(k)
+        if _same(n, was.get(k)): continue
+        if not over and not _same(now.get(k), was.get(k)) and not _same(now.get(k), n): raise ValueError(CHANGED)
+        out[k] = n
+    return out
 def _pick(v, allowed, what):
     if v not in allowed: raise ValueError(f"Unknown {what}.")
     return v
@@ -112,7 +133,8 @@ class Profiles:
     def marks(self, d: dict) -> dict:
         """The same for many items at once, along with items the owner describes. All of it is saved or none of it.
 
-        custom maps an id to a description, or to None to delete that item everywhere.
+        custom maps an id to a description, or to None to delete that item everywhere. A mark can say how the item stood in the window that sends it, see _merge.
+        binders puts back what a merged entry moved in them, each as it should be and as that window saw it.
         """
         p = self.get(d["profile"]); mine = p.setdefault("custom", {}); marks, custom = d.get("marks") or [], d.get("custom") or {}
         if len(marks) > MAX_MARKS or len(mine) + len(custom) > MAX_MARKS: raise ValueError(f"Add up to {MAX_MARKS:,} items at a time.")
@@ -120,13 +142,16 @@ class Profiles:
             if not OWN_ID.fullmatch(iid): raise ValueError("Unknown item.")
             if c is not None: mine[iid] = self._custom(c)
         for m in marks: self._mark(p, m)
+        for b in d.get("binders") or []: self._put_binder(p, b)
         for iid, c in custom.items():
             if c is None:
                 for k in ("custom", "owned", "wanted"): p[k].pop(iid, None)
         return self._write(self.now(p))
 
     def _mark(self, p, d):
-        iid = str(d["item"]); old = {**p["wanted"].get(iid, {}), **p["owned"].get(iid, {})}; own = p["custom"].get(iid)
+        iid = str(d["item"]); w = d.get("was")
+        if w: d = d | {k: _merge(p[k].get(iid), w.get(k), d.get(k), bool(d.get("over")), bool(d.get("exact"))) for k in ("owned", "wanted")}
+        old = {**p["wanted"].get(iid, {}), **p["owned"].get(iid, {})}; own = p["custom"].get(iid)
         if iid in self.moved and not old: old = dict(title=_text(d.get("owned") or d.get("wanted") or {}, "title", 300) or iid)          # undoing the removal of a record that had stayed under its old id
         if iid not in self.items and not own and not old and (d.get("owned") is not None or d.get("wanted") is not None): raise ValueError("Unknown item.")
         base = dict(title=self.items[iid].title if iid in self.items else own["title"] if own else str(old.get("title", iid))[:300])       # still readable if the entry ever leaves the catalogue
@@ -154,7 +179,8 @@ class Profiles:
 
     def review(self, d: dict) -> dict:
         """Someone's answer to one question under "For your review". It is only kept here: the catalogue never reads it."""
-        p = self.get(d["profile"]); iid, mine, new = str(d.get("id")), p.pop("reviews", {}), self._review(d); mine.pop(iid, None)
+        p = self.get(d["profile"]); iid, mine, new = str(d.get("id")), p.pop("reviews", {}), None
+        new = self._review(_merge(mine.get(iid), d["was"], {k: d.get(k) for k in ("name", "answer", "note")}, True) | dict(id=d.get("id"), on=d.get("on")) if d.get("was") and mine.get(iid) else d); mine.pop(iid, None)
         if new["answer"] or new["note"]: mine[iid] = new
         if len(mine) > MAX_REVIEWS: raise ValueError("Unknown question.")
         return self._write(p | (dict(reviews=mine) if mine else {}))          # a profile without answers stays as it was before there were any
@@ -197,10 +223,14 @@ class Profiles:
         return {k: _pick(d.get(k) or v[0], v, "binder design") for k, v in LOOK.items()} | dict(front=_text(d, "front", 200) or None, names=bool(d.get("names")), note=_text(d, "note", 120))
 
     def binder(self, d: dict) -> dict:
-        p = self.get(d["profile"]); new = self._binder(d["binder"]); at = next((i for i, x in enumerate(p["binders"]) if x["id"] == new["id"]), None)
+        p = self.get(d["profile"]); self._put_binder(p, d); return self._write(p)
+
+    def _put_binder(self, p, d):
+        new, was = d["binder"], d.get("was"); at = next((i for i, x in enumerate(p["binders"]) if x["id"] == new.get("id")), None)
+        if was: new = _merge(None if at is None else p["binders"][at], was, new)
+        new = self._binder(new)
         if at is None: p["binders"].append(new)
         else: p["binders"][at] = new
-        return self._write(p)
 
     def _binder(self, b: dict) -> dict:
         r = b.get("rule") or {}

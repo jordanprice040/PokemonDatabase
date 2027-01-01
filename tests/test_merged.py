@@ -42,7 +42,12 @@ def test_everything_saved_moves_along():
 
 def test_two_plain_records_become_one():
     q = go(prof({A: own(qty=2, added="2026-01-09"), "old-a": own(), "older-a": own(keep=2)}, {"old-b": want(priority="high"), B: want()}))
-    assert q["owned"] == {A: own(qty=4, keep=2)} and q["wanted"] == {B: want(priority="high")}
+    assert q["owned"] == {A: own(qty=4, keep=3)} and q["wanted"] == {B: want(priority="high")}
+
+
+@pytest.mark.parametrize("a,b,both", [((2, 2), (2, 2), (4, 4)), ((1, 1), (1, 1), (2, 2)), ((2, 1), (4, 4), (6, 5)), ((3, 1), (3, 1), (6, 2)), ((1, 5), (3, 1), (4, 2))])
+def test_copies_someone_keeps_never_become_spare(a, b, both):
+    r = go(prof({A: own(qty=a[0], keep=a[1]), "old-a": own(qty=b[0], keep=b[1])}))["owned"][A]; assert (r["qty"], r["keep"]) == both
 
 
 @pytest.mark.parametrize("a,b", [(dict(note="x"), {}), ({}, dict(condition="Near mint")), (dict(paid=5.0), dict(paid=5.0)), (dict(photo=SHOT), dict(photo="b" * 32 + ".jpg")), (dict(qty=9999), {}), (dict(acquired="2026-01-01"), dict(acquired="2026-01-02")), (dict(sleeve="yes"), {})])
@@ -68,6 +73,7 @@ def test_nothing_is_ever_lost():
     for p in many():
         q = go(p); assert go(q) == q
         assert sum(r["qty"] for r in p["owned"].values()) == sum(r["qty"] for r in q["owned"].values()) and {r["note"] for r in p["owned"].values()} == {r["note"] for r in q["owned"].values()}
+        spare = lambda x: sum(max(0, r["qty"] - r["keep"]) for r in x["owned"].values()); assert spare(p) == spare(q)
         for f in ("paid", "photo"): assert sorted(str(r[f]) for r in p["owned"].values() if r[f]) == sorted(str(r[f]) for r in q["owned"].values() if r[f])
         assert {r["most"] for r in p["wanted"].values()} <= {r["most"] for r in q["wanted"].values()}
         for k in ("owned", "wanted"): assert {TO.get(i, i) for i in p[k]} == {TO.get(i, i) for i in q[k]}
@@ -100,6 +106,29 @@ def test_taking_a_moved_photo_out_also_clears_the_kept_version(tmp_path):
 def test_undoing_the_removal_of_a_record_kept_under_its_old_id(tmp_path):
     ps = Profiles(tmp_path, ITEMS, TO); pid = ps.all()[0]["id"]; f = ps._path(pid); p = json.loads(f.read_text(encoding="utf-8")); p["owned"] = {A: own(note="one"), "old-a": own(note="two")}; f.write_text(json.dumps(p), encoding="utf-8")
     r = ps.get(pid)["owned"]["old-a"]; ps.mark(dict(profile=pid, item="old-a")); assert ids(ps.get(pid)["owned"]) == {A}; assert ps.mark(dict(profile=pid, item="old-a", owned=r))["owned"]["old-a"] == r
+
+
+def undone(gone):
+    """A collection that holds both records of a merged pair on both lists and in a binder, the two calls a window makes to take one out and put it back, and a later edit between them."""
+    b = dict(id="00000000a1", name="One", slots=[B, A, "old-a"], picks={"25": "old-a"}, look=None); n = ITEMS[A].title; p = prof({A: own(note="one", photo=SHOT, title=n), "old-a": own(note="two", qty=3)}, {A: want(note="w1", title=n), "old-a": want(note="w2", most=4.0)}); cut = lambda q, i: {k: q[k].get(i) for k in ("owned", "wanted")}
+    out = dict(item=gone, owned=None, wanted=None, was=cut(p, gone)); q = go(p | {k: {i: r for i, r in p[k].items() if i != gone} for k in ("owned", "wanted")})
+    return p, b, out, lambda binders, after: dict(marks=[dict(item=i, **cut(p, i), was=cut(q, i), exact=True) for i in (gone, *({A, "old-a"} - {gone}))], binders=[dict(binder=binders, was=after)])
+
+
+@pytest.mark.parametrize("gone", [A, "old-a"])
+def test_undo_puts_back_both_records_of_a_merged_pair(tmp_path, gone):
+    p, b, out, back = undone(gone); ps = Profiles(tmp_path, ITEMS, TO); (ps.photos).mkdir(parents=True, exist_ok=True); (ps.photos / SHOT).write_bytes(b"x"); pid = ps.all()[0]["id"]; f = ps._path(pid); f.write_text(json.dumps(p | dict(id=pid)), encoding="utf-8"); ps.binder(dict(profile=pid, binder=b)); was = ps.get(pid)
+    left = ps.mark(out | dict(profile=pid)); assert ids(left["owned"]) == ids(left["wanted"]) == {A} and left["binders"][0]["slots"] == [B, A] and left["binders"][0]["picks"] == {"25": A}
+    undo = back(was["binders"][0], left["binders"][0]) | dict(profile=pid); text = f.read_text(encoding="utf-8")
+    ps.mark(dict(profile=pid, item=A, owned=left["owned"][A] | dict(qty=7), wanted=left["wanted"][A])); edited = ps.get(pid)
+    if gone == A:          # the record that moved there was edited since, so nothing is overwritten
+        with pytest.raises(ValueError, match="in the meantime"): ps.marks(undo)
+        assert ps.get(pid) == edited
+    else: q = ps.marks(undo); assert q["owned"] == {A: edited["owned"][A], "old-a": was["owned"]["old-a"]} and q["binders"] == was["binders"]
+    f.write_text(text, encoding="utf-8"); again = ps.marks(undo); assert again == was and Profiles(tmp_path, ITEMS, TO).get(pid) == was
+    if shutil.which("node"):
+        r = subprocess.run(["node", str(ROOT / "tests/store_test.js")], input=json.dumps(dict(titles={i: ITEMS[i].title for i in (A, B)}, kinds=KINDS, dexes=len(EN), moved=TO, follow=[was], steps=[("/api/mark", out), ("/api/marks", undo), ("/api/mark", out), ("/api/mark", dict(item=A, owned=dict(qty=7))), ("/api/marks", undo)], photos=[SHOT])), capture_output=True, text=True, encoding="utf-8"); assert r.returncode == 0, r.stderr
+        got = json.loads(r.stdout)["out"]; assert got[:2] == [left, was] and ("in the meantime" in got[4] if gone == A else got[4]["owned"] == {A: got[3]["owned"][A], "old-a": was["owned"]["old-a"]})
 
 
 def test_pictures_rejections_and_sent_photos_move_along(tmp_path):

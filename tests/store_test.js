@@ -1,7 +1,7 @@
 // node tests/store_test.js < steps.json   tests/test_site.py sends the same steps through finder/profiles.py and compares the answers.
 const Store = require('../web/store.js'), Catalogue = require('../web/catalogue.js'), assert = require('assert')
-const { titles, kinds, dexes, steps, backup, facts, parts, names, moved, follow } = JSON.parse(require('fs').readFileSync(0, 'utf8'))
-const ctx = { title: id => Object.hasOwn(titles, id) ? titles[id] : undefined, kinds, dexes, hasPhoto: () => false, moved }
+const { titles, kinds, dexes, steps, backup, facts, parts, names, moved, follow, photos = [] } = JSON.parse(require('fs').readFileSync(0, 'utf8'))
+const ctx = { title: id => Object.hasOwn(titles, id) ? titles[id] : undefined, kinds, dexes, hasPhoto: n => photos.includes(n), moved }
 
 let p = follow?.[0] || Store.fresh({ name: 'My collection' }); const out = []
 for (const [path, body] of steps) { try { p = Store.change(p, path, body, ctx); out.push(structuredClone(p)) } catch (e) { out.push(e.message) } }
