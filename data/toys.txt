@@ -1764,6 +1764,7 @@ list order
 @ zukanbw4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 04,
 = product Pokémon Zukan figures; set_name Black/White 04; maker Tomy; size 1/40 scale
 & https://bulbapedia.bulbagarden.net/wiki/Zukan_BW04 | year 2012
+& https://dengekionline.com/elem/000/000/542/542664/ | name; year 2012 | 1-5
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 list order
 1: Landorus (Therian Forme) | Thundurus (Therian Forme) | Tornadus (Therian Forme) | Oshawott line | Dratini line | Rayquaza
@@ -8395,11 +8396,6 @@ list order
 ? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
 list order
 1: Mimikyu plush (prize A) | Mimikyu plush, Last One version (Last One prize)
-
-@ gachapokedexbw4 | capsule | https://dengekionline.com/elem/000/000/542/542664/ | Takara Tomy Arts capsule toy, 3D Pokédex Best Wishes 4,
-= product Takara Tomy Arts capsule toy; set_name 3D Pokédex Best Wishes 4; year 2012; language Japanese; maker Takara Tomy Arts
-list order
-1: Landorus (Therian Forme), Tornadus (Therian Forme), Thundurus (Therian Forme), Oshawott/Dewott/Samurott, Dratini/Dragonair/Dragonite, Dratini
 
 @ kujimasters26 | figure | https://www.inside-games.jp/article/2026/06/24/183502.html | Ichiban Kuji lottery prize, Pokémon Masters EX 7th Anniversary,
 = product Ichiban Kuji; set_name Pokémon Masters EX 7th Anniversary; year 2026; language Japanese; maker Bandai Spirits
