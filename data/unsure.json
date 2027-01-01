@@ -219,8 +219,8 @@
   "id": "pokemon-tazos-flippos",
   "group": "Sets without a list",
   "name": "Pokémon Tazos and Flippos",
-  "known": "Four Indonesian sets are on file. Sets from Mexico, the UK, the Netherlands and Belgium are described too.",
-  "why": "The page is too long to be read in full, so those lists are missing.",
+  "known": "Five Indonesian sets, the Polish sets and the Dutch and Belgian Flippos are on file. Bulbapedia also describes sets from Mexico and the UK.",
+  "why": "Its page is too long to be read to the end, so the Mexican lists are missing.",
   "settle": "The country and set of any you own.",
   "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos"
  },
@@ -606,8 +606,8 @@
   "id": "matutano-nox-2005",
   "group": "Sets without a list",
   "name": "Matutano Pokémon Nox, Spain and Portugal",
-  "known": "150 pieces, 2005.",
-  "why": "The pages found give the size and year but not the names; those are only on photos of the printed checklist.",
+  "known": "150 pieces, 2005. A Portuguese collector's page says they are the first 150 Pokémon, without Mew.",
+  "why": "No page says that the numbers follow the Pokédex; the names are only on photos of the printed checklist.",
   "settle": "A photo of the checklist or of any you own.",
   "url": "https://draco-collectors.blogspot.com/2023/10/coleccion-tazos-matutano-pokemon-nox.html"
  },
@@ -615,8 +615,8 @@
   "id": "magicbox-pickers-2005",
   "group": "Sets without a list",
   "name": "Magic Box Pokémon Pickers",
-  "known": "240 numbers, 2005. The last 38 come in silver, gold and green, 316 in all.",
-  "why": "The pages found don't name the Pokémon.",
+  "known": "240 numbers, 2005. The last 38 come in silver, gold and green, 316 in all. 31 of the numbers are in the catalogue.",
+  "why": "The one page that shows them names only those 31.",
   "settle": "A photo of the album's checklist or of any you own.",
   "url": "https://draco-collectors.blogspot.com/2021/11/coleccion-tazos-magic-box-int-pokemon.html"
  },
@@ -637,5 +637,23 @@
   "why": "The source doesn't say which tazos show two Pokémon.",
   "settle": "Photos of any without the sticker, front and back.",
   "url": "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html"
+ },
+ {
+  "id": "polish-food-stickers",
+  "group": "Sets without a list",
+  "name": "Polish food stickers and caps, about 2000 and 2001",
+  "known": "Chipita croissants had 160 stickers, Danone 32 two-sided ones, Chupa Chups 70, Boomer 140 and Dunkin 150. Mirinda had bottle caps.",
+  "why": "The page gives the sizes but not the names.",
+  "settle": "A photo of an album page or of any you own.",
+  "url": "https://bulbapedia.bulbagarden.net/wiki/Poland"
+ },
+ {
+  "id": "taiwan-caps-unnamed",
+  "group": "Sets without a list",
+  "name": "Taiwanese Pokémon caps, two more sets",
+  "known": "One set comes on a large pink sheet of 88. The other has a Poké Ball and \"LP\" on the back.",
+  "why": "The pages show the caps without naming the Pokémon.",
+  "settle": "Photos of any you own, front and back.",
+  "url": "https://www.milkcapmania.co.uk/362-Pok%C3%A9mon-large-pink-sheet.html"
  }
 ]

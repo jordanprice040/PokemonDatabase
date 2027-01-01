@@ -16,7 +16,7 @@ from .layouts import RIM, boxes, regions
 
 W, H = 590, 860
 MIN_ART_INLIERS = 12
-PATCH = 31               # pixels of a flattened card that are compared at a time
+WINDOW = 11              # pixels of a flattened card at half size that are compared at a time
 PATTERN_POINTS, PATTERN_SHARE = 120, .65       # the best wrong picture out of 518 scored 235 points and a .56 share, and none passed both
 INK = {"blue": (185, 260), "green": (90, 170)}  # hue in degrees, with a gap left between the two
 _sift = cv2.SIFT_create(nfeatures=2500, contrastThreshold=.02)
@@ -134,17 +134,22 @@ def ink_colour(p: Photo, pts: np.ndarray) -> tuple[str, dict]:
 
 
 def refine(p: Photo, reg: Registration, ref: Ref) -> Registration:
-    """Artwork points can sit in one half of the card, which lets the other half drift. Slide the whole card into place."""
-    g = lambda a: cv2.GaussianBlur(cv2.resize(cv2.cvtColor(a.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY), (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.5)
-    m = cv2.resize(reg.seen.astype(np.uint8), (W // 2, H // 2), interpolation=cv2.INTER_NEAREST) * 255
-    try:
-        cc, K = cv2.findTransformECC(g(ref.img), g(reg.flat), np.eye(3, dtype=np.float32), cv2.MOTION_HOMOGRAPHY, (3, 40, 1e-5), m, 1)
-    except cv2.error:
-        return reg
-    S = np.diag([2., 2., 1.]); K = S @ K @ np.linalg.inv(S)
-    q = cv2.perspectiveTransform(np.float32([[[0, 0], [W, 0], [W, H], [0, H]]]), K)[0]
-    if np.abs(q - np.float32([[0, 0], [W, 0], [W, H], [0, H]])).max() > 45: return reg
-    return _flatten(p, np.linalg.inv(K) @ reg.M, reg.inliers, reg.zoom ** 2 * W * H)
+    """Artwork points can sit in one half of the card, which lets the other half drift. Slide the whole card into place.
+
+    Done once by brightness and once by fine detail alone, because a shadow over half a card pulls the first one aside. What lines up best is kept."""
+    grey = lambda a: cv2.GaussianBlur(cv2.resize(cv2.cvtColor(a.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY), (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.5)
+    def detail(a): a = grey(a).astype(np.float32); d = a - cv2.GaussianBlur(a, (0, 0), 6); return d / (np.sqrt(cv2.GaussianBlur(d * d, (0, 0), 6)) + 4)
+    m = cv2.resize(reg.seen.astype(np.uint8), (W // 2, H // 2), interpolation=cv2.INTER_NEAREST) * 255; r = detail(ref.img); best, top = reg, None
+    def fit(x): on = cv2.resize(x.seen.astype(np.uint8), (W // 2, H // 2), interpolation=cv2.INTER_NEAREST) > 0; return float((detail(x.flat) * r)[on].mean()) if on.any() else -1.
+    for look in (grey, detail):
+        try: cc, K = cv2.findTransformECC(look(ref.img), look(reg.flat), np.eye(3, dtype=np.float32), cv2.MOTION_HOMOGRAPHY, (3, 40, 1e-5), m, 1)
+        except cv2.error: continue
+        S = np.diag([2., 2., 1.]); K = S @ K @ np.linalg.inv(S)
+        q = cv2.perspectiveTransform(np.float32([[[0, 0], [W, 0], [W, H], [0, H]]]), K)[0]
+        if np.abs(q - np.float32([[0, 0], [W, 0], [W, H], [0, H]])).max() > 45: continue
+        x = _flatten(p, np.linalg.inv(K) @ reg.M, reg.inliers, reg.zoom ** 2 * W * H); f = fit(x)
+        if top is None or f > top + .01: best, top = x, f
+    return best
 
 
 def hide_glare(reg: Registration, refs: list[Ref], blur: float):
@@ -233,28 +238,79 @@ def likeness(reg: Registration, ref: Ref, blur: float) -> float:
     return float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) if len(x) else 0.
 
 
-def held_against(p: Photo, reg: Registration, ref: Ref) -> tuple[float, float]:
-    """The fine detail of the front against the reference, patch by patch, so that a shared frame can't make up for another picture.
+def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = None, skip=()) -> tuple[np.ndarray, float, float, np.ndarray]:
+    """The whole front against the reference, one small window at a time, so that a shared frame can't make up for another picture.
 
-    Returns (differs, unseen). differs is the largest connected part that shows other detail, as a share of what the photo shows.
-    unseen is the share of the front with nothing to compare: outside the photo, or blank where the reference has detail, as under glare or a cover.
-    Every patch is measured in its own light, so a shadow is not a difference. Glare is not taken out first, because that would also take out another picture.
+    A window agrees if some light turns the reference into the photo: any brightness, as in a shadow, and any even haze on top, as from shine.
+    Each is tried a few pixels aside too, because cards bend. So a shadow or a sheen is no difference, and another drawing is one even where it is small.
+
+    Returns where the photo shows something else (half size), the largest such part as a share of what can be seen, the share of the front
+    with nothing to compare (under glare, in the dark, or outside the photo), and where there was something to compare. skip names parts to leave out.
     """
+    w, h = W // 2, H // 2; small = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32); soft = lambda a, s: cv2.GaussianBlur(a, (0, 0), s)
+    on = cv2.resize(cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), reg.M, (W, H), flags=cv2.INTER_NEAREST), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+    k = int(RIM * W * .25) + 2; inside = np.zeros((h, w), bool); inside[k:-k, k:-k] = True; whole = float(inside.sum()); o = on.astype(np.float32)[..., None]
+    box = lambda a, z=WINDOW: cv2.boxFilter(a, -1, (z, z)); n = box(o) + 1e-6; n = n[..., None] if n.ndim == 2 else n; inside &= on & (n[..., 0] > .6)
+    if inside.sum() < 1250: return np.zeros((h, w), bool), 0., 1., inside
+    q = small(reg.flat); grey = q.mean(2); best = None
+    for s in (.4, 1.2, 2.3, 4, 5.5, 7.5):       # as blurred as the photo is, judged by the detail that does agree
+        r = small(soft(ref.img, s)); g = r.mean(2); x, y = grey - box(grey), g - box(g); yy = np.maximum(box(y * y), 0); c = (box(x * y) / (np.sqrt(np.maximum(box(x * x), 0) * yy) + 1))[inside & (yy > 25)]
+        fit = float(np.median(c)) if len(c) else 0.
+        if best is None or fit > best[0] + .002: best = fit, r
+    q, r = soft(q, .6), soft(best[1], .6); use = inside & (q.min(2) < 232) & (r.min(2) > 25); use = use if use.sum() > 500 else inside
+    ratio = q[use].mean(1) / (r[use].mean(1) + 1e-3); light = max(float(np.median(ratio)), .05); bright = max(light, float(np.percentile(ratio, 75)))      # bright: the lit part, when a shadow covers the rest
+    r = r * np.float32([np.median(q[use][:, c] / (r[use][:, c] + 1e-3) / (ratio + 1e-3)) for c in range(3)])       # the colour of the light
+    mq = box(q * o) / n; ms = mq.mean(2); vq = np.maximum(box(q * q * o) / n - mq * mq, 0).mean(2); off = np.full((h, w), 1e9, np.float32)
+    for dx, dy in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), *((x, y) for x in (-2, 0, 2) for y in (-2, 0, 2) if x or y)]:
+        t = np.roll(r, (dy, dx), (0, 1)); mr = box(t * o) / n; rs = mr.mean(2); vr = np.maximum(box(t * t * o) / n - mr * mr, 0).mean(2); cv = (box(q * t * o) / n - mq * mr).mean(2)
+        mean = (ms + 4) / (rs + 4); a = np.clip((cv + (mq * mr).mean(2) - ms * rs + 30 * mean) / (vr + (mr * mr).mean(2) - rs * rs + 30), .3 * mean, 1.3 * mean)
+        d = mq - a[..., None] * mr; d = np.maximum(np.abs(d - d.mean(2, keepdims=True)) - 14 * light, 0)         # shine has a little colour of its own
+        off = np.minimum(off, np.maximum(vq - 2 * a * cv + a * a * vr, 0) + (d * d).mean(2))
+    # White where the card is white is no glare. Print that is missing there is caught as blank below.
+    even = (vq + mq.var(2) < 80) & (box(q.max(2) - q.min(2)) < 22); low = box(q.min(2)); wide = np.ones((WINDOW + 4, WINDOW + 4))
+    glare = cv2.dilate(((q.min(2) > 232) & (r.min(2) * bright < 215)).astype(np.uint8), np.ones((WINDOW, WINDOW))) | cv2.dilate((even & (low > 120) & (low > 1.25 * bright * box(r.mean(2)))).astype(np.uint8), wide)
+    left_out = np.zeros((h, w), np.uint8)
+    for z in skip: left_out |= cv2.dilate(_px(regions(layout, "front")[z])[::2, ::2].astype(np.uint8), np.ones((WINDOW, WINDOW)))
+    inside &= glare == 0; other = ((np.sqrt(off) > 20 * light) & inside & (left_out == 0)).astype(np.uint8); other = cv2.morphologyEx(other, cv2.MORPH_OPEN, np.ones((WINDOW + 2, WINDOW + 2)))      # a thinner strip is the edge of a shadow
+    spread = lambda a, z=2 * WINDOW - 7: np.sqrt(np.maximum(box(a * a, z) - box(a, z) ** 2, 0)); blank = (spread(r.mean(2)) > 9) & (spread(grey) <= .25 * spread(r.mean(2))) & (other == 0)
+    _, lab, st, _ = cv2.connectedComponentsWithStats(other); seen = max(float(inside.sum()), 1.)
+    return other > 0, max((int(x[4]) for x in st[1:]), default=0) / seen, 1 - float((inside & ~blank).sum()) / whole, inside & ~blank
+
+
+def foil_against(p: Photo, reg: Registration, ref: Ref) -> float:
+    """The largest connected part that shows other detail, as a share of what the photo shows. For foil, whose colours and light change with every angle.
+
+    Only the detail of each patch counts, so this misses differences that held_against finds on a plain card."""
     on = (cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), reg.M, (W, H), flags=cv2.INTER_NEAREST) > 0).astype(np.float32)
-    soft = lambda im, s: cv2.GaussianBlur(im, (0, 0), s); box = lambda a: cv2.boxFilter(a, -1, (PATCH, PATCH)); n = box(on) + 1e-6
+    soft = lambda im, s: cv2.GaussianBlur(im, (0, 0), s); box = lambda a: cv2.boxFilter(a, -1, (31, 31)); n = box(on) + 1e-6
     def spread(a): m = box(a * on) / n; return m, np.sqrt(np.maximum(box(a * a * on) / n - m * m, 0))
-    k = int(RIM * W * .5); inside = np.zeros((H, W), bool); inside[k:-k, k:-k] = True; whole = float(inside.sum()); inside &= (on > 0) & (n > .6)
-    if inside.sum() < 5000: return 0., 1.
+    k = int(RIM * W * .5); inside = np.zeros((H, W), bool); inside[k:-k, k:-k] = True; inside &= (on > 0) & (n > .6)
+    if inside.sum() < 5000: return 0.
     q0, r0 = (im.astype(np.float32).mean(2) for im in (reg.flat, ref.img)); q = soft(q0, 1.2); mq, sq = spread(q); best = None
     for s in (.4, .8, 1.2, 1.7, 2.3, 3, 4, 5.5, 7.5):       # as blurred as the photo is, judged by the detail that does agree
         r = soft(r0, float(np.hypot(s, 1.2))); mr, sr = spread(r); c = (box(q * r * on) / n - mq * mr) / (sq * sr + 1e-3); use = inside & (sr > 5)
         fit = float(np.median(c[use])) if use.sum() > 2000 else 0.
         if best is None or fit > best[0] + .002: best = fit, c, sr
-    _, c, sr = best; blank = inside & (sr > 9) & (sq <= .25 * sr); near = cv2.dilate(blank.astype(np.uint8), np.ones((PATCH, PATCH))) > 0
-    other = inside & (sq > 7) & (c < .5); blank |= other & near; other &= ~near          # the rim of a glare spot is part of the spot
-    other = cv2.morphologyEx(other.astype(np.uint8), cv2.MORPH_OPEN, np.ones((PATCH + 10, PATCH + 10)))         # a strip one patch wide is only the edge of a shadow
+    _, c, sr = best; blank = inside & (sr > 9) & (sq <= .25 * sr); near = cv2.dilate(blank.astype(np.uint8), np.ones((31, 31))) > 0
+    other = inside & (sq > 7) & (c < .5); other &= ~near          # the rim of a glare spot is part of the spot
+    other = cv2.morphologyEx(other.astype(np.uint8), cv2.MORPH_OPEN, np.ones((41, 41)))         # a strip one patch wide is only the edge of a shadow
     _, _, st, _ = cv2.connectedComponentsWithStats(other)
-    return max((int(x[4]) for x in st[1:]), default=0) / float(inside.sum()), 1 - float((inside & ~blank).sum()) / whole
+    return max((int(x[4]) for x in st[1:]), default=0) / float(inside.sum())
+
+
+def parts(mask: np.ndarray): return cv2.connectedComponents(mask.astype(np.uint8))
+
+
+def widened(mask: np.ndarray) -> np.ndarray: return cv2.dilate(mask.astype(np.uint8), np.ones((WINDOW, WINDOW))) > 0
+
+
+def spots(mask: np.ndarray) -> list[str]:
+    """Where on the front the marked parts are, in words."""
+    h, w = mask.shape; n, _, st, ce = cv2.connectedComponentsWithStats(mask.astype(np.uint8))
+    return list(dict.fromkeys(_where(x / w, y / h) for (x, y), s in sorted(zip(ce[1:], st[1:]), key=lambda k: -k[1][4])))
+
+
+def _where(x, y): return f"{'upper' if y < 1 / 3 else 'lower' if y > 2 / 3 else 'middle'} {'left' if x < 1 / 3 else 'right' if x > 2 / 3 else 'centre'}"
 
 
 def _strange(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> np.ndarray | None:
@@ -268,11 +324,6 @@ def _strange(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> 
     return cv2.blur(e, (15, 15)) > 38
 
 
-def strange_share(reg: Registration, ref: Ref, layout: str, blur: float) -> float:
-    """How much of what can be seen of the front the reference does not account for, 0 to 1."""
-    bad = _strange(reg, ref, layout, blur); return 0. if bad is None else float(bad[reg.seen].mean())
-
-
 def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> list[str]:
     """Patches of the front that the reference does not account for: an unlisted stamp, a thumb, damage."""
     bad = _strange(reg, ref, layout, blur, skip)
@@ -282,7 +333,7 @@ def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) 
     out = []
     for i in range(1, n):
         if st[i][4] > .004 * W * H:
-            x, y = ce[i]; out.append(f"{'upper' if y < H / 3 else 'lower' if y > 2 * H / 3 else 'middle'} {'left' if x < W / 3 else 'right' if x > 2 * W / 3 else 'centre'}")
+            out.append(_where(ce[i][0] / W, ce[i][1] / H))
     return out
 
 

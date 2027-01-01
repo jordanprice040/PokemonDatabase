@@ -9,6 +9,7 @@ from pathlib import Path
 from PIL import Image
 from . import files
 from .browse import KINDS, OTHER
+from .merged import follow
 from .names import EN
 from .photos import Photos, named
 from .vision import decode
@@ -51,8 +52,9 @@ def _day(d, k):
 
 
 class Profiles:
-    def __init__(self, folder: Path, items: dict):
-        self.dir, self.items, self.photos = folder / "profiles", items, folder / "collection-photos"; self.store = Photos(self.photos, self.dir); self.unfinished = set()
+    def __init__(self, folder: Path, items: dict, moved: dict | None = None):
+        """moved: entries merged into another, old id to new. Profiles are read as if they always held the new one, and saved that way the next time something changes."""
+        self.moved = moved or {}; self.dir, self.items, self.photos = folder / "profiles", items, folder / "collection-photos"; self.store = Photos(self.photos, self.dir); self.unfinished = set()
         from .backup import undo_unfinished          # backup.py needs this module first
         try: undo_unfinished(self)
         except OSError as e: print("An unfinished import could not be taken out yet:", e, file=sys.stderr)
@@ -75,7 +77,9 @@ class Profiles:
     def get(self, pid) -> dict:
         f = self._path(pid)
         if not self.has(pid): raise ValueError("That profile no longer exists.")
-        return files.read(f)
+        return self.now(files.read(f))
+
+    def now(self, p: dict) -> dict: return follow(p, self.moved, lambda i: self.items[i].title if i in self.items else None)
 
     def has(self, pid) -> bool: f = self._path(pid); return f.exists() or f.with_suffix(".bak").exists()
 
@@ -119,10 +123,11 @@ class Profiles:
         for iid, c in custom.items():
             if c is None:
                 for k in ("custom", "owned", "wanted"): p[k].pop(iid, None)
-        return self._write(p)
+        return self._write(self.now(p))
 
     def _mark(self, p, d):
         iid = str(d["item"]); old = {**p["wanted"].get(iid, {}), **p["owned"].get(iid, {})}; own = p["custom"].get(iid)
+        if iid in self.moved and not old: old = dict(title=_text(d.get("owned") or d.get("wanted") or {}, "title", 300) or iid)          # undoing the removal of a record that had stayed under its old id
         if iid not in self.items and not own and not old and (d.get("owned") is not None or d.get("wanted") is not None): raise ValueError("Unknown item.")
         base = dict(title=self.items[iid].title if iid in self.items else own["title"] if own else str(old.get("title", iid))[:300])       # still readable if the entry ever leaves the catalogue
         for k, clean in (("owned", self._owned), ("wanted", self._wanted)):
@@ -181,7 +186,7 @@ class Profiles:
         """Taking a photo out means it should be gone, so the version kept for recovery loses it too. Replacing one keeps the old picture for that version."""
         f = self._path(pid).with_suffix(".bak")
         try:
-            was = json.loads(f.read_text(encoding="utf-8")); r = was["owned"].get(item)
+            was = json.loads(f.read_text(encoding="utf-8")); r = was["owned"].get(item) or next((r for i, r in was["owned"].items() if self.moved.get(i) == item), None)
             if r and r.get("photo") == photo: r["photo"] = None; files.write(f, json.dumps(was, ensure_ascii=False, indent=1))
         except (OSError, ValueError, KeyError, AttributeError): pass
         self.store.erase(photo)

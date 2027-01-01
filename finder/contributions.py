@@ -116,7 +116,8 @@ def look_hash(im) -> str:
 
 
 class Contributions:
-    def __init__(self, folder: Path, items: dict[str, Collectible], library=(), profiles=None):
+    def __init__(self, folder: Path, items: dict[str, Collectible], library=(), profiles=None, moved: dict | None = None):
+        self.moved = moved or {}
         self.dir, self.items, self.library, self.profiles = folder / "contributions", items, library, profiles; self._groups = None
         for f in self.dir.glob("*/record.json"):          # a picture that was open somewhere when it was taken back
             try:
@@ -275,9 +276,10 @@ class Contributions:
     def get(self, sid) -> dict:
         f = self.dir / str(sid) / "record.json"
         if not ID.fullmatch(str(sid)) or not f.is_file(): raise ValueError("Those photos no longer exist.")
-        return json.loads(f.read_text(encoding="utf-8"))
+        return self._read(f)
 
-    def _records(self): return [json.loads(f.read_text(encoding="utf-8")) for f in self.dir.glob("*/record.json")]
+    def _read(self, f): r = json.loads(f.read_text(encoding="utf-8")); return r | dict(item=self.moved.get(r["item"], r["item"]))
+    def _records(self): return [self._read(f) for f in self.dir.glob("*/record.json")]
     def _hashes(self, skip=None): return [(r["item"], p["hash"]) for r in self._records() if r["id"] != skip for p in r["photos"]]
     def _title(self, iid): return self.items[iid].title if iid in self.items else iid
 

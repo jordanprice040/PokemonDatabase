@@ -32,11 +32,15 @@ UNLIKE, WEAK = .06, 30        # above this share of the sticker looking differen
 
 
 class Library:
-    def __init__(self, folder: Path, known: set[str]):
+    def __init__(self, folder: Path, known: set[str], moved: dict | None = None):
         self.rows = []; self._flann = None; self._lock = threading.Lock(); self.skip = set(); self._zips = {}; self.dir = folder
+        late = []
         for f in sorted(folder.glob("*/index.csv")):
             for r in csv.DictReader(io.StringIO(f.read_text(encoding="utf-8-sig"))):
                 if r.get("entry_id") in known: self.rows.append((r["entry_id"], f.parent, r["file"], r.get("zip") or ""))
+                elif r.get("entry_id") in (moved or {}): late.append((moved[r["entry_id"]], f.parent, r["file"], r.get("zip") or ""))
+        for r in late:          # the picture of an entry that was merged into another, unless that one has its own
+            if r[0] not in {x[0] for x in self.rows}: self.rows.append(r)
         self.at = {r[0]: r for r in self.rows}
 
     def __contains__(self, iid): return iid in self.at
