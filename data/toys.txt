@@ -6704,3 +6704,1443 @@ list order
 8: Dialga/Palkia
 ~ year 2026
 9: Mega Charizard X/Mega Charizard Y
+
+@ tfgnq | figure | https://bulbapedia.bulbagarden.net/wiki/Next_Quest_(TFG) | Trading Figure Game, Next Quest,
+= product Pokémon Trading Figure Game; set_name Next Quest
+? This is the numbering used outside the United States, where the same figures have other numbers.
+1: Charizard, Feraligatr, Groudon, Ho-Oh, Kyogre, Lugia, Abra, Absol, Dratini, Eevee, Meowth, Murkrow, Salamence, Skarmory, Corsola, Golem, Mudkip, Pikachu, Raichu, Scyther, Torchic, Treecko, Voltorb, Weezing, Zangoose, Beedrill, Doduo, Ekans, Machop, Mareep, Marill, Nidoran♂, Sentret, Shroomish, Spearow, Tauros, Teddiursa, Weedle, Brock, Misty, Brendan, Red
+~ finish crystal
+1: Charizard, Feraligatr, Groudon, Ho-Oh, Kyogre, Lugia
+~ finish pearl
+7: Abra, Absol, Dratini, Eevee, Meowth, Murkrow, Salamence, Skarmory
+39: Brock, Misty
+
+@ tfgnqus | figure | https://bulbapedia.bulbagarden.net/wiki/Next_Quest_(TFG) | Trading Figure Game, Next Quest, US numbering,
+= product Pokémon Trading Figure Game; set_name Next Quest (US numbering); year 2007
+1: Abra, Absol, Beedrill, Charizard, Corsola, Doduo, Dratini, Eevee, Ekans, Feraligatr, Golem, Groudon, Ho-Oh, Kyogre, Lugia, Machop, Mareep, Marill, Meowth, Mudkip, Murkrow, Nidoran♂, Pikachu, Raichu, Salamence, Scyther, Sentret, Shroomish, Skarmory, Spearow, Tauros, Teddiursa, Torchic, Treecko, Voltorb, Weedle, Weezing, Zangoose, Brendan, Brock, Misty, Red
+~ finish crystal
+2: Absol
+4: Charizard
+8: Eevee
+10: Feraligatr
+12: Groudon
+13: Ho-Oh
+14: Kyogre
+15: Lugia
+19: Meowth
+21: Murkrow
+25: Salamence
+
+@ tfgnqt | figure | https://bulbapedia.bulbagarden.net/wiki/Next_Quest_(TFG) | Trading Figure Game, Next Quest, Trainer card,
+= product Pokémon Trading Figure Game; set_name Next Quest
+1: Full Heal, Long Throw, Max Revive, Scoop Up, Swap Spots, Switch, X Accuracy, X Attack
+
+@ tfggb | figure | https://bulbapedia.bulbagarden.net/wiki/Groundbreakers_(TFG) | Trading Figure Game, Groundbreakers,
+= product Pokémon Trading Figure Game; set_name Groundbreakers
+? The set was cancelled. Two starter sets were sold; the other figures went round through distributors, events and some tins.
+1: Armaldo, Blastoise, Bulbasaur, Cacnea, Cyndaquil, Elekid, Flaaffy, Geodude, Girafarig, Hariyama, Jigglypuff, Kabuto, Kadabra, Lairon, Lapras, Larvitar, Latias, Latios, Linoone, Mankey, Metagross, Mewtwo, Mightyena, Noctowl, Poliwag, Psyduck, Raticate, Slaking, Smoochum, Snubbull, Spinarak, Spinda, Steelix, Venusaur, Wartortle, Wobbuffet, Xatu, Zubat, Green, Koga, Landon, Sabrina
+
+@ tfggbt | figure | https://bulbapedia.bulbagarden.net/wiki/Groundbreakers_(TFG) | Trading Figure Game, Groundbreakers, Trainer card,
+= product Pokémon Trading Figure Game; set_name Groundbreakers
+1: No Wait, Power Battle, Special Veil, Swap Spots, Switch, X Accuracy, X Attack, X Special
+
+@ tfgpromo | figure | https://bulbapedia.bulbagarden.net/wiki/Black_Star_Promo_(TFG) | Trading Figure Game, Black Star Promo,
+= product Pokémon Trading Figure Game; set_name Black Star Promo
+? The source doesn't know how numbers 4 to 8 were given out.
+001: Judge
+01: Turtwig, Chimchar, Piplup, Dialga, Palkia, Manaphy, Darkrai, Pikachu
+
+@ rumbleu | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rumble_U_NFC_Figures | Pokémon Rumble U NFC figure
+= product Pokémon Rumble U NFC figures
+? The source gives no release dates.
+list order
+~ set_name wave 1
+1: Bulbasaur, Pikachu, Torchic, Piplup, Lucario, Victini, Pikachu (Shiny)
+~ set_name wave 2
+8: Eevee, Mewtwo, Croagunk, Zoroark, Litwick, Genesect, Eevee (Shiny)
+~ set_name wave 3
+15: Mew, Celebi, Jirachi, Deoxys (Normal Forme), Darkrai, Shaymin (Land Forme), Genesect (Red Shiny)
+~ set_name promotional
+22: Black Kyurem, White Kyurem
+~ set_name Japan only
+24: Pikachu (Pokémon Center), Lucario (Pokémon Smash), Genesect (Red), Genesect (Burn Drive), Genesect (Chill Drive), Genesect (Douse Drive), Genesect (Shock Drive)
+
+@ kaiyodogame | figure | https://bulbapedia.bulbagarden.net/wiki/Kaiyodo | Kaiyodo figure, game pre-order bonus,
+= product game pre-order bonus figure; maker Kaiyodo
+? Dialga and Palkia were given in Japan only.
+list order
+1: Dialga (Pokémon Diamond), Palkia (Pokémon Pearl), Giratina (Pokémon Platinum), Arceus (HeartGold and SoulSilver), Ho-Oh (Pokémon HeartGold), Lugia (Pokémon SoulSilver)
+
+@ kaiyodotcg | figure | https://bulbapedia.bulbagarden.net/wiki/Kaiyodo | Kaiyodo figure, from a trading card game box,
+= product Pokémon TCG box figure; maker Kaiyodo
+list order
+~ set_name Black & White Sneak-Peek Tins
+1: Snivy, Tepig, Oshawott
+~ set_name Reshiram & Charizard-GX Figure Collection
+4: Reshiram/Charizard
+~ set_name True Steel Premium Collection
+5: Zacian, Zamazenta
+~ set_name Celebrations Premium Figure Collection
+7: Gigantamax Pikachu
+~ set_name Arceus V Figure Collection
+8: Arceus
+~ set_name Crown Zenith Premium Figure Collection
+9: Zacian (Shiny), Zamazenta (Shiny)
+~ set_name 30th Celebration Figure Collection
+11: Mewtwo, Mew
+
+@ pullbacks | toy | https://bulbapedia.bulbagarden.net/wiki/Pull_Backs! | Pull Backs!
+= product Pull Backs!; maker Hasbro; year 1999
+list order
+1: Charmander, Squirtle, Pikachu, Mew
+
+@ play2o | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Play2O | Play2O water game
+= product Play2O; maker Dynatech Action; year 2005
+list order
+1: Pokémon
+
+@ backpackpal | toy | https://bulbapedia.bulbagarden.net/wiki/Backpack_Pal | Backpack Pal
+= product Backpack Pal; maker Applause
+001: Bulbasaur (fuzzy feel)
+004: Charmander (glows in the dark)
+007: Squirtle (squirts water)
+025: Pikachu (glows in the dark)
+
+@ evolversflip | other | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Evolvers | Pokémon Evolvers flip pages
+= product Pokémon Evolvers
+? The source names the designer, David Roe, but no maker or year.
+list order
+1: Bulbasaur/Ivysaur/Venusaur, Gastly/Haunter/Gengar, Caterpie/Metapod/Butterfree, Charmander/Charmeleon/Charizard, Abra/Kadabra/Alakazam, Machop/Machoke/Machamp, Geodude/Graveler/Golem, Squirtle/Wartortle/Blastoise
+
+@ tcgcoin1 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_I-IV | Trading card game coin
+= product Pokémon TCG coin
+? Cardboard coins with several holofoil kinds are one entry each.
+list order
+~ set_name Starter Deck (Japan); size regular; finish silver splotch foil; marks C/G/M mark; year 1996
+1: Chansey
+~ set_name Starter Deck, later shipments (Japan); size regular; finish silver splotch foil; marks C/G mark; year 1996
+2: Chansey
+~ set_name Official Tournament (Japan); size regular; finish gold cracked ice foil; year 1997
+3: Chansey
+~ set_name Nivi City Gym (Japan); size regular; finish brown circles foil; marks C/G/M mark; year 1998
+4: Onix
+~ set_name Nivi City Gym, later shipments (Japan); size regular; finish brown circles foil; marks C/G mark; year 1998
+5: Onix
+~ set_name Hanada City Gym (Japan); size regular; finish blue confetti foil; marks C/G/M mark; year 1998
+6: Starmie
+~ set_name Hanada City Gym, later shipments (Japan); size regular; finish blue confetti foil; marks C/G mark; year 1998
+7: Starmie
+~ set_name Kuchiba City Gym (Japan); size regular; finish yellow cracked ice foil; marks C/G/M mark; year 1998
+8: Raichu
+~ set_name Kuchiba City Gym, later shipments (Japan); size regular; finish yellow cracked ice foil; marks C/G mark; year 1998
+9: Raichu
+~ set_name Tamamushi City Gym (Japan); size regular; finish green pixel foil; marks C/G/M mark; year 1998
+10: Gloom
+~ set_name Tamamushi City Gym, later shipments (Japan); size regular; finish green pixel foil; marks C/G mark; year 1998
+11: Gloom
+~ set_name Quick Starter Gift Set (Japan); size regular; finish pink rainbow foil; year 1998
+12: Chansey
+~ set_name Quick Starter Gift Set (Japan); size regular; finish green rainbow foil; year 1998
+13: Chansey
+~ set_name Base Set Theme Decks (North America), six kinds; printing cardboard; finish silver; year 1999
+14: Chansey
+~ set_name Toys R Us League (North America); printing cardboard; year 1999
+15: Pikachu
+~ set_name Yamabuki City Gym (Japan); size regular; finish purple cracked ice foil; year 1999
+16: Alakazam
+~ set_name Guren Town Gym (Japan); size regular; finish red mirror foil; year 1999
+17: Arcanine
+~ set_name Jungle Theme Decks (North America), three kinds; printing cardboard; finish green; year 1999
+18: Vileplume
+~ set_name Pokémon Card Fan Club GET Point Program (Japan); size regular; finish brown pixel foil; year 1999
+19: Doduo
+~ set_name Challenge Road '99 (Japan); size regular; finish green mirror foil; year 1999
+20: Exeggutor
+~ set_name Challenge Road '99 (Japan); size regular; finish purple glitter foil; year 1999
+21: Mewtwo
+~ set_name Challenge Road '99, Doduo Tag side event (Japan); size regular; finish brown mirror foil; year 1999
+22: Doduo
+~ set_name Intro Pack (Japan); size regular; finish pink mirror foil; marks C/G mark; year 1999
+23: Chansey
+~ set_name Starter Gift Set (North America); printing cardboard; finish silver mirror or starlight foil; year 1999
+24: Eevee
+~ set_name Fossil Theme Decks (North America), four kinds; printing cardboard; finish brown; year 1999
+25: Aerodactyl
+~ set_name Base Set 2 Theme Decks (North America); printing cardboard; finish yellow cosmos or starlight foil; year 2000
+26: Pikachu
+~ set_name Team Rocket Theme Decks (North America); printing cardboard; finish silver cosmos or starlight foil; year 2000
+27: Meowth
+~ set_name Gym Heroes Theme Decks (North America); printing cardboard; finish blue cosmos or starlight foil; year 2000
+28: Starmie
+~ set_name Thunderstorm Gift Set (North America); printing metal; year 2000
+29: Pikachu
+~ set_name Gym Challenge Theme Decks (North America); printing cardboard; finish purple cosmos foil; year 2000
+30: Alakazam
+
+@ tcgcoin2 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_I-IV | Trading card game coin
+= product Pokémon TCG coin
+list order
+~ set_name Neo Starter Deck (Japan); size regular; finish silver rainbow foil; year 2000
+1: Lugia
+~ set_name Pokémon World Challenge (Japan); size regular; finish gold mirror foil; year 2000
+2: Pikachu
+~ set_name Pokémon World Challenge (Japan); size regular; finish bronze mirror foil; year 2000
+3: Xatu
+~ set_name Pokémon World Challenge (Japan); size regular; finish yellow, no foil; year 2000
+4: Pichu
+~ set_name Generation II Theme Decks (North America); printing metal; year 2000
+5: Lugia
+~ set_name Intro Pack Neo (Japan); size regular; finish pink mirror foil; year 2001
+6: Chansey
+~ set_name Neo Summer Road (Japan); size regular; finish orange rainbow foil; year 2001
+7: Ho-Oh
+~ set_name Neo Summer Road (Japan); size regular; finish blue rainbow foil; year 2001
+8: Lugia
+~ set_name Neo Summer Road (Japan); size regular; finish gold rainbow foil; year 2001
+9: Pokémon TCG emblem
+~ set_name Leaders Pokémon Theater Limited Edition (Japan); size regular; finish aqua rainbow foil; year 2001
+10: Celebi
+~ set_name Pokémon VS release tournaments (Japan); size regular; finish blue mirror foil; year 2001
+11: Pokémon VS emblem
+~ set_name Pokémon-e Starter Deck (Japan); size regular; finish pink mirror foil; year 2001
+12: Blissey
+~ set_name Tokyo Pokémon Center Commemoration (Japan); size regular; finish silver splotch foil; year 2002
+13: Pokémon Center emblem
+~ set_name McDonald's Pokémon-e Minimum Pack (Japan); printing cardboard; year 2002
+14: Pikachu
+~ set_name Theater Limited VS Pack (Japan); size regular; finish bronze rainbow foil; year 2002
+15: Latias/Latios
+
+@ tcgcoin3 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_I-IV | Trading card game coin
+= product Pokémon TCG coin
+list order
+~ set_name Treecko Constructed Starter Deck; size regular; finish green mirror foil; year 2003
+1: Treecko
+~ set_name Torchic Constructed Starter Deck; size regular; finish orange mirror foil; year 2003
+2: Torchic
+~ set_name Mudkip Constructed Starter Deck; size regular; finish blue mirror foil; year 2003
+3: Mudkip
+~ set_name Spring Battle Roads 2003; printing metal; year 2003
+4: Rayquaza
+~ set_name Spring 2003 Gym Official Tournaments; printing metal; year 2003
+5: Latios
+~ set_name Ruby Theme Deck (English); size regular; finish orange, no foil; year 2003
+6: Torchic
+~ set_name Sapphire Theme Deck (English); size regular; finish blue, no foil; year 2003
+7: Mudkip
+~ set_name Flygon Constructed Starter Deck; size regular; finish green mirror foil; year 2003
+8: Flygon
+~ set_name Salamence Constructed Starter Deck; size regular; finish blue mirror foil; year 2003
+9: Salamence
+~ set_name Movie Commemoration VS Pack; size regular; finish gold rainbow foil; year 2003
+10: Jirachi
+~ set_name Caravan Theme Deck (English); size regular; finish gold, no foil; year 2003
+11: Treecko
+~ set_name Oasis Theme Deck (English); size regular; finish green, no foil; year 2003
+12: Treecko
+~ set_name Magma Deck Kit; size regular; finish orange, no foil; year 2003
+13: Team Magma emblem
+~ set_name Aqua Deck Kit; size regular; finish blue, no foil; year 2003
+14: Team Aqua emblem
+~ set_name Autumn 2003 Gym Official Tournaments; printing metal; year 2003
+15: Latias
+~ set_name Gift Box; size regular; finish gold, no foil; year 2003
+16: Pikachu
+~ set_name PLAY Returning Player's Kit; printing metal; year 2004
+17: Absol
+~ set_name Metagross Constructed Starter Deck; size regular; finish silver, no foil; year 2004
+18: Metagross
+~ set_name Venusaur Random Constructed Starter Deck; size regular; finish green, no foil; year 2004
+19: Bulbasaur
+~ set_name Charizard Random Constructed Starter Deck; size regular; finish red, no foil; year 2004
+20: Charmander
+~ set_name Blastoise Random Constructed Starter Deck; size regular; finish blue, no foil; year 2004
+21: Squirtle
+~ set_name EX Trainer Kit (English); size regular; finish gold mirror foil; year 2004
+22: Pikachu
+~ set_name Forest Guardian Theme Deck (English); size regular; finish green, no foil; year 2004
+23: Celebi
+~ set_name Wish Maker Theme Deck (English); size regular; finish silver rainbow foil; year 2004
+24: Jirachi
+~ set_name Deoxys Constructed Starter Deck; size regular; finish silver psychedelic foil; year 2004
+25: Deoxys
+~ set_name Rayquaza Constructed Starter Deck; size regular; finish silver glitter foil; year 2004
+26: Rayquaza
+~ set_name Movie Commemoration VS Pack: Sky-Splitting Deoxys; size regular; finish silver, no foil; year 2004
+27: Munchlax
+~ set_name Black Deck Kit; size regular; finish silver cracked ice foil; year 2004
+28: Team Rocket emblem
+~ set_name Silver Deck Kit; size regular; finish red, no foil; year 2004
+29: Team Rocket emblem
+~ set_name EX Battle Stadium (English); size regular; finish pink mirror foil; year 2004
+30: Blissey
+~ set_name Gift Box Emerald; size regular; finish silver pixel foil; year 2004
+31: Pikachu
+~ set_name Grass Quick Construction Pack; size regular; finish lime green, no foil; year 2005
+32: Energy symbols
+~ set_name Fire Quick Construction Pack; size regular; finish red, no foil; year 2005
+33: Energy symbols
+~ set_name Water Quick Construction Pack; size regular; finish blue, no foil; year 2005
+34: Energy symbols
+~ set_name Lightning Quick Construction Pack; size regular; finish yellow, no foil; year 2005
+35: Energy symbols
+~ set_name Psychic Quick Construction Pack; size regular; finish purple, no foil; year 2005
+36: Energy symbols
+~ set_name Fighting Quick Construction Pack; size regular; finish orange, no foil; year 2005
+37: Energy symbols
+~ set_name Meganium Constructed Starter Deck; size regular; finish green, no foil; year 2005
+38: Chikorita
+~ set_name Typhlosion Constructed Starter Deck; size regular; finish red, no foil; year 2005
+39: Cyndaquil
+~ set_name Feraligatr Constructed Starter Deck; size regular; finish blue, no foil; year 2005
+40: Totodile
+~ set_name May 2005 Player Rewards; printing metal; year 2005
+41: Rayquaza
+~ set_name Hydrobloom Theme Deck; size regular; finish blue mirror foil; year 2005
+42: Energy symbols
+~ set_name Wildfire Theme Deck; size regular; finish gold mirror foil; year 2005
+43: Energy symbols
+~ set_name Mirage's Mew Constructed Starter Deck (Japan); size regular; finish pink, no foil; year 2005
+44: Mew
+~ set_name Master Kit (Japan); size regular; finish silver, no foil; year 2005
+45: Energy symbols
+~ set_name Movie Commemoration VS Pack: Aura's Lucario (Japan); size regular; finish blue, no foil; year 2005
+46: Lucario
+~ set_name 2005 World Championships; printing metal; year 2005
+47: Charizard
+~ set_name Golden Sky Theme Deck; size regular; finish orange mirror foil; year 2005
+48: Energy symbols
+~ set_name Silvery Ocean Theme Deck; size regular; finish purple mirror foil; year 2005
+49: Energy symbols
+~ set_name Breakthrough Theme Deck; size regular; finish lime green mirror foil; year 2005
+50: Energy symbols
+~ set_name Steeplechase Theme Deck; size regular; finish red mirror foil; year 2005
+51: Energy symbols
+~ set_name EX Unseen Forces Blisters; size regular; finish silver, no foil; year 2005
+52: Pikachu
+~ set_name Gift Box Mew • Lucario (Japan); size regular; finish bronze, no foil; year 2005
+53: Pikachu
+~ set_name Groundbreaker Theme Deck; size regular; finish silver glitter foil; year 2006
+54: Mew
+~ set_name Shadowquake Theme Deck; size regular; finish pink mirror foil; year 2006
+55: Mew
+~ set_name Earth's Groudon ex Constructed Starter Deck (Japan); size regular; finish red, no foil; year 2006
+56: Groudon
+~ set_name Ocean's Kyogre ex Constructed Starter Deck (Japan); size regular; finish blue, no foil; year 2006
+57: Kyogre
+~ set_name FireMist Theme Deck; size regular; finish gold mirror foil; year 2006
+58: Flygon
+~ set_name FloodRush Theme Deck; size regular; finish silver, no foil; year 2006
+59: Rayquaza
+~ set_name Shockwave! Tyranitar ex Constructed Standard Deck (Japan); size regular; finish gold bar foil; year 2006
+60: Tyranitar
+~ set_name Imprison! Gardevoir ex Constructed Standard Deck (Japan); size regular; finish silver smoke foil; year 2006
+61: Gardevoir
+~ set_name Movie Commemoration VS Pack: Sea's Manaphy (Japan); size regular; finish blue, no foil; year 2006
+62: Manaphy
+~ set_name EX Crystal Guardians Blisters; size regular; finish silver mirror foil; year 2006
+63: Metagross
+~ set_name EX Crystal Guardians Blisters; size regular; finish bronze mirror foil; year 2006
+64: Pikachu
+~ set_name Mind Game Theme Deck; size regular; finish purple, no foil; year 2007
+65: Gardevoir
+~ set_name EX Value Set; size regular; finish silver, no foil; year 2007
+66: Energy symbols
+
+@ tcgcoin4 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_I-IV | Trading card game coin
+= product Pokémon TCG coin
+? Coins after August 2007 are not in this list yet.
+list order
+~ set_name Entry Pack (Japan); size regular; finish silver rainbow foil; year 2006
+1: Turtwig/Chimchar/Piplup
+~ set_name Random Construction Starter Deck (Japan); size regular; finish silver cracked ice foil; year 2006
+2: Palkia
+~ set_name Random Construction Starter Deck (Japan); size regular; finish silver mirror cracked ice foil; year 2006
+3: Dialga (facing right)
+~ set_name Space-Time Creation Battle Roads (Japan); size regular; finish gold, no foil; year 2006
+4: Dialga
+~ set_name Bastiodon the Defender (Japan); size regular; finish silver crosshatch foil; year 2007
+5: Shieldon
+~ set_name Rampardos the Attacker (Japan); size regular; finish brown mirror foil; year 2007
+6: Cranidos
+~ set_name Secret of the Lakes Battle Roads (Japan); size regular; finish gold, no foil; year 2007
+7: Palkia
+~ set_name Terra Firma Theme Deck; size regular; finish pastel green, no foil; year 2007
+8: Turtwig/Chimchar/Piplup
+~ set_name Inferno Zone Theme Deck; size regular; finish pastel red, no foil; year 2007
+9: Turtwig/Chimchar/Piplup
+~ set_name Royal Frost Theme Deck; size regular; finish pastel blue, no foil; year 2007
+10: Turtwig/Chimchar/Piplup
+~ set_name Diamond & Pearl Blister Packs; size regular; finish silver cracked ice foil; year 2007
+11: Dialga (facing left)
+~ set_name Diamond & Pearl Blister Packs; size regular; finish silver rainbow cracked ice foil; year 2007
+12: Dialga (facing right)
+~ set_name Diamond & Pearl Blister Packs; size regular; finish silver cracked ice foil; year 2007
+13: Palkia
+~ set_name Special Edition Blisters; size regular; finish gold rainbow foil; year 2007
+14: Energy symbols
+~ set_name Dialga LV.X Constructed Standard Deck (Japan); size regular; finish blue, no foil; year 2007
+15: Dialga
+~ set_name Palkia LV.X Constructed Standard Deck (Japan); size regular; finish pink, no foil; year 2007
+16: Palkia
+~ set_name Shining Darkness Battle Roads (Japan); size regular; finish gold, no foil; year 2007
+17: Lucario
+~ set_name Mysterious Treasures Blister Packs; size regular; finish gold, no foil; year 2007
+18: Shieldon
+
+@ tcgcoin5 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_V-VI | Trading card game coin
+= product Pokémon TCG coin
+list order
+~ set_name Beginning Set (Japan); size regular; finish silver, no foil; year 2010
+1: Snivy/Tepig/Oshawott
+~ set_name Beginning Set for Girls (Japan); size regular; finish pink, no foil; year 2010
+2: Snivy/Tepig/Oshawott
+~ set_name Beginning Set DX (Japan); size regular; finish silver star-imprint foil; year 2010
+3: Snivy/Tepig/Oshawott
+~ set_name Beginning Set DX for Girls (Japan); size regular; finish pink cracked ice foil; year 2010
+4: Snivy/Tepig/Oshawott
+~ set_name Lawson Original Coin Set (Japan); size regular; finish green mirror foil; year 2011
+5: Snivy/Tepig/Oshawott
+~ set_name Lawson Original Coin Set (Japan); size regular; finish red mirror foil; year 2011
+6: Snivy/Tepig/Oshawott
+~ set_name Green Tornado (North America); size regular; finish green mirror foil; year 2011
+7: Snivy/Tepig/Oshawott
+~ set_name Red Frenzy (North America); size regular; finish red mirror foil; year 2011
+8: Snivy/Tepig/Oshawott
+~ set_name Blue Assault (North America); size regular; finish blue mirror foil; year 2011
+9: Snivy/Tepig/Oshawott
+~ set_name Black & White Blisters (North America); size regular; finish silver confetti foil; year 2011
+10: Snivy/Tepig/Oshawott
+~ set_name Evolution of Grass (South Korea); size regular; finish green, no foil; year 2011
+11: Snivy/Tepig/Oshawott
+~ set_name Evolution of Fire (South Korea); size regular; finish red, no foil; year 2011
+12: Snivy/Tepig/Oshawott
+~ set_name Evolution of Water (South Korea); size regular; finish blue, no foil; year 2011
+13: Snivy/Tepig/Oshawott
+~ set_name Battle Theme Deck: Victini (Japan); size regular; finish red confetti foil; year 2011
+14: Victini
+~ set_name Beginning Set+ (Japan); size regular; finish silver pixel foil; year 2011
+15: Snivy/Tepig/Oshawott
+~ set_name Toxic Tricks (North America); size regular; finish gold rainbow foil; year 2011
+16: Reshiram/Zekrom
+~ set_name Power Play (North America); size regular; finish silver rainbow foil; year 2011
+17: Reshiram/Zekrom
+~ set_name Emerging Powers Blisters (North America); size regular; finish bronze rainbow foil; year 2011
+18: Reshiram/Zekrom
+~ set_name Black & White Trainer Kit (North America); size regular; finish silver confetti foil; year 2011
+19: Energy symbols
+~ set_name 15th Anniversary Premium Set (Japan); size regular; finish gold, no foil; year 2011
+20: 15th Anniversary design
+~ set_name Reshiram-EX Battle Strength Deck (Japan); size regular; finish gold rainbow foil; year 2011
+21: Reshiram
+~ set_name Zekrom-EX Battle Strength Deck (Japan); size regular; finish gold speckle foil; year 2011
+22: Zekrom
+~ set_name Fast Daze (North America); size regular; finish blue glitter foil; year 2011
+23: Escavalier/Accelgor
+~ set_name Furious Knights (North America); size regular; finish silver glitter foil; year 2011
+24: Escavalier/Accelgor
+~ set_name Noble Victories Blisters (North America); size regular; finish red confetti foil; year 2011
+25: Victini
+~ set_name Battle Carnival Autumn 2011 (Japan); size regular; finish silver, no foil; year 2011
+26: 15th Anniversary design
+~ set_name Beginning Set Pikachu Version (Japan); size regular; finish silver crosshatch foil; year 2011
+27: Snivy/Tepig/Oshawott
+~ set_name Battle Gift Set: Thundurus vs Tornadus (Japan); size regular; finish silver sheen foil; year 2011
+28: VS design
+~ set_name Dark Rush Lawson Original Coin Set (Japan); size regular; finish red mirror foil; year 2011
+29: Reshiram
+~ set_name Dark Rush Lawson Original Coin Set (Japan); size regular; finish blue mirror foil; year 2011
+30: Zekrom
+~ set_name Explosive Edge (North America); size regular; finish black, no foil; year 2012
+31: Reshiram/Zekrom
+~ set_name Voltage Vortex (North America); size regular; finish white, no foil; year 2012
+32: Reshiram/Zekrom
+~ set_name Next Destinies Blisters (North America); size regular; finish silver mirror foil; year 2012
+33: Munna
+~ set_name Next Destinies Blisters (North America); size regular; finish green speckle foil; year 2012
+34: Snivy/Tepig/Oshawott
+~ set_name Next Destinies Blisters (North America); size regular; finish red speckle foil; year 2012
+35: Snivy/Tepig/Oshawott
+~ set_name Next Destinies Blisters (North America); size regular; finish blue speckle foil; year 2012
+36: Snivy/Tepig/Oshawott
+~ set_name Garchomp and Hydreigon Cup (Japan); size regular; finish teal, no foil; year 2012
+37: Rayquaza
+~ set_name Reshiram-EX Battle Strength Deck (South Korea); size regular; finish silver tinsel foil; year 2012
+38: Reshiram
+~ set_name Zekrom-EX Battle Strength Deck (South Korea); size regular; finish silver tinsel foil; year 2012
+39: Zekrom
+~ set_name National Beginning Set (Japan); size regular; finish gold speckle foil; year 2012
+40: Pikachu
+~ set_name Battle Carnival Spring 2012 (Japan); size regular; finish silver tinsel foil; year 2012
+41: Rayquaza
+~ set_name Raiders (North America); size regular; finish silver rainbow foil; year 2012
+42: Zoroark
+~ set_name Shadows (North America); size regular; finish red mirror foil; year 2012
+43: Zoroark
+~ set_name Dark Explorers Blisters (North America); size regular; finish silver mirror foil; year 2012
+44: Reshiram/Zekrom
+~ set_name Dark Explorers Stage 2 Blisters (North America); size regular; finish blue mirror foil; year 2012
+45: Reshiram/Zekrom
+~ set_name DragonSpeed (North America); size regular; finish emerald rainbow foil; year 2012
+46: Rayquaza
+~ set_name DragonSnarl (North America); size regular; finish emerald cracked ice foil; year 2012
+47: Rayquaza
+~ set_name Black Kyurem-EX Battle Strength Deck (Japan); size regular; finish blue speckle foil; year 2012
+48: Black Kyurem
+~ set_name White Kyurem-EX Battle Strength Deck (Japan); size regular; finish red speckle foil; year 2012
+49: White Kyurem
+~ set_name Battle Carnival Autumn 2012 (Japan); size regular; finish blue sheen foil; year 2012
+50: Team Plasma emblem
+~ set_name Ice Shock (North America); size regular; finish blue cracked ice foil; year 2012
+51: Black Kyurem
+~ set_name Cold Fire (North America); size regular; finish red cracked ice foil; year 2012
+52: White Kyurem
+~ set_name Team Plasma Battle Gift Set (Japan); size regular; finish silver tinsel foil; year 2012
+53: Team Plasma emblem
+~ set_name Everyone's Exciting Battle (Japan); size regular; finish pink speckle foil; year 2012
+54: Audino
+~ set_name Expansion Pack Team Plasma Set (Japan); size regular; finish blue speckle foil; year 2012
+55: Team Plasma emblem
+~ set_name Team Plasma Control events (Japan); size regular; finish blue sheen foil; year 2012
+56: Deoxys
+~ set_name Plasma Claw (North America); size regular; finish blue rainbow foil; year 2013
+57: Team Plasma emblem
+~ set_name Plasma Shadow (North America); size regular; finish silver rainbow foil; year 2013
+58: Team Plasma emblem
+~ set_name Blastoise + Kyurem-EX Combo Deck (Japan); size regular; finish gold cracked ice foil; year 2013
+59: Blastoise
+~ set_name Battle Carnival Spring 2013 (Japan); size regular; finish silver cracked ice foil; year 2013
+60: Blastoise
+~ set_name Frost Ray (North America); size large; finish silver sheen foil; year 2013
+61: Deoxys
+~ set_name Psy Crusher (North America); size large; finish silver mirror foil; year 2013
+62: Deoxys
+~ set_name Team Plasma Box (North America); size regular; finish blue mirror foil; year 2013
+63: Team Plasma emblem
+~ set_name Team Plasma Box (North America); size regular; finish silver mirror foil; year 2013
+64: Team Plasma emblem
+~ set_name BW Master Guide I (South Korea); size regular; finish silver confetti foil; year 2013
+65: Pikachu
+~ set_name Mewtwo vs Genesect Deck Kit (Japan); size regular; finish red speckle foil; year 2013
+66: Genesect
+~ set_name Mind Wipe (North America); size large; finish purple mirror foil; year 2013
+67: Genesect
+~ set_name Solar Strike (North America); size large; finish silver ovals foil; year 2013
+68: Genesect
+~ set_name Pokémon Game Show (Japan); size regular; finish gold, no foil; year 2013
+69: Pikachu
+~ set_name Red Genesect Collection (North America); size large; finish red mirror foil; year 2013
+70: Genesect
+~ set_name BW Master Guide III (South Korea); size regular; finish silver confetti foil; year 2013
+71: Genesect
+
+@ tcgcoin6 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_V-VI | Trading card game coin
+= product Pokémon TCG coin
+? Coins after April 2015 are not in this list yet.
+list order
+~ set_name Kalos Starter Set (Chespin Deck); size large; finish green rainbow foil; year 2013
+1: Chespin
+~ set_name Kalos Starter Set (Fennekin Deck); size large; finish red rainbow foil; year 2013
+2: Fennekin
+~ set_name Kalos Starter Set (Froakie Deck); size large; finish blue rainbow foil; year 2013
+3: Froakie
+~ set_name XY Beginning Set; size regular; finish silver sheen foil; year 2013
+4: Chespin/Fennekin/Froakie
+~ set_name XY Beginning Set for Girls; size regular; finish pink cracked ice foil; year 2013
+5: Chespin/Fennekin/Froakie
+~ set_name XY Beginning Set DX; size regular; finish red mirror foil; year 2013
+6: Chespin/Fennekin/Froakie
+~ set_name XY Beginning Set DX for Girls; size regular; finish pink speckle foil; year 2013
+7: Chespin/Fennekin/Froakie
+~ set_name Lawson Limited Pokémon Coin Set; size regular; finish red speckle foil; year 2013
+8: Chespin/Fennekin/Froakie
+~ set_name Lawson Limited Pokémon Coin Set; size regular; finish blue speckle foil; year 2013
+9: Chespin/Fennekin/Froakie
+~ set_name Resilient Life; size large; finish silver cracked ice foil; year 2014
+10: Xerneas
+~ set_name Destruction Rush; size large; finish silver cracked ice foil; year 2014
+11: Yveltal
+~ set_name Evolution of Chespin (Korea); size regular; finish green, no foil; year 2014
+12: Chespin/Fennekin/Froakie
+~ set_name Evolution of Fennekin (Korea); size regular; finish red, no foil; year 2014
+13: Chespin/Fennekin/Froakie
+~ set_name Evolution of Froakie (Korea); size regular; finish blue, no foil; year 2014
+14: Chespin/Fennekin/Froakie
+~ set_name XY Trainer Kit; size large; finish silver rainbow foil; year 2014
+15: Chespin/Fennekin/Froakie
+~ set_name M Charizard-EX Mega Battle Deck; size regular; finish gold rainbow foil; year 2014
+16: Mega Charizard Y
+~ set_name XY Blisters; size large; finish silver cracked ice foil; year 2014
+17: Xerneas
+~ set_name XY Blisters; size large; finish silver cracked ice foil; year 2014
+18: Yveltal
+~ set_name XY Blisters; size large; finish gold mirror foil; year 2014
+19: Pikachu
+~ set_name Professor Cup; size large; finish red mirror foil; year 2014
+20: Pokémon Professor symbol
+~ set_name Brilliant Thunder; size large; finish orange rainbow foil; year 2014
+21: Mega Charizard Y
+~ set_name Mystic Typhoon; size large; finish silver smoke foil; year 2014
+22: Mega Charizard Y
+~ set_name Flashfire Blisters; size large; finish gold, no foil; year 2014
+23: Mega Charizard Y
+~ set_name XY Blisters; size large; finish silver cracked ice foil; year 2014
+24: Deoxys
+~ set_name XY Blisters; size large; finish silver cracked ice foil; year 2014
+25: Genesect
+~ set_name XY Single Pack Blisters; size large; finish blue rainbow foil; year 2014
+26: Xerneas
+~ set_name XY Single Pack Blisters; size large; finish red rainbow foil; year 2014
+27: Yveltal
+~ set_name Flashfire Three Pack Blisters; size large; finish silver mirror foil; year 2014
+28: Pikachu
+~ set_name XY Single Pack Blisters; size large; finish blue sheen foil; year 2014
+29: Xerneas
+~ set_name XY Single Pack Blisters; size large; finish red smoke foil; year 2014
+30: Yveltal
+~ set_name XY Trainer Kit; size large; finish gold mirror foil; year 2014
+31: Chespin/Fennekin/Froakie
+~ set_name Enchanted Echo; size large; finish silver confetti foil; year 2014
+32: Mega Lucario
+~ set_name Dark Hammer; size large; finish blue sheen foil; year 2014
+33: Mega Lucario
+~ set_name Dark Hammer; size large; finish blue rainbow foil; year 2014
+34: Mega Lucario
+~ set_name Furious Fists Blisters; size large; finish gold rainbow foil; year 2014
+35: Deoxys
+~ set_name Furious Fists Blisters; size large; finish purple cracked ice foil; year 2014
+36: Genesect
+~ set_name Flashfire Single Pack Blisters; size large; finish silver sheen foil; year 2014
+37: Pikachu
+~ set_name Battle Arena Decks: Xerneas vs. Yveltal; size large; finish blue confetti foil; year 2014
+38: Xerneas
+~ set_name Battle Festa 2014; size regular; finish gold cracked ice foil; year 2014
+39: Dialga
+~ set_name Burning Winds; size large; finish silver cracked ice foil; year 2014
+40: Mega Gengar
+~ set_name Bolt Twister; size large; finish purple, no foil; year 2014
+41: Mega Gengar
+~ set_name Super Legend Set: Xerneas-EX & Yveltal-EX; size regular; finish silver pixel foil; year 2014
+42: Xerneas/Yveltal
+~ set_name Mega Metagross-EX Premium Collection; size large; finish silver pixel foil; year 2014
+43: Metagross
+~ set_name Lawson Limited Pokémon Coin Set Groudon & Kyogre; size regular; finish blue speckle foil; year 2014
+44: Kyogre
+~ set_name Lawson Limited Pokémon Coin Set Groudon & Kyogre; size regular; finish red speckle foil; year 2014
+45: Groudon
+~ set_name Mega Diancie-EX Premium Collection; size large; finish silver cracked ice foil; year 2015
+46: Mega Diancie
+~ set_name Ocean's Core; size large; finish blue rainbow foil; year 2015
+47: Primal Kyogre
+~ set_name Earth's Pulse; size large; finish red mirror foil; year 2015
+48: Primal Groudon
+~ set_name Primal Clash Blisters; size large; finish silver cracked ice foil; year 2015
+49: Chespin
+~ set_name Primal Clash Blisters; size large; finish silver cracked ice foil; year 2015
+50: Fennekin
+~ set_name Primal Clash Blisters; size large; finish silver cracked ice foil; year 2015
+51: Froakie
+~ set_name M Rayquaza-EX Mega Battle Deck; size regular; finish gold rainbow foil; year 2015
+52: Mega Rayquaza
+~ set_name Double Crisis Blisters; size large; finish blue mirror foil; year 2015
+53: Team Aqua emblem
+~ set_name Double Crisis Blisters; size large; finish red mirror foil; year 2015
+54: Team Magma emblem
+~ set_name Mega Metagross-EX Premium Collection (later shipments); size large; finish teal, no foil; year 2015
+55: Metagross
+~ set_name XY Trainer Kit: Latias & Latios; size large; finish silver rainbow foil; year 2015
+56: Treecko/Torchic/Mudkip
+
+@ tcgcoin7 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG)/Generations_VII-VIII | Trading card game coin
+= product Pokémon TCG coin
+? Coins after May 2019 are not in this list yet.
+list order
+~ set_name Decidueye-GX Starter Set Grass; size regular; finish green speckle foil; year 2016
+1: Rowlet/Litten/Popplio
+~ set_name Incineroar-GX Starter Set Fire; size regular; finish red speckle foil; year 2016
+2: Rowlet/Litten/Popplio
+~ set_name Primarina-GX Starter Set Water; size regular; finish blue speckle foil; year 2016
+3: Rowlet/Litten/Popplio
+~ set_name Premium Trainer Box; size regular; finish silver rainbow foil; year 2016
+4: Octagonal Poké Ball
+~ set_name Sun & Moon Event Battle; size regular; finish gold speckle foil; year 2016
+5: Rowlet/Litten/Popplio
+~ set_name Forest Shadow Theme Deck; size large; finish green rainbow foil; year 2017
+6: Rowlet
+~ set_name Roaring Heat Theme Deck; size large; finish red rainbow foil; year 2017
+7: Litten
+~ set_name Bright Tide Theme Deck; size large; finish blue rainbow foil; year 2017
+8: Popplio
+~ set_name Tapu Bulu-GX Enhanced Starter Set; size regular; finish silver lath foil; year 2017
+9: Tapu Bulu
+~ set_name Spring 2017 Collector Chest; size large; finish silver rainbow foil; year 2017
+10: Rowlet/Litten/Popplio
+~ set_name Mega Camerupt-EX Premium Collection; size large; finish silver cracked ice foil; year 2017
+11: Mega Camerupt
+~ set_name Mega Sharpedo-EX Premium Collection; size large; finish silver cracked ice foil; year 2017
+12: Mega Sharpedo
+~ set_name Sun & Moon Two Pack Blister; size large; finish gold, no foil
+13: Victini
+~ set_name Ash vs Team Rocket Deck Kit; size regular; finish silver speckle foil; year 2017
+14: Rotom Dex
+~ set_name Sun & Moon Trainer Kit: Lycanroc & Alolan Raichu; size large; finish silver rainbow foil; year 2017
+15: Alolan Raichu
+~ set_name Steel Sun Theme Deck; size large; finish orange rainbow foil; year 2017
+16: Solgaleo
+~ set_name Hidden Moon Theme Deck; size large; finish purple rainbow foil; year 2017
+17: Lunala
+~ set_name Guardians Rising Blisters; size large; finish silver rainbow foil; year 2017
+18: Metagross
+~ set_name Lugia Legendary Battle Deck; size large; finish silver mirror foil; year 2017
+19: Lugia
+~ set_name Ho-Oh Legendary Battle Deck; size large; finish gold mirror foil; year 2017
+20: Ho-Oh
+~ set_name Eevee and Colorful Friends campaign; size regular; finish gold mirror foil; year 2017
+21: Eevee
+~ set_name Mega Tyranitar-EX Premium Collection; size large; finish silver cracked ice foil; year 2017
+22: Mega Tyranitar
+~ set_name Decidueye-GX Premium Collection; size large; finish green cracked ice foil; year 2017
+23: Decidueye
+~ set_name Incineroar-GX Premium Collection; size large; finish red cracked ice foil; year 2017
+24: Incineroar
+~ set_name Primarina-GX Premium Collection; size large; finish blue cracked ice foil; year 2017
+25: Primarina
+~ set_name Battle Arena Decks: Black vs. White Kyurem; size large; finish blue rainbow foil; year 2017
+26: Black Kyurem
+~ set_name Battle Arena Decks: Black vs. White Kyurem; size large; finish red rainbow foil; year 2017
+27: White Kyurem
+~ set_name XY Premium Checklane Blisters; size large; finish silver rainbow foil; year 2017
+28: Genesect
+~ set_name Lillie & Cosmog Special Box; printing metal; year 2017
+29: Lillie/Cosmog
+~ set_name Guardians Rising Two Pack Blister; size large; finish silver mirror foil; year 2017
+30: Zoroark
+~ set_name Espeon-GX Premium Collection; size large; finish purple rainbow foil; year 2017
+31: Espeon
+~ set_name Umbreon-GX Premium Collection; size large; finish gray rainbow foil; year 2017
+32: Umbreon
+~ set_name Rock Steady Theme Deck; size large; finish orange frosted foil; year 2017
+33: Lycanroc
+~ set_name Luminous Frost Theme Deck; size large; finish blue bubbled foil; year 2017
+34: Alolan Ninetales
+~ set_name Burning Shadows Blisters; size large; finish blue rainbow foil; year 2017
+35: Lucario
+~ set_name Charizard-GX Premium Collection; size large; finish orange mirror foil; year 2017
+36: Charizard
+~ set_name Vulpix's Crystal Season Special Box; printing metal; year 2017
+37: Vulpix/Alolan Vulpix
+~ set_name Destruction Fang Theme Deck; size large; finish silver mirror foil; year 2017
+38: Hydreigon
+~ set_name Clanging Thunder Theme Deck; size large; finish gold mirror foil; year 2017
+39: Kommo-o
+~ set_name Crimson Invasion Three Pack Blisters; size large; finish green rainbow foil; year 2017
+40: Shaymin
+~ set_name Crimson Invasion Single Pack Blisters; size large; finish silver sheen foil; year 2017
+41: Deoxys
+~ set_name Crimson Invasion Single Pack Blisters; size large; finish teal mirror foil; year 2017
+42: Manaphy
+~ set_name Shining Legends Special Collection, Zoroark-GX; size large; finish silver rainbow foil; year 2017
+43: Zoroark
+~ set_name Ultra Beasts GX Premium Collection, Buzzwole & Xurkitree; size large; finish red mirror foil; year 2017
+44: Buzzwole
+~ set_name Ultra Beasts GX Premium Collection, Pheromosa & Celesteela; size large; finish silver rainbow foil; year 2017
+45: Pheromosa
+~ set_name Solgaleo-GX & Lunala-GX Legendary Starter Set; size regular; finish silver glitter foil; year 2017
+46: Cosmog
+~ set_name Shining Legends Collector Chest; size large; finish light blue mirror foil; year 2017
+47: Mew
+~ set_name Premium Trainer's XY Collection; printing metal; year 2017
+48: Pikachu (face and tail)
+~ set_name Champion's League 2018 1st Certified Tournament; size regular; finish gold mirror foil; year 2017
+49: VS design
+~ set_name Ultra Sun & Ultra Moon Premium Trainer Box; size regular; finish silver cracked ice foil; year 2017
+50: Octagonal Poké Ball
+~ set_name Shining Legends Special Collection, Raichu-GX; size large; finish yellow pixel foil; year 2018
+51: Raichu
+~ set_name Mach Strike Theme Deck; size large; finish yellow gold mirror foil; year 2018
+52: Garchomp
+~ set_name Imperial Command Theme Deck; size large; finish blue rainbow foil; year 2018
+53: Empoleon
+~ set_name Ultra Prism Three Pack Blisters; size large; finish blue cracked ice foil; year 2018
+54: Dialga
+~ set_name Ultra Prism Single Pack Blisters; size large; finish pink cracked ice foil; year 2018
+55: Palkia
+~ set_name It's Mimikyu Special Box; printing metal; year 2018
+56: Mimikyu
+~ set_name Spring 2018 Collector Chest; size large; finish silver cracked ice foil; year 2018
+57: Lycanroc
+~ set_name Legends of Johto GX Premium Collection; size large; finish blue rainbow foil; year 2018
+58: Suicune
+~ set_name Tropical Takedown Theme Deck; size large; finish light gold mirror foil; year 2018
+59: Alolan Exeggutor
+~ set_name Twilight Rogue Theme Deck; size large; finish light gold mirror foil; year 2018
+60: Lycanroc
+~ set_name Forbidden Light Three Pack Blisters; size large; finish blue mirror foil; year 2018
+61: Xerneas
+~ set_name Forbidden Light Single Pack Blisters; size large; finish red mirror foil; year 2018
+62: Yveltal
+~ set_name Sun & Moon Trainer Kit: Alolan Sandslash & Alolan Ninetales; size large; finish silver rainbow foil; year 2018
+63: Rotom Dex
+~ set_name Forces of Nature GX Premium Collection; size large; finish gold mirror foil; year 2018
+64: Landorus
+~ set_name TSUTAYA Pokémon Card Step Up Campaign; size regular; finish blue mirror foil; year 2018
+65: Metagross
+~ set_name Pokémon Card Friendly Shop Limited Campaign; size regular; finish indigo mirror foil; year 2018
+66: Energy symbols
+~ set_name Leaf Charge Theme Deck; size large; finish green rainbow foil; year 2018
+67: Sceptile
+~ set_name Hydro Fury Theme Deck; size large; finish blue rainbow foil; year 2018
+68: Swampert
+~ set_name Celestial Storm Single Pack Blisters; size large; finish red mirror foil; year 2018
+69: Groudon
+~ set_name Celestial Storm Three Pack Blisters; size large; finish blue mirror foil; year 2018
+70: Kyogre
+~ set_name 2018 World Championships; printing metal; year 2018
+71: Pikachu
+~ set_name Battle Arena Deck, Mega Charizard X; size large; finish gray rainbow foil; year 2018
+72: Mega Charizard X
+~ set_name Battle Arena Deck, Mega Blastoise; size large; finish blue rainbow foil; year 2018
+73: Mega Blastoise
+~ set_name 2018 Championship Point merchandise; size regular; finish red rainbow foil; year 2018
+74: Lucario
+~ set_name 2018 Championship Point merchandise; size regular; finish blue rainbow foil; year 2018
+75: Manaphy
+~ set_name Dragon Majesty Legends of Unova GX Premium Collection; size large; finish pale blue rainbow foil; year 2018
+76: Kyurem
+~ set_name GX Ultra Shiny Battle; size regular; finish bronze gold rainbow foil; year 2018
+77: Pikachu
+~ set_name GX Ultra Shiny Battle; size regular; finish blue sheen foil; year 2018
+78: Zekrom
+~ set_name Blazing Volcano Theme Deck; size large; finish red mirror foil; year 2018
+79: Entei
+~ set_name Storm Caller Theme Deck; size large; finish light gold mirror foil; year 2018
+80: Raikou
+~ set_name Lost Thunder Single Pack Blisters; size large; finish silver cracked ice foil; year 2018
+81: Lugia
+~ set_name Lost Thunder Three Pack Blisters; size large; finish gold cracked ice foil; year 2018
+82: Ho-Oh
+~ set_name Island Guardians GX Premium Collection; size large; finish pink mirror foil; year 2018
+83: Tapu Lele
+~ set_name Island Guardians GX Premium Pin Collection; size large; finish purple rainbow foil; year 2018
+84: Tapu Fini
+~ set_name Fall 2018 Collector Chest; size large; finish gold mirror foil; year 2018
+85: Eevee
+~ set_name Dragon Majesty Special Collection, Salamence-GX; size large; finish gold mirror foil; year 2018
+86: Salamence
+~ set_name Dragon Majesty Special Collection, White Kyurem-GX; size large; finish gold mirror foil; year 2018
+87: White Kyurem
+~ set_name Poké Ball Tins Series 2; size large; finish orange cracked ice foil; year 2018
+88: Solgaleo
+~ set_name Flareon-GX Starter Set Fire; size regular; finish red speckle foil; year 2018
+89: Eevee
+~ set_name Vaporeon-GX Starter Set Water; size regular; finish blue speckle foil; year 2018
+90: Eevee
+~ set_name Jolteon-GX Starter Set Lightning; size regular; finish yellow speckle foil; year 2018
+91: Eevee
+~ set_name TAG TEAM GX Premium Trainer Box; size regular; finish gold rainbow foil; year 2018
+92: Octagonal Poké Ball
+~ set_name Brock of Pewter City Gym Trainer Battle Deck; size regular; finish brown mirror foil; year 2019
+93: Brock
+~ set_name Misty of Cerulean City Gym Trainer Battle Deck; size regular; finish blue mirror foil; year 2019
+94: Misty
+~ set_name Relentless Flame Theme Deck; size large; finish orange cracked ice foil; year 2019
+95: Charizard
+~ set_name Torrential Cannon Theme Deck; size large; finish blue cracked ice foil; year 2019
+96: Blastoise
+~ set_name Team Up Single Pack Blisters; size large; finish red cracked ice foil; year 2019
+97: Litten
+~ set_name Trade & Play Day Kit; size large; finish green cracked ice foil; year 2019
+98: Rowlet
+~ set_name Trade & Play Day Kit; size large; finish gold mirror foil; year 2019
+99: Garchomp
+~ set_name Sun & Moon Family Pokémon Card Game; size extra large; printing cardboard; year 2019
+100: Pikachu
+~ set_name Detective Pikachu Collector Chest, Special Case File and blister; size large; finish silver pixel foil; year 2019
+101: Detective Pikachu's hat
+~ set_name Detective Pikachu Charizard-GX Special Case File; printing metal; year 2019
+102: Detective Pikachu's hat
+~ set_name Battle Mind Theme Deck; size large; finish purple mirror foil; year 2019
+103: Mewtwo
+~ set_name Lightning Loop Theme Deck; size large; finish light gold mirror foil; year 2019
+104: Zeraora
+~ set_name Unbroken Bonds Single Pack Blisters; size large; finish blue cracked ice foil; year 2019
+105: Popplio
+~ set_name Let's Play, Pikachu! Theme Deck; size large; finish silver pixel foil; year 2019
+106: Pikachu (pixel art)
+~ set_name Let's Play, Eevee! Theme Deck; size large; finish silver pixel foil; year 2019
+107: Eevee (pixel art)
+~ set_name Let's Play, Eevee! Theme Deck, later shipments; size large; finish silver rainbow foil; year 2019
+108: Eevee
+~ set_name Espeon & Deoxys-GX TAG TEAM GX Starter Set; size regular; finish silver psychedelic foil; year 2019
+109: Espeon
+
+@ tcgcoin9 | coin | https://bulbapedia.bulbagarden.net/wiki/Coin_(TCG) | Trading card game coin
+= product Pokémon TCG coin
+? Coins after November 2024 are not in this list yet.
+list order
+~ set_name ex Starter Set Sprigatito & Lucario ex; size regular; finish green speckle foil; year 2023
+1: Sprigatito
+~ set_name ex Starter Set Fuecoco & Ampharos ex; size regular; finish red speckle foil; year 2023
+2: Fuecoco
+~ set_name ex Starter Set Quaxly & Mimikyu ex; size regular; finish blue speckle foil; year 2023
+3: Quaxly
+~ set_name Premium Trainer Box ex; size regular; finish aqua, no foil; year 2023
+4: Pokémon ex symbol
+~ set_name Energy Card Set; size regular; finish silver brick foil; year 2023
+5: Poké Ball
+~ set_name First Entry Campaign prize; size regular; finish silver speckle foil; year 2023
+6: Poké Ball
+~ set_name ex Starter Set Pikachu ex & Pawmot; size regular; finish gold speckle foil; year 2023
+7: Pikachu
+~ set_name ex Starter Set Pikachu Special Set; size regular; finish silver glitter foil; year 2023
+8: Pikachu
+~ set_name Scarlet & Violet Blisters; size large (jumbo); finish gold mirror foil; year 2023
+9: Fuecoco
+~ set_name Ampharos ex and Lucario ex Battle Decks; size large (jumbo); finish white, no foil; year 2023
+10: Pokémon ex symbol
+~ set_name Paldea Evolved Blisters; size large (jumbo); finish gold mirror foil; year 2023
+11: Quaxly
+~ set_name ex Start Decks playmat giveaway; size regular; finish silver cracked ice foil; year 2023
+12: Pikachu
+~ set_name Japanese capsule toy machines; size regular; finish purple mirror foil; year 2023
+13: Ditto
+~ set_name Japanese capsule toy machines; size regular; finish yellow mirror foil; year 2023
+14: Psyduck
+~ set_name Japanese capsule toy machines; size regular; finish pink mirror foil; year 2023
+15: Slowpoke
+~ set_name Japanese capsule toy machines; size regular; finish silver splotch foil; year 2023
+16: Alakazam
+~ set_name Japanese capsule toy machines; size regular; finish gold sequin foil; year 2023
+17: Dragonite
+~ set_name Japanese capsule toy machines; size regular; finish gold mirror foil; year 2023
+18: Fidough
+~ set_name Japanese capsule toy machines; size regular; finish silver mirror foil; year 2023
+19: Tandemaus
+~ set_name Japanese capsule toy machines; size regular; finish blue mirror foil; year 2023
+20: Baxcalibur
+~ set_name Japanese capsule toy machines; size regular; finish brown mirror foil; year 2023
+21: Greedent
+~ set_name Japanese capsule toy machines; size regular; finish gold mirror foil; year 2023
+22: Meltan
+~ set_name Chien-Pao ex and Tinkaton ex Battle Decks; size large (jumbo); finish aqua, no foil; year 2023
+23: Pokémon ex symbol
+~ set_name 2023 World Championships Yokohama Deck: Pikachu; size regular; finish gold mirror foil; year 2023
+24: Pikachu
+~ set_name Summer 2023 Collector Chest; size large (jumbo); finish red starlight foil; year 2023
+25: Koraidon
+~ set_name Summer 2023 Collector Chest; size large (jumbo); finish blue starlight foil; year 2023
+26: Miraidon
+~ set_name Armarouge, Revavroom & Houndstone Blister; size large (jumbo); finish silver mirror foil; year 2023
+27: Fuecoco
+~ set_name 2023 World Championships; printing metal; year 2023
+28: Pikachu
+~ set_name 2023 World Championships; printing metal; year 2023
+29: Pikachu (Yokohama design)
+~ set_name 2023 World Championships staff; printing metal; year 2023
+30: Fuecoco
+~ set_name Obsidian Flames Blisters; size large (jumbo); finish gold mirror foil; year 2023
+31: Sprigatito
+~ set_name Meowscarada ex Deluxe Battle Deck; size large (jumbo); finish green pixel wave foil; year 2023
+32: Meowscarada
+~ set_name Quaquaval ex Deluxe Battle Deck; size large (jumbo); finish blue rainbow circles foil; year 2023
+33: Quaquaval
+~ set_name Holiday Calendar 2023; size large (jumbo); finish blue starlight foil; year 2023
+34: Snom
+~ set_name Holiday Calendar 2023; size large (jumbo); finish blue cracked ice foil; year 2023
+35: Alolan Vulpix
+~ set_name Terastal Starter Set Mewtwo ex; size regular; finish silver cracked ice foil; year 2023
+36: Mewtwo (Terastal)
+~ set_name Terastal Starter Set Skeledirge ex; size regular; finish silver cracked ice foil; year 2023
+37: Skeledirge (Terastal)
+~ set_name My First Battle; size large (jumbo); finish bronze mirror foil; year 2023
+38: Bulbasaur/Pikachu
+~ set_name My First Battle; size large (jumbo); finish bronze mirror foil; year 2023
+39: Charmander/Squirtle
+~ set_name 151 Ultra-Premium Collection; size large (jumbo); finish pink glitter foil; year 2023
+40: Mew
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish green mirror foil; year 2023
+41: Grass symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish red mirror foil; year 2023
+42: Fire symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish blue mirror foil; year 2023
+43: Water symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish yellow mirror foil; year 2023
+44: Lightning symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish purple mirror foil; year 2023
+45: Psychic symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish brown mirror foil; year 2023
+46: Fighting symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish black mirror foil; year 2023
+47: Darkness symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish gray mirror foil; year 2023
+48: Metal symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish gold mirror foil; year 2023
+49: Dragon symbol
+~ set_name 151 Mini Tin Collection; size large (jumbo); finish white mirror foil; year 2023
+50: Colorless symbol
+~ set_name Paradox Rift Blisters; size large (jumbo); finish gold mirror foil; year 2023
+51: Pikachu
+~ set_name Venusaur & Charizard & Blastoise Special Deck Set ex; size regular; finish green mirror foil; year 2023
+52: Venusaur
+~ set_name Venusaur & Charizard & Blastoise Special Deck Set ex; size regular; finish orange mirror foil; year 2023
+53: Charizard
+~ set_name Venusaur & Charizard & Blastoise Special Deck Set ex; size regular; finish blue mirror foil; year 2023
+54: Blastoise
+~ set_name Fall 2023 Collector Chest; size large (jumbo); finish silver cracked ice foil; year 2023
+55: Charizard (Terastal)
+~ set_name Pawmot Two Pack Blister; size large (jumbo); finish silver mirror foil; year 2024
+56: Quaxly
+~ set_name Ancient Koraidon ex Starter Deck & Build Set; size regular; finish red mirror foil; year 2024
+57: Koraidon
+~ set_name Future Miraidon ex Starter Deck & Build Set; size regular; finish purple mirror foil; year 2024
+58: Miraidon
+~ set_name 2023 World Championships Decks; size large (jumbo); finish silver mirror foil; year 2024
+59: Pikachu
+~ set_name Pokémon Card Game Battle Academy; size regular; finish silver rainbow glitter foil; year 2024
+60: Pikachu
+~ set_name Acrylic Damage Counter & Case Set; size regular; finish silver mirror foil; year 2024
+61: Pokémon ex symbol
+~ set_name Temporal Forces Blisters; size large (jumbo); finish gold mirror foil; year 2024
+62: Pawmi
+~ set_name Ninetales ex Deluxe Battle Deck; size large (jumbo); finish red flame foil; year 2024
+63: Ninetales
+~ set_name Zapdos ex Deluxe Battle Deck; size large (jumbo); finish yellow lightning foil; year 2024
+64: Zapdos
+~ set_name 2024 Europe International Championships; printing metal; year 2024
+65: Armarouge/Ceruledge
+~ set_name Iono Premium Tournament Collection; size large (jumbo); finish pink speckle foil; year 2024
+66: Iono
+~ set_name Palafin, Baxcalibur & Garganacl Blister; size large (jumbo); finish silver mirror foil; year 2024
+67: Pikachu
+~ set_name Pokémon Center Taipei Transformation Mask event; size regular; finish green mirror foil; year 2024
+68: Ogerpon
+~ set_name Battle Master Deck Terastal Charizard ex; size regular; finish silver cracked ice foil; year 2024
+69: Charizard (Terastal)
+~ set_name Battle Master Deck Chien-Pao ex; size regular; finish silver shattered ice foil; year 2024
+70: Chien-Pao
+~ set_name Twilight Masquerade Blisters; size large (jumbo); finish gold mirror foil; year 2024
+71: Lechonk
+~ set_name Battle Academy 2024; size large (jumbo); finish gold confetti foil; year 2024
+72: Pikachu/Darkrai/Armarouge
+~ set_name Back-to-School 2024 Collector Chest; size large (jumbo); finish pink psychedelic foil; year 2024
+73: Scream Tail
+~ set_name Back-to-School 2024 Collector Chest; size large (jumbo); finish blue pixel foil; year 2024
+74: Iron Valiant
+~ set_name Espathra Two Pack Blister; size large (jumbo); finish silver mirror foil; year 2024
+75: Sprigatito
+~ set_name 2024 World Championships Pokémon Center; printing metal; year 2024
+76: Pikachu
+~ set_name 2024 World Championships Pokémon Center; printing metal; year 2024
+77: Munchlax
+~ set_name Online Pokémon Center gift with purchase; printing metal; year 2024
+78: Pikachu
+~ set_name 2024 World Championships staff; printing metal; year 2024
+79: Squirtle
+~ set_name Holiday Calendar 2024; size large (jumbo); finish blue wave foil; year 2024
+80: Chien-Pao
+~ set_name Holiday Calendar 2024; size large (jumbo); finish silver rainbow foil; year 2024
+81: Cetoddle
+~ set_name Stellar Tera Type Starter Set Sylveon ex; size regular; finish silver cracked ice foil; year 2024
+82: Sylveon (Terastal)
+~ set_name Stellar Tera Type Starter Set Ceruledge ex; size regular; finish silver cracked ice foil; year 2024
+83: Ceruledge (Terastal)
+~ set_name Stellar Crown Blisters; size large (jumbo); finish gold mirror foil; year 2024
+84: Dragonite
+~ set_name Enhanced Two Pack Blister: Zekrom, Latios & Palkia; size large (jumbo); finish silver mirror foil; year 2024
+85: Palkia
+~ set_name Greninja ex Ultra-Premium Collection; size large (jumbo); finish blue web foil; year 2024
+86: Greninja
+~ set_name Fall 2024 Collector Chest; size large (jumbo); finish blue rainbow foil; year 2024
+87: Terapagos
+~ set_name Terapagos ex Ultra-Premium Collection; size large (jumbo); finish blue cracked ice foil; year 2024
+88: Terapagos (Terastal)
+~ set_name Japanese capsule toy machines; size regular; finish gold speckle foil; year 2024
+89: Pikachu
+~ set_name Japanese capsule toy machines; size regular; finish blue speckle foil; year 2024
+90: Snorlax
+~ set_name Japanese capsule toy machines; size regular; finish silver smoke foil; year 2024
+91: Lugia
+~ set_name Japanese capsule toy machines; size regular; finish red glitter foil; year 2024
+92: Blaziken
+~ set_name Japanese capsule toy machines; size regular; finish blue rainbow foil; year 2024
+93: Lucario
+~ set_name Japanese capsule toy machines; size regular; finish red cracked ice foil; year 2024
+94: Reshiram
+~ set_name Japanese capsule toy machines; size regular; finish green prism foil; year 2024
+95: Noivern
+~ set_name Japanese capsule toy machines; size regular; finish gold tinsel foil; year 2024
+96: Mimikyu
+~ set_name Japanese capsule toy machines; size regular; finish pink glitter foil; year 2024
+97: Alcremie
+~ set_name Japanese capsule toy machines; size regular; finish silver rainbow foil; year 2024
+98: Clodsire
+
+@ tcgpin | other | https://bulbapedia.bulbagarden.net/wiki/Pin_(TCG) | Trading card game box pin
+= product Pokémon pin
+list order
+~ set_name Red Genesect Collection; year 2013
+1: Genesect (red)
+~ set_name Collector's Pin Three Pack Blisters; year 2013
+2: Chespin | Fennekin | Froakie
+~ set_name XY Three Pack Pin Blisters; year 2014
+5: Xerneas | Yveltal
+~ set_name Mega Evolution Collector Pin Three Pack Blisters; year 2014
+7: Mega Charizard X | Mega Charizard Y | Mega Lucario
+~ set_name Hoenn Collection; year 2014
+10: Treecko/Torchic/Mudkip
+~ set_name Mega Diancie-EX Premium Collection; year 2015
+11: Mega Diancie
+~ set_name Mega Evolution Collector's Pin Three Pack Blisters; year 2015
+12: Mega Gengar | Mega Kangaskhan
+~ set_name Primal Reversion Three Pack Pin Blister; year 2015
+14: Primal Groudon | Primal Kyogre
+~ set_name Double Crisis Blisters; year 2015
+16: Team Magma | Team Aqua
+~ set_name Roaring Skies Mega Evolution Collector's Pin Blisters; year 2015
+18: Mega Latios | Mega Rayquaza
+~ set_name Mega Absol-EX Premium Collection; year 2015
+20: Mega Absol
+~ set_name Dragonite Collector's Pin Blister; year 2015
+21: Dragonite
+~ set_name Ancient Origins Pin Blisters; year 2015
+22: Mega Tyranitar | Mega Rayquaza (Shiny)
+~ set_name Zoroark Collector's Pin Blister; year 2015
+24: Zoroark
+~ set_name BREAKthrough Pin Blisters; year 2015
+25: Mega Mewtwo X | Mega Mewtwo Y
+~ set_name Pikachu-EX Legendary Collection; year 2015
+27: Pikachu
+~ set_name Hoopa-EX Legendary Collection; year 2015
+28: Hoopa (Confined)
+~ set_name Mega Aerodactyl-EX Premium Collection; year 2016
+29: Mega Aerodactyl
+~ set_name Mega Blaziken and Mega Swampert Pin Blisters; year 2016
+30: Mega Blaziken | Mega Swampert
+~ set_name BREAKpoint Pin Blisters; year 2016
+32: Mega Gyarados | Mega Scizor
+~ set_name Mythical Pokémon Collection; year 2016
+34: Mew | Celebi | Jirachi | Darkrai
+~ set_name Mega Mawile-EX Premium Collection; year 2016
+38: Mega Mawile
+~ set_name Fates Collide Pin Blisters; year 2016
+39: Mega Alakazam | Zygarde (50% Forme)
+~ set_name Mythical Pokémon Collection; year 2016
+41: Manaphy | Shaymin | Arceus
+~ set_name Steam Siege Pin Blisters; year 2016
+44: Mega Gardevoir | Volcanion
+~ set_name Mythical Pokémon Collection; year 2016
+46: Victini
+~ set_name Legendary Birds Pin Blisters; year 2016
+47: Articuno | Zapdos | Moltres
+~ set_name Mythical Pokémon Collection; year 2016
+50: Keldeo | Genesect
+~ set_name Mega Beedrill-EX Premium Collection; year 2016
+52: Mega Beedrill
+~ set_name Alola Collection; year 2016
+53: Lunala | Solgaleo
+~ set_name Mega Venusaur and Mega Blastoise Collector's Pin Blisters; year 2016
+55: Mega Venusaur | Mega Blastoise
+~ set_name Alola Collector's Pin 2-Pack Blister; year 2016
+57: Rowlet/Litten/Popplio
+~ set_name Mythical Pokémon Collection; year 2016
+58: Meloetta
+~ set_name Zygarde Complete Forme Pin Collection; year 2017
+59: Zygarde (Complete Forme)
+~ set_name Mega Camerupt-EX Premium Collection; year 2017
+60: Mega Camerupt
+~ set_name Mega Sharpedo-EX Premium Collection; year 2017
+61: Mega Sharpedo
+~ set_name Mimikyu Pin Collection; year 2017
+62: Mimikyu
+~ set_name Legacy Evolution Pin Collection; year 2017
+63: Crobat
+~ set_name Legendary Beasts Collector's Pin 3-Pack Blisters; year 2017
+64: Entei | Raikou | Suicune
+~ set_name Tapu Koko Pin Collection; year 2017
+67: Tapu Koko
+~ set_name Decidueye-GX Premium Collection; year 2017
+68: Decidueye
+~ set_name Incineroar-GX Premium Collection; year 2017
+69: Incineroar
+~ set_name Primarina-GX Premium Collection; year 2017
+70: Primarina
+~ set_name Espeon-GX Premium Collection; year 2017
+71: Espeon
+~ set_name Umbreon-GX Premium Collection; year 2017
+72: Umbreon
+~ set_name Charizard-GX Premium Collection; year 2017
+73: Charizard
+~ set_name Shining Legends Pin Collection; year 2017
+74: Pikachu | Mewtwo
+~ set_name Team Skull Pin Collection; year 2017
+76: Team Skull
+~ set_name Shining Legends Pin Collection; year 2017
+77: Zoroark
+~ set_name Shining Legends Pin Collection; year 2018
+78: Marshadow
+~ set_name Legends of Johto GX Premium Collection; year 2018
+79: Suicune
+~ set_name Dusk Mane Necrozma Premium Collection; year 2018
+80: Dusk Mane Necrozma
+~ set_name Dawn Wings Necrozma Premium Collection; year 2018
+81: Dawn Wings Necrozma
+~ set_name Forces of Nature GX Premium Collection; year 2018
+82: Landorus
+~ set_name Dragon Majesty Pin Collection; year 2018
+83: Latias | Latios
+~ set_name Dragon Majesty Legends of Unova GX Premium Collection; year 2018
+85: Kyurem
+~ set_name Island Guardians GX Pin Collection; year 2018
+86: Tapu Lele | Tapu Bulu | Tapu Fini
+~ set_name Detective Pikachu Greninja-GX Case File; year 2019
+89: Greninja
+~ set_name Detective Pikachu Collector Chest; year 2019
+90: Detective Pikachu
+~ set_name Blastoise-GX Premium Collection; year 2019
+91: Blastoise
+~ set_name Hidden Fates Pin Collection; year 2019
+92: Mew | Mewtwo
+~ set_name Galar Collection; year 2019
+94: Scorbunny | Grookey | Sobble
+~ set_name Morpeko Pin Collection; year 2020
+97: Morpeko
+~ set_name Snorlax Pin Collection; year 2020
+98: Snorlax
+~ set_name True Steel Premium Collection; year 2020
+99: Zacian | Zamazenta
+~ set_name Eternatus VMAX Premium Collection; year 2020
+101: Eternatus
+~ set_name Champion's Path Pin Collection; year 2020
+102: Grass Badge | Water Badge | Fire Badge
+~ set_name Champion's Path Special Pin Collection; year 2020
+105: Fighting Badge | Ghost Badge | Rock Badge | Ice Badge
+~ set_name Snorlax and Lapras VMAX Collection; year 2020
+109: Gigantamax Snorlax | Gigantamax Lapras
+~ set_name Champion's Path Premium Collection (Marnie); year 2020
+111: Grimmsnarl | Morpeko
+~ set_name Small But Mighty Premium Collection; year 2020
+113: Togepi/Cleffa/Igglybuff
+~ set_name Champion's Path Pin Collection; year 2020
+114: Fairy Badge | Dark Badge | Dragon Badge
+~ set_name Shining Fates Mad Party Pin Collection; year 2021
+117: Galarian Mr. Rime | Dedenne | Polteageist | Bunnelby
+~ set_name Evolving Skies Elite Trainer Box (Pokémon Center); year 2021
+121: Eevee
+~ set_name Celebrations Deluxe Pin Collection; year 2021
+122: Flying Pikachu/Surfing Pikachu
+~ set_name V Memories Collection; year 2021
+123: Sylveon
+~ set_name Celebrations Ultra-Premium Collection; year 2021
+124: Charizard/Pikachu
+~ set_name Vaporeon VMAX Premium Collection; year 2021
+125: Vaporeon
+~ set_name Flareon VMAX Premium Collection; year 2021
+126: Flareon
+~ set_name Jolteon VMAX Premium Collection; year 2021
+127: Jolteon
+~ set_name Lucario VSTAR Special Collection; year 2022
+128: Lucario
+~ set_name Kleavor VSTAR Special Collection; year 2022
+129: Kleavor
+~ set_name Pokémon GO Premium Collection, Radiant Eevee; year 2022
+130: Eevee (Radiant)
+~ set_name Pokémon GO Special Collection; year 2022
+131: Team Mystic | Team Instinct | Team Valor
+~ set_name Pokémon GO Pin Collection; year 2022
+134: Bulbasaur | Charmander | Squirtle
+~ set_name Lost Origin Elite Trainer Box (Pokémon Center); year 2022
+137: Giratina (Origin Forme)
+~ set_name Origin Forme Dialga VSTAR Premium Collection; year 2022
+138: Dialga (Origin Forme)
+~ set_name Origin Forme Palkia VSTAR Premium Collection; year 2022
+139: Palkia (Origin Forme)
+~ set_name Hisuian Zoroark VSTAR Premium Collection; year 2022
+140: Hisuian Zoroark
+~ set_name Paldea Collection; year 2023
+141: Sprigatito | Fuecoco | Quaxly
+~ set_name Crown Zenith Pin Collection; year 2023
+144: Rillaboom | Cinderace | Inteleon
+~ set_name Crown Zenith Premium Figure Collection; year 2023
+147: Zamazenta (Shiny) | Zacian (Shiny)
+~ set_name Crown Zenith Special Collection, Unown V & Lugia V; year 2023
+149: Lugia
+~ set_name Crown Zenith Premium Treasures Collection, Morpeko V-UNION; year 2023
+150: Morpeko (both modes)
+~ set_name Crown Zenith Premium Collection, Pikachu VMAX; year 2023
+151: Gigantamax Pikachu
+~ set_name Prismatic Evolutions Figure Collection; year 2025
+152: Espeon/Umbreon
+~ set_name Ascended Heroes First Partners Deluxe Pin Collection; year 2026
+153: Chikorita/Tepig/Totodile
+
+@ champpin | other | https://bulbapedia.bulbagarden.net/wiki/Pin_(TCG) | Championships pin
+= product Pokémon pin
+list order
+~ set_name 2004-2005 season; year 2004
+1: City Championships (2004-2005) | State Championships (2004-2005) | Regional Championships (2004-2005) | National Championships (2004-2005)
+~ set_name 2005-2006 season; year 2005
+5: City Championships (2005-2006) | State Championships (2005-2006) | Regional Championships (2005-2006) | National Championships (2005-2006)
+~ set_name 2006-2007 season; year 2006
+9: City Championships (2006-2007) | State-Province-Territory Championships (2006-2007) | Regional-Province-Territory Championships (2006-2007) | National Championships (2006-2007)
+~ set_name 2007-2008 season; year 2007
+13: City Championships (2007-2008) | State-Province-Territory Championships (2007-2008) | Regional-Province-Territory Championships (2007-2008) | National Championships (2007-2008)
+~ set_name 2008-2009 season; year 2008
+17: City Championships (2008-2009) | State-Province-Territory Championships (2008-2009) | Regional-Province-Territory Championships (2008-2009) | National Championships (2008-2009)
+~ set_name 2016 National Championships; year 2016
+21: Mew (2016) | Victini (competitor 2016) | Victini (staff 2016)
+~ set_name 2017 International Championships; year 2017
+24: Raichu (2017) | Raichu (staff 2017)
+~ set_name 2018 International Championships; year 2018
+26: Tapu Koko (2018) | Tapu Koko (staff 2018)
+~ set_name 2019 International Championships; year 2019
+28: Venusaur (2019) | Celebi (staff 2019)
+~ set_name 2020 International Championships; year 2020
+30: Grookey/Scorbunny/Sobble (staff 2020)
+~ set_name 2022 International Championships; year 2022
+31: Grookey/Scorbunny/Sobble (competitor 2022) | Grookey/Scorbunny/Sobble (staff 2022)
+~ set_name 2005 World Championships; year 2005
+33: World Championships (2005)
+~ set_name 2006 World Championships; year 2006
+34: World Championships (2006)
+~ set_name 2007 World Championships; year 2007
+35: World Championships (2007)
+~ set_name 2008 World Championships; year 2008
+36: World Championships (2008)
+~ set_name 2009 World Championships; year 2009
+37: World Championships (2009)
+~ set_name 2012 World Championships Decks; year 2012
+38: Pikachu (Hawaii 2012 decks)
+~ set_name 2013 World Championships Decks; year 2013
+39: Pikachu (Vancouver 2013 decks)
+~ set_name 2014 World Championships Decks; year 2014
+40: Pikachu (Washington DC 2014 decks)
+~ set_name 2015 World Championships Lanyard and Pin Set; year 2015
+41: Pikachu (Boston 2015 lanyard set)
+~ set_name 2015 World Championships Decks; year 2015
+42: Pikachu (Boston 2015 decks)
+~ set_name 2016 World Championships; year 2016
+43: Pikachu (San Francisco 2016) | Silver Pikachu (San Francisco competitor 2016) | Gold Pikachu (San Francisco staff 2016)
+~ set_name 2016 World Championships Decks; year 2016
+46: Pikachu (San Francisco 2016 decks)
+~ set_name 2017 World Championships; year 2017
+47: Pikachu (set with Rowlet Litten and Popplio 2017) | Pikachu (Anaheim competitor 2017) | Pikachu (Anaheim staff 2017)
+~ set_name 2017 World Championships Decks; year 2017
+50: Pikachu (Anaheim 2017 decks)
+~ set_name 2018 World Championships; year 2018
+51: Pikachu (Nashville 2018) | Pikachu (Nashville competitor 2018) | Pikachu (Nashville staff 2018)
+~ set_name 2018 World Championships Decks; year 2018
+54: Pikachu (Nashville 2018 decks)
+~ set_name 2019 World Championships; year 2019
+55: Pikachu (Washington DC 2019) | Pikachu (Washington DC competitor 2019) | Eevee (Washington DC staff 2019)
+~ set_name 2019 World Championships Decks; year 2019
+58: Pikachu (Washington DC 2019 decks)
+~ set_name 2022 World Championships; year 2022
+59: Pikachu/Roserade (2022) | Pikachu (London competitor 2022) | Roserade (London staff 2022)
+~ set_name 2022 World Championships Lanyard and Pins; year 2022
+62: Pikachu/Roserade (2022 lanyard set)
+~ set_name 2023 World Championships Decks; year 2023
+63: Pikachu (London 2023 decks)
+
+@ prepin | other | https://bulbapedia.bulbagarden.net/wiki/Pin_(TCG) | Prerelease pin
+= product Pokémon pin
+list order
+~ set_name EX Team Rocket Returns; year 2004
+1: Winner
+~ set_name EX Deoxys; year 2005
+2: Prerelease | Winner
+~ set_name EX Emerald; year 2005
+4: Prerelease | Winner
+~ set_name EX Unseen Forces; year 2005
+6: Prerelease
+~ set_name EX Delta Species; year 2005
+7: Prerelease
+~ set_name EX Legend Maker; year 2006
+8: Prerelease
+~ set_name EX Holon Phantoms; year 2006
+9: Prerelease
+~ set_name EX Crystal Guardians; year 2006
+10: Prerelease
+~ set_name EX Dragon Frontiers; year 2006
+11: Prerelease
+
+@ promopin | other | https://bulbapedia.bulbagarden.net/wiki/Pin_(TCG) | Pokémon promotional pin
+= product Pokémon pin
+list order
+~ set_name FIFA World Cup 1998; year 1998
+1: World Cup 1998
+~ set_name Mall Tour; year 1999
+2: Mall Tour logo
+~ set_name Nintendo Power; year 2000
+3: Ash/Pikachu
+~ set_name Gold Version pre-order, Australia; year 2000
+4: Ho-Oh
+~ set_name Silver Version pre-order, Australia; year 2000
+5: Lugia
+~ set_name Pokémon Center New York; year 2001
+6: Pikachu/Pichu | Pokémon Center New York logo | Pikachu/Pichu (grand opening)
+~ set_name FIFA World Cup 2002, TV Tokyo; year 2002
+9: World Cup 2002
+~ year 2007
+10: Jigglypuff
+~ set_name Comic Con; year 2007
+11: Buizel/Chatot
+~ year 2007
+12: Charizard (with Capture Styler)
+~ set_name Diamond pre-order; year 2007
+13: Dialga
+~ set_name Pearl pre-order; year 2007
+14: Palkia
+~ set_name pre-order; year 2007
+15: Piplup/Chimchar/Turtwig
+~ set_name White pre-order; year 2011
+16: Zekrom
+~ set_name Black pre-order; year 2011
+17: Reshiram
+~ set_name X pre-order, Target; year 2013
+18: Xerneas
+~ set_name Y pre-order, Target; year 2013
+19: Yveltal
+~ set_name pre-order, Germany; year 2014
+20: Cosplay Pikachu (five costumes)
+~ set_name EB Expo; year 2016
+21: Pokémon logo
+~ set_name Gamescom; year 2016
+22: Pikachu Libre
+~ set_name Sun pre-order, EB Games; year 2016
+23: Sun symbol
+~ set_name Moon pre-order, EB Games; year 2016
+24: Moon symbol
+~ set_name Sun and Moon midnight launch, Nintendo Store New York; year 2016
+25: Solgaleo/Lunala | Litten/Rowlet/Popplio
+~ set_name Pokkén Tournament DX; year 2017
+27: Decidueye
+~ set_name Pokkén demo at E3; year 2017
+28: Shadow Mewtwo
+~ set_name United Kingdom shops; year 2017
+29: Poké Ball
+~ set_name GameStop legendary year; year 2018
+30: Palkia/Dialga | Xerneas/Yveltal | Kyogre/Groudon | Lugia/Ho-Oh
+~ set_name Mystery Dungeon: Rescue Team DX; year 2020
+34: Pikachu
+~ set_name Pokémon GO Safari Zone Liverpool; year 2021
+35: Niantic logo
+~ set_name Brilliant Diamond pre-order, Europe; year 2021
+36: Diamond Poké Ball
+~ set_name Shining Pearl pre-order, Europe; year 2021
+37: Pearl Poké Ball
+~ set_name PAX West; year 2022
+38: Pikachu
+~ set_name Lucca Comics & Games; year 2022
+39: Pikachu
+~ set_name PAX Unplugged; year 2022
+40: Eevee
+~ set_name Scarlet and Violet pre-order, GameStop; year 2022
+41: Koraidon/Miraidon
+~ set_name Scarlet pre-order, Europe; year 2022
+42: Naranja Academy
+~ set_name Violet pre-order, Europe; year 2022
+43: Uva Academy
+~ set_name Pokémon GO Tour Las Vegas; year 2023
+44: Groudon/Kyogre
+~ set_name PAX East; year 2023
+45: Sprigatito

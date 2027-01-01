@@ -3047,8 +3047,11 @@ B: Ash and Pikachu
 C: Misty
 D: Brock
 E: Team Rocket
+F: Pikachu/Pichu
 G: Chikorita
+H: Ash/Chikorita/Pikachu
 I: Entei
+J: Pikachu
 
 @ roksch | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-cheetos-pokemon-roks.html | Cheetos Pokémon Rok
 = product Pokémon Roks; set_name Cheetos Roks; maker PepsiCo; language Spanish
@@ -3072,6 +3075,11 @@ I: Entei
 ? Shaped like a bottle cap. The set is numbered 1 to 40, but the source lists the names without their numbers. The names come from one collector's page.
 list order
 1: Ash, Donphan, Snorlax, Aipom, Charizard, May, Eevee, Squirtle, Blaziken, Munchlax, Brock, Marshtomp, Bonsly, Team Rocket, Mime Jr., Meowth, Wobbuffet, Noland, Articuno, Spenser, Shiftry, Venusaur, Claydol, Greta, Medicham, Hariyama, Tucker, Swampert, Arcanine, Lucy, Seviper, Milotic, Anabel, Alakazam, Metagross, Espeon, Brandon, Regirock, Registeel, Regice
+
+@ chapslaunch | tazo | https://draco-collectors.blogspot.com/2021/07/coleccion-tazos-chipicao-pokemon-chaps.html | Chipicao Battle Frontier Chaps launcher
+= product Pokémon Chaps; set_name Battle Frontier launchers; maker PepsiCo; year 2007; language Spanish
+? The number is on the front. The source gives no names; they were read from its photos by the drawing. The back shows another Pokémon.
+1: Donphan, Eevee, Bonsly, Wobbuffet, Articuno, Shiftry, Medicham, Swampert, Seviper, Alakazam, Registeel, Aipom
 
 @ blixes | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-chipicao-pokemon-blix.html | Chipicao Pokémon Blix
 = product Pokémon Blix; maker PepsiCo; year 2009; language Spanish
@@ -3169,9 +3177,9 @@ list order
 
 @ tazolg1unb | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html | Matutano Tazos League, sticker removed,
 = product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker removed
-? These 12 of the 50 show two Pokémon fighting. The source names one of the two.
+? These 12 of the 50 show two Pokémon fighting. The source names one of the two; both names were read from its photos.
 list order
-1: Hitmonlee (battle scene), Tyranitar (battle scene 1), Mewtwo (battle scene), Blastoise (battle scene), Entei (battle scene), Feraligatr (battle scene), Skarmory (battle scene), Pikachu (battle scene), Ursaring (battle scene), Steelix (battle scene), Lugia (battle scene), Tyranitar (battle scene 2)
+1: Hitmonlee/Skarmory | Tyranitar/Steelix | Mewtwo/Espeon | Blastoise/Feraligatr | Entei/Scizor | Feraligatr/Typhlosion | Skarmory/Typhlosion | Pikachu/Houndoom | Ursaring/Heracross | Steelix/Blastoise | Lugia/Charizard | Tyranitar/Feraligatr
 
 @ tazolg2 | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league-2.html | Matutano Tazos League 2, with sticker,
 = product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League 2; year 2002; marks sticker on top
