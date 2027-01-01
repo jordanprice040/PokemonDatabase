@@ -4,6 +4,10 @@ python web/build_site.py                      a test build, which asks search en
 python web/build_site.py --serve              the same, then opens it at http://localhost:8770
 python web/build_site.py --public             a build that search engines may list
 python web/build_site.py --without bulbapedia,stickerpedia
+python web/build_site.py --pictures FOLDER    with the pictures that have an approval record in FOLDER, and no others (see pictures.py)
+python web/build_site.py --commercial         without Bulbapedia's entries, whose licence bars commercial use, and only pictures cleared for it
+
+Without --pictures the website has no pictures. Nothing in private/ is ever read, and every build is checked for private things.
 """
 from __future__ import annotations
 import argparse, functools, hashlib, http.server, io, json, shutil, sys, webbrowser
@@ -14,6 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
 from finder.browse import rows
 from finder.names import EN, JA
 from finder.schema import load_all
+sys.path.insert(0, str(ROOT / "web"))
+from check_public import look
+from icons import icons
+from pictures import approved
 
 NAME = "Oddbinder"
 CHUNK = 1000
@@ -28,14 +36,21 @@ SOURCES = [
     dict(key="tcgdex", hosts=("github.com",), path="/tcgdex/cards-database", late=True, name="TCGdex", url="https://github.com/tcgdex/cards-database", licence="data/tcg-LICENSE.txt", licence_name="MIT licence",
          note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
     # Official cards TCGdex doesn't list yet (data/tcg_more.txt). Kept apart from TCGdex's, whose licence doesn't cover them.
-    dict(key="moretcg", hosts=("serebii.net", "github.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
-    dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source."),
+    dict(key="moretcg", hosts=("serebii.net", "github.com", "samuraiswordtokyo.com", "pokebeach.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data", "/fr/pages", "/"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
+    # PokéWiki shares alike under its own licence, so its cards get a file of their own.
+    dict(key="pokewikitcg", hosts=("pokewiki.de",), late=True, name="PokéWiki (official cards)", url="https://www.pokewiki.de/", licence="https://creativecommons.org/licenses/by-sa/3.0/de/", licence_name="CC BY-SA 3.0 DE",
+         note="Names of official Japanese cards, from set pages by PokéWiki's contributors, with the German names turned into English. This file is shared under the same licence:"),
+    # Bulbapedia's own share-alike file for cards, apart from its other entries only so that it can load late. Leaving out "bulbapedia" leaves out both.
+    dict(key="bulbapediatcg", hosts=("bulbagarden.net",), late=True, name="Bulbapedia (official cards)", url="https://bulbapedia.bulbagarden.net/", licence="https://creativecommons.org/licenses/by-nc-sa/2.5/", licence_name="CC BY-NC-SA 2.5",
+         note="Names of official cards that neither TCGdex nor Serebii.net lists, from set pages by Bulbapedia's contributors. This file is shared under the same licence, for non-commercial use only:"),
+    dict(key="others", hosts=(), name="Other sources", note="Each entry links to its own source, or says that it was read from a real item."),
 ]
 
 
 def source_of(c) -> str:
     links = {(u.hostname or "", u.path + "/") for u in (urlparse(f.source) for f in c.facts.values())}
-    return next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(tuple(x + "/" for x in s.get("paths", [s.get("path", "")]))) for h, p in links for x in s["hosts"]))
+    key = next(s["key"] for s in SOURCES if not s["hosts"] or any((h == x or h.endswith("." + x)) and p.startswith(tuple(x + "/" for x in s.get("paths", [s.get("path", "")]))) for h, p in links for x in s["hosts"]))
+    return "bulbapediatcg" if key == "bulbapedia" and c.family == "tcg" else key
 
 
 def facts_file(items) -> dict:
@@ -48,54 +63,49 @@ def facts_file(items) -> dict:
     return out
 
 
-def icon(size: int) -> bytes:
-    """Nine binder pockets, one of them the odd one out. The same mark as in shell.js."""
-    from PIL import Image, ImageDraw
-    n = 1024; im = Image.new("RGB", (n, n), "#1b1d23"); d = ImageDraw.Draw(im); w, g = 158, 40; at = (n - 3 * w - 2 * g) // 2
-    for i in range(9):
-        x, y = at + i % 3 * (w + g), at + i // 3 * (w + g)
-        if i != 5: d.rounded_rectangle((x, y, x + w, y + w), 32, fill="#ffffff")
-        else:
-            t = Image.new("RGBA", (w * 2, w * 2)); ImageDraw.Draw(t).rounded_rectangle((w // 2, w // 2, w * 3 // 2, w * 3 // 2), 32, fill="#ff8a1f"); t = t.rotate(-18, Image.BICUBIC); im.paste(t, (x - w // 2, y - w // 2), t)
-    b = io.BytesIO(); im.resize((size, size), Image.LANCZOS).save(b, "PNG", optimize=True); return b.getvalue()
-
-
-def build(out: Path, public=False, without=()) -> dict:
-    unknown = set(without) - {s["key"] for s in SOURCES}
+def build(out: Path, public=False, without=(), pictures: Path | None = None, commercial=False) -> dict:
+    if commercial: without = {*without, "bulbapedia"}       # its licence bars commercial use
+    without = {*without, *(["bulbapediatcg"] if "bulbapedia" in without else [])}; unknown = set(without) - {s["key"] for s in SOURCES}
     if unknown: raise SystemExit(f"Unknown source: {', '.join(sorted(unknown))}. Choose from {', '.join(s['key'] for s in SOURCES)}.")
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(); web = lambda n: (ROOT / "web" / n).read_text(encoding="utf-8")
-    files: dict[str, bytes] = {}; groups = {s["key"]: [] for s in SOURCES}; sources = []; kinds = []
+    files: dict[str, bytes] = {}; groups = {s["key"]: [] for s in SOURCES}; sources = []; kinds = []; there = set()
     for c in load_all(ROOT / "data"): groups[source_of(c)].append(c)
     for s in SOURCES:
         items = groups[s["key"]]
         if s["key"] in without or not items: continue
-        r = rows(items); kinds = r["kinds"]; credit = {k: s[k] for k in ("key", "name", "url", "note", "licence", "licence_name", "late") if k in s}
+        there |= {c.id for c in items}; r = rows(items); kinds = r["kinds"]; credit = {k: s[k] for k in ("key", "name", "url", "note", "licence", "licence_name", "late") if k in s}
         files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages", "details")})); sources.append(credit | dict(count=len(items)))
         if s.get("licence", "").startswith("data/"): files[s["licence"]] = (ROOT / s["licence"]).read_bytes()
         for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
-    for n in ("shell.js", "core.js", "library.js", "guide.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    for n in ("shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    files["data/unsure.json"] = js(json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8")))
     files["data/guides.json"] = js(json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")))
     for n in ("gabarito.woff2", "gabarito-LICENSE.txt"): files[f"fonts/{n}"] = (ROOT / "web/fonts" / n).read_bytes()
+    shown, pics, kept_out = approved(pictures, there, commercial) if pictures else ({}, {}, [])
+    if shown: files.update(pics); files["data/pictures.json"] = js(shown)
     page = web("site.html").replace("{{NAME}}", NAME).replace("{{ROBOTS}}", "" if public else '\n<meta name="robots" content="noindex">')
     files["index.html"] = page.encode()
-    for n in (180, 192, 512): files[f"icon-{n}.png"] = icon(n)
+    files.update(icons())
     files["manifest.webmanifest"] = js(dict(name=NAME, short_name=NAME, id="./", start_url="./", scope="./", display="standalone", background_color="#ffffff", theme_color="#ffffff",
                                             icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png", purpose=p) for n in (192, 512) for p in ("any", "maskable")]))
     version = hashlib.sha256(b"".join(k.encode() + hashlib.sha256(v).digest() for k, v in sorted(files.items()))).hexdigest()[:12]
-    files["data/index.json"] = js(dict(version=version, made=date.today().isoformat(), kinds=kinds, names=EN, names_ja=JA, sources=sources))
-    late = tuple(f"data/facts-{s['key']}-" for s in SOURCES if s.get("late")); offline = ["./"] + sorted(f for f in files if f != "index.html" and not f.startswith(late))
+    files["data/index.json"] = js(dict(version=version, made=date.today().isoformat(), kinds=kinds, names=EN, names_ja=JA, sources=sources) | (dict(pictures=len(shown)) if shown else {}))
+    late = (*(f"data/facts-{s['key']}-" for s in SOURCES if s.get("late")), *(["pictures/"] if shown else [])); offline = ["./"] + sorted(f for f in files if f != "index.html" and not f.startswith(late))
     files["sw.js"] = web("sw.js").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(offline)).replace("{{LATER}}", json.dumps(late)).encode()
     files["_headers"] = b"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors 'none'\n/sw.js\n  Cache-Control: no-cache\n"
     if out.exists():
         if any(out.iterdir()) and not (out / "sw.js").exists(): raise SystemExit(f"{out} holds something else, so it was left alone.")
         shutil.rmtree(out)
     for n, b in files.items(): f = out / n; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b)
-    return dict(version=version, entries=sum(s["count"] for s in sources), sources={s["key"]: s["count"] for s in sources}, files=len(files), size=sum(map(len, files.values())))
+    if bad := look(out, pictures={n: hashlib.sha256(b).hexdigest() for n, b in pics.items()}, shown=shown, commercial=commercial):
+        shutil.rmtree(out); raise SystemExit("The build was thrown away, because it held something private:\n" + "\n".join(bad))
+    return dict(version=version, entries=sum(s["count"] for s in sources), sources={s["key"]: s["count"] for s in sources}, files=len(files), size=sum(map(len, files.values())), pictures=len(shown), kept_out=kept_out)
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("--out", type=Path, default=ROOT / "dist"); a.add_argument("--public", action="store_true"); a.add_argument("--serve", action="store_true"); a.add_argument("--without", default="")
-    a = a.parse_args(); r = build(a.out, a.public, [x.strip() for x in a.without.split(",") if x.strip()])
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("--out", type=Path, default=ROOT / "dist"); a.add_argument("--public", action="store_true"); a.add_argument("--serve", action="store_true"); a.add_argument("--without", default=""); a.add_argument("--pictures", type=Path); a.add_argument("--commercial", action="store_true", help="leave out Bulbapedia's entries and pictures whose permission doesn't cover commercial use")
+    a = a.parse_args(); r = build(a.out, a.public, [x.strip() for x in a.without.split(",") if x.strip()], a.pictures, a.commercial)
     print(f"{r['entries']:,} entries in {r['files']} files, {r['size'] / 1e6:.1f} MB, version {r['version']}, in {a.out}"); print(", ".join(f"{k} {v:,}" for k, v in r["sources"].items()))
+    if a.pictures: print(f"{r['pictures']:,} approved pictures. Left out: {len(r['kept_out'])}"); print("\n".join("  " + x for x in r["kept_out"]))
     if a.serve:
         srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8770), functools.partial(http.server.SimpleHTTPRequestHandler, directory=a.out)); print("Open http://localhost:8770  (Ctrl+C to stop)"); webbrowser.open("http://localhost:8770"); srv.serve_forever()

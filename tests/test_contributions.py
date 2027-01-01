@@ -112,6 +112,16 @@ def test_taking_photos_back_deletes_them(k):
     with pytest.raises(ValueError): ok(k, sid, k.me)
 
 
+def test_a_taken_back_photo_that_was_held_open_goes_later(k, monkeypatch):
+    from finder import files
+    sid = send(k)["id"]; me = k.get(sid)["by"]["id"]; left = lambda: list((k.dir / sid).glob("*.jpg"))
+    with monkeypatch.context() as m:
+        m.setattr(files, "gone", lambda f: (_ for _ in ()).throw(PermissionError("in use")))
+        with pytest.raises(ValueError, match="could not be deleted yet"): k.withdraw(dict(id=sid, profile=me))
+    assert left() and k.get(sid)["photos"] == []; k.withdraw(dict(id=sid, profile=me)); assert not left()
+    (k.dir / sid / "x.jpg").write_bytes(b"x"); K.Contributions(k.dir.parent, k.items, k.library, k.profiles); assert not left()
+
+
 def test_the_same_photo_twice_is_pointed_out(k):
     send(k); assert any("already sent" in t for p in send(k)["photos"] for _, t in p["notes"])
     with pytest.raises(ValueError, match="twice"): k.submit(dict(item=BLUE, profile=k.me, version=K.TERMS, boxes=YES, photos=[dict(face="front", corners=(QUAD / [1900, 2200]).tolist()), dict(face="closeup")]), [shot(), shot()])

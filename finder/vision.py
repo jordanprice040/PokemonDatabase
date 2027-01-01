@@ -16,6 +16,7 @@ from .layouts import RIM, boxes, regions
 
 W, H = 590, 860
 MIN_ART_INLIERS = 12
+PATCH = 31               # pixels of a flattened card that are compared at a time
 PATTERN_POINTS, PATTERN_SHARE = 120, .65       # the best wrong picture out of 518 scored 235 points and a .56 share, and none passed both
 INK = {"blue": (185, 260), "green": (90, 170)}  # hue in degrees, with a gap left between the two
 _sift = cv2.SIFT_create(nfeatures=2500, contrastThreshold=.02)
@@ -225,15 +226,58 @@ def compare(reg: Registration, a: Ref, b: Ref, layout: str, face: str, blur: flo
     return out
 
 
-def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> list[str]:
-    """Patches of the front that the reference does not account for: an unlisted stamp, a thumb, damage."""
+def likeness(reg: Registration, ref: Ref, blur: float) -> float:
+    """How alike the fine detail of the whole front is, 1 for the same print. Shared frames and logos line up between different cards, but the rest of the front doesn't."""
+    g = lambda im: cv2.GaussianBlur(im.astype(np.float32).mean(2), (0, 0), max(blur, 1.2)); d = lambda x: x - cv2.GaussianBlur(x, (0, 0), 12)
+    x, y = d(g(reg.flat))[reg.seen], d(g(ref.img))[reg.seen]
+    return float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) if len(x) else 0.
+
+
+def held_against(p: Photo, reg: Registration, ref: Ref) -> tuple[float, float]:
+    """The fine detail of the front against the reference, patch by patch, so that a shared frame can't make up for another picture.
+
+    Returns (differs, unseen). differs is the largest connected part that shows other detail, as a share of what the photo shows.
+    unseen is the share of the front with nothing to compare: outside the photo, or blank where the reference has detail, as under glare or a cover.
+    Every patch is measured in its own light, so a shadow is not a difference. Glare is not taken out first, because that would also take out another picture.
+    """
+    on = (cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), reg.M, (W, H), flags=cv2.INTER_NEAREST) > 0).astype(np.float32)
+    soft = lambda im, s: cv2.GaussianBlur(im, (0, 0), s); box = lambda a: cv2.boxFilter(a, -1, (PATCH, PATCH)); n = box(on) + 1e-6
+    def spread(a): m = box(a * on) / n; return m, np.sqrt(np.maximum(box(a * a * on) / n - m * m, 0))
+    k = int(RIM * W * .5); inside = np.zeros((H, W), bool); inside[k:-k, k:-k] = True; whole = float(inside.sum()); inside &= (on > 0) & (n > .6)
+    if inside.sum() < 5000: return 0., 1.
+    q0, r0 = (im.astype(np.float32).mean(2) for im in (reg.flat, ref.img)); q = soft(q0, 1.2); mq, sq = spread(q); best = None
+    for s in (.4, .8, 1.2, 1.7, 2.3, 3, 4, 5.5, 7.5):       # as blurred as the photo is, judged by the detail that does agree
+        r = soft(r0, float(np.hypot(s, 1.2))); mr, sr = spread(r); c = (box(q * r * on) / n - mq * mr) / (sq * sr + 1e-3); use = inside & (sr > 5)
+        fit = float(np.median(c[use])) if use.sum() > 2000 else 0.
+        if best is None or fit > best[0] + .002: best = fit, c, sr
+    _, c, sr = best; blank = inside & (sr > 9) & (sq <= .25 * sr); near = cv2.dilate(blank.astype(np.uint8), np.ones((PATCH, PATCH))) > 0
+    other = inside & (sq > 7) & (c < .5); blank |= other & near; other &= ~near          # the rim of a glare spot is part of the spot
+    other = cv2.morphologyEx(other.astype(np.uint8), cv2.MORPH_OPEN, np.ones((PATCH + 10, PATCH + 10)))         # a strip one patch wide is only the edge of a shadow
+    _, _, st, _ = cv2.connectedComponentsWithStats(other)
+    return max((int(x[4]) for x in st[1:]), default=0) / float(inside.sum()), 1 - float((inside & ~blank).sum()) / whole
+
+
+def _strange(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> np.ndarray | None:
+    """Where the front has something the reference does not account for. None when too little of it can be seen."""
     A = cv2.GaussianBlur(ref.img, (0, 0), max(blur, .4)).astype(np.float32)
-    if (reg.seen & (reg.flat.max(2) < 250)).sum() < 4000: return []
+    if (reg.seen & (reg.flat.max(2) < 250)).sum() < 4000: return None
     d = reg.flat - _light(reg.flat, A, reg.seen)(A); e = np.abs(d).max(2); e[~reg.seen] = 0
     e[(d.min(2) > 12) & (reg.flat.max(2) > 200)] = 0     # a white haze over everything is glare, not print
     for s in skip: e[_px(regions(layout, "front")[s])] = 0
     k = int(RIM * W * .5); e[:k] = e[-k:] = 0; e[:, :k] = e[:, -k:] = 0
-    bad = (cv2.blur(e, (15, 15)) > 38).astype(np.uint8)
+    return cv2.blur(e, (15, 15)) > 38
+
+
+def strange_share(reg: Registration, ref: Ref, layout: str, blur: float) -> float:
+    """How much of what can be seen of the front the reference does not account for, 0 to 1."""
+    bad = _strange(reg, ref, layout, blur); return 0. if bad is None else float(bad[reg.seen].mean())
+
+
+def unexplained(reg: Registration, ref: Ref, layout: str, blur: float, skip=()) -> list[str]:
+    """Patches of the front that the reference does not account for: an unlisted stamp, a thumb, damage."""
+    bad = _strange(reg, ref, layout, blur, skip)
+    if bad is None: return []
+    bad = bad.astype(np.uint8)
     n, _, st, ce = cv2.connectedComponentsWithStats(bad)
     out = []
     for i in range(1, n):
@@ -338,6 +382,14 @@ def check_regions(reg: Registration, ref: Ref, layout: str, blur: float, skip=("
 
 
 def border_seen(reg: Registration, layout: str) -> bool: return bool(reg.seen[_px(regions(layout, "front")["border"])].mean() >= .45)
+
+
+def border_off(reg: Registration, ref: Ref, layout: str, blur: float) -> float | None:
+    """How far the border's colour is from this reference's, with the light fitted on the rest of the card. None if it can't be judged."""
+    px = _px(regions(layout, "front")["border"]); A = cv2.GaussianBlur(ref.img, (0, 0), max(blur, .4)).astype(np.float32)
+    ok = reg.seen & (reg.flat.max(2) < 250); rest = ok & ~cv2.dilate(px.astype(np.uint8), np.ones((9, 9))).astype(bool); rim = ok & px
+    if rest.sum() < 4000 or rim.sum() < .45 * px.sum(): return None
+    return float(np.abs(np.median((reg.flat - _light(reg.flat, A, rest)(A))[rim], 0)).max())
 
 
 def is_blank(ref: Ref, layout: str, region: str) -> bool:

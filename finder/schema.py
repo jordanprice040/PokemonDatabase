@@ -14,7 +14,8 @@ FIELDS = ["character", "franchise", "product", "set_name", "year", "copyright_ye
 
 OWN_WORDS = {"franchise"}      # the same for every entry, so its source says nothing
 
-# How well a catalogue fact is sourced. Nothing in the starter catalogue has been checked in hand.
+# How well a catalogue fact is sourced. "hand_checked" is read from a photo of a real item, and its source is OWNER instead of a link.
+OWNER = "owner"
 SOURCE_STATUS = ["hand_checked", "documented", "reported"]
 SALE_STATUS = ["sold", "active", "ended_by_seller", "unknown"]
 
@@ -23,7 +24,7 @@ SALE_STATUS = ["sold", "active", "ended_by_seller", "unknown"]
 class Fact:
     value: str
     status: str            # one of SOURCE_STATUS
-    source: str            # URL, or "owner" for a card checked in hand
+    source: str            # URL, or OWNER for a fact read from a real item
     also: list[str] = field(default_factory=list)          # other sources that say the same
 
     def __post_init__(self):

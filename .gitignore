@@ -5,3 +5,12 @@ __pycache__/
 .venv/
 .pytest_cache/
 dist/
+node_modules/
+# Leftovers of updates and backups. None of them belong in the repository.
+_to_delete/
+*.tgz
+*.zip
+*.bak
+*.tmp
+# Pictures approved for a website build. Their records name people, so they stay out as well.
+approved-pictures/

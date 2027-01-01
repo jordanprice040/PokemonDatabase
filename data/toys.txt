@@ -2,6 +2,7 @@
 
 @ pokedoll | plush | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Dolls_(plush) | Pokémon Dolls plush
 = product Pokémon Dolls (plush); maker The Pokémon Company
+& https://pkmncollectors.fandom.com/wiki/Pok%C3%A9doll | name; product | 1, 3-5, 7-8, 11, 13-15, 17-18, 20-22, 24, 26-31, 33-66, 68-77, 79-90, 94-99, 104-121, 123-134, 138, 140-143, 146-148, 151-157, 159-171, 173-194
 ? The source lists which Pokémon exist in this line, not the sizes, years or tag versions, so one entry can cover several releases.
 list order
 1: Bulbasaur, Venusaur, Charmander, Charizard, Squirtle, Blastoise, Butterfree, Pikachu, Raichu, Alolan Raichu, Clefairy, Alolan Vulpix, Jigglypuff, Oddish, Meowth, Galarian Meowth, Psyduck, Poliwhirl, Slowpoke, Grimer, Gengar, Magikarp, Shiny Magikarp, Lapras, Ditto, Eevee, Vaporeon, Jolteon, Flareon, Snorlax, Dragonite, Mewtwo, Mew, Chikorita, Cyndaquil, Totodile, Noctowl, Pichu, Tufty Hair Pichu, Spiky-eared Pichu, Cleffa, Igglybuff, Togepi, Natu, Marill, Aipom, Wooper, Espeon, Umbreon, Wobbuffet, Teddiursa, Corsola, Delibird, Houndour, Phanpy, Porygon2, Smoochum, Elekid, Magby, Raikou, Shiny Raikou, Entei, Shiny Entei, Suicune, Shiny Suicune, Larvitar, Tyranitar, Lugia, Shadow Lugia, Ho-Oh, Celebi, Treecko, Sceptile, Torchic, Blaziken, Mudkip, Swampert, Lotad, Skitty, Plusle, Minun, Wailord, Spinda, Altaria, Corphish, Duskull, Absol, Spheal, Salamence, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza, Jirachi, Deoxys (Normal Forme), Deoxys (Attack Forme), Deoxys (Defense Forme), Deoxys (Speed Forme), Turtwig, Chimchar, Piplup, Bidoof, Shinx, Budew, Pachirisu, Buizel, Cherrim, Ambipom, Buneary, Mismagius, Glameow, Bonsly, Mime Jr., Happiny, Chatot, Spiritomb, Garchomp, Munchlax, Riolu, Lucario, Croagunk, Mantyke, Snover, Weavile, Lickilicky, Togekiss, Leafeon, Glaceon, Rotom, Fan Rotom, Frost Rotom, Heat Rotom, Mow Rotom, Wash Rotom, Dialga, Palkia, Heatran, Regigigas, Giratina (Altered Forme), Giratina (Origin Forme), Cresselia, Manaphy, Darkrai, Shaymin (Land Forme), Shaymin (Sky Forme), Arceus, Victini, Snivy, Serperior, Tepig, Emboar, Oshawott, Dewott, Samurott, Pansage, Pansear, Panpour, Munna, Blitzle, Woobat, Drilbur, Audino, Timburr, Tympole, Throh, Sawk, Scolipede, Cottonee, Whimsicott, Scraggy, Zorua, Zoroark, Minccino, Cinccino, Gothita, Ducklett, Vanillite, Emolga, Foongus, Litwick, Axew, Cubchoo, Mienfoo, Bisharp, Cobalion, Terrakion, Virizion, Reshiram, Zekrom, White Kyurem, Black Kyurem, Keldeo (Ordinary Forme), Keldeo (Resolute Forme), Meloetta (Aria Forme), Meloetta (Pirouette Forme), Genesect, Shiny Genesect, Chespin, Chesnaught, Fennekin, Delphox, Froakie, Greninja, Bunnelby, Fletchling, Litleo, Gogoat, Pancham, Espurr, Meowstic (female), Meowstic (male), Swirlix, Inkay, Clauncher, Helioptile, Tyrunt, Amaura, Sylveon, Dedenne, Xerneas, Yveltal, Diancie, Rowlet, Litten, Popplio, Oricorio (Baile Style), Oricorio (Pa'u Style), Oricorio (Pom-Pom Style), Oricorio (Sensu Style), Rockruff, Lycanroc (Midday Form), Lycanroc (Midnight Form), Lycanroc (Dusk Form), Bewear, Mimikyu, Zeraora, Grookey, Scorbunny, Sobble, Corviknight, Yamper, Centiskorch, Clobbopus, Impidimp, Pincurchin, Dracozolt, Arctozolt, Dracovish, Arctovish, Duraludon, Dreepy, Zarude, Regieleki, Regidrago, Glastrier, Spectrier, Sprigatito
@@ -54,6 +55,7 @@ list order
 
 @ sitcute | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Kanto | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Kanto; year 2018; maker The Pokémon Company
+& https://www.gameinformer.com/gamer-culture/2019/05/17/every-johto-pokemon-is-getting-its-own-plushie | name; product; set_name
 & https://pokepokerin.com/articles/2056137.html | year; product; set_name
 ? Released July 13 and November 16, 2018. The source does not say which Pokémon came out on which date.
 list index
@@ -61,6 +63,7 @@ list index
 
 @ sitcutejohto | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Johto | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Johto; year 2019; maker The Pokémon Company
+& https://www.gameinformer.com/gamer-culture/2019/05/17/every-johto-pokemon-is-getting-its-own-plushie | name; product; set_name; year
 & https://pokepokerin.com/articles/2056137.html | year; product; set_name
 ? Released in Japan on June 8, 2019. Unown exists in all 28 shapes, listed one by one.
 skip 201
@@ -156,12 +159,14 @@ list order
 
 @ sitcutehoenn | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Hoenn | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Hoenn; maker The Pokémon Company
+& https://nintendosoup.com/heres-a-closer-look-at-the-upcoming-pokemon-fit-plushies-featuring-hoenn-pokemon | name; product; set_name; year 2021
 & https://pokepokerin.com/articles/2056137.html | year 2021; product; set_name
 list order
 1: Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Poochyena, Mightyena, Zigzagoon, Linoone, Wurmple, Silcoon, Beautifly, Cascoon, Dustox, Lotad, Lombre, Ludicolo, Seedot, Nuzleaf, Shiftry, Taillow, Swellow, Wingull, Pelipper, Ralts, Kirlia, Gardevoir, Surskit, Masquerain, Shroomish, Breloom, Slakoth, Vigoroth, Slaking, Nincada, Ninjask, Shedinja, Whismur, Loudred, Exploud, Makuhita, Hariyama, Azurill, Nosepass, Skitty, Delcatty, Sableye, Mawile, Aron, Lairon, Aggron, Meditite, Medicham, Electrike, Manectric, Plusle, Minun, Volbeat, Illumise, Roselia, Gulpin, Swalot, Carvanha, Sharpedo, Wailmer, Wailord, Numel, Camerupt, Torkoal, Spoink, Grumpig, Spinda, Trapinch, Vibrava, Flygon, Cacnea, Cacturne, Swablu, Altaria, Zangoose, Seviper, Lunatone, Solrock, Barboach, Whiscash, Corphish, Crawdaunt, Baltoy, Claydol, Lileep, Cradily, Anorith, Armaldo, Feebas, Milotic, Castform, Castform Sunny Form, Castform Rainy Form, Castform Snowy Form, Kecleon, Shuppet, Banette, Duskull, Dusclops, Tropius, Chimecho, Absol, Wynaut, Snorunt, Glalie, Spheal, Sealeo, Walrein, Clamperl, Huntail, Gorebyss, Relicanth, Luvdisc, Bagon, Shelgon, Salamence, Beldum, Metang, Metagross, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon, Rayquaza, Jirachi, Deoxys Normal Forme, Deoxys Attack Forme, Deoxys Defense Forme, Deoxys Speed Forme
 
 @ sitcutesinnoh | plush | https://bulbapedia.bulbagarden.net/wiki/Sitting_Cuties/Sinnoh | Sitting Cuties plush
 = product Sitting Cuties plush; set_name Sinnoh; maker The Pokémon Company
+& https://nintendosoup.com/pokemon-fit-plushies-featuring-sinnoh-pokemon-announced-in-japan-launching-november-2021 | name; product; set_name; year 2021
 & https://pokepokerin.com/articles/2056137.html | year 2021; product; set_name
 list order
 1: Turtwig, Grotle, Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Starly, Staravia, Staraptor, Bidoof, Bibarel, Kricketot, Kricketune, Shinx, Luxio, Luxray, Budew, Roserade, Cranidos, Rampardos, Shieldon, Bastiodon, Burmy (Plant Cloak), Burmy (Sandy Cloak), Burmy (Trash Cloak), Wormadam (Plant Cloak), Wormadam (Sandy Cloak), Wormadam (Trash Cloak), Mothim, Combee, Vespiquen, Pachirisu, Buizel, Floatzel, Cherubi, Cherrim (Overcast Form), Cherrim (Sunshine Form), Shellos (West Sea), Shellos (East Sea), Gastrodon (West Sea), Gastrodon (East Sea), Ambipom, Drifloon, Drifblim, Buneary, Lopunny, Mismagius, Honchkrow, Glameow, Purugly, Chingling, Stunky, Skuntank, Bronzor, Bronzong, Bonsly, Mime Jr., Happiny, Chatot, Spiritomb, Gible, Gabite, Garchomp, Munchlax, Riolu, Lucario, Hippopotas, Hippowdon, Skorupi, Drapion, Croagunk, Toxicroak, Carnivine, Finneon, Lumineon, Mantyke, Snover, Abomasnow, Weavile, Magnezone, Lickilicky, Rhyperior, Tangrowth, Electivire, Magmortar, Togekiss, Yanmega, Leafeon, Glaceon, Gliscor, Mamoswine, Porygon-Z, Gallade, Probopass, Dusknoir, Froslass, Rotom, Heat Rotom, Wash Rotom, Frost Rotom, Fan Rotom, Mow Rotom, Uxie, Mesprit, Azelf, Dialga, Palkia, Heatran, Regigigas, Giratina (Altered Forme), Giratina (Origin Forme), Cresselia, Phione, Manaphy, Darkrai, Shaymin (Land Forme), Shaymin (Sky Forme), Arceus
@@ -253,6 +258,8 @@ list order
 
 @ bandaifriends | plush | https://bulbapedia.bulbagarden.net/wiki/Bandai_Friends | Bandai Pokémon Friends plush
 = product Bandai Friends plush; maker Bandai; size about 3 in
+& https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | character; year; maker | 1-10
+& https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | character; year; maker | 41-57
 list order
 ~ printing series 1; year 1997
 1: Pikachu, Jigglypuff, Mew, Charmander, Clefairy
@@ -669,6 +676,7 @@ SP-137: Raihan
 
 @ scaleworld | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scale_World | Pokémon Scale World figure
 = product Pokémon Scale World; maker Bandai; size 1/20 scale
+& https://game.watch.impress.co.jp/docs/news/1193450.html | product; maker; size; language Japanese
 ? The year is the first release; some were reissued.
 list order
 ~ year 2019
@@ -690,6 +698,7 @@ list order
 
 @ scaleworldset | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Scale_World | Pokémon Scale World set
 = product Pokémon Scale World; maker Bandai; size 1/20 scale
+& https://game.watch.impress.co.jp/docs/news/1193450.html | product; maker; size; language Japanese
 ? The figures inside each set aren't listed here yet.
 list order
 ~ year 2019
@@ -951,6 +960,8 @@ list order
 
 @ megaconstrux | toy | https://bulbapedia.bulbagarden.net/wiki/Mega_Construx_Pok%C3%A9mon | Mega Construx Pokémon set
 = product Mega Construx Pokémon; maker Mega
+& https://pkmncollectors.fandom.com/wiki/Mega_Construx | name; product; year | DYR76, DYR77, DYF12, FPM99, DYF13, DYF14, FPL98, FVK67, FVK68, FWJ49, GDW31, GFV71, GGK26, GGK27, GGK28, GHH03, GJC33, GJC34, GKY86, GKY87, GKY96, GKY97, GKY98, GMD32, GMD31, GMD36, GVK81, GVK83, GYG98, GYG94, GYG96
+& https://pkmncollectors.fandom.com/wiki/Mega_Construx | name; product | DYF10, DYF11, GCN19, GDW30, GFV87, FVK75, FVK76, FFY81, FPM08, FVK69, FVK70, FVK77, FVK78, GFV78, GFV79, GFV84, GKY93, GKY94, GMD29, GMD30, GVK82
 ~ year 2017
 DYR76: Charmeleon
 DYR77: Charizard
@@ -1115,6 +1126,8 @@ list order
 
 @ megaconstruxo | toy | https://bulbapedia.bulbagarden.net/wiki/Mega_Construx_Pok%C3%A9mon | Mega Construx Pokémon set
 = product Mega Construx Pokémon; maker Mega
+& https://pkmncollectors.fandom.com/wiki/Mega_Construx | name; product; year | FPM10, FNF08, FPM11, FVR55, FVK81, GCN21, GFV85, GMD34, GNV47, GPV08, GWY76
+& https://pkmncollectors.fandom.com/wiki/Mega_Construx | name; product | FVK80
 ~ year 2017
 FPM10: Pokémon Multi Pack
 FNF08: Volcano Rivals
@@ -1492,90 +1505,105 @@ K20278: 盆栽四合一套装
 
 @ zukanrse1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 1,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 1; year 2003; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/14.html | name; product; set_name; year
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Treecko line | Wurmple line | Poochyena / Mightyena | Absol | Taillow / Swellow | Doduo / Dodrio | Wynaut / Wobbuffet | Bagon line | Groudon
 
 @ zukanrse2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 2,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 2; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/16.html | name; product; set_name; year 2003
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Torchic line | Zigzagoon / Linoone | Skitty / Delcatty | Seedot line | Wingull / Pelipper | Tentacool / Tentacruel | Magikarp | Roselia / Volbeat / Illumise | Slugma / Magcargo | Trapinch / Vibrava / Flygon | Jirachi
 
 @ zukanrse3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 3,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 3; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/17.html | name; product; set_name; year 2003
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Mudkip line | Lotad line | Nincada line | Geodude line | Aron line | Meditite / Medicham | Koffing / Weezing | Zangoose / Seviper | Snorunt / Glalie
 
 @ zukanrse4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 4,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 4; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/18.html | name; product; set_name; year 2004
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Azurill line | Electrike / Manectric | Sandshrew / Sandslash | Cacnea / Cacturne | Corphish / Crawdaunt | Psyduck / Golduck | Chinchou / Lanturn / Relicanth / Luvdisc | Horsea line | Latias / Latios
 
 @ zukanrse5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 5,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 5; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/19.html | name; product; set_name; year 2004
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Goldeen / Seaking | Zubat line | Machop line | Feebas / Milotic | Staryu / Starmie | Corsola | Pichu / Pikachu / Raichu | Natu / Xatu | Girafarig | Skarmory | Pinsir | Heracross | Kyogre
 
 @ zukanrse6 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 6,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 6; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/21.html | name; product; set_name; year 2004
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Slakoth line | Gyarados | Nosepass / Sableye / Mawile / Chimecho | Voltorb / Electrode | Plusle / Minun | Igglybuff line | Duskull / Dusclops | Tropius | Spheal line | Regirock | Deoxys
 
 @ zukanrse7 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 7,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 7; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/22.html | name; product; set_name; year 2004
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Ralts line | Surskit / Masquerain | Magnemite / Magneton | Oddish / Gloom / Vileplume / Bellossom | Gulpin / Swalot | Spoink / Grumpig | Carvanha / Sharpedo | Spinda | Beldum line | Registeel | Deoxys
 
 @ zukanrse8 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 8,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 8; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/23.html | name; product; set_name; year 2004
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Shroomish / Breloom | Kecleon | Whismur line | Vulpix / Ninetales | Torkoal | Grimer / Muk | Swablu / Altaria | Lunatone / Solrock | Baltoy / Claydol | Lileep / Cradily | Rhyhorn / Rhydon | Regice | Deoxys (Speed Forme)
 
 @ zukanrse9 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald 9,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald 9; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/24.html | name; product; set_name; year 2004
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is brown.
 list order
 1: Abra line | Makuhita / Hariyama | Wailmer | Numel / Camerupt | Anorith / Armaldo | Castform | Shuppet / Banette | Phanpy / Donphan | Barboach / Whiscash | Clamperl line | Rayquaza
 
 @ zukangsc1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 1,
 = product Pokémon Zukan figures; set_name Gold/Silver/Crystal 1; year 2005; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/25.html | name; product; set_name; year
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
 list order
 1: Pidgey line | Cleffa line | Mankey / Primeape | Tyrogue line | Scyther / Scizor | Eevee line | Hoppip line | Gligar | Dunsparce | Houndour / Houndoom | Groudon
 
 @ zukangsc2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 2,
 = product Pokémon Zukan figures; set_name Gold/Silver/Crystal 2; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/26.html | name; product; set_name; year 2005
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
 list order
 1: Caterpie line | Spearow / Fearow | Chansey / Blissey | Omanyte / Omastar | Kabuto / Kabutops | Pineco / Forretress | Smoochum / Jynx | Qwilfish / Mantine / Remoraid / Octillery | Mr. Mime | Sudowoodo | Sneasel | Mew
 
 @ zukangsc3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 3,
 = product Pokémon Zukan figures; set_name Gold/Silver/Crystal 3; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/27.html | name; product; set_name; year 2005
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
 list order
 1: Weedle line | Diglett / Dugtrio | Poliwag line | Shellder / Cloyster | Drowzee / Hypno | Krabby / Kingler | Elekid / Electabuzz | Dratini line | Mewtwo | Unown A to G | Swinub / Piloswine | Delibird
 
 @ zukangsc4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 4,
 = product Pokémon Zukan figures; set_name Gold/Silver/Crystal 4; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/28.html | name; product; set_name; year 2005
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
 list order
 1: Unown H to N | Nidoran♀ line | Paras / Parasect | Venonat / Venomoth | Seel / Dewgong | Kangaskhan | Articuno | Hoothoot / Noctowl | Spinarak line and Ledyba line | Aipom | Stantler | Smeargle | Miltank | Snubbull / Granbull | Teddiursa / Ursaring
 
 @ zukangsc5 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 5,
 = product Pokémon Zukan figures; set_name Gold/Silver/Crystal 5; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/29.html | name; product; set_name; year 2005
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
 list order
 1: Gastly / Haunter | Haunter / Gengar | Lickitung | Tangela | Ditto | Magby / Magmar | Lapras | Zapdos | Kyogre
 
 @ zukangsc6 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Gold/Silver/Crystal 6,
 = product Pokémon Zukan figures; set_name Gold/Silver/Crystal 6; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/30.html | name; product; set_name; year 2006 | 1-8, 10
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is green.
 list order
 1: Unown O to U | Rattata / Raticate | Sentret / Furret | Nidoran♂ line | Ponyta / Rapidash | Tauros | Yanma | Officer Jenny / Growlithe | Nurse Joy / Vulpix / Eevee | Nurse Chansey
@@ -1637,8 +1665,17 @@ list order
 @ zukandp10 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 10,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 10; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+skip 4
 list order
 1: Regigigas | Tangela / Tangrowth | Rotom, Fan Rotom and Frost Rotom | Misdreavus / Mismagius | Mareep line | Bidoof / Bibarel / Pachirisu
+
+@ zukandp10 | figure | https://w.atwiki.jp/ultimatemessiah/pages/52.html | Zukan figure, Diamond/Pearl 10,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 10; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+? The maker's machine card and Bulbapedia put Shuckle in this capsule too; the collectors' wiki leaves it out.
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP10 | name; product; set_name
+list order
+4: Misdreavus / Mismagius / Shuckle
 
 @ zukandp11 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 11,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 11; maker Tomy; size 1/40 scale
@@ -1649,8 +1686,17 @@ list order
 @ zukandp12 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 12,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+skip 3
 list order
 1: Arceus | Heatran (1/40 remake) | Piplup / Gible / Pichu | Chikorita / Cyndaquil / Totodile | Bronzor / Bronzong
+
+@ zukandp12 | figure | https://w.atwiki.jp/ultimatemessiah/pages/55.html | Zukan figure, Diamond/Pearl 12,
+= product Pokémon Zukan figures; set_name Diamond/Pearl 12; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
+? The maker's machine card and Bulbapedia name Piplup, Pikachu and spiky-eared Pichu; the collectors' wiki has Gible in place of Pikachu.
+& https://bulbapedia.bulbagarden.net/wiki/Zukan_DP12 | name; product; set_name
+list order
+3: Piplup / Pikachu / Pichu
 
 @ zukandp13 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Diamond/Pearl 13,
 = product Pokémon Zukan figures; set_name Diamond/Pearl 13; maker Tomy; size 1/40 scale
@@ -1672,12 +1718,14 @@ list order
 
 @ zukanbw1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 01,
 = product Pokémon Zukan figures; set_name Black/White 01; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/63.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 list order
 1: Zekrom | Snivy / Tepig / Oshawott | Reshiram | Munna / Musharna | Patrat / Watchog
 
 @ zukanbw2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 02,
 = product Pokémon Zukan figures; set_name Black/White 02; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/64.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
 list order
 1: Snivy line | Pidove line | Drilbur / Excadrill | Darumaka / Darmanitan | Minccino / Cinccino
@@ -1685,8 +1733,16 @@ list order
 @ zukanbw3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 03,
 = product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+skip 2
 list order
 1: Tepig line | Pansage / Pansear | Purrloin / Liepard | Tornadus | Thundurus | Landorus
+
+@ zukanbw3 | figure | https://bulbapedia.bulbagarden.net/wiki/Zukan_BW03 | Zukan figure, Black/White 03,
+= product Pokémon Zukan figures; set_name Black/White 03; maker Tomy; size 1/40 scale
+? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is purple.
+? Bulbapedia and the maker's flyer show Pansage with Simisage, which it evolves into; the collectors' wiki has Pansear.
+list order
+2: Pansage / Simisage
 
 @ zukanbw4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Black/White 04,
 = product Pokémon Zukan figures; set_name Black/White 04; maker Tomy; size 1/40 scale
@@ -1726,24 +1782,28 @@ list order
 
 @ zukanrsesp1 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 1,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 1; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/40.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Bulbasaur line | Charmander line | Squirtle line | Meowth / Persian | Ekans / Arbok | Bellsprout line | Growlithe / Arcanine | Electabuzz | Scyther
 
 @ zukanrsesp2 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 2,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 2; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/41.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Surskit / Masquerain | Pikachu / Torkoal | Metagross | Plusle / Minun | Professor Oak | Munchlax | Blastoise | Blaziken | Wobbuffet / Meowth / Seviper | Deoxys (Attack Forme) | Deoxys (Defense Forme) | Rayquaza
 
 @ zukanrsesp3 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 3,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 3; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/43.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Chikorita line | Cyndaquil line | Totodile line | Eevee / Espeon / Umbreon | Togepi line | Aerodactyl | Celebi | Munchlax / Snorlax | Entei | Suicune | Raikou
 
 @ zukanrsesp4 | figure | https://pkmncollectors.fandom.com/wiki/Zukan | Zukan figure, Ruby/Sapphire/Emerald special 4,
 = product Pokémon Zukan figures; set_name Ruby/Sapphire/Emerald special 4; maker Tomy; size 1/40 scale
+& https://w.atwiki.jp/ultimatemessiah/pages/42.html | name; product; set_name
 ? "Line" means the whole evolution line on joined bases. The largest Pokémon are made to a smaller scale. The base is black.
 list order
 1: Squirtle / Pikachu / Phanpy / Grovyle / Combusken / Munchlax | two Weavile, Bonsly and Mime Jr. | Registeel | Regice | Regirock | Kabutops / Omastar / Aerodactyl | Jesse / James / Meowth | Lucario | Mew (day base) | Mew (night base)
@@ -4180,11 +4240,13 @@ list order
 
 @ dh221210091107 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Friends, part 1,
 = product Bandai food toy; set_name Pokémon Friends, part 1; year 1997; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 1: the same Pokémon, maker and year.
 list order
 1: Pikachu, Jigglypuff, Mew, Charmander, Clefairy
 
 @ dh221210091108 | figure | https://dream-hobby.hatenablog.com/entry/2022/12/10/091141 | Bandai food toy, Pokémon Friends, part 2,
 = product Bandai food toy; set_name Pokémon Friends, part 2; year 1997; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 2: the same Pokémon, maker and year.
 list order
 1: Pikachu, Raichu, Squirtle, Poliwhirl, Eevee
 
@@ -4240,16 +4302,19 @@ list order
 
 @ dh230311154108 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 9,
 = product Bandai food toy; set_name Pokémon Friends, part 9; year 2000; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 9: the same Pokémon, maker and year.
 list order
 1: Blissey, Totodile, Hoppip, Mareep, Smeargle
 
 @ dh230311154109 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 10,
 = product Bandai food toy; set_name Pokémon Friends, part 10; year 2000; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 10: the same Pokémon, maker and year.
 list order
 1: Pichu, Cleffa, Wooper, Igglybuff, Ditto
 
 @ dh230311154110 | figure | https://dream-hobby.hatenablog.com/entry/2023/03/11/154129 | Bandai food toy, Pokémon Friends, part 11,
 = product Bandai food toy; set_name Pokémon Friends, part 11; year 2000; language Japanese; maker Bandai
+? Looks like the same toy as Bandai Pokémon Friends plush, series 11: the same Pokémon, maker and year.
 list order
 1: Pikachu, Noctowl, Wobbuffet, Togetic, Mareep, Totodile, Blissey
 

@@ -10,6 +10,7 @@ from PIL import Image
 from . import files
 from .browse import KINDS, OTHER
 from .names import EN
+from .photos import Photos, named
 from .vision import decode
 
 COLOURS = ["blue", "red", "green", "gold", "violet", "slate", "teal", "pink", "brown", "black"]
@@ -17,8 +18,10 @@ LOOK = dict(pattern=["plain", "dots", "stripes", "checks", "rings", "band"], cov
 SORTS = ["hand", "dex", "pokemon", "name", "number", "year", "kind", "set", "added"]
 CURRENCIES = ["JPY", "USD", "EUR", "GBP"]
 COLS = {4: 2, 9: 3, 12: 4}        # binders saved before the page size could be chosen freely
+ANSWERS = ["", "own", "skip"]      # to the questions in data/unsure.json; "" is a note on its own
 ID, OWN_ID = re.compile(r"[0-9a-f]{10}"), re.compile(r"own-[0-9a-f]{10}")
 MAX_MARKS = 10_000
+ASKED, MAX_REVIEWS = re.compile(r"[a-z0-9][a-z0-9-]{0,79}"), 1000
 
 
 def _text(d, k, n): return str(d.get(k) or "").strip()[:n]
@@ -48,14 +51,26 @@ def _day(d, k):
 
 
 class Profiles:
-    def __init__(self, folder: Path, items: dict): self.dir, self.items, self.photos = folder / "profiles", items, folder / "collection-photos"
+    def __init__(self, folder: Path, items: dict):
+        self.dir, self.items, self.photos = folder / "profiles", items, folder / "collection-photos"; self.store = Photos(self.photos, self.dir); self.unfinished = set()
+        from .backup import undo_unfinished          # backup.py needs this module first
+        try: undo_unfinished(self)
+        except OSError as e: print("An unfinished import could not be taken out yet:", e, file=sys.stderr)
+        self.store.tidy()
 
     def _path(self, pid):
         if not ID.fullmatch(str(pid)): raise ValueError("Unknown profile.")
         return self.dir / f"{pid}.json"
 
     def _write(self, p: dict) -> dict:
-        files.write(self._path(p["id"]), json.dumps(p, ensure_ascii=False, indent=1), keep=True); return p
+        """The version before this one stays as <id>.bak, and so do the photos it shows. The photos of the version before that may go."""
+        f = self._path(p["id"]); had = named(f.with_suffix(".bak")); text = json.dumps(p, ensure_ascii=False, indent=1); files.write(f, text, keep=True)
+        self._let_go(had - named(f.with_suffix(".bak")) - named(f)); return p
+
+    def _let_go(self, names):
+        try:
+            if names: self.store.release(names)
+        except OSError as e: print("A photo no longer in use could not be noted:", e, file=sys.stderr)       # the save itself went through
 
     def get(self, pid) -> dict:
         f = self._path(pid)
@@ -68,7 +83,7 @@ class Profiles:
         """Every profile, oldest first. There is always one to add to."""
         out = []
         for pid in {f.stem for k in ("*.json", "*.bak") for f in self.dir.glob(k)}:
-            if not ID.fullmatch(pid): continue          # OneDrive leaves copies such as <id>-PCNAME.json beside the real file
+            if not ID.fullmatch(pid) or pid in self.unfinished: continue          # OneDrive leaves copies such as <id>-PCNAME.json beside the real file
             try: out.append(self.get(pid))
             except ValueError as e: print(e, file=sys.stderr)       # one damaged file must not hide the other profiles
         out = out or [self.save({"name": "My collection"})]; return sorted(out, key=lambda p: (p["created"], p["id"]))
@@ -83,7 +98,8 @@ class Profiles:
 
     def remove(self, pid) -> list[dict]:
         """The file is set aside in private/profiles/removed, not erased."""
-        p = self.get(pid); files.write(self.dir / "removed" / f"{pid}.json", json.dumps(p, ensure_ascii=False, indent=1)); self._path(pid).unlink(missing_ok=True); self._path(pid).with_suffix(".bak").unlink(missing_ok=True); return self.all()
+        p = self.get(pid); f = self._path(pid); had = named(f.with_suffix(".bak")); gone = self.dir / "removed" / f"{pid}.json"; files.write(gone, json.dumps(p, ensure_ascii=False, indent=1))
+        f.unlink(missing_ok=True); f.with_suffix(".bak").unlink(missing_ok=True); self._let_go(had - named(gone)); return self.all()
 
     def mark(self, d: dict) -> dict:
         """Sets whether one item is owned and whether it is wanted, together, so moving it from the wishlist to the collection can't half happen."""
@@ -110,7 +126,7 @@ class Profiles:
         if iid not in self.items and not own and not old and (d.get("owned") is not None or d.get("wanted") is not None): raise ValueError("Unknown item.")
         base = dict(title=self.items[iid].title if iid in self.items else own["title"] if own else str(old.get("title", iid))[:300])       # still readable if the entry ever leaves the catalogue
         for k, clean in (("owned", self._owned), ("wanted", self._wanted)):
-            if d.get(k) is not None: p[k][iid] = base | dict(added=_day(d[k], "added") or date.today().isoformat()) | clean(d[k])
+            if d.get(k) is not None: p[k][iid] = base | dict(added=_day(d[k], "added") or date.today().isoformat()) | (clean(d[k], old.get("photo")) if k == "owned" else clean(d[k]))
             else: p[k].pop(iid, None)
 
     def _custom(self, d):
@@ -120,9 +136,10 @@ class Profiles:
         if not r["title"]: raise ValueError("Give the item a name.")
         return r
 
-    def _owned(self, d):
+    def _owned(self, d, had=None):
+        """had: the photo this item already has. Its file can be away for a moment, while a folder syncs, and an edited note is no reason to forget it."""
         ph = d.get("photo")
-        if ph and not (re.fullmatch(r"[0-9a-f]{32}\.jpg", str(ph)) and (self.photos / ph).is_file()): ph = None
+        if ph and ph != had and not (re.fullmatch(r"[0-9a-f]{32}\.jpg", str(ph)) and (self.photos / ph).is_file()): ph = None
         r = dict(qty=_int(d.get("qty"), 1, 9999, "number of copies") or 1, keep=_int(d.get("keep"), 1, 9999, "number of copies to keep") or 1, condition=_text(d, "condition", 60), paid=_money(d, "paid", "price"), value=_money(d, "value", "estimate"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"),
                  acquired=_day(d, "acquired"), note=_text(d, "note", 1000), photo=ph)
         return r
@@ -130,17 +147,44 @@ class Profiles:
     def _wanted(self, d):
         return dict(priority=_pick(d.get("priority") or "normal", ["high", "normal", "low"], "priority"), most=_money(d, "most", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"), note=_text(d, "note", 1000))
 
+    def review(self, d: dict) -> dict:
+        """Someone's answer to one question under "For your review". It is only kept here: the catalogue never reads it."""
+        p = self.get(d["profile"]); iid, mine, new = str(d.get("id")), p.pop("reviews", {}), self._review(d); mine.pop(iid, None)
+        if new["answer"] or new["note"]: mine[iid] = new
+        if len(mine) > MAX_REVIEWS: raise ValueError("Unknown question.")
+        return self._write(p | (dict(reviews=mine) if mine else {}))          # a profile without answers stays as it was before there were any
+
+    def _review(self, d):
+        if not ASKED.fullmatch(str(d.get("id"))): raise ValueError("Unknown question.")
+        return dict(name=_text(d, "name", 300), answer=_pick(d.get("answer") or "", ANSWERS, "answer"), note=_text(d, "note", 1000), on=_day(d, "on") or date.today().isoformat())
+
     def photo(self, d: dict, images: list[bytes]) -> dict:
         """Adds, replaces or removes the owner's photo. It is saved again as a plain JPEG, which drops the location and camera details."""
         p = self.get(d["profile"]); r = p["owned"].get(d["item"])
         if not r: raise ValueError("Add the item to the collection first.")
         old, r["photo"] = r.get("photo"), None
-        if images:
-            self.photos.mkdir(parents=True, exist_ok=True); r["photo"] = uuid.uuid4().hex + ".jpg"
-            b = io.BytesIO(); Image.fromarray(decode(images[0], 1000)[..., ::-1]).save(b, "JPEG", quality=88); (self.photos / r["photo"]).write_bytes(b.getvalue())
+        if d.get("back"):
+            r["photo"] = self.store.earlier(p["id"], d["item"])
+            if not r["photo"]: raise ValueError("The earlier photo is no longer kept.")
+        elif images:
+            r["photo"] = uuid.uuid4().hex + ".jpg"; b = io.BytesIO(); Image.fromarray(decode(images[0], 1000)[..., ::-1]).save(b, "JPEG", quality=88); self.store.add(b.getvalue(), r["photo"])
         self._write(p)
-        if old and not any(r.get("photo") == old for q in self.all() for r in q["owned"].values()): (self.photos / Path(old).name).unlink(missing_ok=True)       # a profile brought in from a backup can share it
-        return p
+        if not r["photo"]:
+            if first := self.store.earlier(p["id"], d["item"]): self._forget(p["id"], d["item"], first)
+            if old: self._forget(p["id"], d["item"], old)
+        self.store.remember(p["id"], d["item"], old if r["photo"] else None)
+        return p          # a photo that was replaced stays until the version that shows it is no longer the one before, and at least a day
+
+    def earlier(self, d: dict) -> dict: return dict(photo=self.store.earlier(self.get(d["profile"])["id"], str(d["item"])))
+
+    def _forget(self, pid, item, photo):
+        """Taking a photo out means it should be gone, so the version kept for recovery loses it too. Replacing one keeps the old picture for that version."""
+        f = self._path(pid).with_suffix(".bak")
+        try:
+            was = json.loads(f.read_text(encoding="utf-8")); r = was["owned"].get(item)
+            if r and r.get("photo") == photo: r["photo"] = None; files.write(f, json.dumps(was, ensure_ascii=False, indent=1))
+        except (OSError, ValueError, KeyError, AttributeError): pass
+        self.store.erase(photo)
 
     def _look(self, d):
         """How a binder looks. front is the item on the cover when cover is "one"."""

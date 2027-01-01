@@ -21,7 +21,7 @@ FAMILY = {"playingcard": r"playing cards?|\bpoker\b|hanafuda|トランプ|花札
           "arcade": r"\bfrienda|フレンダ|\bmezastar|\bbattrio|\bga-?ol[eé]|\btretta|メザスタ|バトリオ|ガオーレ|トレッタ",
           "plush": r"\bplush|pok[eé] ?dolls?\b|sitting cut|\bkuttari|\bstuffed|squishmallow|ぬいぐるみ|build-a-bear", "toy": r"\btoys?\b|pok[eé]dex|electronic|ロボット|おもちゃ",
           "figure": r"\bzukan fig|tm collection|わざマシンコレクション|\bmoncoll|\bmonster collection|pok[eé]mon (?:anime |character )?kids|\bfigures?\b|kit model|\bplamon\b|ポケモンキッズ|モンコレ", "coin": r"battling coin|\bcoins?\b", "tcg": r"\btcg\b|trading card game|ポケモンカード|ポケカ|black star|shadowless|1st edition", "snack": r"daiichi|第一パン|デコキャラ|ポケモンパン|bread sticker|\bdunkin\b|\bkellogg|\bdanone\b|\blactantia\b|black diamond|betty crocker|pok[eé]mon rolls|action 3d|town dragon"}
-ALSO = {"promo": {"pokepark", "tcg"}, "jbase": {"tcg"}, "tcg": {"jbase", "promo", "pokepark"}, "topsun": {"sealgum"}, "merlin": {"topps"}, "topps": {"merlin"}}       # one name used for neighbouring families
+ALSO = {"carddass": {"other"}, "promo": {"pokepark", "tcg"}, "jbase": {"tcg"}, "tcg": {"jbase", "promo", "pokepark"}, "topsun": {"sealgum"}, "merlin": {"topps"}, "topps": {"merlin"}}       # one name used for neighbouring families
 TRAITS = {"miscut": r"mis-?cut|裁断ミス|断裁ずれ|裁断ずれ"}
 
 

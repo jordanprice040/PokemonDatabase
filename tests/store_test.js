@@ -17,6 +17,11 @@ if (c) {
   const f = JSON.parse(backup), no = (m, x) => assert.throws(() => Store.readBackup(typeof x === 'string' ? x : JSON.stringify(x), ctx), m)
   no(/not a backup/, 'nonsense'); no(/not a backup/, { profiles: [] }); no(/newer version/, { ...f, version: 2 }); no(/damaged/, { ...f, photos: { '../x.jpg': '/9g=' } }); no(/damaged/, { ...f, photos: { ['0'.repeat(32) + '.jpg']: btoa('<svg>') } })
   for (const bad of [{ colour: 'red"><img>' }, { binders: [{ name: 'x', id: '"><img>' }] }, { owned: { x: { qty: 'many' } } }, { custom: { '<b>': { title: 'x' } } }]) no(/./, { ...f, profiles: [{ ...f.profiles[0], ...bad }] })
+  // A photo an item names has to be in the file, whatever is saved here under that name.
+  const gone = (...refs) => JSON.stringify({ ...f, lost: [], photos: {}, profiles: refs.map(photo => ({ ...f.profiles[0], name: 'Second', owned: { x: { title: 'A card', photo } } })) }), here = { ...ctx, hasPhoto: () => true }
+  for (const ref of ['a'.repeat(32) + '.jpg', '../../app.py', 5, ['x'], { x: 1 }]) assert.throws(() => Store.readBackup(gone(ref), here), e => e.code === 'missing-photos' && /photo of "A card" in "Second" is not in the file\. Nothing was brought in/.test(e.message))
+  assert.throws(() => Store.readBackup(gone('x', 'y'), here), /and 1 more photo is not/); assert.throws(() => Store.readBackup(gone('x', 'y', 'z'), here), /and 2 more photos are not/)
+  const rest = Store.readBackup(gone('a'.repeat(32) + '.jpg', null), here, null, true); assert.deepEqual([rest.lost, ...rest.profiles.map(p => p.owned.x.photo)], [1, null, null])
   const newer = Store.readBackup(JSON.stringify({ ...f, profiles: [{ ...f.profiles[0], theme: 'dark' }] }), ctx).profiles[0]; assert.equal(newer.theme, 'dark')      // kept for a newer version
 }
 const m = parts && Catalogue.merge(parts, names)

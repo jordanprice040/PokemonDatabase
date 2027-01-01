@@ -7,3 +7,4 @@
 .ask{background:var(--soft);border-radius:var(--r);padding:18px 20px}.ask h3,.guide .say h3{font-size:22px;margin-bottom:6px}.opts{display:grid;gap:8px;margin-top:14px}.opts button{text-align:left;min-height:48px}.opts.alt{display:flex;flex-wrap:wrap}.opts.alt button{background:none;color:var(--ink)}.gform{max-width:420px;margin-top:14px}.gform .err:empty{display:none}
 #guide .said{margin-bottom:18px}#guide .said b{overflow-wrap:anywhere}#linename:focus-visible,#g-q:focus-visible{outline:none}
 .sheet dd .quiet{text-align:left}
+#guide summary{cursor:pointer;padding-block:10px}

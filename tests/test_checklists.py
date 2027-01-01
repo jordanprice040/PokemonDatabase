@@ -6,6 +6,7 @@ from finder import names
 from finder.checklists import load
 from finder.schema import Collectible, Fact, Listing, load_all
 from finder.engine import Engine, EXACT, PROBABLE, SHOWN
+from finder.profiles import ASKED
 import pytest
 LIST = [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(ROOT / f"data/{n}.txt")]
 
@@ -13,8 +14,8 @@ LIST = [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(ROO
 def test_checklists_are_sound():
     assert len(LIST) > 21_000 and len({c.id for c in LIST}) == len(LIST)
     assert not any(c.images for c in LIST)                                          # facts only, so never matched to a photo
-    assert all(f.source.startswith("https://") for c in LIST for f in c.facts.values())
-    assert not {f.status for c in LIST for f in c.facts.values()} - {"documented", "reported"}
+    assert all(s.startswith("https://") or s == "owner" for c in LIST for f in c.facts.values() for s in [f.source, *f.also])
+    assert all((f.status == "hand_checked") == (f.source == "owner") and f.status in ("documented", "reported", "hand_checked") for c in LIST for f in c.facts.values())
 
 
 def test_a_bad_line_is_refused(tmp_path):
@@ -53,7 +54,7 @@ def test_listing_for_an_unpictured_item(eng):
 
 def test_pages_for_catalogue_and_review(svc):
     c = svc.catalog(); assert len(c["items"]) == len(svc.engine.items) and sum(s["count"] for s in c["sets"]) == len(c["items"])
-    u = svc.unsure(); assert u and all(set(r) >= {"group", "name", "known", "why", "settle", "url"} for r in u)
+    u = svc.unsure(); assert u and all(set(r) >= {"id", "group", "name", "known", "why", "settle", "url"} for r in u); assert len({r["id"] for r in u}) == len(u) and all(ASKED.fullmatch(r["id"]) for r in u)
     assert svc.item("tazo3d-1")["title"] and pytest.raises(ValueError, svc.item, "nope")
 
 
@@ -90,7 +91,8 @@ def test_second_sources(tmp_path):
 def test_what_still_rests_on_bulbapedia():
     by = {c.id: c for c in LIST}
     assert by["topsun97-7-blue"].bulbapedia() == by["topsun97-7-green"].bulbapedia() == "none"
-    assert by["carddass97p3-4"].get("card_number") == "004" and by["carddass97p3-4"].bulbapedia() == "some"      # which part it is in rests on Bulbapedia
+    assert by["carddass97p3-4"].get("card_number") == "004" and by["carddass97p3-4"].bulbapedia() == "none"      # a second list now says which part it is in
+    assert by["mc2-1"].bulbapedia() == "some"      # the name has a second source, the series rests on Bulbapedia
     arcade = next(c for c in LIST if c.id.startswith("battrio01-")) if any(c.id.startswith("battrio01-") for c in LIST) else None
     assert arcade is None or arcade.bulbapedia() == "all" and arcade.get("year") == "2007"
     d = by["topsun97-7-blue"].to_dict(); assert d["bulbapedia"] == "none" and d["facts"]["year"]["also"]
@@ -139,7 +141,54 @@ def test_official_cards_from_other_lists():
     """tcg_more.txt: cards the main list lacks. Their versions are unknown, and each links to the page it was read on."""
     from finder.tcg import load as cards
     root = Path(__file__).resolve().parent.parent; c = cards(root / "data/tcg_more.txt"); by = {x.id: x for x in c}
-    assert len(by) == len(c) > 4000 and all(x.bulbapedia() == "none" and "finish" in x.unknown_fields() for x in c)
+    assert len(by) == len(c) > 5300 and all(x.bulbapedia() == ("all" if "bulbagarden" in x.facts["set_name"].source else "none") and "finish" in x.unknown_fields() for x in c)
     a = by["tcg-ja-s1w-001"]; assert (a.title.split(",")[0], a.get("character"), a.get("card_number"), a.get("language")) == ("Roselia 001/60", "Roselia", "001/60", "Japanese") and "serebii.net" in a.facts["character"].source
     assert by["tcg-en-smp-sm30a"].get("card_number") == "SM30a" and by["tcg-en-sm2-121a"].title.startswith("Choice Band 121a")
+    assert by["tcg-ja-adv3-047"].get("card_number") == "047/54" and not by["tcg-ja-dp1a-001"].get("card_number") and "isn't printed" in by["tcg-ja-dp1a-001"].notes       # Japanese DP cards have no number of their own
     assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")
+
+
+def test_sealdass_part_1_follows_its_printed_list_card():
+    seals = [c for c in LIST if c.id.startswith("sealdass") and c.get("set_name") == "Part 1"]
+    assert len(seals) == 48 and sum("mini seals" in c.get("product") for c in seals) == 5                       # 43 seals and 5 sheets
+    by = {c.id: c for c in LIST}; assert by["sealdass2-6"] in seals and by["sealdass-105"].facts["year"].source == "owner"
+    assert not any(by[f"sealdass-{n}"].get("set_name") for n in (26, 39, 65, 87))
+
+
+def test_trainer_cards_are_not_named_after_a_pokemon_inside_their_name():
+    """キャンプファイヤー ends in ファイヤー (Moltres) and is the Trainer card Kindler. The ids stay as they were."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}
+    for iid, title, who in (("tcg-ja-s9-092-normal", "Kindler (キャンプファイヤー) 092/100", None), ("tcg-ja-sm10-086-normal", "Pokémon Fan Club (ポケモンだいすきクラブ) 086/95", None), ("tcg-ja-sm9b-048-normal", "Green's Exploration (ブルーの探索) 048/54", None),
+                            ("tcg-ja-s10a-063-reverse", "Arc Phone (アルセウスフォン) 063/71", None), ("tcg-ja-sm1s-056-normal", "Rotom Dex (ロトム図鑑) 056/60", "Rotom"), ("tcg-ja-s6k-017-holo", "Arctovish (ウオチルドンV) 017/70", "Arctovish"), ("tcg-ja-s9-014-holo", "Charizard (リザードンV) 014/100", "Charizard")):
+        assert cards[iid].title.startswith(title) and cards[iid].get("character") == who
+    assert all(c.get("language") == "Japanese" and "game.watch.impress.co.jp" in c.facts["language"].source for i, c in cards.items() if i.startswith("scaleworld"))
+
+
+def test_a_corrected_name_keeps_the_id_it_was_saved_under(tmp_path):
+    """Collections store ids, and the id of a number that can't be counted up holds the name. "New {was Old}" corrects the name only."""
+    from finder.checklists import load
+    head = "@ x | arcade | https://example.org/ | Pick,\n= product X\n"
+    (tmp_path / "old.txt").write_text(head + "7★: Impidimp\n8: Impidimp\n", encoding="utf-8"); (tmp_path / "new.txt").write_text(head + "7★: Morgrem {was Impidimp}\n8: Morgrem {was Impidimp}\n", encoding="utf-8")
+    old, new = load(tmp_path / "old.txt"), load(tmp_path / "new.txt")
+    assert [c.id for c in old] == [c.id for c in new] == ["x-7-star-impidimp", "x-8"] and [c.get("character") for c in new] == ["Morgrem", "Morgrem"] and new[0].title == "Pick Morgrem 7★"
+
+
+def test_names_corrected_from_the_makers_pictures_and_other_lists():
+    """What the first list had wrong, settled on 31 December 2026 by the maker's own picture or by two sources that agree. Ids stay."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}
+    for iid, who, art in (("frienda12-1-2-043", "Orthworm", None), ("frienda15-1-5-024", "Glaceon", None), ("frienda15-1-5-025", "Leafeon", None), ("frienda25-2-5-040", "Impidimp", None), ("frienda25-2-5-041-star-impidimp", "Morgrem", None),
+                          ("frienda33-3-3-059-star-slowpoke", "Slowpoke", "Galarian Slowpoke"), ("ga-ole02-02-042", "Greninja", "Ash-Greninja"), ("zukandp12-3", "Piplup / Pikachu / Pichu", None), ("zukandp10-4", "Misdreavus / Mismagius / Shuckle", None),
+                          ("zukanbw3-2", "Pansage / Simisage", None)):
+        assert cards[iid].get("character") == who and (art is None or cards[iid].get("artwork") == art), iid
+    assert [cards[f"tcg-ja-s8-{n}-holo"].title.split(" ")[0] for n in range(126, 130)] == ["パワータブレット", "トレーニングコート", "基本草エネルギー", "基本炎エネルギー"] and cards["tcg-ja-dp6-086"].title.startswith("Energy Link") and cards["tcg-ja-sm7a-069-holo"].get("card_number") == "069/60"
+    assert sum(i.startswith("ga-olegr2-") for i in cards) == 64 and sum(i.startswith("mcms-") for i in cards) == 60 and sum(i.startswith("mezastar") for i in cards) == 1361
+
+
+def test_spanish_sets_and_announced_monster_collection_figures():
+    """Read on 31 December 2026. What a source leaves open stays out of the facts: the year of the Roks, and numbers the page doesn't give."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}; n = lambda key: sum(i.startswith(key + "-") for i in cards)
+    assert {k: n(k) for k in ("capses", "capsesslam", "staks02", "roksch", "rokschip", "chapses", "blixes", "mtazochip", "mtazomat", "tazovol", "tazoattack", "tazoes2b", "tazoesgr", "tazostick", "tazostickun", "gigan1", "gigan4g", "kelloggses")} == dict(
+        capses=189, capsesslam=30, staks02=250, roksch=50, rokschip=40, chapses=40, blixes=40, mtazochip=50, mtazomat=40, tazovol=50, tazoattack=45, tazoes2b=100, tazoesgr=51, tazostick=35, tazostickun=35, gigan1=20, gigan4g=40, kelloggses=10)
+    assert cards["capses-242"].get("character") == "Blissey" and cards["tazoes2b-151"].get("character") == "Mewtwo"
+    assert all("year" not in c.facts for i, c in cards.items() if i.startswith(("roksch-", "rokschip-", "tazoesgr-"))) and "card_number" not in cards["mtazochip-1"].facts
+    assert cards["mcl27-ml-28"].get("year") == "2027" and "before release" in cards["mcl27-ml-28"].notes and n("mcex27") == 5 and n("mc30set") == 18

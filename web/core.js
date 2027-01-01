@@ -1,7 +1,10 @@
 // Search, sorting and binder layout. No page code here, so tests/core_test.js can run it on its own.
 const Core = (() => {
   // Accents, quotes and apostrophes don't count: a phone types Misty’s where the catalogue may say Misty's.
-  const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘ʼ`´"“”]/g, '')
+  // Hiragana reads as katakana, and wide or narrow Japanese forms (Ｐ, ﾋﾟ) as the usual ones.
+  const norm = s => { s = String(s ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’‘ʼ`´"“”]/g, ''); return /[ぁ-ゖ]/.test(s) ? s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96)) : s }
+  // A name written without its spaces and marks: hooh, mrmime, porygonz.
+  const joined = s => norm(s).replace(/[^a-z0-9]+/g, '')
   const collate = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
   const REGIONS = [[151, 'Kanto'], [251, 'Johto'], [386, 'Hoenn'], [493, 'Sinnoh'], [649, 'Unova'], [721, 'Kalos'], [809, 'Alola'], [905, 'Galar and Hisui'], [1025, 'Paldea']]
   const region = d => REGIONS.find(r => d <= r[0])?.[1] ?? 'Newer Pokémon'
@@ -14,8 +17,9 @@ const Core = (() => {
       return make({ id, title, s, pic, dex, kind: c.kinds[kind], line: c.lines[line], year, number, lang: c.languages[lang], set: set.name, bulba, more: c.details?.[more] }, c, set.maker, once)
     })
   }
+  const spelt = (en, ja, once) => { const s = once(en + ' ' + ja), t = /[^a-z ]/i.test(en) || en.includes(' ') ? joined(en) : ''; return t && !s.includes(t) ? s + ' ' + t : s }
   function make(i, c, maker = '', once = norm) {
-    const k = [norm(i.title), once(i.set || ''), once(maker), ...i.dex.map(d => once(c.names[d - 1] + ' ' + c.names_ja[d - 1]))].join(' ')
+    const k = [norm(i.title), once(i.set || ''), once(maker), ...i.dex.map(d => spelt(c.names[d - 1], c.names_ja[d - 1], once))].join(' ')
     return { ...i, line: i.line || null, set: i.set || null, year: i.year || null, number: i.number || null, poke: i.dex.length ? c.names[i.dex[0] - 1] : null, k, w: ` ${words(k).join(' ')} ` }
   }
   const words = k => k.split(/[^a-z0-9]+/).filter(Boolean).map(x => x.replace(/^0+(?=\d)/, ''))
@@ -59,14 +63,22 @@ const Core = (() => {
 
   const KEY = { dex: i => i.dex[0] ?? null, pokemon: i => i.poke, name: i => i.title, number: i => i.number, year: i => i.year, kind: i => i.kind, line: i => i.line, set: i => i.set, added: i => i.added ?? null, priority: i => i.priority ?? null }
   const cmp = (a, b) => typeof a === 'number' && typeof b === 'number' ? a - b : collate.compare(a, b)
+  // Each different text gets its place in the order once, and items are then compared by place. A rough order by plain characters comes first,
+  // because the exact comparison is slow and sorting what is nearly in order needs few of them. The places are kept while they cover the texts asked for.
+  const placed = {}, rough = v => v.toLowerCase().replace(/\d+/g, d => d.padStart(6, '0'))
+  function places(k, vs) {
+    const was = placed[k]; if (was && vs.every(v => was.has(v))) return was
+    const all = [...new Set(vs)].map(v => [rough(v), v]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(x => x[1]).sort(cmp), m = new Map; let r = 0
+    all.forEach((v, i) => m.set(v, i && cmp(all[i - 1], v) ? ++r : r)); if (all.length > 500) placed[k] = m; return m
+  }
   // Unknown values go last whichever way the order runs. Ties fall back to Pokédex number, set, item number, then name.
   function sort(items, by, desc = false) {
-    // Comparing text is slow, so each different value is put in order once and then compared by its place.
-    const place = {}, at = k => place[k] ||= (() => { const vs = [...new Set(items.map(KEY[k]))].filter(v => v != null).sort(cmp), m = new Map; let r = 0; vs.forEach((v, i) => m.set(v, i && cmp(vs[i - 1], v) ? ++r : r)); return m })()
-    const big = items.length > 500, val = (k, i) => { const v = KEY[k](i); return v == null || !big || typeof v === 'number' ? v : at(k).get(v) }
-    const one = (k, dir) => (a, b) => { const x = val(k, a), y = val(k, b); return x == null ? (y == null ? 0 : 1) : y == null ? -1 : dir * cmp(x, y) }
-    const chain = [one(by, desc ? -1 : 1), ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name']).filter(k => k !== by).map(k => one(k, 1))]
-    return [...items].sort((a, b) => { for (const c of chain) { const r = c(a, b); if (r) return r } return 0 })
+    const keys = [by, ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name']).filter(k => k !== by)], big = items.length > 500
+    const cols = keys.map((k, c) => { const vs = items.map(KEY[k]); if (!big || c && k === 'name') return vs; const t = vs.filter(v => typeof v === 'string'); if (!t.length) return vs; const m = places(k, t); return vs.map(v => typeof v === 'string' ? m.get(v) : v) })      // names only settle the last few ties, so they are compared as they are
+    return items.map((_, i) => i).sort((a, b) => {
+      for (let c = 0; c < cols.length; c++) { const x = cols[c][a], y = cols[c][b]; if (x === y) continue; if (x == null) return 1; if (y == null) return -1; const r = cmp(x, y); if (r) return c || !desc ? r : -r }
+      return a - b
+    }).map(i => items[i])
   }
   function search(items, f, has) {
     const hits = filter(items, f, has)
@@ -235,6 +247,23 @@ const Core = (() => {
     put(rec(0x06054b50, [[0, 2], [0, 2], [list.length, 2], [list.length, 2], [at - start, 4], [start, 4], [0, 2]])); const all = new Uint8Array(at); let o = 0; for (const b of out) { all.set(b, o); o += b.length } return all
   }
 
-  return { progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  // A list to send to other collectors. Only the item, its condition, the spare copies and a high priority go in: never prices, notes, dates or photos.
+  // rows are { item, rec, list }, already in the order they should appear. Sets keep that order, each named once.
+  function trade(rows) {
+    const part = list => { const m = new Map; for (const { item: i, rec: r, list: l } of rows) if (l === list) { const k = i.set || i.line || 'Other items'; if (!m.has(k)) m.set(k, []); const no = i.number && !norm(i.title).includes(norm(i.number)) ? `, No. ${i.number}` : '', c = spare(r); m.get(k).push({ id: i.id, text: String(i.title).replace(/\s+/g, ' ') + no, note: (list === 'owned' ? [c > 1 && `${c} spare`, String(r.condition || '').replace(/\s+/g, ' ')] : [r.priority === 'high' && 'most wanted']).filter(Boolean).join(', ') }) } return [...m] }
+    return { have: part('owned'), want: part('wanted') }
+  }
+  function tradeText(t, head, note = '') {
+    const part = (name, sets) => sets.length ? `\n${name}\n` + sets.map(([s, l]) => `\n${s}\n${l.map(x => `- ${x.text}${x.note ? ` (${x.note})` : ''}\n`).join('')}`).join('') : ''
+    return `${head}\n${note ? note + '\n' : ''}${part('FOR TRADE', t.have)}${part('LOOKING FOR', t.want)}`
+  }
+
+  // The Pokémon a typed name means, in English or Japanese, or null.
+  function named(t, names, ja = []) {
+    const q = norm(t).trim(); if (!q) return null; let at = names.findIndex(x => norm(x) === q); if (at < 0) at = ja.findIndex(x => norm(x) === q)
+    if (at < 0) { const j = joined(t), hits = j ? names.map((x, i) => joined(x) === j ? i : -1).filter(i => i >= 0) : []; if (hits.length === 1) at = hits[0] }        // "nidoran" could be either one
+    return at < 0 ? null : at + 1
+  }
+  return { trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core

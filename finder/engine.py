@@ -8,6 +8,7 @@ If one lookalike is still standing, the answer is INSUFFICIENT and names the pho
 from __future__ import annotations
 from pathlib import Path
 from . import claims as C, vision as V
+from .browse import CARD, DISC, FIGURE, PLUSH, STICKER, TCG, kind
 from .names import characters
 from .layouts import LABEL, PATTERN_BACK, REGION_FIELD
 from .schema import Collectible, Listing
@@ -15,6 +16,12 @@ import re
 
 EXACT, PROBABLE, LOOKALIKE, INSUFFICIENT, UNRELATED = "exact", "probable", "lookalike", "insufficient", "unrelated"
 FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the other) to be more than a close call
+ALIKE = .5       # below this, a front shares points with the reference but not its picture. Drawn photos of the right card gave .63 and more, real photos of another one .37 and less
+STRANGE = .2     # with more of the front than this unaccounted for, it is another picture. The right card gave up to .09, another card in the same frame .31 and more
+DIFFERS = .015   # with one connected part this large showing other detail, it is another picture. The right card gave 0 in even light, another card in the same frame .018 and more
+UNSEEN = .2      # with more of the front than this under glare, in the dark or out of the photo, what is left can't speak for it
+PLAIN = ("not holo", "no foil", "embossed", "flocked")        # finishes that don't shine. Any other finish on file is taken for foil
+BORDER_OFF = 60  # a border this far from the reference colour (0 to 255) is another colour, not another light
 SHOWN = 40       # unpictured entries listed at once for a text search
 FEW = {"the", "and", "with", "for", "card", "cards", "sticker", "stickers", "pokemon", "pokémon", "japanese", "vintage", "rare", "version", "from", "set"}
 WORD = re.compile(r"[a-z0-9é'♀♂]+|[ぁ-んァ-ヶー一-龠]{2,}")
@@ -23,6 +30,19 @@ ASK = {"back": "a photo of the back", "border": "a photo showing all four edges"
        "printing": "a sharp close-up of the lower right corner", "marks": "a sharp close-up of the lower left corner",
        "finish": "your own check of the foil pattern, which this app can't judge yet", "language": "a sharp photo of the text"}
 
+# What sets versions of one item apart, and the photo that shows it, for items known only by a picture of their front.
+NO_NUMBER = "none printed"
+APART = ("back", "border", "card_number", "printing", "marks", "finish", "copyright_year", "size", "language", "artwork", "maker", "year")
+MORE = {"copyright_year": "a sharp close-up of the copyright line", "size": "a photo with a ruler or an ordinary card beside it", "maker": "a sharp close-up of the maker's name", "year": "a sharp close-up of the copyright line and small print"}
+PRINTING = [(("1st edition",), "a sharp close-up of the left side under the picture, where a 1st edition stamp would be"), (("shadowless",), "a close-up of the right edge of the picture frame, for its shadow"),
+            (("copyright", "shadowless"), "a sharp close-up of the copyright line at the bottom"), (("logo",), "a sharp close-up of the maker's logo"), (("edges", " border"), "a photo of all four edges"), (("rarity",), "a sharp close-up of the lower right corner"),
+            (("number",), "a sharp close-up of the card number"), (("brand", "トップ"), "a sharp close-up of the maker's name"), (("version",), "a photo showing the border, and one of the back"), (("year on the front", "no year"), "a sharp photo of the bottom edge"), (("gold name", "plain name"), "a sharp close-up of the name")]
+
+
+def shines(c) -> bool:
+    """Whether the finish on file throws other colours at every angle. "not holo, cosmos pattern" is a plain card."""
+    f = c.get("finish"); return bool(f) and not f.startswith(PLAIN)
+
 
 def name(field): return {"card_number": "card number", "printing": "printing", "marks": "stamp or logo", "finish": "foil pattern", "border": "border",
                          "back": "back", "language": "language", "artwork": "artwork"}.get(field, field)
@@ -30,7 +50,7 @@ def name(field): return {"card_number": "card number", "printing": "printing", "
 
 class Engine:
     def __init__(self, catalog: list[Collectible], root: Path, library=None):
-        self.library = library          # the owner's private pictures, see library.py
+        self.library = library; self._fronts = None         # the owner's private pictures, see library.py, and which entries share a front
         self.items = {c.id: c for c in catalog}; self.refs = {}
         self.pictured = [c for c in catalog if c.images]; self.unpictured = [c for c in catalog if not c.images]
         self.who = {c.id: set(characters(c.get("character") or c.get("artwork") or "")) for c in catalog}
@@ -92,7 +112,7 @@ class Engine:
             out = "a" if view["ink"] == x else "b" if view["ink"] == y else view["ink"]
             if out in ("a", "b"): view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set()).add("back")
             return {"back": "neither" if out not in ("a", "b", "unclear") else out}
-        foil = bool(a.get("finish") or b.get("finish"))
+        foil = shines(a) or shines(b)
         res = V.compare(view["regs"][a.id], self.refs[a.id, face], self.refs[b.id, face], a.layout, face, view["blur"], skip=("art",) if foil else ())
         got: dict[str, set] = {}; firm = view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set())
         for r, v in res.items():
@@ -131,31 +151,84 @@ class Engine:
                     photos=[dict(face=v["face"] or ("front" if v.get("private") else None), blur=v.get("blur"), number_read=(v.get("number") or [None])[0]) for v in views])
 
     def _from_library(self, views, said):
-        """Photos that no card reference explains, held against the owner's private pictures. Never better than probable."""
-        won, open_, lost, unlike = {}, {}, {}, {}
+        """Photos that no card reference explains, held against the owner's private pictures. Never better than probable.
+
+        A picture proves which design it is, not which version. So every version with the same front stays possible, whether it has a picture of
+        its own or not, unless its own picture shows a difference the photo clearly doesn't have.
+        """
+        won, open_, lost, unlike, seen = {}, {}, {}, {}, []
         for v in views:
             hits = self.library.find(v["photo"]); v["private"] = bool(hits)
+            if hits: seen.append({h["id"] for h in hits})
             for h in hits:
-                rivals = [o for o in hits if o is not h and o["id"] not in h["beats"]]; beaten = next((o for o in hits if h["id"] in o["beats"]), None)
+                rivals = [o["id"] for o in hits if o is not h and o["id"] not in h["beats"]]; beaten = next((o for o in hits if h["id"] in o["beats"]), None)
                 if beaten: lost.setdefault(h["id"], (h["points"], beaten["id"]))
-                elif rivals: open_.setdefault(h["id"], (h["points"], rivals[0]["id"]))
+                elif rivals: open_.setdefault(h["id"], [h["points"], {}])[1].update(dict.fromkeys(rivals))
                 else: won[h["id"]] = max(won.get(h["id"], 0), h["points"]); unlike[h["id"]] = unlike.get(h["id"], True) and h["unlike"]
-        rows = []; mixed = {"mixed": dict(item="", fields=["artwork"], ask="photos of one card at a time")} if len(won) > 1 else {}
-        for iid, n in won.items():
-            c = self.items[iid]; flags = ["Matched to the maker's picture of the design, not to a printed copy. Print, foil, back and condition were not checked."]; contra = []
-            need = dict(mixed)
-            if unlike[iid]: need["other_version"] = dict(item="", fields=["artwork"], ask="a sharp photo without glare, and compare the background and name label with the picture"); flags.insert(0, "Parts of the photo don't look like this picture. The same drawing is often reused in another series, so this may be a different sticker.")
+        torn = {i for i in won if i in lost or i in open_}          # one photo says yes and another says no, or can't say
+        apart = len(won) > 1 or any(i not in s for i in won for s in seen); mixed = dict(item="", fields=["artwork"], ask="photos of one item at a time") if apart else None
+        left = won | {i: n for i, (n, _) in open_.items() if i not in won}
+        kin = {i: [o for o in self._same_front(self.items[i]) if o.id not in lost or o.id in left] for i in left}
+        rows, shared = [], {}; plain = "Matched to the maker's picture of the design, not to a printed copy. Print, foil, back and condition were not checked."
+        for iid, n in left.items():
+            c = self.items[iid]; flags, contra, need, open_fields = [plain] if iid in won else [], [], {}, set()
+            if mixed and iid in won: need["mixed"] = dict(mixed)
+            if unlike.get(iid): need["other_version"] = dict(item="", fields=["artwork"], ask="a sharp photo without glare, and compare the background and name label with the picture"); flags.insert(0, "Parts of the photo don't look like this picture. The same drawing is often reused in another series, so this may be a different one.")
+            rivals = {o.id: o for o in kin[iid]} | {o: self.items[o] for o in (open_[iid][1] if iid in open_ else ()) if o in left}
+            if iid in torn and not rivals: need["torn"] = dict(item="", fields=["artwork"], ask=self._whole(c)); flags.append("Your photos don't agree with each other about this one.")
+            for o in rivals.values():
+                diff = self._apart(c, o); open_fields.update(diff); need[o.id] = dict(item=o.title, fields=diff or ["artwork"], ask=self._settles([c, o]))
+                if o.id not in left: shared.setdefault(o.id, (n, iid))
             if said["character"] and self.who[iid] and said["character"] not in self.who[iid]: flags.append(f"The text names {said['character']}, but the photo shows {c.get('character')}.")
             for f, x in said["fields"].items():
-                if c.get(f) and self._differs(f, c.get(f), x): contra.append(dict(field=f, text=f"The text says {x}; this item is {c.get(f)}.", source="text"))
+                if not c.get(f) or not self._differs(f, c.get(f), x): continue
+                if f in open_fields: flags.append(f"The text says {x}; this item is {c.get(f)}. The photo doesn't show which is right.")       # a title is a claim, so it can't close what the photo leaves open
+                elif iid in won: contra.append(dict(field=f, text=f"The text says {x}; this item is {c.get(f)}.", source="text"))
+                else: flags.append(f"The text says {x}; this item is {c.get(f)}.")
             rows.append(self._row(c, LOOKALIKE if contra else INSUFFICIENT if need else PROBABLE, n, [dict(field="artwork", text=f"Artwork lines up with the maker's picture ({n} matching points).", source="photo")], contra, need, flags))
-        for iid, (n, other) in open_.items():
-            if iid not in won: rows.append(self._row(self.items[iid], INSUFFICIENT, n, [dict(field="artwork", text=f"Artwork lines up with the maker's picture ({n} matching points).", source="photo")], [],
-                                                     {other: dict(item=self.items[other].title, fields=["artwork"], ask="a sharp, straight photo of the whole sticker")}))
         for iid, (n, other) in lost.items():
-            if iid not in won and iid not in open_: rows.append(self._row(self.items[iid], LOOKALIKE, n, [], [dict(field="artwork", text=f"Same or similar artwork, but the photo looks more like {self.items[other].title}.", source="photo")], {}))
-        for r in rows: r["item"]["private_picture"] = True
+            if iid not in left: rows.append(self._row(self.items[iid], LOOKALIKE, n, [], [dict(field="artwork", text=f"Same or similar artwork, but the photo looks more like {self.items[other].title}.", source="photo")], {}))
+        for oid, (n, iid) in shared.items():
+            o, c = self.items[oid], self.items[iid]; why = "The picture on file for this version did not line up well enough to rule it in or out." if oid in self.library else "There is no picture of this version."
+            rows.append(self._row(o, INSUFFICIENT, n, [dict(field="artwork", text=f"{why} It has the same front as {c.title}.", source="photo")], [], {iid: dict(item=c.title, fields=self._apart(c, o) or ["artwork"], ask=self._settles([c, o]))}))
+        still = [r for r in rows if r["verdict"] == INSUFFICIENT]
+        for r in still:          # one request that would settle all of them, not only the first pair
+            if len(still) > 1 and not {"mixed", "other_version", "torn"} & set(r["unresolved"]): r["ask"] = self._settles([self.items[x["id"]] for x in still])
+        for r in rows: r["item"]["private_picture"] = r["id"] in self.library
         return sorted(rows, key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"]))
+
+    def _same_front(self, c):
+        """Other versions of one numbered item, such as shadowless and 1st edition or a blue and a green back, whose front may be the same."""
+        def key(o, number): return o.family, o.get("product"), o.get("set_name"), o.get("language"), o.get("character") or o.get("artwork"), number
+        if self._fronts is None:
+            self._fronts = {}
+            for o in self.items.values():
+                if o.get("character") or o.get("artwork"): self._fronts.setdefault(key(o, o.get("card_number")), []).append(o)
+        n = c.get("card_number")
+        if not (c.get("character") or c.get("artwork")): return []
+        same = [o for o in self._fronts.get(key(c, n), ()) if o.id != c.id]
+        # without a number, only a recorded picture in common and a recorded difference make two entries versions of one item
+        if not n: return [o for o in same if o.get("artwork") and o.get("artwork") == c.get("artwork") and any(self._differs(f, c.get(f), o.get(f)) for f in ("back", "border", "printing", "marks", "finish"))]
+        if n != NO_NUMBER: same += self._fronts.get(key(c, NO_NUMBER), ())          # an error card without its number has the same picture too
+        return [o for o in same if not (o.get("artwork") and c.get("artwork") and o.get("artwork") != c.get("artwork"))]
+
+    def _apart(self, a, b): return [f for f in APART if self._differs(f, a.get(f), b.get(f))]
+
+    def _settles(self, items) -> str:
+        """The photo that would tell these apart, in words that fit what they are."""
+        fields = [f for f in APART if any(self._differs(f, items[0].get(f), o.get(f)) for o in items[1:])]; asks = []
+        if len({(o.family, o.get("character"), o.get("set_name")) for o in items}) > 1: fields = []          # different items, not versions of one
+        for f in fields:
+            have = " ".join(str(o.get(f)) for o in items).lower()
+            if f == "printing": asks += [t for words, t in PRINTING if any(w in have for w in words)] or ["sharp close-ups of the small print and the edges"]
+            elif f == "marks": asks.append("a sharp close-up of the grade or rank" if "grade" in have or "rank" in have else "sharp close-ups of anywhere a stamp or mark could be")
+            else: asks.append(ASK.get(f) or MORE.get(f))
+        asks = list(dict.fromkeys(a for a in asks if a)); return ", ".join(asks[:-1]) + " and " + asks[-1] if len(asks) > 1 else asks[0] if asks else self._whole(items[0])
+
+    @staticmethod
+    def _whole(c):
+        k = kind(c)
+        return "a clear photo of the whole toy and its tag" if k == PLUSH else "clear photos of the whole figure, its markings and its packaging" if k == FIGURE else f"a sharp, straight photo of the whole {'sticker' if k == STICKER else 'disc' if k == DISC else 'card' if k in (CARD, TCG) else 'piece'}"
 
     def _neighbours(self, cands, fronts):
         """Entries with no picture that a photo match can't rule out. An exact claim must not hide them."""
@@ -221,7 +294,8 @@ class Engine:
         by_text, neither, flags, once = False, set(), [], set()
         for ink in sorted({v["ink"] for v in seen if "ink" in v} - {"unclear", c.get("back")}):
             contra.append(dict(field="back", text="The photo shows a back colour that matches none of the known versions." if ink == "neither" else f"The photo shows a {ink} back. This item has {self._val(c, 'back')}.", source="photo"))
-        pics = self._distinct([v for v in seen if v["face"] == "front"], c.id)
+        looks = [(v, self._looks(c, v)) for v in seen if v["face"] == "front"]; how = {x for _, x in looks}
+        pics = self._distinct([v for v, x in looks if x == "same" or "same" not in how], c.id)
         for s in self.pictured:
             if s.id == c.id or s.family != c.family or not any(s.id in v["regs"] for v in seen): continue
             if fronts and not any(s.id in v["regs"] for v in fronts): continue       # a shared back does not make another character a rival
@@ -262,11 +336,19 @@ class Engine:
             if c.get(f) and self._differs(f, c.get(f), v):
                 if any(k["field"] == f and k["source"] == "photo" for k in sig): flags.append(f"The text says {name(f)} is {v}, but the photo shows {c.get(f)}.")
                 else: contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
-        if not contra: self._check_front(c, pics, contra, flags)
+        if {"same", "other"} <= how: need["mixed"] = dict(item="", fields=["artwork"], ask="photos of one card at a time")       # before anything a second card could contradict
+        elif not contra: self._check_front(c, pics, contra, flags, need)
         for v in seen:
             if v["face"] == "front":
-                odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if c.get("finish") else ())
+                odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if shines(c) else ())
                 if odd: flags.append("Something in the " + " and ".join(sorted(set(odd))) + " is not on the reference: possibly an unlisted stamp or version, or something covering the card.")
+        if not contra and "mixed" not in need and (how & {"other", "odd"} or "weak" in how and "same" not in how):
+            need["unlike"] = dict(item="", fields=["artwork"], ask="a sharp, straight photo of the front without glare or shadow"); flags.append("Some points line up, but part of the front doesn't look like the reference. It may be another item with the same frame or logo.")
+        elif not contra and how == {"hidden"}:
+            need["hidden"] = dict(item="", fields=["artwork"], ask="a photo of the whole front without glare or shadow"); flags.append("Too much of the front is hidden by glare or shadow, or is outside the photo.")
+        if pics and not set(V.regions(c.layout, "front")) - {"border", "art"}:       # a kind of card nobody has measured
+            if shines(c): need["unchecked"] = dict(item="", fields=["printing"], ask="close-ups of the lettering and small print, and compare them with the reference yourself"); flags.append("On this foil, only the outline of the picture was compared. A version with other lettering would look the same here.")
+            else: flags.append("The number and small print were not checked, because nobody has measured where they are on this kind of card.")
         for f in neither - {"border", "back"}: flags.append(f"The {name(f)} matches none of the known versions.")
         soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
         if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
@@ -280,19 +362,33 @@ class Engine:
         if not front and not contra: need.setdefault("front", dict(item="", fields=["artwork"], ask="a photo of the front"))
         return self._row(c, verdict, strength, sig, contra, need, flags)
 
-    def _check_front(self, c, pics, contra, flags):
+    def _looks(self, c, v) -> str:
+        """What one photo of the front says: "same"; "other", a part shows another picture; "odd", the colours are off; "weak", too blurred to tell; "hidden", too little to see."""
+        reg, ref = v["regs"][c.id], self.refs[c.id, "front"]; differs, unseen = V.held_against(v["photo"], reg, ref)
+        if differs > DIFFERS: return "other"
+        if not shines(c) and V.strange_share(reg, ref, c.layout, v["blur"]) > STRANGE: return "odd"
+        if V.likeness(reg, ref, v["blur"]) < ALIKE: return "weak"
+        return "hidden" if unseen > UNSEEN else "same"
+
+    def _check_front(self, c, pics, contra, flags, need):
         """Hold every named part of the front against this item's own reference, whether or not a lookalike is on file."""
-        seen: dict[str, list] = {}; own = V.norm_number(c.get("card_number"))
+        seen: dict[str, list] = {}; offs = []; own = V.norm_number(c.get("card_number"))
         for v in pics:
             res = V.check_regions(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"])
             for r, x in res.items(): seen.setdefault(r, []).append(x["state"])
+            if c.get("border") and (off := V.border_off(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"])) is not None: offs.append(off)
             seen.setdefault("border", []).append("ok" if V.border_seen(v["regs"][c.id], c.layout) else "hidden")
             if v["number"] and v["number"][1] > .5 and v["number"][0] != own and c.get("card_number"):       # with no number on file there is nothing to disagree with
                 n = v["number"][0]; x = res.get("card_number", {})
                 if own and n == own.split("/")[0]: continue           # half a number is not a different number
+                if c.get("card_number") == NO_NUMBER and x.get("state") == "extra": contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
                 if own and x.get("r", 1) < .97: contra.append(dict(field="card_number", text=f"The photo shows number {n}. This item has {self._val(c, 'card_number')}.", source="photo")); return
                 flags.append(f"The number was read as {n}, but this item has {self._val(c, 'card_number')}.")
+        if offs and min(offs) > BORDER_OFF:
+            contra.append(dict(field="border", text=f"The photo's border is a different colour. This item has {self._val(c, 'border')}.", source="photo")); return
         for r, x in seen.items():
+            if len(x) > 1 and len(set(x)) == 1 and x[0] in ("extra", "differs"):       # two photos agree that this part is not as it should be
+                need["part"] = dict(item="", fields=[REGION_FIELD.get(r, "artwork")], ask=f"a sharp close-up of the {LABEL[r]}, which doesn't match any version on file")
             if "extra" in x: flags.append(f"There is print or a mark in the {LABEL[r]} that this version should not have.")
             elif "differs" in x: flags.append(f"The {LABEL[r]} does not look like the reference.")
             elif "ok" not in x: flags.append(f"The {LABEL[r]} is {'too blurred to check' if 'faint' in x else 'not visible, or missing from the card'}.")
@@ -332,7 +428,7 @@ class Engine:
     def _outcome(cands, images, used, more=0, part=0):
         top = cands[0]["verdict"] if cands else None
         if top not in (EXACT, PROBABLE) and any("mixed" in c["unresolved"] for c in cands):
-            return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in cands if "mixed" in c["unresolved"]], text="These photos show more than one card. Search one card at a time.")
+            return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in cands if "mixed" in c["unresolved"]], text="These photos show more than one card or item. Search one at a time.")
         if top in (EXACT, PROBABLE): return dict(verdict=top, id=cands[0]["id"], text=cands[0]["title"])
         open_ = [c for c in cands if c["verdict"] == INSUFFICIENT]
         if open_:

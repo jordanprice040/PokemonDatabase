@@ -1,8 +1,16 @@
-# Exact card finder
+# Oddbinder
 
 Checks which exact version of a Japanese Pokémon collectible a photo shows, and says so when the photo can't prove it. It runs on your computer. Photos are never sent anywhere, and the app never opens listing links.
 
-**Status: prototype.** Its scores come from drawn stand-in cards, not from photos of real cards. The catalogue facts are real and link to their sources. Only 30 of the 91,599 entries have a picture, and those pictures (`data/refs`) are abstract drawings, so **a photo of a real card will not match yet**. To use it on real cards, add a reference scan you have the right to use (see below).
+**Status: prototype.** The bundled benchmark uses abstract drawings for 30 of the 96,538 entries. Private sticker references can identify designs. Catalogue thumbnails have no effect on identification scores. To recognise a real card, add a reference scan you have the right to use (see below).
+
+## Desktop catalogue pictures
+
+Choose **Filters → Catalogue pictures → With pictures** to browse illustrated entries. An item page credits the source of a display thumbnail. Check the physical item for the back colour, stamp, finish or release. Several versions may show the same design.
+
+The desktop app reads `private/display/index.csv` on startup. Each row needs a known `entry_id`, a local `file` named with 64 lowercase hexadecimal characters and a .webp extension, an HTTPS `source` and a `credit`. Files sit beside the index. Restart the desktop app after updating it. Images load locally. Only following a source link opens an external site.
+
+Personal photos take priority, then private recognition references, then display thumbnails. The picture filter counts the two catalogue libraries independently of personal collections. Keep display files out of `private/reference-images`, which feeds the matcher. Desktop thumbnails are excluded from profile backups, Git and the static website. Check permission before redistributing any image.
 
 ## Run it (Windows)
 
@@ -14,7 +22,7 @@ python -m venv "$env:LOCALAPPDATA\exact-card-finder\venv"
 & "$env:LOCALAPPDATA\exact-card-finder\venv\Scripts\python.exe" app.py
 ```
 
-Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
+Your browser opens http://127.0.0.1:8765. After the first setup, double-click `Start Oddbinder.bat` instead. If the app is already running, it just opens the browser. Run the tests and the benchmark with that same `python.exe`. On Mac or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
 
 ## Search, collection and binders
 
@@ -30,10 +38,11 @@ Your browser opens http://127.0.0.1:8765. Run the tests and the benchmark with t
 - **Binders** fill and sort themselves from the collection, or hold only what you place. A binder can mix several brands, types, sets and Pokémon, with your own page size, and can show what you're missing as faded pockets. Presets cover products such as Topsun, Carddass and Meiji, and "One of every Pokémon" gives each Pokémon one pocket. Pages can break at each region, year, type or set, and wishlist items can show as dashed pockets. **Design** gives each binder its own cover, colour, page and pocket style.
 - **Stats** on the collection page show totals, what you paid, your own estimates, and progress by region and set. Currencies are never added together, and no price comes from anywhere but you.
 - **Export or print** saves the collection or wishlist as Excel or CSV, which can be imported again, or lays out a list with your photos to print or save as PDF.
+- **Trade list** turns your spare copies and wishlist into text to copy, share, save or print for other collectors. You choose what goes in and see the exact text first. Prices, estimates, limits and notes are never included, and photos only go in the printed list if you tick the box.
 
 - **Photos for the catalogue** (first step, on this computer only): open an item and choose "Add a photo to the catalogue". See below.
 
-Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. Location and camera details are removed from your photos.
+Everything is saved in `private/profiles` and `private/collection-photos`, which Git ignores. To back it up, copy `private`. A replaced photo is kept while the version of the profile before the last save (`<id>.bak`) still shows it, and is deleted a day after nothing uses it any more. For that day the item's page offers “Put the earlier photo back”. Choosing to remove a photo deletes it at once, together with the one before it, from that earlier version too. Location and camera details are removed from your photos.
 
 ## Photos for the catalogue
 
@@ -51,7 +60,7 @@ A contributor can take their photos back at any time; once their profile has bee
 
 - **Sets** has one page per product line: its history, how much of it you have, and how to tell its lookalikes apart. Every history note and tip names its source. A line without a source says so.
 - **Which version?** asks a few questions about the item in your hand and shortens the list. It never rules an item out over a detail the catalogue doesn't record, and it says when it can't tell.
-- The texts and question wording are in `data/guides.json`. A new history note or tip needs a source under `by`. The rules are in `web/guide.js`.
+- The texts and question wording are in `data/guides.json`. A new history note or tip needs a source under `by`. `owner` means it was read from a real item, and has no link. The rules are in `web/guide.js`.
 
 ## The website
 
@@ -62,11 +71,26 @@ A contributor can take their photos back at any time; once their profile has bee
 ```
 
 - **It saves on the visitor's own device**, in the browser, with no account. `web/store.js` makes the same checks as `finder/profiles.py`, and `tests/test_site.py` runs both side by side.
-- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced. It works the other way too: save a backup on the website, then choose it under Bring in a backup in the PC app's profile window (files up to 1 GB).
+- **Replaced photos**: the browser keeps a replaced photo for a day too, and an item offers to put it back. It has no copy of the whole profile from before the last save, as the PC app has in `<id>.bak`. The browser saves each change completely or not at all, so there is no half-written file to recover from, but an older state of a collection can only come from a backup file.
+- **Backup**: one file with every profile and photo. To bring in a collection from the PC app, click your profile name in the app, choose Download a backup, then choose that file on the website's Backup page. Nothing already there is replaced. Every photo in the file is opened first: if one is damaged, or the file is cut short, nothing at all is brought in. The same goes for an item whose photo is not in the file: a photo already on this computer with the same name doesn't count, because it can be another picture. The app then names the item and offers to bring in the rest without the missing photos. A backup made while a photo is missing lists it under `lost`, and says so when it is brought in. Once an import is saved it is reported as done, even when tidying up afterwards fails. It works the other way too: save a backup on the website, then choose it under Bring in a backup in the PC app's profile window (files up to 1 GB).
 - **Offline**: after the first visit the whole site works without a connection, and it can be installed on a phone or computer. That needs https, or localhost.
 - **Item addresses**: `?item=<id>` opens one item. Shared links and saved collections both depend on the ids, so an id must never change once the site is public.
 - **Sources stay apart**: each source has its own catalogue file with its credit, and Bulbapedia's carries its CC BY-NC-SA licence. `--without bulbapedia` leaves one out.
-- **Not included**: photo matching, marketplace listings, and any picture. A test build asks search engines not to list it; `--public` removes that.
+- **Not included**: photo matching and marketplace listings. Pictures are left out unless you ask for approved ones (below). A test build asks search engines not to list it; `--public` removes that.
+
+### Pictures on the website
+
+There are three ways to use pictures, and the first two never mix:
+
+1. **Private**: the PC app shows everything in `private/display`. No build reads that folder.
+2. **Public, not commercial**: `--pictures FOLDER` takes only pictures that somebody approved, one by one.
+3. **Public and commercial**: `--pictures FOLDER --commercial` takes only those whose permission also covers commercial use, and leaves Bulbapedia's text out because its licence bars that.
+
+`FOLDER` is one you make outside `private` and `photos`, with the files and an `approvals.json`. Each record names the owner, the ground and the proof twice: once for the photo, once for the artwork in it. The fields are at the top of `web/pictures.py`. A picture with no record, a gap in its record, an ended permission, other bytes than the approved ones, or camera data stays out, and the build says why. Nothing is approved by the app, and an approval record is not legal advice.
+
+To take a permission back, add `"withdrawn": true` to its record. That wins over every other record of the same picture, wherever it stands in the list. Two records that say different things about one picture keep it out, so change the record instead of adding another.
+
+Every build ends with `web/check_public.py`, which stops it when private pictures, a saved collection, an address on somebody's computer or an unknown file is in there. To check a finished build with pictures again, run `python web/check_public.py --pictures FOLDER`, and add `--commercial` for a commercial one: it holds each picture against the entry it was approved for. `python web/check_public.py --code FOLDER` does the same for code you mean to share.
 
 ## The four answers
 
@@ -97,7 +121,9 @@ In round 3 the six answers that differed from what the author expected were:
 - One front-only photo got "probable" because the title named the back colour. That is how the app is meant to work, but the author expected "not enough evidence".
 - One card with an unlisted WIN stamp got "probable" with a warning. That is a real weakness.
 
-`python bench/run.py dev heldout heldout2 heldout3` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests.
+A first private test on real cards showed that different cards sharing a frame or a logo, foil cards, and a card with a missing number could be taken for the one on file. These are now held back, and `tests/test_same_frame.py` covers them with drawn cards. How often a real card that is on file gets recognised has not been measured yet.
+
+`python bench/run.py dev heldout heldout2 heldout3` repeats it. The first runs are kept in `bench/results_*_first_run.json`. `python -m pytest` runs the tests. Two of them, `tests/site_browser.js` and `tests/contribute_browser.js`, try the website and the photo pages in a real browser. pytest starts them itself, and skips them when Playwright is missing: they were last run with Node 22 and Playwright 1.63 (`npm install --prefix <a folder of your own> playwright`, then `npx playwright install chromium` there, with `NODE_PATH` pointing at its `node_modules`).
 
 A first private try on real photos (three Topsun Pikachu versions photographed by a collector, not included here) made no wrong call but often gave no answer. Fronts lined up well (236 to 268 matching points). The printed number was found on one of two cards and left unclear on the other. Topsun backs repeat one line of text and are cut at a different place on each card, so they can't be lined up point by point. The app now recognises that pattern and reads only its ink colour. The drawn cards also put the number in a different corner from the real ones.
 
@@ -108,12 +134,13 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 ## Layout
 
 - `finder/`: `vision.py` lines a photo up with a reference and compares it patch by patch, `engine.py` decides, `corrections.py` stores what you rejected, `schema.py` holds the records.
-- `finder/library.py`: matches photos against pictures you keep in `private/reference-images`, which is never published. Such a match is at best "probable", because it is held against artwork and not a printed copy. `python bench/check_library.py` measures it on your own pictures.
+- `bench/real_photos.py`: tests the matcher on scans and photos of real cards kept in `private/photo-test`, which is never published. It counts right and wrong answers by how sure they were, how high the right card ranked, items that are not on file, and time, for each kind of card. `--rehearse` runs it on drawn cards.
+- `finder/library.py`: matches photos against pictures you keep in `private/reference-images`, which is never published. Such a match is at best "probable", because it is held against artwork and not a printed copy. What it works out about your pictures is kept in a cache folder for the next start; when that folder can't be written it goes on from memory. `python bench/check_library.py` measures it on your own pictures.
 - `data/build_catalog.py`: 38 items, 30 of them with drawn pictures, one source link per fact. Missing facts stay missing.
-- `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 34,300 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
-- `data/tcg.txt` and `data/tcg_more.txt`: 57,308 entries for official Pokémon Trading Card Game cards, one per known version (36,000 English, 21,300 Japanese). The second file holds 4,066 cards missing from the first: Japanese ones read from [Serebii.net](https://www.serebii.net/card/) lists, whose versions are unknown, and 55 English alternates. For the first, names, numbers, sets, years and versions come from [TCGdex](https://github.com/tcgdex/cards-database) under the MIT licence in `data/tcg-LICENSE.txt`; card text and pictures were left out. `data/build_tcg.py` rebuilds it and `finder/tcg.py` reads both. TCGdex's Japanese names for 2000 to 2006 sets are machine translations, so those cards show the English name of their Pokédex number. `data/tcg_checked.txt` lists where the separate [Pokémon TCG Data](https://github.com/PokemonTCG/pokemon-tcg-data) project agrees (34,900 English entries); whether the two share a source isn't known.
-- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (12,586 entries: nothing else says what the item is), `some` (3,187) or `none` (75,826). It tracks sources; it is not a legal clearance.
-- `data/unsure.json`: things no source settles yet. The app shows them under "For your review".
+- `data/checklists.txt`, `data/daiichi.txt`, `data/arcade.txt` and `data/toys.txt`: about 37,500 more entries as short lists, each with a link to its source. They have no picture, so a photo is never matched to one. `finder/checklists.py` reads them, and the format is explained at the top of the first. `finder/names.tsv` holds Pokémon names in English and Japanese.
+- `data/tcg.txt` and `data/tcg_more.txt`: 59,039 entries for official Pokémon Trading Card Game cards, one per known version (36,000 English, 23,000 Japanese). The second file holds 5,797 cards missing from the first: Japanese ones read from [Serebii.net](https://www.serebii.net/card/) lists and, for 16 sets and the end of Infinity Zone (1,326 cards), Bulbapedia, for DP2, DP3, DP6 and the end of S4 (353 cards) [PokéWiki](https://www.pokewiki.de/) (CC BY-SA), and for the ends of CP4 and Pt3 (52 cards) two other sites, whose versions are unknown, and 55 English alternates. For the first, names, numbers, sets, years and versions come from [TCGdex](https://github.com/tcgdex/cards-database) under the MIT licence in `data/tcg-LICENSE.txt`; card text and pictures were left out. `data/build_tcg.py` rebuilds it and `finder/tcg.py` reads both. TCGdex's Japanese names for 2000 to 2006 sets are machine translations, so those cards show the English name of their Pokédex number. `data/tcg_checked.txt` lists where the separate [Pokémon TCG Data](https://github.com/PokemonTCG/pokemon-tcg-data) project agrees (34,900 English entries); whether the two share a source isn't known.
+- **Second sources:** a fact lists its source and any others that agree (`also`). An entry's `bulbapedia()` says how far it rests on Bulbapedia, whose licence bars commercial use: `all` (10,664 entries: nothing else says what the item is), `some` (5,829) or `none` (80,045). It tracks sources; it is not a legal clearance.
+- `data/unsure.json`: things no source settles yet. The app and the website show them under "For your review", where you can say you own one, add a note or skip it (`web/review.js`). Answers are saved in your profile and never change the catalogue; copy them or save them as a file to send them on. Each item has an `id` that must not change, because answers are saved under it.
 - `assets/`: the font used to draw the test cards, with its licence.
 - `bench/`: the drawn cards, cases, scores and case format.
 - `finder/browse.py`: Pokédex number, product type and year for each entry, worked out from its facts. `finder/profiles.py`: profiles, collections and binders. `finder/sheets.py`: reads Excel files. `finder/files.py`: how saved files are written. Each profile keeps the version before its last save as `<id>.bak`, which is used if the main file is ever damaged; removed profiles go to `private/profiles/removed`.

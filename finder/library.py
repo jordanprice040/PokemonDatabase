@@ -5,9 +5,10 @@ It is never published. The pictures are maker's artwork, not scans of a printed 
 capped at "probable": nothing here can check print, foil, back or condition.
 """
 from __future__ import annotations
-import csv, hashlib, io, os, threading, zipfile
+import csv, hashlib, io, os, sys, threading, uuid, zipfile
 from pathlib import Path
 import cv2, numpy as np
+from . import files
 
 SIDE, COARSE, FINE = 400, 150, 900      # longest side of a reference, points kept in the index, points used to confirm
 SHORTLIST, MIN_POINTS = 25, 18
@@ -58,16 +59,38 @@ class Library:
     # ---- index -------------------------------------------------------------------
     def _load(self):
         """The points of every picture. Worked out once (a few minutes for thousands), then kept on this computer."""
-        key = hashlib.sha256(repr([(r[0], r[2], r[3]) for r in self.rows] + [SIDE, COARSE]).encode()).hexdigest()[:16]; cache = _cache() / f"points-{key}.npz"
-        if cache.exists(): z = np.load(cache); return z["des"], z["own"]
+        key = hashlib.sha256(repr([(r[0], r[2], r[3]) for r in self.rows] + [SIDE, COARSE]).encode()).hexdigest()[:16]
+        try: cache = _cache() / f"points-{key}.npz"
+        except OSError as e: cache = self._no_cache(e)
+        if cache and (had := self._cached(cache)): return had
         des, own, sift = [], [], cv2.SIFT_create(nfeatures=COARSE, contrastThreshold=.02)
         for i, r in enumerate(self.rows):
             try: d = sift.detectAndCompute(_gray(self.picture(r[0])), None)[1]
             except (ValueError, KeyError, OSError, zipfile.BadZipFile, cv2.error): continue       # one bad picture must not stop the rest
             if d is not None: des.append(d[:COARSE].astype(np.uint8)); own.append(np.full(len(des[-1]), i, np.int32))
         des, own = (np.concatenate(des), np.concatenate(own)) if des else (np.zeros((0, 128), np.uint8), np.zeros(0, np.int32))
-        tmp = cache.with_suffix(".tmp.npz"); np.savez(tmp, des=des, own=own); tmp.replace(cache)
+        if cache: self._keep(cache, des, own)
         return des, own
+
+    def _cached(self, cache):
+        """The points kept earlier, or None when there are none or the file is damaged. They are then worked out again."""
+        try:
+            with np.load(cache) as z: des, own = z["des"], z["own"]
+        except FileNotFoundError: return None
+        except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile): return None
+        return (des, own) if des.dtype == np.uint8 and des.ndim == 2 and des.shape[1] == 128 and own.shape == (len(des),) and (not len(own) or 0 <= own.min() and own.max() < len(self.rows)) else None
+
+    def _keep(self, cache, des, own):
+        """Each writer has a temporary file of its own. When nothing can be kept, matching goes on from memory and only the next start is slower."""
+        tmp = cache.with_name(f"{cache.stem}.{uuid.uuid4().hex[:8]}.tmp.npz")
+        try: np.savez(tmp, des=des, own=own); files.swap(tmp, cache)
+        except OSError as e: self._no_cache(e)
+        finally:
+            try: tmp.unlink(missing_ok=True)
+            except OSError: pass
+
+    @staticmethod
+    def _no_cache(e): print("The points of your reference pictures could not be kept, so the next start works them out again. Matching still works.", e, file=sys.stderr)
 
     def prepare(self):
         with self._lock:

@@ -4,6 +4,7 @@
 @ mezastar1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Mezastar) | Pokémon Mezastar tag, set 1,
 = product Pokémon Mezastar; set_name set 1; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2020; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/1.html | name; product; set_name; maker | 1-001-1-070
 ~ marks grade 6
 1-001: Zacian, Zamazenta, Kyogre, Groudon, Rayquaza, Venusaur, Charizard, Blastoise, Alolan Ninetales, Pikachu
 ~ marks grade 5
@@ -94,6 +95,7 @@
 @ mezastar2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Mezastar) | Pokémon Mezastar tag, set 2,
 = product Pokémon Mezastar; set_name set 2; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2020; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/2.html | name; product; set_name; maker | 2-001-2-070
 ~ marks grade 6
 2-001: Mewtwo, Mew, Zygarde, Darkrai, Keldeo, Mimikyu, Hydreigon, Lucario, Gardevoir, Scizor
 ~ marks grade 5
@@ -186,6 +188,7 @@
 @ mezastar4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Mezastar) | Pokémon Mezastar tag, set 4,
 = product Pokémon Mezastar; set_name set 4; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/4.html | name; product; set_name; maker | 4-001-4-070
 ~ marks grade 6
 4-001: Eternatus, Eternatus, Xerneas, Yveltal, Giratina, Calyrex, Calyrex, Grimmsnarl, Dragapult, Lycanroc
 ~ marks grade 5
@@ -276,6 +279,7 @@
 @ mezastar2-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_1_(Mezastar) | Pokémon Mezastar tag, Super Tag set 1,
 = product Pokémon Mezastar; set_name Super Tag set 1; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st1.html | name; product; set_name; maker | 2-1-001-2-1-070
 ~ marks grade 6
 2-1-001: Solgaleo, Lunala, Urshifu, Urshifu, Ho-Oh, Rillaboom, Cinderace, Inteleon, Dragonite, Salamence
 ~ marks grade 5
@@ -370,6 +374,7 @@
 @ mezastar2-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_2_(Mezastar) | Pokémon Mezastar tag, Super Tag set 2,
 = product Pokémon Mezastar; set_name Super Tag set 2; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st2.html | name; product; set_name; maker | 2-2-001-2-2-068
 ~ marks grade 6
 2-2-001: Kyurem, Kyurem, Galarian Articuno, Galarian Zapdos, Galarian Moltres, Kommo-o, Snorlax, Greninja, Zeraora, Kangaskhan
 ~ marks grade 5
@@ -462,6 +467,7 @@
 @ mezastar2-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_3_(Mezastar) | Pokémon Mezastar tag, Super Tag set 3,
 = product Pokémon Mezastar; set_name Super Tag set 3; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st3.html | name; product; set_name; maker | 2-3-001-2-3-066
 ~ marks grade 6
 2-3-001: Dialga, Palkia, Regigigas, Xerneas, Yveltal, Torterra, Infernape, Empoleon, Gengar, Mimikyu
 ~ marks grade 5
@@ -550,6 +556,7 @@
 @ mezastar2-4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_4_(Mezastar) | Pokémon Mezastar tag, Super Tag set 4,
 = product Pokémon Mezastar; set_name Super Tag set 4; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st4.html | name; product; set_name; maker | 2-4-001-2-4-060
 ~ marks grade 6
 2-4-001: Arceus, Giratina, Calyrex, Calyrex, Zygarde, Latias, Latios, Darkrai, Lugia, Keldeo
 ~ marks grade 5
@@ -628,6 +635,7 @@
 @ mezastar2-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Super_Tag_set_5_(Mezastar) | Pokémon Mezastar tag, Super Tag set 5,
 = product Pokémon Mezastar; set_name Super Tag set 5; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st5.html | name; product; set_name; maker | 2-5-001-2-5-070
 ~ marks grade 6
 2-5-001: Rayquaza, Mewtwo, Eternatus, Naganadel, Zarude, Decidueye, Incineroar, Primarina, Lucario, Garchomp
 ~ marks grade 5
@@ -724,6 +732,7 @@ L: Diancie
 @ mezastar3-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_3_(Mezastar) | Pokémon Mezastar tag, Double Chain set 3,
 = product Pokémon Mezastar; set_name Double Chain set 3; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc3.html | name; product; set_name; maker | 3-3-001-3-3-052
 ~ marks grade 6
 3-3-001: Venusaur, Charizard, Blastoise, Orbeetle, Xerneas, Yveltal, Regigigas, Eternatus, Marshadow, Melmetal
 ~ marks grade 5
@@ -788,6 +797,7 @@ L: Diancie
 @ mezastar3-4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_4_(Mezastar) | Pokémon Mezastar tag, Double Chain set 4,
 = product Pokémon Mezastar; set_name Double Chain set 4; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc4.html | name; product; set_name; maker | 3-4-001-3-4-037
 ~ marks grade 6
 3-4-001: Dialga, Palkia, Kleavor, Corviknight, Machamp, Reshiram, Zekrom, Latias, Latios, Salamence
 ~ marks grade 5
@@ -820,6 +830,7 @@ L: Diancie
 @ mezastar3-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_5_(Mezastar) | Pokémon Mezastar tag, Double Chain set 5,
 = product Pokémon Mezastar; set_name Double Chain set 5; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc5.html | name; product; set_name; maker | 3-5-001-3-5-061
 ~ marks grade 6
 3-5-001: Rayquaza, Deoxys, Giratina, Giratina, Lapras, Grimmsnarl, Galarian Articuno, Galarian Zapdos, Galarian Moltres, Hisuian Goodra
 ~ marks grade 5
@@ -898,6 +909,7 @@ L: Diancie
 @ mezastar4-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_2_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 2,
 = product Pokémon Mezastar; set_name Gorgeous Star set 2; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs2.html | name; product; set_name; maker | 4-2-001-4-2-043
 ~ marks grade 6
 4-2-001: Armarouge, Ceruledge, Baxcalibur, Lucario, Raikou, Entei, Suicune, Primal Kyogre, Primal Groudon, Zarude
 ~ marks grade 5
@@ -944,6 +956,7 @@ L: Diancie
 @ mezastar4-3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_3_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 3,
 = product Pokémon Mezastar; set_name Gorgeous Star set 3; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs3.html | name; product; set_name; maker | 4-3-001-4-3-038
 ~ marks grade 6
 4-3-001: Necrozma, Necrozma, Dialga, Palkia, Urshifu, Urshifu, Darkrai, Tyranitar
 ~
@@ -982,6 +995,7 @@ L: Diancie
 @ mezastar4-5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_5_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 5,
 = product Pokémon Mezastar; set_name Gorgeous Star set 5; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2024; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs5.html | name; product; set_name; maker | 4-5-001-4-5-043
 ~ marks grade 6
 4-5-001: Calyrex, Calyrex, Zacian, Zamazenta, Mewtwo, Mewtwo, Mew, Giratina, Giratina, Rayquaza
 ~ marks grade 5
@@ -1027,6 +1041,17 @@ L: Diancie
 
 @ ga-ole01 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 1,
 = product Pokémon Ga-Olé; set_name set 1; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/1/index.html | name; product; set_name | 01-001-01-059
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 01-001-01-059
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Venusaur | 01-004-01-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Charizard X | 01-008-01-008
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Blastoise | 01-012-01-012
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gyarados | 01-044-01-044
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Lucario | 01-048-01-048
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gengar | 01-050-01-050
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gardevoir | 01-054-01-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 50% Forme | 01-058-01-058
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde Complete Forme | 01-059-01-059
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 01-001: Bulbasaur
@@ -1129,7 +1154,7 @@ L: Diancie
 ~ marks grade 4
 01-058: Zygarde
 ~ marks grade 5
-01-059: Zygarde
+01-059: Zygarde Complete Forme
 ~ marks grade 2
 01-040★: Pikachu
 ~ marks grade 3
@@ -1140,6 +1165,14 @@ L: Diancie
 
 @ ga-ole02 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 2,
 = product Pokémon Ga-Olé; set_name set 2; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/2/index.html | name; product; set_name | 02-001-02-042
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 02-001-02-042
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Kangaskhan | 02-028-02-028
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Slowbro | 02-031-02-031
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Garchomp | 02-035-02-035
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 50% Forme | 02-039-02-039
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde Complete Forme | 02-040-02-040
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Ash-Greninja | 02-042-02-042
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 02-001: Turtwig
@@ -1214,7 +1247,7 @@ L: Diancie
 ~ marks grade 4
 02-037: Xerneas, Yveltal, Zygarde
 ~ marks grade 5
-02-040: Zygarde, Kyurem, Greninja
+02-040: Zygarde Complete Forme, Kyurem, Ash-Greninja
 02-XXX: Mew
 ~ marks grade 4
 02-019★: Dragonite
@@ -1222,6 +1255,8 @@ L: Diancie
 
 @ ga-ole03 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 3,
 = product Pokémon Ga-Olé; set_name set 3; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/3/index.html | name; product; set_name | 03-001-03-038
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 03-001-03-038
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2016; product; set_name; maker
 ~ marks grade 1
 03-001: Rowlet
@@ -1303,6 +1338,12 @@ L: Diancie
 
 @ ga-ole04 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 4,
 = product Pokémon Ga-Olé; set_name set 4; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/4/index.html | name; product; set_name | 04-001-04-036
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 04-001-04-036
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with sun mark | 04-018-04-018
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midday Form | 04-019-04-021
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with moon mark | 04-022-04-022
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midnight Form | 04-023-04-025
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 04-001: Fomantis
@@ -1378,6 +1419,11 @@ L: Diancie
 
 @ ga-ole05 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, set 5,
 = product Pokémon Ga-Olé; set_name set 5; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/5/index.html | name; product; set_name | 05-001-05-038
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | 05-001-05-038
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Eevee with Water Stone | 05-004-05-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Eevee with Thunder Stone | 05-007-05-007
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Eevee with Fire Stone | 05-010-05-010
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 05-001: Eevee
@@ -1452,6 +1498,10 @@ L: Diancie
 
 @ ga-oled1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 1,
 = product Pokémon Ga-Olé; set_name Dash set 1; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/d1/index.html | name; product; set_name | D1-001-D1-073
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D1-001-D1-037, D1-040-D1-065, D1-067-D1-073
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D1-038-D1-039, D1-066-D1-066
+? A second list (https://pokemon-kouryaku.com/gaoore-pokemon-itiran/) gives grade 1 for D1-038, grade 2 for D1-039, grade 4 for D1-066.
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D1-001: Bulbasaur
@@ -1598,6 +1648,30 @@ D1-049★: Luxray
 
 @ ga-oled2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 2,
 = product Pokémon Ga-Olé; set_name Dash set 2; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/d2/index.html | name; product; set_name | D2-001-D2-081
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D2-001-D2-054, D2-056-D2-081
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D2-055-D2-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Venusaur | D2-004-D2-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Charizard Y | D2-008-D2-008, D2-073-D2-073
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Blastoise | D2-012-D2-012
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Kirlia with Dawn Stone | D2-031-D2-031
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with sun mark | D2-034-D2-034
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midday Form | D2-035-D2-037
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with moon mark | D2-038-D2-038
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midnight Form | D2-039-D2-041
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Salamence | D2-047-D2-047
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Metagross | D2-051-D2-051
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | marks grade 4 | D2-055-D2-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gardevoir | D2-055-D2-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Lucario | D2-059-D2-059
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gengar | D2-061-D2-061
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Steelix | D2-063-D2-063
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Gyarados | D2-066-D2-066
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Charizard X | D2-072-D2-072
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmog with sun mark | D2-074-D2-074
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmoem with sun mark | D2-075-D2-075
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmog with moon mark | D2-078-D2-078
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Cosmoem with moon mark | D2-079-D2-079
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D2-001: Bulbasaur
@@ -1755,6 +1829,12 @@ D2-021★: Chandelure
 
 @ ga-oled3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 3,
 = product Pokémon Ga-Olé; set_name Dash set 3; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/d3/index.html | name; product; set_name | D3-001-D3-068
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D3-001-D3-068
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Garchomp | D3-054-D3-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Kangaskhan | D3-056-D3-056
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Dusk Form | D3-065-D3-067
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Silvally Fighting type | D3-068-D3-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2017; product; set_name; maker
 ~ marks grade 1
 D3-001: Snivy
@@ -1886,6 +1966,18 @@ D3-067★: Lycanroc
 
 @ ga-oled4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 4,
 = product Pokémon Ga-Olé; set_name Dash set 4; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/d4/index.html | name; product; set_name | D4-001-D4-062
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D4-001-D4-047, D4-049-D4-057, D4-059-D4-062
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D4-048-D4-048
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Baile Style | D4-002-D4-002
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Pom-Pom Style | D4-003-D4-003
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Pa'u Style | D4-004-D4-004
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Oricorio Sensu Style | D4-005-D4-005
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Rockruff with sun mark | D4-054-D4-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midday Form | D4-055-D4-057
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Lycanroc Midnight Form | D4-059-D4-061
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Silvally Psychic type | D4-062-D4-062
+? A second list (https://pokemon-kouryaku.com/gaoore-pokemon-itiran/) gives grade 4 for D4-048, Lycanroc for D4-058.
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 3
 D4-001: Dhelmise, Oricorio, Oricorio, Oricorio, Oricorio
@@ -1998,6 +2090,15 @@ D4-032★: Krookodile
 
 @ ga-oled5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Dash_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Dash set 5,
 = product Pokémon Ga-Olé; set_name Dash set 5; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/d5/index.html | name; product; set_name | D5-001-D5-063
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | D5-001-D5-025, D5-027-D5-027, D5-030-D5-053, D5-055-D5-063
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | D5-028-D5-029, D5-054-D5-054
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Hoopa Confined | D5-051-D5-051
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Hoopa Unbound | D5-052-D5-052
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Giratina Altered Forme | D5-057-D5-057
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Giratina Origin Forme | D5-058-D5-058
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Silvally Dark type | D5-063-D5-063
+? A second list (https://pokemon-kouryaku.com/gaoore-pokemon-itiran/) gives Hariyama for D5-026, grade 1 for D5-028, grade 2 for D5-029, grade 5 for D5-054.
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 D5-001: Alolan Grimer
@@ -2140,6 +2241,7 @@ D5-029★: Skarmory
 @ mezastar3-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_1_(Mezastar) | Pokémon Mezastar tag, Double Chain set 1,
 = product Pokémon Mezastar; set_name Double Chain set 1; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc1.html | name; product; set_name; maker | 3-1-001-3-1-021
 ~ marks grade 6
 3-1-001: Rillaboom, Cinderace, Inteleon, Pikachu, Zacian, Zamazenta, Solgaleo, Lunala, Obstagoon, Hisuian Zoroark
 ~ marks grade 5
@@ -2148,6 +2250,7 @@ D5-029★: Skarmory
 @ mezastar3-2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Double_Chain_set_2_(Mezastar) | Pokémon Mezastar tag, Double Chain set 2,
 = product Pokémon Mezastar; set_name Double Chain set 2; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc2.html | name; product; set_name; maker | 3-2-001-3-2-005
 ~ marks grade 6
 3-2-001: Duraludon, Alcremie, Lugia, Ho-Oh
 ~
@@ -2156,6 +2259,7 @@ D5-029★: Skarmory
 @ mezastar4-1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Gorgeous_Star_set_1_(Mezastar) | Pokémon Mezastar tag, Gorgeous Star set 1,
 = product Pokémon Mezastar; set_name Gorgeous Star set 1; maker Takara Tomy A.R.T.S
 & https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+& https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs1.html | name; product; set_name; maker | 4-1-001-4-1-023
 ~ marks grade 6
 4-1-001: Koraidon, Miraidon, Lugia, Ho-Oh, Reshiram, Zekrom, Charizard, Meowscarada, Skeledirge, Quaquaval
 ~ marks grade 5
@@ -2420,6 +2524,15 @@ v01-022★: Pikachu
 
 @ ga-oleul1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 1,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 1; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/ul1/index.html | name; product; set_name | UL1-001-UL1-070
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name; marks | UL1-001-UL1-054, UL1-056-UL1-062, UL1-066-UL1-070
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | name; card_number; product; set_name | UL1-055-UL1-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | marks grade 3 | UL1-055-UL1-055
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Garchomp | UL1-056-UL1-056
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Mega Lucario | UL1-060-UL1-060
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 10% Forme | UL1-066-UL1-066
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde 50% Forme | UL1-067-UL1-067
+& https://pokemon-kouryaku.com/gaoore-pokemon-itiran/ | artwork Zygarde Complete Forme | UL1-068-UL1-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 UL1-001: Chikorita
@@ -2546,11 +2659,11 @@ UL1-063: Celebi
 ~ marks grade 5
 UL1-064: Latias, Latios
 ~ marks grade 3
-UL1-066: Zygarde
+UL1-066: Zygarde 10% Forme
 ~ marks grade 4
-UL1-067: Zygarde
+UL1-067: Zygarde 50% Forme
 ~ marks grade 5
-UL1-068: Zygarde, Nihilego, Buzzwole
+UL1-068: Zygarde Complete Forme, Nihilego, Buzzwole
 ~ marks grade 3
 UL1-036★: Sudowoodo
 ~ marks grade 4
@@ -2570,6 +2683,7 @@ D2-080☆: Lunala
 
 @ ga-olegr1 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_1_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 1,
 = product Pokémon Ga-Olé; set_name Grand Rush set 1; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/gr1/index.html | name; product; set_name | GR1-001-GR1-073
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
 ~ marks grade 1
 GR1-001: Bulbasaur
@@ -2704,6 +2818,138 @@ UL4-063☆: Meltan
 ~ marks grade 4
 UL4-064☆: Melmetal
 
+@ ga-olegr2 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/gr2/index.html | Pokémon Ga-Olé disk, Grand Rush set 2,
+= product Pokémon Ga-Olé; set_name Grand Rush set 2; maker Takara Tomy A.R.T.S
+? Numbers, names and grades come from the maker's own page and its pictures of the 64 disks.
+& https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
+~ marks grade 1
+GR2-001: Treecko
+~ marks grade 2
+GR2-002: Grovyle
+~ marks grade 3
+GR2-003: Sceptile
+~ marks grade 4
+GR2-004: Sceptile
+~ marks grade 1
+GR2-005: Torchic
+~ marks grade 2
+GR2-006: Combusken
+~ marks grade 3
+GR2-007: Blaziken
+~ marks grade 4
+GR2-008: Blaziken
+~ marks grade 1
+GR2-009: Mudkip
+~ marks grade 2
+GR2-010: Marshtomp
+~ marks grade 3
+GR2-011: Swampert
+~ marks grade 4
+GR2-012: Swampert
+~ marks grade 1
+GR2-013: Wooper
+~ marks grade 2
+GR2-014: Quagsire
+~ marks grade 3
+GR2-015: Quagsire
+~ marks grade 1
+GR2-016: Gulpin
+~ marks grade 2
+GR2-017: Swalot
+~ marks grade 3
+GR2-018: Swalot
+~ marks grade 1
+GR2-019: Cacnea
+~ marks grade 2
+GR2-020: Cacturne
+~ marks grade 3
+GR2-021: Cacturne
+~ marks grade 1
+GR2-022: Spheal
+~ marks grade 2
+GR2-023: Sealeo
+~ marks grade 3
+GR2-024: Walrein
+~ marks grade 4
+GR2-025: Walrein
+~ marks grade 1
+GR2-026: Duskull
+~ marks grade 2
+GR2-027: Dusclops
+~ marks grade 3
+GR2-028: Dusknoir
+~ marks grade 4
+GR2-029: Dusknoir
+~ marks grade 3
+GR2-030: Espeon
+~ marks grade 4
+GR2-031: Espeon
+~ marks grade 3
+GR2-032: Umbreon
+~ marks grade 4
+GR2-033: Umbreon
+~ marks grade 3
+GR2-034: Lunatone
+~ marks grade 4
+GR2-035: Lunatone
+~ marks grade 3
+GR2-036: Solrock
+~ marks grade 4
+GR2-037: Solrock
+~ marks grade 4
+GR2-038: Regirock
+~ marks grade 4
+GR2-039: Regice
+~ marks grade 4
+GR2-040: Registeel
+~ marks grade 1
+GR2-041: Beldum
+~ marks grade 2
+GR2-042: Metang
+~ marks grade 3
+GR2-043: Metagross
+~ marks grade 4
+GR2-044: Metagross
+~ marks grade 3
+GR2-045: Turtonator
+~ marks grade 4
+GR2-046: Turtonator
+~ marks grade 1
+GR2-047: Gastly
+~ marks grade 2
+GR2-048: Haunter
+~ marks grade 3
+GR2-049: Gengar
+~ marks grade 4
+GR2-050: Gengar
+~ marks grade 1
+GR2-051: Riolu
+~ marks grade 2
+GR2-052: Lucario
+~ marks grade 3
+GR2-053: Lucario
+~ marks grade 4
+GR2-054: Lucario
+~ marks grade 5
+GR2-055: Latias
+~ marks grade 5
+GR2-056: Latios
+~ marks grade 5
+GR2-057: Kyogre
+~ marks grade 5
+GR2-058: Groudon
+~ marks grade 5
+GR2-059: Kyurem
+~ marks grade 5
+GR2-060: Xerneas
+~ marks grade 5
+GR2-061: Yveltal
+~ marks grade 5
+GR2-062: Silvally
+~ marks grade 5
+GR2-063: Nihilego
+~ marks grade 5
+GR2-064: Xurkitree
 @ battrio10 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ho-Oh_and_Lugia_Soar_(Battrio) | Pokémon Battrio puck, Ho-Oh and Lugia Soar,
 = product Pokémon Battrio; set_name Ho-Oh and Lugia Soar; maker Takara Tomy A.R.T.S
 & https://ja.wikipedia.org/wiki/ポケモンバトリオ | year 2009; product; set_name; maker
@@ -2984,6 +3230,7 @@ v05-★: Pichu
 
 @ ga-oleul2 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_2_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 2,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 2; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/ul2/index.html | name; product; set_name | UL2-001-UL2-063
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 3
 UL2-001: Espeon
@@ -3096,6 +3343,7 @@ D4-052☆: Poipole
 
 @ ga-oleul3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 3,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 3; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/ul3/index.html | name; product; set_name | UL3-001-UL3-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2018; product; set_name; maker
 ~ marks grade 1
 UL3-001: Bulbasaur
@@ -3212,6 +3460,7 @@ UL3-031★: Porygon-Z
 
 @ ga-oleul4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 4,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 4; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/ul4/index.html | name; product; set_name | UL4-001-UL4-067
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
 ~ marks grade 1
 UL4-001: Treecko
@@ -3333,6 +3582,7 @@ UL4-030★: Dodrio
 
 @ ga-oleul5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Ultra_Legend_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Ultra Legend set 5,
 = product Pokémon Ga-Olé; set_name Ultra Legend set 5; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/ul5/index.html | name; product; set_name | UL5-001-UL5-067
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2019; product; set_name; maker
 ~ marks grade 1
 UL5-001: Turtwig
@@ -3449,6 +3699,7 @@ UL5-031★: Mamoswine
 
 @ ga-olegr3 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_3_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 3,
 = product Pokémon Ga-Olé; set_name Grand Rush set 3; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/gr3/index.html | name; product; set_name | GR3-001-GR3-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2020; product; set_name; maker
 ~ marks grade 1
 GR3-001: Chikorita
@@ -3563,6 +3814,7 @@ GR3-029★: Haxorus
 
 @ ga-olegr4 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_4_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 4,
 = product Pokémon Ga-Olé; set_name Grand Rush set 4; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/gr4/index.html | name; product; set_name | GR4-001-GR4-068
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2020; product; set_name; maker
 ~ marks grade 1
 GR4-001: Turtwig
@@ -3688,6 +3940,7 @@ GR4-033★: Swoobat
 
 @ ga-olegr5 | arcade | https://bulbapedia.bulbagarden.net/wiki/Grand_Rush_set_5_(Ga-Ol%C3%A9) | Pokémon Ga-Olé disk, Grand Rush set 5,
 = product Pokémon Ga-Olé; set_name Grand Rush set 5; maker Takara Tomy A.R.T.S
+& https://www.takaratomy-arts.co.jp/specials/pokemongaole/new/gr5/index.html | name; product; set_name | GR5-001-GR5-066
 & https://ja.wikipedia.org/wiki/ポケモンガオーレ | year 2020; product; set_name; maker
 ~ marks grade 1
 GR5-001: Grookey
@@ -4361,6 +4614,7 @@ list order
 
 @ frienda11 | arcade | https://serebii.net/frienda/sets/set1 | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 1; year 2024; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/1.html | name; product; set_name | 1-1-001-1-1-070
 ? Released on 11 July 2024. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 1-1-001: Koraidon, Miraidon, Ogerpon, Meowscarada, Skeledirge, Quaquaval, Lucario, Celebi, Arcanine, Milotic
@@ -4403,7 +4657,7 @@ list order
 ~ marks grade 3
 1-1-050: Cetitan
 ~ marks grade 2
-1-1-051: Wooper
+1-1-051: Paldean Wooper
 ~ marks grade 3
 1-1-052: Clodsire
 ~ marks grade 2
@@ -4433,12 +4687,14 @@ list order
 
 @ frienda12 | arcade | https://serebii.net/frienda/sets/set2/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/2.html | name; product; set_name | 1-2-001-1-2-006, 1-2-008-1-2-042, 1-2-044-1-2-070
+skip 1-2-043
 ? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 1-2-001: Rayquaza, Lugia, Ho-Oh, Ogerpon, Ogerpon, Melmetal
 1-2-008: Chesnaught, Delphox, Greninja, Wo-Chien, Chien-Pao, Ting-Lu, Chi-Yu, Meowscarada, Skeledirge, Quaquaval
 ~ marks grade 4
-1-2-018: Corviknight, Pawmot, Garganacl, Aggron, Bewear, Tauros, Revavroom, Houndstone
+1-2-018: Corviknight, Pawmot, Garganacl, Aggron, Bewear, Paldean Tauros, Revavroom, Houndstone
 ~ marks grade 2
 1-2-026: Chespin, Quilladin
 ~ marks grade 3
@@ -4499,9 +4755,16 @@ list order
 1-2-065: Pancham
 ~ marks grade 3
 1-2-066: Pangoro, Skarmory, Pachirisu, Stunfisk, Klefki
+@ frienda12 | arcade | https://pokemonfrienda.com/new/2.html | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
+? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
+? Serebii prints Cyclizar for 1-2-043; the maker's own picture of the pick shows Orthworm.
+~ marks grade 3
+1-2-043: Orthworm
 
 @ frienda12 | arcade | https://bulbapedia.bulbagarden.net/wiki/Set_2_(Frienda) | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 2; year 2024; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/2.html | name; product; set_name | 1-2-007-1-2-007
 ? Released on 12 September 2024. An A or a star after the number marks a second version of the same pick.
 ? Serebii prints Tinkatuff for 1-2-007; Bulbapedia has Tinkaton, which fits the grade.
 ~ marks grade 5
@@ -4509,11 +4772,12 @@ list order
 
 @ frienda13 | arcade | https://serebii.net/frienda/sets/set3/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 3; year 2024; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/3.html | name; product; set_name | 1-3-001-1-3-070
 ? Released on 22 November 2024. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 1-3-001: Terapagos, Ogerpon, Deoxys, Keldeo, Zarude, Kingambit, Charizard, Roaring Moon, Iron Valiant, Rayquaza
 ~ marks grade 4
-1-3-011: Torterra, Infernape, Empoleon, Great Tusk, Slither Wing, Iron Jugulis, Iron Thorns, Grafaiai, Espathra, Lokix, Wigglytuff, Gothitelle, Ceruledge, Arboliva, Moltres
+1-3-011: Torterra, Infernape, Empoleon, Great Tusk, Slither Wing, Iron Jugulis, Iron Thorns, Grafaiai, Espathra, Lokix, Wigglytuff, Gothitelle, Ceruledge, Arboliva, Galarian Moltres
 ~ marks grade 2
 1-3-026: Turtwig, Grotle
 ~ marks grade 3
@@ -4545,7 +4809,7 @@ list order
 ~ marks grade 2
 1-3-043: Bombirdier
 ~ marks grade 3
-1-3-044: Tauros
+1-3-044: Paldean Tauros
 ~ marks grade 2
 1-3-045: Slowpoke
 ~ marks grade 3
@@ -4563,9 +4827,9 @@ list order
 ~ marks grade 3
 1-3-055: Lucario
 ~ marks grade 2
-1-3-056: Rattata
+1-3-056: Alolan Rattata
 ~ marks grade 3
-1-3-057: Raticate
+1-3-057: Alolan Raticate
 ~ marks grade 2
 1-3-058: Houndour
 ~ marks grade 3
@@ -4583,9 +4847,9 @@ list order
 ~ marks grade 3
 1-3-065: Bronzong
 ~ marks grade 2
-1-3-066: Ponyta
+1-3-066: Galarian Ponyta
 ~ marks grade 3
-1-3-067: Rapidash
+1-3-067: Galarian Rapidash
 ~ marks grade 2
 1-3-068: Clobbopus
 ~ marks grade 3
@@ -4593,6 +4857,7 @@ list order
 
 @ frienda14 | arcade | https://serebii.net/frienda/sets/set4/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 4; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/4.html | name; product; set_name | 1-4-001-1-4-070
 ? Released on 6 February 2025. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 1-4-001: Reshiram, Zekrom, Kyurem, Ogerpon, Iron Leaves, Iron Boulder, Iron Crown, Tyranitar, Metagross, Gouging Fire
@@ -4673,6 +4938,8 @@ list order
 
 @ frienda15 | arcade | https://serebii.net/frienda/sets/set5/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name set 5; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/5.html | name; product; set_name | 1-5-001-1-5-023, 1-5-026-1-5-070
+skip 1-5-024, 1-5-025
 ? Released on 24 April 2025. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 1-5-001: Xerneas, Yveltal, Terapagos, Raging Bolt, Walking Wake, Gouging Fire, Salamence, Kommo-o, Maushold, Dondozo, Serperior, Emboar, Samurott, Brute Bonnet, Sandy Shocks, Iron Treads, Iron Moth, Gallade, Hatterene, Bellibolt
@@ -4725,7 +4992,7 @@ list order
 ~ marks grade 2
 1-5-057: Exeggcute
 ~ marks grade 3
-1-5-058: Exeggutor
+1-5-058: Alolan Exeggutor
 ~ marks grade 2
 1-5-059: Mime Jr.
 ~ marks grade 3
@@ -4742,14 +5009,23 @@ list order
 1-5-065: Sizzlipede
 ~ marks grade 3
 1-5-066: Centiskorch, Miltank, Hawlucha, Komala, Drampa
+@ frienda15 | arcade | https://pokemonfrienda.com/new/5.html | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name set 5; year 2025; maker Takara Tomy; language Japanese
+? Released on 24 April 2025. An A or a star after the number marks a second version of the same pick.
+? Serebii lists Leafeon as 1-5-024 and Glaceon as 1-5-025; the maker's own pictures show them the other way round.
+~ marks grade 4
+1-5-024: Glaceon
+~ marks grade 4
+1-5-025: Leafeon
 
 @ frienda21 | arcade | https://serebii.net/frienda/sets/besttag1/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 1; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt1.html | name; product; set_name | 2-1-001-2-1-070
 ? Released on 10 July 2025. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 2-1-001: Mewtwo, Solgaleo, Lunala, Pecharunt, Jirachi, Gengar, Gyarados, Lucario, Gardevoir, Hydrapple
 ~ marks grade 4
-2-1-011: Meganium, Typhlosion, Feraligatr, Nidoking, Heracross, Sableye, Mawile, Pikachu, Weavile, Ninetales, Sirfetch'd, Cyclizar, Glimmora, Farigiraf, Sinistcha
+2-1-011: Meganium, Typhlosion, Feraligatr, Nidoking, Heracross, Sableye, Mawile, Pikachu, Weavile, Alolan Ninetales, Sirfetch'd, Cyclizar, Glimmora, Farigiraf, Sinistcha
 ~ marks grade 2
 2-1-026: Chikorita, Bayleef
 ~ marks grade 3
@@ -4799,13 +5075,13 @@ list order
 ~ marks grade 3
 2-1-059: Vikavolt
 ~ marks grade 2
-2-1-060: Vulpix
+2-1-060: Alolan Vulpix
 ~ marks grade 3
-2-1-061: Ninetales
+2-1-061: Alolan Ninetales
 ~ marks grade 2
-2-1-062: Grimer
+2-1-062: Alolan Grimer
 ~ marks grade 3
-2-1-063: Muk
+2-1-063: Alolan Muk
 ~ marks grade 2
 2-1-064: Nosepass
 ~ marks grade 3
@@ -4817,6 +5093,7 @@ list order
 
 @ frienda22 | arcade | https://serebii.net/frienda/sets/besttag2/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 2; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt2.html | name; product; set_name | 2-2-001-2-2-049, 2-2-051-2-2-066, 2-2-069-2-2-070
 ? Released on 18 September 2025. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 2-2-001: Kyogre, Groudon, Giratina, Scizor, Gardevoir, Salamence, Ursaluna, Armarouge, Shaymin, Tapu Koko
@@ -4887,6 +5164,7 @@ list order
 
 @ frienda22 | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_2_(Frienda) | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 2; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt2.html | name; product; set_name | 2-2-050-2-2-050, 2-2-067-2-2-068
 ? Released on 18 September 2025. An A or a star after the number marks a second version of the same pick.
 ? Serebii prints other names for 2-2-050, 2-2-067 and 2-2-068; the names here are Bulbapedia's.
 ~ marks grade 3
@@ -4898,6 +5176,7 @@ list order
 
 @ frienda23 | arcade | https://serebii.net/frienda/sets/besttag3/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 3; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt3.html | name; product; set_name | 2-3-001-2-3-033, 2-3-035-2-3-070
 ? Released on 27 November 2025. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 2-3-001: Zacian, Zamazenta, Hoopa, Charizard, Metagross, Garchomp, Gallade, Alcremie, Archaludon, Palafin
@@ -4981,6 +5260,7 @@ list order
 
 @ frienda23 | arcade | https://bulbapedia.bulbagarden.net/wiki/Best_Tag_set_3_(Frienda) | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 3; year 2025; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt3.html | name; product; set_name | 2-3-034-2-3-034
 ? Released on 27 November 2025. An A or a star after the number marks a second version of the same pick.
 ? Serebii prints Scizor for 2-3-034; the name here is Bulbapedia's.
 ~ marks grade 3
@@ -4988,6 +5268,7 @@ list order
 
 @ frienda24 | arcade | https://serebii.net/frienda/sets/besttag4/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 4; year 2026; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt4.html | name; product; set_name | 2-4-001-2-4-023, 2-4-025-2-4-070
 ? Released on 5 February 2026. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 2-4-001: Zygarde, Giratina, Regigigas, Hawlucha, Dragonite, Tyranitar, Victini, Zeraora, Snorlax, Shaymin
@@ -5037,9 +5318,9 @@ list order
 ~ marks grade 3
 2-4-049: Haxorus
 ~ marks grade 2
-2-4-050: Sandshrew
+2-4-050: Alolan Sandshrew
 ~ marks grade 3
-2-4-051: Sandslash
+2-4-051: Alolan Sandslash
 ~ marks grade 2
 2-4-052: Staryu
 2-4-052★: Staryu
@@ -5059,9 +5340,9 @@ list order
 ~ marks grade 3
 2-4-059: Excadrill
 ~ marks grade 2
-2-4-060: Slowpoke
+2-4-060: Galarian Slowpoke
 ~ marks grade 3
-2-4-061: Slowbro, Slowking
+2-4-061: Galarian Slowbro, Galarian Slowking
 ~ marks grade 2
 2-4-063: Charcadet
 ~ marks grade 3
@@ -5070,6 +5351,8 @@ list order
 
 @ frienda25 | arcade | https://serebii.net/frienda/sets/besttag5/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name Best Tag set 5; year 2026; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/bt5.html | name; product; set_name | 2-5-001-2-5-002, 2-5-005-2-5-039, 2-5-042-2-5-070
+skip 2-5-041, 2-5-041★
 ? Released on 23 April 2026. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 2-5-001: Dialga, Palkia, Rayquaza, Zygarde, Darkrai, Meganium, Emboar, Feraligatr, Gholdengo, Mimikyu
@@ -5138,17 +5421,30 @@ list order
 2-5-060: Exeggcute
 2-5-060★: Exeggcute
 ~ marks grade 3
-2-5-061: Exeggutor
-2-5-061★: Exeggutor
+2-5-061: Alolan Exeggutor
+2-5-061★: Alolan Exeggutor {was Exeggutor}
 ~ marks grade 2
-2-5-062: Meowth
+2-5-062: Galarian Meowth
 ~ marks grade 3
-2-5-063: Perrserker, Turtonator, Stonjourner, Stunfisk, Pincurchin, Falinks
+2-5-063: Perrserker, Turtonator, Stonjourner, Galarian Stunfisk, Pincurchin, Falinks
 2-5-068★: Falinks
 2-5-069: Cramorant, Bombirdier
+@ frienda25 | arcade | https://pokemonfrienda.com/new/bt5.html | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name Best Tag set 5; year 2026; maker Takara Tomy; language Japanese
+? Released on 23 April 2026. An A or a star after the number marks a second version of the same pick.
+? Serebii has no 2-5-040 and prints Impidimp for 2-5-041; the maker's own pictures show Impidimp as 2-5-040 and Morgrem as 2-5-041.
+~ marks grade 2
+2-5-040: Impidimp
+~ marks grade 2
+2-5-040★: Impidimp
+~ marks grade 2
+2-5-041: Morgrem
+~ marks grade 2
+2-5-041★: Morgrem {was Impidimp}
 
 @ frienda31 | arcade | https://serebii.net/frienda/sets/xtreasure1/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name X Treasure set 1; year 2026; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/xt1.html | name; product; set_name | 3-1-001-3-1-070
 ? Released on 9 July 2026. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
 3-1-001: Mewtwo, Mewtwo, Zeraora, Venusaur, Charizard, Blastoise, Koraidon, Miraidon, Solgaleo, Lunala
@@ -5184,7 +5480,7 @@ list order
 ~ marks grade 3
 3-1-039: Togekiss
 ~ marks grade 2
-3-1-040: Farfetch'd
+3-1-040: Galarian Farfetch'd
 ~ marks grade 3
 3-1-041: Sirfetch'd
 ~ marks grade 2
@@ -5223,17 +5519,18 @@ list order
 ~ marks grade 2
 3-1-063: Cacnea
 ~ marks grade 3
-3-1-064: Cacturne, Lunatone, Solrock, Stunfisk, Togedemaru, Dhelmise, Flamigo
+3-1-064: Cacturne, Lunatone, Solrock, Galarian Stunfisk, Togedemaru, Dhelmise, Flamigo
 ~ marks grade 4
 3-1-071: Pinsir, Pawmot
 
 @ frienda32 | arcade | https://serebii.net/frienda/sets/xtreasure2/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name X Treasure set 2; year 2026; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/xt2.html | name; product; set_name | 3-2-001-3-2-047, 3-2-049-3-2-070
 ? Released on 17 September 2026. An A or a star after the number marks a second version of the same pick.
 ~ marks grade 5
-3-2-001: Arceus, Dialga, Palkia, Lapras, Melmetal, Lucario, Garchomp, Goodra, Zoroark, Hydreigon
+3-2-001: Arceus, Dialga, Palkia, Lapras, Melmetal, Lucario, Garchomp, Goodra, Hisuian Zoroark, Hydreigon
 ~ marks grade 4
-3-2-011: Wigglytuff, Exeggutor, Magnezone, Staraptor, Ampharos, Flygon, Abomasnow, Cobalion, Terrakion, Virizion, Gothitelle, Alcremie, Electivire, Magmortar, Annihilape
+3-2-011: Wigglytuff, Alolan Exeggutor, Magnezone, Staraptor, Ampharos, Flygon, Abomasnow, Cobalion, Terrakion, Virizion, Gothitelle, Alcremie, Electivire, Magmortar, Annihilape
 ~ marks grade 2
 3-2-026: Chespin, Quilladin
 ~ marks grade 3
@@ -5254,7 +5551,7 @@ list order
 ~ marks grade 2
 3-2-038: Exeggcute
 ~ marks grade 3
-3-2-039: Exeggutor
+3-2-039: Alolan Exeggutor
 ~ marks grade 2
 3-2-040: Snover
 ~ marks grade 3
@@ -5311,9 +5608,16 @@ list order
 3-2-069: Barraskewda, Orthworm
 ~ marks grade 4
 3-2-071: Arcanine, Heracross
+@ frienda32 | arcade | https://pokemonfrienda.com/new/xt2.html | Pokémon Frienda pick,
+= product Pokémon Frienda; set_name X Treasure set 2; year 2026; maker Takara Tomy; language Japanese
+? Released on 17 September 2026. An A or a star after the number marks a second version of the same pick.
+? Serebii leaves out 3-2-048; the maker's own page shows it.
+~ marks grade 2
+3-2-048: Magmar
 
 @ frienda33 | arcade | https://serebii.net/frienda/sets/xtreasure3/ | Pokémon Frienda pick,
 = product Pokémon Frienda; set_name X Treasure set 3; year 2026; maker Takara Tomy; language Japanese
+& https://pokemonfrienda.com/new/xt3.html | name; product; set_name | 3-3-001-3-3-070
 ? Released on 26 November 2026. An A or a star after the number marks a second version of the same pick.
 ? The page prints these numbers as 3-2-, the prefix of the set before. 3-3- is read from the set's place in the series.
 ~ marks grade 5
@@ -5368,10 +5672,10 @@ list order
 ~ marks grade 3
 3-3-058: Klinklang
 ~ marks grade 2
-3-3-059: Slowpoke
-3-3-059★: Slowpoke
+3-3-059: Galarian Slowpoke
+3-3-059★: Galarian Slowpoke {was Slowpoke}
 ~ marks grade 3
-3-3-060: Slowbro, Slowking
+3-3-060: Galarian Slowbro, Galarian Slowking
 ~ marks grade 2
 3-3-062: Bonsly
 ~ marks grade 3
@@ -5425,3 +5729,74 @@ P001: Pikachu, Lucario, Floragato, Quaquaval, Skeledirge, Meowscarada, Quaquaval
 3-1-W01: Raikou, Entei, Suicune
 ~ year 2026
 3-2-W01: Gengar, Chandelure, Marshadow
+
+# Mezastar tags read from the maker's own archived list on 2026-12-31. It shows every numbered tag. Grades are not written there, so they are left out.
+@ mezastar3 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/3.html | Pokémon Mezastar tag, set 3,
+= product Pokémon Mezastar; set_name set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+3-001: Reshiram, Zekrom, Kyurem, Lugia, Diancie, Gyarados, Tyranitar, Charizard, Metagross, Garchomp, Pikachu, Flygon, Serperior, Emboar, Samurott, Corviknight, Coalossal, Toxtricity, Toxtricity, Centiskorch, Glaceon, Leafeon, Tornadus, Thundurus, Landorus, Snivy, Servine, Serperior, Tepig, Pignite, Emboar, Oshawott, Dewott, Samurott, Skwovet, Greedent, Rookidee, Corvisquire, Corviknight, Toxel, Toxtricity, Toxtricity, Sizzlipede, Centiskorch, Mime Jr., Galarian Mr. Mime, Mr. Rime, Snom, Frosmoth, Sandile, Krokorok, Krookodile, Tynamo, Eelektrik, Eelektross, Wingull, Pelipper, Bonsly, Sudowoodo, Mudbray, Mudsdale, Fomantis, Lurantis, Nosepass, Probopass, Ferroseed, Ferrothorn, Leafeon, Glaceon, Togedemaru
+
+@ mezastar2-2 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st2.html | Pokémon Mezastar tag, Super Tag set 2,
+= product Pokémon Mezastar; set_name Super Tag set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+2-2-069: Dusknoir, Skarmory
+
+@ mezastar2-3 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st3.html | Pokémon Mezastar tag, Super Tag set 3,
+= product Pokémon Mezastar; set_name Super Tag set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2021; product; set_name; maker
+2-3-067: Krookodile, Timburr, Gurdurr, Conkeldurr
+
+@ mezastar2-4 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/st4.html | Pokémon Mezastar tag, Super Tag set 4,
+= product Pokémon Mezastar; set_name Super Tag set 4; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+2-4-061: Litwick, Lampent, Chandelure, Mudbray, Mudsdale, Wimpod, Golisopod, Jangmo-o, Hakamo-o, Kommo-o
+
+@ mezastar3-1 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc1.html | Pokémon Mezastar tag, Double Chain set 1,
+= product Pokémon Mezastar; set_name Double Chain set 1; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+3-1-022: Gengar, Charizard, Haxorus, Gardevoir, Grookey, Thwackey, Rillaboom, Scorbunny, Raboot, Cinderace, Sobble, Drizzile, Inteleon, Galarian Zigzagoon, Galarian Linoone, Obstagoon, Hisuian Zorua, Hisuian Zoroark, Elekid, Electabuzz, Electivire, Magby, Magmar, Magmortar, Toxel, Toxtricity, Toxtricity, Galarian Farfetch'd, Sirfetch'd, Tynamo, Eelektrik, Eelektross, Larvitar, Pupitar, Tyranitar, Ralts, Kirlia, Gardevoir, Gallade, Spheal, Sealeo, Walrein, Roggenrola, Boldore, Gigalith, Drilbur, Excadrill, Pumpkaboo, Gourgeist
+
+@ mezastar3-2 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc2.html | Pokémon Mezastar tag, Double Chain set 2,
+= product Pokémon Mezastar; set_name Double Chain set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+3-2-006: Primal Groudon, Zygarde, Raikou, Entei, Suicune, Regirock, Regice, Registeel, Serperior, Emboar, Samurott, Dracozolt, Dracovish, Grimmsnarl, Alolan Ninetales, Ampharos, Charizard, Garchomp, Gyarados, Metagross, Snivy, Servine, Serperior, Tepig, Pignite, Emboar, Oshawott, Dewott, Samurott, Mareep, Flaaffy, Ampharos, Bellsprout, Weepinbell, Victreebel, Nidoran♀, Nidorina, Nidoqueen, Nidoran♂, Nidorino, Nidoking, Growlithe, Arcanine, Mime Jr., Galarian Mr. Mime, Mr. Rime, Lileep, Cradily, Tympole, Palpitoad, Seismitoad, Venipede, Whirlipede, Scolipede, Klink, Klang, Klinklang, Golett, Golurk, Applin, Flapple, Appletun, Milcery, Alcremie, Duraludon
+
+@ mezastar3-3 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc3.html | Pokémon Mezastar tag, Double Chain set 3,
+= product Pokémon Mezastar; set_name Double Chain set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2022; product; set_name; maker
+3-3-053: Pidgey, Pidgeotto, Pidgeot, Rhyhorn, Rhydon, Rhyperior, Sandile, Krokorok, Krookodile, Pancham, Pangoro, Hatenna, Hattrem, Hatterene, Stonjourner
+
+@ mezastar3-4 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc4.html | Pokémon Mezastar tag, Double Chain set 4,
+= product Pokémon Mezastar; set_name Double Chain set 4; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+3-4-038: Machop, Machoke, Machamp, Bagon, Shelgon, Salamence, Swablu, Altaria, Budew, Roselia, Roserade, Gothita, Gothorita, Gothitelle, Larvesta, Volcarona, Nosepass, Probopass, Duskull, Dusclops, Dusknoir, Fletchling, Fletchinder, Talonflame, Fomantis, Lurantis, Stufful, Bewear, Sandygast, Palossand, Chewtle, Drednaw, Falinks
+
+@ mezastar3-5 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/dc5.html | Pokémon Mezastar tag, Double Chain set 5,
+= product Pokémon Mezastar; set_name Double Chain set 5; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+3-5-062: Vibrava, Flygon, Shinx, Luxio, Luxray, Drifloon, Drifblim, Clobbopus, Grapploct
+
+@ mezastar4-1 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs1.html | Pokémon Mezastar tag, Gorgeous Star set 1,
+= product Pokémon Mezastar; set_name Gorgeous Star set 1; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+4-1-024: Charizard, Ceruledge, Sprigatito, Floragato, Meowscarada, Fuecoco, Crocalor, Skeledirge, Quaxly, Quaxwell, Quaquaval, Applin, Flapple, Appletun, Happiny, Chansey, Blissey, Lotad, Lombre, Ludicolo, Mime Jr., Galarian Mr. Mime, Mr. Rime, Togepi, Togetic, Togekiss, Absol, Galarian Meowth, Perrserker, Psyduck, Golduck, Beldum, Metang, Metagross, Shinx, Luxio, Luxray, Sandile, Krokorok, Krookodile, Golett, Golurk, Rolycoly, Carkol, Coalossal, Sprigatito, Fuecoco
+
+@ mezastar4-2 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs2.html | Pokémon Mezastar tag, Gorgeous Star set 2,
+= product Pokémon Mezastar; set_name Gorgeous Star set 2; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+4-2-044: Kirlia, Gardevoir, Gothita, Gothorita, Gothitelle, Galarian Zigzagoon, Galarian Linoone, Obstagoon, Spheal, Sealeo, Walrein, Rhyhorn, Rhydon, Rhyperior, Mareep, Flaaffy, Ampharos, Sneasel, Weavile, Feebas, Milotic, Litwick, Lampent, Chandelure, Jangmo-o, Hakamo-o, Kommo-o
+
+@ mezastar4-3 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs3.html | Pokémon Mezastar tag, Gorgeous Star set 3,
+= product Pokémon Mezastar; set_name Gorgeous Star set 3; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2023; product; set_name; maker
+4-3-039: Pawmo, Pawmot, Mankey, Primeape, Annihilape, Igglybuff, Jigglypuff, Wigglytuff, Galarian Slowpoke, Galarian Slowbro, Galarian Slowking, Elekid, Electabuzz, Electivire, Magby, Magmar, Magmortar, Machop, Machoke, Machamp, Swablu, Altaria, Cleffa, Clefairy, Clefable, Deino, Zweilous, Hydreigon, Mudbray, Mudsdale, Cramorant, Alolan Raichu
+
+@ mezastar4-4 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs4.html | Pokémon Mezastar tag, Gorgeous Star set 4,
+= product Pokémon Mezastar; set_name Gorgeous Star set 4; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2024; product; set_name; maker
+4-4-001: Koraidon, Miraidon, Solgaleo, Lunala, Xerneas, Yveltal, Arceus, Melmetal, Zygarde, Garchomp, Brute Bonnet, Flutter Mane, Iron Hands, Iron Jugulis, Gengar, Dragonite, Meganium, Typhlosion, Feraligatr, Hydreigon, Magnezone, Scolipede, Kommo-o, Gallade, Steelix, Chikorita, Bayleef, Meganium, Cyndaquil, Quilava, Typhlosion, Totodile, Croconaw, Feraligatr, Meltan, Melmetal, Gible, Gabite, Garchomp, Gastly, Haunter, Gengar, Dratini, Dragonair, Dragonite, Magnemite, Magneton, Magnezone, Venipede, Whirlipede, Scolipede, Onix, Steelix, Pidgey, Pidgeotto, Pidgeot, Nidoran♀, Nidorina, Nidoqueen, Nidoran♂, Nidorino, Nidoking, Bronzor, Bronzong, Timburr, Gurdurr, Conkeldurr, Mareanie, Toxapex, Stonjourner
+
+@ mezastar4-5 | arcade | https://www.takaratomy-arts.co.jp/specials/pokemonmezastar/new/gs5.html | Pokémon Mezastar tag, Gorgeous Star set 5,
+= product Pokémon Mezastar; set_name Gorgeous Star set 5; maker Takara Tomy A.R.T.S
+& https://www.weblio.jp/wkpja/content/ポケモンメザスタ_概要 | year 2024; product; set_name; maker
+4-5-044: Porygon-Z, Makuhita, Hariyama, Mawile, Aron, Lairon, Aggron, Trapinch, Vibrava, Flygon, Shuppet, Banette, Snover, Abomasnow, Klink, Klang, Klinklang, Galarian Stunfisk, Grubbin, Charjabug, Vikavolt, Rookidee, Corvisquire, Corviknight, Hatenna, Hattrem, Hatterene
