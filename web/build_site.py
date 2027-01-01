@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
 from finder.browse import rows
+from finder.merged import load as merged
 from finder.names import EN, JA
 from finder.schema import load_all
 sys.path.insert(0, str(ROOT / "web"))
@@ -69,7 +70,8 @@ def build(out: Path, public=False, without=(), pictures: Path | None = None, com
     if unknown: raise SystemExit(f"Unknown source: {', '.join(sorted(unknown))}. Choose from {', '.join(s['key'] for s in SOURCES)}.")
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(); web = lambda n: (ROOT / "web" / n).read_text(encoding="utf-8")
     files: dict[str, bytes] = {}; groups = {s["key"]: [] for s in SOURCES}; sources = []; kinds = []; there = set()
-    for c in load_all(ROOT / "data"): groups[source_of(c)].append(c)
+    everything = load_all(ROOT / "data"); moved = merged(ROOT / "data", {c.id for c in everything})
+    for c in everything: groups[source_of(c)].append(c)
     for s in SOURCES:
         items = groups[s["key"]]
         if s["key"] in without or not items: continue
@@ -79,6 +81,7 @@ def build(out: Path, public=False, without=(), pictures: Path | None = None, com
         for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
     for n in ("shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
     files["data/unsure.json"] = js(json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8")))
+    files["data/merged.json"] = js({a: b for a, b in moved.items() if b in there})
     files["data/guides.json"] = js(json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")))
     for n in ("gabarito.woff2", "gabarito-LICENSE.txt"): files[f"fonts/{n}"] = (ROOT / "web/fonts" / n).read_bytes()
     shown, pics, kept_out = approved(pictures, there, commercial) if pictures else ({}, {}, [])

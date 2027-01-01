@@ -3,6 +3,7 @@
 
 @ daiichi1 | snack | https://www.daiichipan.co.jp/decochar/series/1/ | Daiichi Pan bread sticker, series 1,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%83%91%E3%83%B3 | year 1998
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Flareon | Charmander | Psyduck | Eevee | Cubone | Meowth | Mankey | Poliwrath | Ditto | Jigglypuff | Poliwhirl | Mew | Clefable | Clefairy | Chansey | Dugtrio | Vulpix | Doduo | Diglett
@@ -393,12 +394,14 @@ list order
 
 @ daiichi66 | snack | https://www.daiichipan.co.jp/decochar/series/66/ | Daiichi Pan bread sticker, series 66,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090910/p3 | year 2005
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Lucario | Lucario | Bonsly | Weavile | Mime Jr. | アーロン | Mew | Registeel | Regirock | Regice | Treecko | Mudkip | Swellow | Meowth | Taillow | Wurmple | Squirtle | Roselia | Tropius
 
 @ daiichi67 | snack | https://www.daiichipan.co.jp/decochar/series/67/ | Daiichi Pan bread sticker, series 67,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090910/p4 | year 2005
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Lucario | Lucario | Bonsly | Weavile | Mime Jr. | Blastoise | Charizard | Combusken | Grovyle | Aron | Seviper | Ho-Oh | Houndoom | Skarmory | Phanpy | Aipom | Sunflora | Omanyte | Nidoking
@@ -429,30 +432,37 @@ list order
 
 @ daiichi72 | snack | https://www.daiichipan.co.jp/decochar/series/72/ | Daiichi Pan bread sticker, series 72,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100530/p1 | year 2006
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Roselia | Lunatone | Lileep | Luvdisc | Latias | Latios | Electrike | Manectric | Cradily | Vigoroth | Eevee | Squirtle | Pikachu | Munchlax | Torchic | Plusle & Minun | Mime Jr. | Sceptile | Bonsly | Skitty
 
 @ daiichi73 | snack | https://www.daiichipan.co.jp/decochar/series/73/ | Daiichi Pan bread sticker, series 73,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100530/p1 | year 2006
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sableye | Baltoy | Linoone | Wailord | Seviper | Lotad | Clamperl | Camerupt | Cacturne | Marshtomp | Combusken | Bellossom | Donphan | Moltres | Shiftry | Groudon | Kyogre | Pichu兄弟 & Pikachu [ピチュー兄弟＆ピカチュウ] | Lucario | Tropius
 
 @ daiichi74 | snack | https://www.daiichipan.co.jp/decochar/series/74/ | Daiichi Pan bread sticker, series 74,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100530/p1 | year 2006
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 73 and 76 in the maker's list, both from 2006, and the year follows from that.
 list order
 1: Pikachu | Manaphy | Mantyke | Buizel | Chatot | Sceptile | Corphish | Donphan | Swellow | Aipom | Combusken | Munchlax | Squirtle | Eevee | Marshtomp | Forretress | Bonsly | Meowth | Wobbuffet | Mime Jr.
 
 @ daiichi75 | snack | https://www.daiichipan.co.jp/decochar/series/75/ | Daiichi Pan bread sticker, series 75,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100530/p1 | year 2006
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 73 and 76 in the maker's list, both from 2006, and the year follows from that.
 list order
 1: Pikachu | Manaphy | Mantyke | Buizel | Chatot | Meditite | Medicham | Wartortle | Politoed | Dewgong | Azumarill | Remoraid | Walrein | Crawdaunt | Luvdisc | Kyogre | Gorebyss | Wailord | Fearow | ジャッキー
 
 @ daiichi76 | snack | https://www.daiichipan.co.jp/decochar/series/76/ | Daiichi Pan bread sticker, series 76,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100530/p1 | year 2006
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Swellow | Marshtomp | Pikachu | Jigglypuff | Celebi | Cacnea | Teddiursa | Vulpix | Zapdos | Squirtle | Deoxys | Mime Jr. | Wobbuffet | Corphish | Pikachu | Snubbull | Misdreavus | Absol | Jirachi | Forretress
@@ -495,12 +505,14 @@ list order
 
 @ daiichi83 | snack | https://www.daiichipan.co.jp/decochar/series/83/ | Daiichi Pan bread sticker, series 83,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20070710/p2 | year 2007
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Palkia | Dialga | Darkrai | Happiny | Dawn & Pachirisu [ヒカリ＆パチリス] | Ash & Turtwig [サトシ＆ナエトル] | Jirachi & Absol | Brock & Happiny [タケシ＆ピンプク] | Pachirisu | Mewtwo & Mew | Lugia & Pikachu | Entei & Unown | Celebi & Suicune | Latios & Latias | Croagunk | Deoxys & Rayquaza | Lucario & Mew | Manaphy & Kyogre | Pikachu & Squirtle | Togepi & Marill
 
 @ daiichi84 | snack | https://www.daiichipan.co.jp/decochar/series/84/ | Daiichi Pan bread sticker, series 84,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20070820/p1 | year 2007
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Latios & Latias | Dialga & Darkrai | Darkrai & Palkia | Darkrai | Dawn & Piplup [ヒカリ＆ポッチャマ] | Ash & Pikachu [サトシ＆ピカチュウ] | Brock & Croagunk [タケシ＆グレッグル] | Pachirisu & Buneary | Buizel & Happiny | Mewtwo | Lugia | Entei | Celebi | Chikorita | Jirachi | Deoxys | Lucario | Manaphy | Togepi | Squirtle
@@ -531,42 +543,50 @@ list order
 
 @ daiichi89 | snack | https://www.daiichipan.co.jp/decochar/series/89/ | Daiichi Pan bread sticker, series 89,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20080221/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Piplup | Turtwig | Chimchar | Croagunk | Torchic | Treecko | Mudkip | Kyogre | Groudon | Totodile | Chikorita | Cyndaquil | Togepi | Igglybuff | Squirtle | Bulbasaur | Snorlax | Charmander | Chansey
 
 @ daiichi90 | snack | https://www.daiichipan.co.jp/decochar/series/90/ | Daiichi Pan bread sticker, series 90,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20080402/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Darkrai | Pachirisu | Lucario | Sudowoodo | Aipom | Glameow | Happiny | Jirachi | Deoxys | Latias | Latios | Suicune | Raikou | Entei | Ho-Oh | Lugia | Mew | Celebi | Mewtwo
 
 @ daiichi91 | snack | https://www.daiichipan.co.jp/decochar/series/91/ | Daiichi Pan bread sticker, series 91,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20080502/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Piplup & Prinplup & Empoleon | Turtwig & Grotle & Torterra | Chimchar & Monferno & Infernape | Pichu & Pikachu & Raichu | Treecko & Grovyle & Sceptile | Torchic & Combusken & Blaziken | Mudkip & Marshtomp & Swampert | Chikorita & Bayleef & Meganium | Cyndaquil & Quilava & Typhlosion | Totodile & Croconaw & Feraligatr | Bulbasaur & Ivysaur & フジギバナ [フシギダネ＆フシギソウ＆フジギバナ] | Charmander & Charmeleon & Charizard | Squirtle & Wartortle & Blastoise | Happiny & Chansey & Blissey | Gible & Gabite & Garchomp | Machop & Machoke & Machamp | Togepi & Togetic & Togekiss | Munchlax & Snorlax | Riolu & Lucario | Buneary & Lopunny
 
 @ daiichi92 | snack | https://www.daiichipan.co.jp/decochar/series/92/ | Daiichi Pan bread sticker, series 92,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20080610/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Regigigas | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Shieldon | Bibarel | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Mamoswine | Turtwig | Meowth | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Piplup | Pachirisu | Ambipom | Chimchar | Buizel | Magnezone | Buneary
 
 @ daiichi93 | snack | https://www.daiichipan.co.jp/decochar/series/93/ | Daiichi Pan bread sticker, series 93,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20080722/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Swinub | Croagunk | Blissey | Happiny | Butterfree | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Snover | Mareep | Teddiursa | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Regigigas | Pikachu | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Smeargle | Swablu | Sudowoodo | Staravia
 
 @ daiichi94 | snack | https://www.daiichipan.co.jp/decochar/series/94/ | Daiichi Pan bread sticker, series 94,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20081018/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 93 and 95 in the maker's list, both from 2008, and the year follows from that.
 list order
 1: Pikachu | Chimchar | Piplup | Turtwig | Wobbuffet | Meowth | Mewtwo | Lugia | Entei | Suicune | Ho-Oh | Celebi | Latias | Latios | Jirachi | Deoxys | Lucario | Kyogre | Groudon | Darkrai
 
 @ daiichi95 | snack | https://www.daiichipan.co.jp/decochar/series/95/ | Daiichi Pan bread sticker, series 95,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20081018/p1 | year 2008
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Cresselia | Regigigas | Heatran | Azelf | Uxie | Mesprit | Glaceon | Leafeon | Magmortar | Electivire | Riolu | Gliscor | Gallade | Rotom | Yanmega | Drifloon
@@ -585,54 +605,65 @@ list order
 
 @ daiichi98 | snack | https://www.daiichipan.co.jp/decochar/series/98/ | Daiichi Pan bread sticker, series 98,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090205/p1 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Lopunny | Gabite | Garchomp | Gallade | Honchkrow | Drapion | Cherrim | Probopass | Pikachu | Chimchar | Piplup | Turtwig | Finneon | Mothim | Glaceon | Cherubi | Riolu | Magmortar | Combee | Leafeon
 
 @ daiichi99 | snack | https://www.daiichipan.co.jp/decochar/series/99/ | Daiichi Pan bread sticker, series 99,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%83%91%E3%83%B3 | year 2009
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 98 and 100 in the maker's list, both from 2009, and the year follows from that.
 list order
 1: Pikachu | Piplup | Turtwig | Chimchar | Ambipom | Mime Jr. | Pachirisu | Buneary | Rotom (カットロトム) [ロトム（カットロトム）] | Bibarel | Garchomp | Sudowoodo | Rotom (ウォッシュロトム) [ロトム（ウォッシュロトム）] | Stunky | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Rotom (フロストロトム) [ロトム（フロストロトム）] | Roserade | Luxray
 
 @ daiichi100 | snack | https://www.daiichipan.co.jp/decochar/series/100/ | Daiichi Pan bread sticker, series 100,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%83%91%E3%83%B3 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Chimchar | Turtwig | Piplup | Mew | Lucario | Manaphy | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Latias | Latios | Jirachi | Celebi | Entei | Lugia | Darkrai | Deoxys | Dialga | Palkia | Mewtwo | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）]
 
 @ daiichi101 | snack | https://www.daiichipan.co.jp/decochar/series/101/ | Daiichi Pan bread sticker, series 101,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090609/p2 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Arceus | Arceus | Arceus | Pikachu | ギザみみPichu [ギザみみピチュー] | ギザみみPichu [ギザみみピチュー] | ギザみみPichu [ギザみみピチュー] | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Totodile | Cyndaquil | Chikorita | Meowth | Piplup | Grotle | Monferno | Buneary | Pachirisu | Electrike | Manectric | Absol
 
 @ daiichi102 | snack | https://www.daiichipan.co.jp/decochar/series/102/ | Daiichi Pan bread sticker, series 102,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090801/p2 | year 2009
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 101 and 103 in the maker's list, both from 2009, and the year follows from that.
 list order
 1: Arceus | Arceus | Arceus | ギザみみPichu [ギザみみピチュー] | ギザみみPichu [ギザみみピチュー] | ギザみみPichu [ギザみみピチュー] | Dialga | Dialga | Palkia | Palkia | Pikachu | Piplup | Buizel | Staraptor | Mamoswine | Croagunk | Jolteon | Mareep | Exploud | Heatran
 
 @ daiichi103 | snack | https://www.daiichipan.co.jp/decochar/series/103/ | Daiichi Pan bread sticker, series 103,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090801/p2 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Arceus | Arceus | ギザみみPichu [ギザみみピチュー] | ギザみみPichu [ギザみみピチュー] | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Pikachu | Piplup | Grotle | Monferno | Buneary | Pachirisu | Sudowoodo | Happiny | Luxray | Nosepass | Baltoy | Totodile | Chikorita | Cyndaquil | Spinarak
 
 @ daiichi104 | snack | https://www.daiichipan.co.jp/decochar/series/104/ | Daiichi Pan bread sticker, series 104,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090907/p1 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Pichu | Meowth | Psyduck | Arbok | Onix | Eevee | Sudowoodo | Primeape | Gyarados | Houndour | Charmander | Bulbasaur | Mewtwo | Mew | Wooper | Entei | Suicune | Quagsire | Hitmontop
 
 @ daiichi105 | snack | https://www.daiichipan.co.jp/decochar/series/105/ | Daiichi Pan bread sticker, series 105,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20091015/p1 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Pichu | Chikorita | Cyndaquil | Igglybuff | Ho-Oh | Snubbull | Totodile | Larvitar | Marill | Articuno | Teddiursa | Skarmory | Zapdos | Noctowl | Moltres | Smeargle | Politoed | Tyranitar | Ariados
 
 @ daiichi106 | snack | https://www.daiichipan.co.jp/decochar/series/106/ | Daiichi Pan bread sticker, series 106,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20091123/p1 | year 2009
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Turtwig | Piplup | Chimchar | Mamoswine | Roserade | Luxio | Rampardos | Chingling | Froslass | Shinx | Lopunny | Prinplup | Lickilicky | Gible | Phione | Heatran | Lumineon | Togekiss | Bastiodon
@@ -645,132 +676,154 @@ list order
 
 @ daiichi108 | snack | https://www.daiichipan.co.jp/decochar/series/108/ | Daiichi Pan bread sticker, series 108,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100222/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Turtwig | Piplup | Chimchar | Happiny | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Entei | Ho-Oh | Chikorita | Totodile | Cyndaquil | Smoochum | Skiploom | Gligar | Buizel | Meganium | Girafarig | Pachirisu | Buneary | Grotle
 
 @ daiichi109 | snack | https://www.daiichipan.co.jp/decochar/series/109/ | Daiichi Pan bread sticker, series 109,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100404/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Turtwig | Piplup | Chimchar | Pachirisu | Tangrowth | Starly | Gible | Purugly | Buneary | Heatran | Croagunk | Mamoswine | Shaymin (Sky Forme) [シェイミ（スカイフォルム）] | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Hippopotas | Wormadam | Wormadam | Wormadam | Buizel
 
 @ daiichi110 | snack | https://www.daiichipan.co.jp/decochar/series/110/ | Daiichi Pan bread sticker, series 110,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100519/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Gliscor | Mime Jr. | Happiny | Grotle | Prinplup | Staraptor | Yanmega | Budew | Weavile | Rhyperior | Cherrim | Cherubi | Staravia | Carnivine | Ambipom | Bonsly | Darkrai | Phione
 
 @ daiichi111 | snack | https://www.daiichipan.co.jp/decochar/series/111/ | Daiichi Pan bread sticker, series 111,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100716/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Zorua | Zorua | Zoroark | Zoroark | Pikachu | Piplup | Electivire | Electabuzz | Meowth | Entei | Raikou | Suicune | Scizor | Ninjask | Tangrowth | Mismagius | Skiploom | Jumpluff | Hoppip | Happiny
 
 @ daiichi112 | snack | https://www.daiichipan.co.jp/decochar/series/112/ | Daiichi Pan bread sticker, series 112,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20100901/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Zorua | Zorua | Zoroark | Zoroark | Mamoswine | Celebi | Buneary | Pachirisu | Spinarak | Vigoroth | Shuppet | Spearow | Mightyena | Celebi | Breloom | Illumise | Staravia | Kricketune | Kricketot | Sunkern
 
 @ daiichi113 | snack | https://www.daiichipan.co.jp/decochar/series/113/ | Daiichi Pan bread sticker, series 113,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20101015/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Piplup | Chimchar | Turtwig | Treecko | Mudkip | Torchic | Chikorita | Cyndaquil | Totodile | Plusle | Minun | Pichu | Mew | Jirachi | Deoxys | Darkrai | Arceus | Manaphy | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）]
 
 @ daiichi114 | snack | https://www.daiichipan.co.jp/decochar/series/114/ | Daiichi Pan bread sticker, series 114,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20101128/p1 | year 2010
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Oshawott | Snivy | Tepig | Axew | Zekrom | Reshiram | Woobat | Darmanitan | Pikachu | Alomomola | Pidove | Patrat | Sandile | Musharna | Munna | Ash [サトシ] | Iris [アイリス] | Professor Juniper [アララギ博士] | Professor Oak [オーキド博士] | Cilan [デント]
 
 @ daiichi115 | snack | https://www.daiichipan.co.jp/decochar/series/115/ | Daiichi Pan bread sticker, series 115,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20110117/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Snivy | Oshawott | Tepig | Zoroark | Zorua | Sewaddle | Swanna | Minccino | Watchog | Drilbur | Pansage | Reuniclus | Axew | Audino | Purrloin | Servine | Pignite | Dewott | Meowth
 
 @ daiichi116 | snack | https://www.daiichipan.co.jp/decochar/series/116/ | Daiichi Pan bread sticker, series 116,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20110308/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Snivy | Oshawott | Tepig | Panpour | Emolga | Foongus | Petilil | Tranquill | Fraxure | Darumaka | Cottonee | Haxorus | Cofagrigus | Galvantula | Excadrill | Samurott | Serperior | Emboar | Cubchoo
 
 @ daiichi117 | snack | https://www.daiichipan.co.jp/decochar/series/117/ | Daiichi Pan bread sticker, series 117,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20110426/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Dwebble | Whimsicott | Klink | Swadloon | Unfezant | Swoobat | Deerling | Scraggy | Trubbish | Roggenrola | Cinccino | Yamask | Lilligant | Throh | Pansear | Joltik | Leavanny | Litwick | Frillish
 
 @ daiichi118 | snack | https://www.daiichipan.co.jp/decochar/series/118/ | Daiichi Pan bread sticker, series 118,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20110623/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Victini | Victini | Reshiram | Zekrom | Pikachu | Snivy | Oshawott | Tepig | Gothitelle | Deerling | Meowth | Pidove | Bouffalant | Lillipup | Woobat | Emolga | Blitzle | Scraggy | Beartic | Klang
 
 @ daiichi119 | snack | https://www.daiichipan.co.jp/decochar/series/119/ | Daiichi Pan bread sticker, series 119,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20110814/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Victini | Victini | Reshiram | Zekrom | Pikachu | Hydreigon | Reuniclus | Golurk | Klinklang | Pansage | Sigilyph | Minccino | Gothita | Gothorita | Braviary | Axew | Zebstrika | Serperior | Emboar | Excadrill
 
 @ daiichi120 | snack | https://www.daiichipan.co.jp/decochar/series/120/ | Daiichi Pan bread sticker, series 120,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20111007/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Victini | Victini | Reshiram | Zekrom | Zekrom | Stoutland | Samurott | Reshiram | Pikachu | Snivy | Tepig | Oshawott | Deerling | Drilbur | Woobat | Purrloin | Scraggy | Duosion | Solosis | Meowth
 
 @ daiichi121 | snack | https://www.daiichipan.co.jp/decochar/series/121/ | Daiichi Pan bread sticker, series 121,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20111205/p1 | year 2011
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Tepig | Oshawott | Snivy | Emolga | Scraggy | Axew | Pansage | Thundurus (けしんフォルム) [ボルトロス（けしんフォルム）] | Tornadus (けしんフォルム) [トルネロス（けしんフォルム）] | Landorus (けしんフォルム) [ランドロス（けしんフォルム）] | Kyurem | Krokorok | Rufflet | Lampent | Deerling | Munna | Pignite | Servine | Dewott
 
 @ daiichi122 | snack | https://www.daiichipan.co.jp/decochar/series/122/ | Daiichi Pan bread sticker, series 122,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20120127/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Tepig | Oshawott | Snivy | Reshiram | Zekrom | Panpour | Pansear | Cobalion | Terrakion | Virizion | Golett | Druddigon | Chandelure | Amoonguss | Sigilyph | Hydreigon | Emboar | Samurott | Serperior
 
 @ daiichi123 | snack | https://www.daiichipan.co.jp/decochar/series/123/ | Daiichi Pan bread sticker, series 123,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20120322/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Krookodile | Venipede | Liepard | Elgyem | Simisage | Simisear | Simipour | Deino | Larvesta | Maractus | Stunfisk | Whirlipede | Scolipede | Tirtouga | Cryogonal | Jellicent | Jellicent | Frillish | Frillish
 
 @ daiichi124 | snack | https://www.daiichipan.co.jp/decochar/series/124/ | Daiichi Pan bread sticker, series 124,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20120510/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Conkeldurr | Vullaby | Mandibuzz | Vanillish | Vanillite | Vanilluxe | Herdier | Ferrothorn | Gurdurr | Timburr | Ferroseed | Karrablast | Garbodor | Sawk | Scrafty | Escavalier | Zweilous | Deerling | Ducklett
 
 @ daiichi125 | snack | https://www.daiichipan.co.jp/decochar/series/125/ | Daiichi Pan bread sticker, series 125,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20120704/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu Keldeo [ピカチュウ ケルディオ] | Pikachu Keldeo [ピカチュウ ケルディオ] | チャオプー Boldore [チャオプー ガントル] | Oshawott Snivy [ミジュマル ツタージャ] | Axew Emolga [キバゴ エモンガ] | Pansage Stunfisk [ヤナップ マッギョ] | Unfezant Scraggy [ケンホロウ ズルッグ] | Keldeo | Keldeo | Terrakion | Cobalion | Virizion | Kyurem | Kyurem | White Kyurem [ホワイトキュレム] | White Kyurem [ホワイトキュレム] | Black Kyurem [ブラックキュレム] | Black Kyurem [ブラックキュレム] | White Kyurem オーバードライブ [ホワイトキュレム オーバードライブ] | Black Kyurem オーバードライブ [ブラックキュレム オーバードライブ]
 
 @ daiichi126 | snack | https://www.daiichipan.co.jp/decochar/series/126/ | Daiichi Pan bread sticker, series 126,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20120815/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Meloetta (ボイスフォルム) [メロエッタ（ボイスフォルム）] | Meloetta (ステップフォルム) [メロエッタ（ステップフォルム）] | Meloetta (ボイスフォルム) [メロエッタ（ボイスフォルム）] | Meloetta (ステップフォルム) [メロエッタ（ステップフォルム）] | Squirtle | Psyduck | Snivy | Pikachu | Scraggy | Axew | Croagunk | Bulbasaur | Totodile | Chikorita | Torchic | Togepi | Piplup | Pansage | Oshawott | Emolga
 
 @ daiichi127 | snack | https://www.daiichipan.co.jp/decochar/series/127/ | Daiichi Pan bread sticker, series 127,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20120930/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Piplup | Garchomp | Glaceon | Dragonite | Meowth | Serperior | Krookodile | Bouffalant | Riolu | Samurott | Mantine | Oshawott | Crustle | Hydreigon | Wailord | Milotic | Emboar | Meloetta (ステップフォルム) [メロエッタ（ステップフォルム）] | Meloetta (ボイスフォルム) [メロエッタ（ボイスフォルム）]
 
 @ daiichi128 | snack | https://www.daiichipan.co.jp/decochar/series/128/ | Daiichi Pan bread sticker, series 128,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20121116/p1 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Tornadus (れいじゅうフォルム) [トルネロス（れいじゅうフォルム）] | Thundurus (れいじゅうフォルム) [ボルトロス（れいじゅうフォルム）] | Landorus (れいじゅうフォルム) [ランドロス（れいじゅうフォルム）] | Cinccino | Buizel | Altaria | Haxorus | Druddigon | Fraxure | Eevee | Flareon | Vaporeon | Jolteon | Mareep | Darmanitan | Stoutland | Bisharp | Ferrothorn | Liepard
 
 @ daiichi129 | snack | https://www.daiichipan.co.jp/decochar/series/129/ | Daiichi Pan bread sticker, series 129,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20130101/p2 | year 2012
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Snivy | Tepig | Oshawott | Keldeo (いつものすがた) [ケルディオ（いつものすがた）] | Keldeo (かくごのすがた) [ケルディオ（かくごのすがた）] | Cobalion | Kyurem | White Kyurem オーバードライブ [ホワイトキュレム オーバードライブ] | Black Kyurem オーバードライブ [ブラックキュレム オーバードライブ] | Terrakion | Victini | Reshiram | Zekrom | Meloetta (ボイスフォルム) [メロエッタ（ボイスフォルム）] | Meloetta (ステップフォルム) [メロエッタ（ステップフォルム）] | Rayquaza | Virizion | Hydreigon | Landorus (れいじゅうフォルム) [ランドロス（れいじゅうフォルム）]
@@ -783,168 +836,197 @@ list order
 
 @ daiichi131 | snack | https://www.daiichipan.co.jp/decochar/series/131/ | Daiichi Pan bread sticker, series 131,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20130410/p1 | year 2013
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Charizard | Charmander | Genesect | Muk | Combee | Victreebel | Purrloin | Iris's Dragonite [アイリスのカイリュー] | Excadrill | Gardevoir | Growlithe | Arcanine | Timburr | Conkeldurr | Golurk | Kakuna | Beedrill | Ursaring | Charmander & Charmeleon & Charizard
 
 @ daiichi132 | snack | https://www.daiichipan.co.jp/decochar/series/132/ | Daiichi Pan bread sticker, series 132,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20130603/p2 | year 2013
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Zoroark | Zorua | Rotom | Rotom (ウォッシュロトム) [ロトム（ウォッシュロトム）] | Rotom (カットロトム) [ロトム（カットロトム）] | Croconaw | Octillery | Azumarill | Caterpie | Metapod | Butterfree | Swablu | Altaria | Swellow | Dunsparce | Scraggy | Jirachi | Genesect | Zoroark & Zorua
 
 @ daiichi133 | snack | https://www.daiichipan.co.jp/decochar/series/133/ | Daiichi Pan bread sticker, series 133,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20130725/p1 | year 2013
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | あかいGenesect [あかいゲノセクト] | Genesect アクアカセット [ゲノセクト アクアカセット] | Genesect ブレイズカセット [ゲノセクト ブレイズカセット] | Pignite | Pansage | Emolga | Axew | Oshawott | Mewtwo | Eevee | Flareon | Jolteon | Vaporeon | Espeon | Umbreon | Leafeon | Glaceon | Sylveon | Pikachu & Sylveon
 
 @ daiichi134 | snack | https://www.daiichipan.co.jp/decochar/series/134/ | Daiichi Pan bread sticker, series 134,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20130910/p1 | year 2013
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Genesectぐん団 [ゲノセクトぐん団] | Genesect フリーズカセット [ゲノセクト フリーズカセット] | Genesect イナズマカセット [ゲノセクト イナズマカセット] | Mewtwo | Snivy | Charizard | Iris's Dragonite [アイリスのカイリュー] | Stunfisk | Sableye | Pikachu | Eevee | Flareon | Jolteon | Vaporeon | Espeon | Umbreon | Leafeon | Glaceon | Wobbuffet & Meowth
 
 @ daiichi135 | snack | https://www.daiichipan.co.jp/decochar/series/135/ | Daiichi Pan bread sticker, series 135,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20131218/p1 | year 2013
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 134 and 136 in the maker's list, both from 2013, and the year follows from that.
 list order
 1: Pikachu | Pichu | Raichu | Charmander | Charmeleon | Charizard | Squirtle | Wartortle | Blastoise | Bulbasaur | Ivysaur | Venusaur | Snorlax | Haxorus | Garchomp | Salamence | Lapras | Sylveon | Absol | Lucario
 
 @ daiichi136 | snack | https://www.daiichipan.co.jp/decochar/series/136/ | Daiichi Pan bread sticker, series 136,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20131218/p1 | year 2013
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Xerneas & Yveltal | Fennekin & Chespin & Froakie | Litleo | Flabébé | Spritzee | Swirlix | Pangoro | Pancham | Vivillon | Spewpa | Scatterbug | Helioptile | Noivern | Gogoat | Yveltal | Xerneas | Froakie | Chespin | Fennekin | Pikachu
 
 @ daiichi137 | snack | https://www.daiichipan.co.jp/decochar/series/137/ | Daiichi Pan bread sticker, series 137,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20140202/p2 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Squirtle & Froakie | Bulbasaur & Chespin | Charmander & Fennekin | Sylveon | Mega Blaziken [メガバシャーモ] | Blaziken | Mega MewtwoＹ [メガミュウツーＹ] | Mewtwo | Bunnelby | Talonflame | Fletchling | Malamar | Inkay | Dedenne | Yveltal | Xerneas | Froakie | Chespin | Fennekin | Pikachu
 
 @ daiichi138 | snack | https://www.daiichipan.co.jp/decochar/series/138/ | Daiichi Pan bread sticker, series 138,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20140318/p1 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu & Dedenne | Pumpkaboo | Meowstic (オスのすがた) [ニャオニクス（オスのすがた）] | Meowstic (メスのすがた) [ニャオニクス（メスのすがた）] | Espurr | Diggersby | Heliolisk | Skiddo | Fletchinder | Mega Lucario [メガルカリオ] | Mega Garchomp [メガガブリアス] | Mega Ampharos [メガデンリュウ] | Mega MewtwoＸ [メガミュウツーＸ] | Greninja | Chesnaught | Delphox | Frogadier | Quilladin | Braixen | Pikachu
 
 @ daiichi139 | snack | https://www.daiichipan.co.jp/decochar/series/139/ | Daiichi Pan bread sticker, series 139,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20140430/p1 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Mega CharizardY & Charizard [メガリザードンY＆リザードン] | Mega CharizardX & Charizard [メガリザードンX＆リザードン] | Mega Lucario & Lucario [メガルカリオ＆ルカリオ] | Mega Venusaur [メガフシギバナ] | Mega Blastoise [メガカメックス] | Mega CharizardY [メガリザードンY] | Mega CharizardX [メガリザードンX] | Wigglytuff | Mega Mawile [メガクチート] | Mawile | Mega Absol [メガアブソル] | Absol | Mega Gardevoir [メガサーナイト] | Gardevoir | Slurpuff | Tyrantrum | Tyrunt | Aurorus | Amaura | Pikachu
 
 @ daiichi140 | snack | https://www.daiichipan.co.jp/decochar/series/140/ | Daiichi Pan bread sticker, series 140,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20140615/p1 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu & Klefki | Diancie & Carbink | Aegislash (シールドフォルム) [ギルガルド（シールドフォルム）] | Doublade | Honedge | Darkrai | Jirachi | Victini | Manaphy | Klefki | Fletchinder | Hawlucha | Greninja | Chesnaught | Delphox | Yveltal | Xerneas | Diancie | Carbink | Pikachu
 
 @ daiichi141 | snack | https://www.daiichipan.co.jp/decochar/series/141/ | Daiichi Pan bread sticker, series 141,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20140728/p1 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Darkrai & Klefki | Diancie & Carbink | Litleo | Noibat | Darkrai | Jirachi | Victini | Manaphy | Klefki | Dedenne | Froakie | Chespin | Fennekin | Mega Scizor [メガハッサム] | Mega Absol [メガアブソル] | Yveltal | Xerneas | Diancie | Carbink | Pikachu
 
 @ daiichi142 | snack | https://www.daiichipan.co.jp/decochar/series/142/ | Daiichi Pan bread sticker, series 142,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20140921/p1 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sylveon & Weavile | Charmander & Bulbasaur & Squirtle | Mega Kangaskhan [メガガルーラ] | Kangaskhan | Salamence | Weavile | Sylveon | Dragalge | Skrelp | Pyroar (メスのすがた) [カエンジシ（メスのすがた）] | Pyroar (オスのすがた) [カエンジシ（オスのすがた）] | Florges | Floette | Trevenant | Pancham | Mega Lucario [メガルカリオ] | Squirtle | Bulbasaur | Charmander | Pikachu
 
 @ daiichi143 | snack | https://www.daiichipan.co.jp/decochar/series/143/ | Daiichi Pan bread sticker, series 143,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20141210/p1 | year 2014
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Torchic & Treecko & Mudkip | Kyogre | Groudon | Treecko | Mudkip | Torchic | Mega CharizardX [メガリザードンX] | Rhyhorn | Skiddo | Barbaracle | Binacle | Frogadier | Froakie | Hawlucha | Farfetch'd | Smoochum | Lapras | Luxio | Shinx | Pikachu
 
 @ daiichi144 | snack | https://www.daiichipan.co.jp/decochar/series/144/ | Daiichi Pan bread sticker, series 144,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20150320/p1 | year 2015
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pumpkaboo | Wobbuffet | Manectric | Wigglytuff | Espurr | Luxio | Mega Lucario [メガルカリオ] | Mega Metagross [メガメタグロス] | Mega CharizardX [メガリザードンX] | Mega Diancie [メガディアンシー] | Mega Rayquaza [メガレックウザ] | Primal Kyogre [ゲンシカイオーガ] | Primal Groudon [ゲンシグラードン] | Mega Swampert [メガラグラージ] | Mega Sceptile [メガジュカイン] | Dedenne | Froakie | Chespin | Fennekin | Pikachu
 
 @ daiichi145 | snack | https://www.daiichipan.co.jp/decochar/series/145/ | Daiichi Pan bread sticker, series 145,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20150529/p1 | year 2015
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Buneary | Minun | Plusle | Snorlax | Trevenant | Florges | Arceus | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Palkia | Dialga | Primal Kyogre [ゲンシカイオーガ] | Primal Groudon [ゲンシグラードン] | Lugia | Mega Latios [メガラティオス] | Mega Latias [メガラティアス] | 黒いMega Rayquaza [黒いメガレックウザ] | 黒いRayquaza [黒いレックウザ] | Hoopa (いましめられしHoopa) [フーパ（いましめられしフーパ）] | Hoopa (いましめられしHoopa) [フーパ（いましめられしフーパ）] | Ash's Pikachu [サトシのピカチュウ]
 
 @ daiichi146 | snack | https://www.daiichipan.co.jp/decochar/series/146/ | Daiichi Pan bread sticker, series 146,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20150715/p1 | year 2015
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sudowoodo | Roselia | Bellossom | Gothita | Regigigas | White Kyurem [ホワイトキュレム] | Black Kyurem [ブラックキュレム] | Zekrom & Reshiram | Kyurem | Arceus | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Dialga & Palkia | Kyogre & Primal Kyogre [カイオーガ＆ゲンシカイオーガ] | Groudon & Primal Groudon [グラードン＆ゲンシグラードン] | Lugia | Mega Latias & Mega Latios [メガラティアス＆メガラティオス] | 黒いMega Rayquaza [黒いメガレックウザ] | Hoopa (ときはなたれしHoopa) [フーパ（ときはなたれしフーパ）] | Hoopa (いましめられしHoopa) [フーパ（いましめられしフーパ）] | Pikachu
 
 @ daiichi147 | snack | https://www.daiichipan.co.jp/decochar/series/147/ | Daiichi Pan bread sticker, series 147,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20150904/p1 | year 2015
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Mega Blaziken & Mega Sceptile & Mega Swampert [メガバシャーモ＆メガジュカイン＆メガラグラージ] | Gogoat | Vanilluxe | Vanillish | Vanillite | Dedenne | Goomy | Malamar | Inkay | Latias | Latios | Mega Swampert [メガラグラージ] | Swampert | Mega Sceptile [メガジュカイン] | Sceptile | Mega Blaziken [メガバシャーモ] | Blaziken | Primal Kyogre [ゲンシカイオーガ] | Primal Groudon [ゲンシグラードン] | Pikachu
 
 @ daiichi148 | snack | https://www.daiichipan.co.jp/decochar/series/148/ | Daiichi Pan bread sticker, series 148,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20151230/p1 | year 2015
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu & Pikachu | Zygarde (50％フォルム) [ジガルデ（50％フォルム）] | Mega Houndoom [メガヘルガー] | Houndoom | Houndour | Noivern | Noibat | Sylveon | Eevee | Greninja | Squirtle | Bulbasaur | Charmander | ドクター・Pikachu [ドクター・ピカチュウ] | マダム・Pikachu [マダム・ピカチュウ] | ハードロック・Pikachu [ハードロック・ピカチュウ] | マスクド・Pikachu [マスクド・ピカチュウ] | アイドル・Pikachu [アイドル・ピカチュウ] | Pikachu | Pikachu
 
 @ daiichi149 | snack | https://www.daiichipan.co.jp/decochar/series/149/ | Daiichi Pan bread sticker, series 149,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20160304/p1 | year 2016
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Dedenne & Squishy [デデンネ＆プニちゃん] | Meowstic オスのすがた & メスのすがた [ニャオニクス オスのすがた＆メスのすがた] | Gardevoir | Phantump | Mega Lopunny [メガミミロップ] | Lopunny | Buneary | Zapdos | Dragonair | Espeon | Mega CharizardY [メガリザードンY] | Mega CharizardX [メガリザードンX] | Charizard | Luxray | Serena's Braixen [セレナのテールナー] | Talonflame | Ash-Greninja [サトシゲッコウガ] | Zygarde (10％フォルム) [ジガルデ（10％フォルム）] | Squishy [プニちゃん] | Pikachu
 
 @ daiichi150 | snack | https://www.daiichipan.co.jp/decochar/series/150/ | Daiichi Pan bread sticker, series 150,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20160605/p1 | year 2016
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu & Dedenne & Squishy [ピカチュウ＆デデンネ＆プニちゃん] | Gulpin | Mega Sharpedo [メガサメハダー] | Mega Camerupt [メガバクーダ] | Mega Sableye [メガヤミラミ] | Mega Tyranitar [メガバンギラス] | Mega Alakazam [メガフーディン] | Mega Glalie [メガオニゴーリ] | Meowth | Serena's Pancham [セレナのヤンチャム] | 白いMega Gengar [白いメガゲンガー] | 黒いMega Gardevoir [黒いメガサーナイト] | Volcanion | Volcanion | Ash-Greninja [サトシゲッコウガ] | Zygarde (パーフェクトフォルム) [ジガルデ（パーフェクトフォルム）] | Zygarde (50％フォルム) [ジガルデ（50％フォルム）] | Zygarde (10％フォルム) [ジガルデ（10％フォルム）] | Squishy [プニちゃん] | Pikachu
 
 @ daiichi151 | snack | https://www.daiichipan.co.jp/decochar/series/151/ | Daiichi Pan bread sticker, series 151,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20160809/p1 | year 2016
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: 白いMega Gengar [白いメガゲンガー] | 黒いMega Gardevoir [黒いメガサーナイト] | Riolu | Mega Manectric [メガライボルト] | Mega Salamence [メガボーマンダ] | Mega Pidgeot [メガピジョット] | Mega Banette [メガジュペッタ] | Mega Aggron [メガボスゴドラ] | Dedenne | Meowth | Mega Alakazam [メガフーディン] | Mega Glalie [メガオニゴーリ] | Ash-Greninja [サトシゲッコウガ] | Zygarde (パーフェクトフォルム) [ジガルデ（パーフェクトフォルム）] | Zygarde (50％フォルム) [ジガルデ（50％フォルム）] | Zygarde (10％フォルム) [ジガルデ（10％フォルム）] | Squishy [プニちゃん] | Magearna | Volcanion | Pikachu
 
 @ daiichi152 | snack | https://www.daiichipan.co.jp/decochar/series/152/ | Daiichi Pan bread sticker, series 152,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20161009/p1 | year 2016
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu & Meowth | Meowth & Wobbuffet & Gourgeist & Inkay | Dedenne & Squishy [デデンネ＆プニちゃん] | Serena's Braixen & Pancham & Sylveon [セレナのテールナー＆ヤンチャム＆ニンフィア] | Chespin & Bunnelby & Luxray | Talonflame & Noivern & Hawlucha | Pikachu & Greninja & Goodra | Mega Gyarados [メガギャラドス] | Mega Aerodactyl [メガプテラ] | Mega Gallade [メガエルレイド] | Mega Slowbro [メガヤドラン] | Mega Altaria [メガチルタリス] | Mega Audino [メガタブンネ] | Mega Metagross [メガメタグロス] | Mega Garchomp [メガガブリアス] | Mega Lucario [メガルカリオ] | Mega Blaziken [メガバシャーモ] | Zygarde (パーフェクトフォルム) [ジガルデ（パーフェクトフォルム）] | Ash-Greninja [サトシゲッコウガ] | Pikachu
 
 @ daiichi153 | snack | https://www.daiichipan.co.jp/decochar/series/153/ | Daiichi Pan bread sticker, series 153,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20161202/p1 | year 2016
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Leafeon & Glaceon | Umbreon & Espeon | Vaporeon & Jolteon & Flareon | Sylveon & Eevee | Slowpoke | Psyduck | Mr. Mime | Wailmer | Milotic | Magikarp | Salamence | Garchomp | Aerodactyl | Dragonite | Flygon | Meowth | Rotom | Lapras | Charizard | Pikachu
 
 @ daiichi154 | snack | https://www.daiichipan.co.jp/decochar/series/154/ | Daiichi Pan bread sticker, series 154,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20170115/p1 | year 2017
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu (オス) & Pikachu (メス) [ピカチュウ（オス）＆ピカチュウ（メス）] | Vulpix & Alolan Vulpix [ロコン＆アローラロコン] | Vulpix (Alolan Form) [ロコン（アローラのすがた）] | Pikipek | Drampa | Bewear | Comfey | Bounsweet | Komala | Rockruff | Tapu Koko | Rotom図鑑 [ロトム図鑑] | Mimikyu | Togedemaru | Lunala | Solgaleo | Popplio | Litten | Rowlet | Pikachu
 
 @ daiichi155 | snack | https://www.daiichipan.co.jp/decochar/series/155/ | Daiichi Pan bread sticker, series 155,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20170306/p1 | year 2017
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Dugtrio (Alolan Form) [ダグトリオ（アローラのすがた）] | Raichu (Alolan Form) [ライチュウ（アローラのすがた）] | Marowak (Alolan Form) [ガラガラ（アローラのすがた）] | Meowth (Alolan Form) [ニャース（アローラのすがた）] | Exeggutor (Alolan Form) [ナッシー（アローラのすがた）] | Vulpix (Alolan Form) [ロコン（アローラのすがた）] | Palossand | Sandygast | Stufful | Turtonator | Lycanroc (まよなかのすがた) [ルガルガン（まよなかのすがた）] | Lycanroc (まひるのすがた) [ルガルガン（まひるのすがた）] | Mimikyu | Tapu Koko | Lunala | Solgaleo | Popplio | Litten | Rowlet | Pikachu
 
 @ daiichi156 | snack | https://www.daiichipan.co.jp/decochar/series/156/ | Daiichi Pan bread sticker, series 156,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20170424/p1 | year 2017
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Gengar | Primeape | Snorlax | Jigglypuff | Vaporeon | Spearow | Tangela | Lapras | Incineroar | Piplup | Squirtle | Bulbasaur | Charizard | Charmeleon | Charmander | Ho-Oh | Ash's Pikachu (シンオウキャップ) [サトシのピカチュウ（シンオウキャップ）] | Ash's Pikachu (ホウエンキャップ) [サトシのピカチュウ（ホウエンキャップ）] | Ash's Pikachu (オリジナルキャップ) [サトシのピカチュウ（オリジナルキャップ）] | Ash's Pikachu (キミにきめたキャップ) [サトシのピカチュウ（キミにきめたキャップ）]
 
 @ daiichi157 | snack | https://www.daiichipan.co.jp/decochar/series/157/ | Daiichi Pan bread sticker, series 157,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20170611/p1 | year 2017
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Blastoise | Venusaur | Pinsir | Onix | Machop | Raikou | Suicune | Entei | Lycanroc (まよなかのすがた) [ルガルガン（まよなかのすがた）] | Lucario | Luxray | Butterfree | Metapod | Caterpie | Ho-Oh | Meowth | Ash's Pikachu (アローラキャップ) [サトシのピカチュウ（アローラキャップ）] | Ash's Pikachu (カロスキャップ) [サトシのピカチュウ（カロスキャップ）] | Ash's Pikachu (イッシュキャップ) [サトシのピカチュウ（イッシュキャップ）] | Ash's Pikachu (キミにきめたキャップ) [サトシのピカチュウ（キミにきめたキャップ）]
 
 @ daiichi158 | snack | https://www.daiichipan.co.jp/decochar/series/158/ | Daiichi Pan bread sticker, series 158,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/2017/08/03/000000 | year 2017
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Tapu Fini | Tapu Bulu | Tapu Lele | Ninetales (Alolan Form) [キュウコン（アローラのすがた）] | Bewear | Oranguru | Passimian | Lurantis | Fomantis | Wishiwashi (むれたすがた) [ヨワシ（むれたすがた）] | Wishiwashi (たんどくのすがた) [ヨワシ（たんどくのすがた）] | Geodude (Alolan Form) [イシツブテ（アローラのすがた）] | Mareanie | Charjabug | Steenee | Brionne | Torracat | Dartrix | Marshadow | Pikachu
@@ -999,30 +1081,38 @@ list order
 
 @ daiichi167 | snack | https://www.daiichipan.co.jp/decochar/series/167/ | Daiichi Pan bread sticker, series 167,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2019/03/24/180000 | year 2019
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu & Meltan | Gladion & Silvally [グラジオ＆シルヴァディ] | Sophocles & Togedemaru [マーマネ＆トゲデマル] | Mallow & Tsareena [マオ＆アマージョ] | Kiawe & Turtonator [カキ＆バクガメス] | Lana & ナギサ [スイレン＆ナギサ] | Lillie & Snowy [リーリエ＆シロン] | Ash & Pikachu [サトシ＆ピカチュウ] | Meltan | Dhelmise | Minior | Golisopod | Wimpod | Gumshoos | Yungoos | Magearna | Muk (Alolan Form) [ベトベトン（アローラのすがた）] | Grimer (Alolan Form) [ベトベター（アローラのすがた）] | Eevee | Pikachu
 
 @ daiichi168 | snack | https://www.daiichipan.co.jp/decochar/series/168/ | Daiichi Pan bread sticker, series 168,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2019/10/06/180400 | year 2019
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 167 and 171 in the maker's list, both from 2019, and the year follows from that.
 list order
 1: Togepi | Mew | Mewtwo | Psyduck | Pikachu | Blastoise | Squirtle | Charizard | Venusaur | Bulbasaur
 
 @ daiichi169 | snack | https://www.daiichipan.co.jp/decochar/series/169/ | Daiichi Pan bread sticker, series 169,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2019/10/06/180400 | year 2019
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 167 and 171 in the maker's list, both from 2019, and the year follows from that.
 list order
 1: Mewtwo | Mew | Dragonite (郵便屋さん) [カイリュー（郵便屋さん）] | Meowth | Vulpix | Pikachu | Clone Blastoise [コピーカメックス] | Clone Charizard [コピーリザードン] | Charmander | Clone Venusaur [コピーフシギバナ]
 
 @ daiichi170 | snack | https://www.daiichipan.co.jp/decochar/series/170/ | Daiichi Pan bread sticker, series 170,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2019/10/06/180400 | year 2019
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 167 and 171 in the maker's list, both from 2019, and the year follows from that.
 list order
 1: Team Rocket [ロケット団] | Ash & Pikachu [サトシ＆ピカチュウ] | Armored Mewtwo [アーマードミュウツー] | Armored Mewtwo [アーマードミュウツー] | Mew | Mewtwo | Dragonite (郵便屋さん) [カイリュー（郵便屋さん）] | Gyarados | Staryu | Dewgong | Wigglytuff | Pidgeot | Pikachu | Blastoise | Charizard | Venusaur
 
 @ daiichi171 | snack | https://www.daiichipan.co.jp/decochar/series/171/ | Daiichi Pan bread sticker, series 171,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2019/10/06/180400 | year 2019
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Oricorio (まいまいスタイル) [オドリドリ（まいまいスタイル）] | Mimikyu | Gourgeist | Pumpkaboo | Phantump | Lampent | Litwick | Cofagrigus | Yamask | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Dusclops | Duskull | Shuppet | Gengar | Haunter | Gastly | Eevee | Eevee | Pikachu | Pikachu
@@ -1047,24 +1137,29 @@ list order
 
 @ daiichi175 | snack | https://www.daiichipan.co.jp/decochar/series/175/ | Daiichi Pan bread sticker, series 175,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2020/04/12/180700 | year 2020
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Rufflet | Cottonee | Flygon | Nuzleaf | Cramorant | Wobbuffet & Meowth | Celebi (shiny) [セレビィ（色ちがい）] | 劇場版Pikachu [劇場版ピカチュウ] | Pikachu
 
 @ daiichi176 | snack | https://www.daiichipan.co.jp/decochar/series/176/ | Daiichi Pan bread sticker, series 176,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2020/05/27/060600 | year 2020
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Ash & Pikachu [サトシ＆ピカチュウ] | Wooloo | Cutiefly | Braviary | Foongus | Larvitar | Delibird | Igglybuff | Chansey | Magnemite | Machoke | Alakazam | Diglett | Vileplume | Rookidee | Morpeko (はらぺこもよう) [モルペコ（はらぺこもよう）] | Morpeko (まんぷくもよう) [モルペコ（まんぷくもよう）] | Skwovet | Celebi (shiny) [セレビィ（色ちがい）] | 劇場版Pikachu [劇場版ピカチュウ]
 
 @ daiichi177 | snack | https://www.daiichipan.co.jp/decochar/series/177/ | Daiichi Pan bread sticker, series 177,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2020/09/28/060400 | year 2020
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 176 and 178 in the maker's list, both from 2020, and the year follows from that.
 list order
 1: Furfrou | Ludicolo | Whimsicott | Munchlax | Snorlax | Inteleon | Cinderace | Rillaboom | Pangoro | Greedent | Skwovet | Celebi (shiny) [セレビィ（色ちがい）] | Pikachu & Celebi (shiny) [ピカチュウ＆セレビィ（色ちがい）] | Pikachu & Cramorant | ココ & Skwovet [ココ＆ホシガリス] | ココ & 劇場版Zarude [ココ＆劇場版ザルード] | 劇場版Zarude [劇場版ザルード] | 劇場版Zarude [劇場版ザルード] | 劇場版Pikachu [劇場版ピカチュウ] | 劇場版Pikachu [劇場版ピカチュウ]
 
 @ daiichi178 | snack | https://www.daiichipan.co.jp/decochar/series/178/ | Daiichi Pan bread sticker, series 178,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2020/09/28/060400 | year 2020
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Impidimp | Sinistea | Nickit | Mimikyu | Sandygast | Hydreigon | Zorua | Yamask (Galarian Form) [デスマス（ガラルのすがた）] | Weavile | Sableye | Poochyena | Houndour | Misdreavus | Murkrow | Eevee | Squirtle | Charmander | Bulbasaur | Pikachu | Pikachu
@@ -1089,84 +1184,104 @@ list order
 
 @ daiichi182 | snack | https://www.daiichipan.co.jp/decochar/series/182/ | Daiichi Pan bread sticker, series 182,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://acceliv.com/2021/05/pokemon-pan-sticker-change-span | year 2021
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sobble | Scorbunny | Grookey & Ribombee | Togedemaru | Rowlet | Chespin | Foongus | Petilil | Pachirisu | Torchic | Hoppip | Eevee | Jigglypuff | Squirtle | Charmander | Bulbasaur | Pikachu & Snorlax | Pikachu | Pikachu | Pikachu
 
 @ daiichi183 | snack | https://www.daiichipan.co.jp/decochar/series/183/ | Daiichi Pan bread sticker, series 183,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1436207816667111424 | year 2021
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 182 and 186 in the maker's list, both from 2021, and the year follows from that.
 list order
 1: Urshifu (れんげきのかた) [ウーラオス（れんげきのかた）] | Urshifu (いちげきのかた) [ウーラオス（いちげきのかた）] | Kubfu | Morpeko (まんぷくもよう) [モルペコ（まんぷくもよう）] | Eiscue (ナイスフェイス) [コオリッポ（ナイスフェイス）] | Eiscue (アイスフェイス) [コオリッポ（アイスフェイス）] | Falinks | Cinderace | Kommo-o | Passimian | Durant | Haxorus | Lucario | Piplup | Moltres | Zapdos | Articuno | Ponyta (Galarian Form) [ポニータ（ガラルのすがた）] | Eevee (メスのすがた) & Yamper [イーブイ（メスのすがた）＆ワンパチ] | Pikachu
 
 @ daiichi184 | snack | https://www.daiichipan.co.jp/decochar/series/184/ | Daiichi Pan bread sticker, series 184,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1436207816667111424 | year 2021
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 182 and 186 in the maker's list, both from 2021, and the year follows from that.
 list order
 1: Sobble | Scorbunny | Grookey | Palossand | Pikipek | Popplio | Elekid | Azumarill | Bellossom | Mew | Lapras | Krabby | Psyduck | Squirtle | Charmander | Bulbasaur | Pikachu & Cutiefly | Pikachu & Slowpoke | Pikachu | Pikachu
 
 @ daiichi185 | snack | https://www.daiichipan.co.jp/decochar/series/185/ | Daiichi Pan bread sticker, series 185,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1436207816667111424 | year 2021
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 182 and 186 in the maker's list, both from 2021, and the year follows from that.
 list order
 1: Darkrai & Cresselia | Pikachu & Chimchar & Turtwig & Piplup | Sirfetch'd | Coalossal | Carkol | Rolycoly | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Darkrai | Cresselia | Munchlax | Pachirisu | Luxray | Shinx | Piplup | Chimchar | Turtwig | Ponyta (Galarian Form) [ポニータ（ガラルのすがた）] | Pikachu
 
 @ daiichi186 | snack | https://www.daiichipan.co.jp/decochar/series/186/ | Daiichi Pan bread sticker, series 186,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1436207816667111424 | year 2021
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sobble | Scorbunny | Grookey | Cosmog | Mimikyu | Bewear | Lycanroc (まよなかのすがた) [ルガルガン（まよなかのすがた）] | Piplup | Duskull | Hoothoot | Snorlax | Eevee | Marowak (Alolan Form) [ガラガラ（アローラのすがた）] | Gengar | Golbat | Squirtle | Charmander | Bulbasaur | Pikachu | Pikachu
 
 @ daiichi187 | snack | https://www.daiichipan.co.jp/decochar/series/187/ | Daiichi Pan bread sticker, series 187,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1469185112067637249 | year 2021
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 186 and 188 in the maker's list, both from 2021, and the year follows from that.
 list order
 1: Dialga & Palkia | Piplup & Pikachu | Arceus | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Palkia | Dialga | Gallade | Gliscor | Glaceon | Leafeon | Togekiss | Buneary | Floatzel | Bidoof | Staraptor | Empoleon | Infernape | Torterra | Piplup | Pikachu
 
 @ daiichi188 | snack | https://www.daiichipan.co.jp/decochar/series/188/ | Daiichi Pan bread sticker, series 188,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1469185112067637249 | year 2021
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sobble | Scorbunny | Grookey | Vanillite & Cubchoo | Froslass | Glaceon | Weavile | Snover | Piplup | Chimchar | Turtwig | Snorlax | Eevee | Vulpix (Alolan Form) [ロコン（アローラのすがた）] | Squirtle | Charmander | Bulbasaur | Pikachu | Pikachu | Pikachu
 
 @ daiichi189 | snack | https://www.daiichipan.co.jp/decochar/series/189/ | Daiichi Pan bread sticker, series 189,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1483310683844456452 | year 2022
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Rowlet & Cyndaquil & Oshawott | Braviary | Basculin | Lucario | Munchlax | Bastiodon | Rampardos | Bidoof | Staraptor | Piplup | Chimchar | Turtwig | Ralts | Stantler | Growlithe | Oshawott | Cyndaquil | Rowlet | Arceus | Pikachu
 
 @ daiichi190 | snack | https://www.daiichipan.co.jp/decochar/series/190/ | Daiichi Pan bread sticker, series 190,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1521701149291728896 | year 2022
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 189 and 191 in the maker's list, both from 2022, and the year follows from that.
 list order
 1: Sobble & Pikachu | Scorbunny | Grookey & Pikachu | Togedemaru & Pikachu | Pikachu & Ribombee | Rowlet | Pikachu & Pachirisu | Chespin & Torchic | Hoppip & Pikachu & Foongus | Hoppip & Pikachu | Snorlax & Rowlet & Scorbunny | Scorbunny & Snorlax | Eevee & Petilil | Eevee & Pikachu | Meowth | Pikachu & Jigglypuff | Squirtle & Bulbasaur & Charmander | Charmander & Squirtle | Bulbasaur & Pikachu | Pikachu
 
 @ daiichi191 | snack | https://www.daiichipan.co.jp/decochar/series/191/ | Daiichi Pan bread sticker, series 191,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1521701149291728896 | year 2022
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Charizard | Popplio | Sylveon | Scorbunny | Ducklett | Sandile | Taillow | Tyrantrum | Greninja | Seismitoad | Walrein | Dragapult | Aegislash (ブレードフォルム) [ギルガルド（ブレードフォルム）] | Farfetch'd | Darumaka | Toxtricity (ハイなすがた) [ストリンダー（ハイなすがた）] | Haxorus | Lucario | Wooloo | Pikachu
 
 @ daiichi192 | snack | https://www.daiichipan.co.jp/decochar/series/192/ | Daiichi Pan bread sticker, series 192,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1566667448253747201 | year 2022
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 191 and 193 in the maker's list, both from 2022, and the year follows from that.
 list order
 1: Ash [サトシ] | Ash & Pikachu [サトシ＆ピカチュウ] | Mega CharizardX [メガリザードンX] | Lanceのshiny's Gyarados [ワタルの色ちがいのギャラドス] | Stevenのshiny's Metagross [ダイゴの色ちがいのメタグロス] | Haxorus | Mega Garchomp [メガガブリアス] | Garchomp | Mega Gardevoir [メガサーナイト] | Gardevoir | Charizard (キョダイマックスのすがた) [リザードン（キョダイマックスのすがた）] | Charizard | Dracovish | Sirfetch'd | Dragonite | Mega Lucario [メガルカリオ] | Lucario | Gengar (キョダイマックスのすがた) [ゲンガー（キョダイマックスのすがた）] | Gengar | Ash's Pikachu [サトシのピカチュウ]
 
 @ daiichi193 | snack | https://www.daiichipan.co.jp/decochar/series/193/ | Daiichi Pan bread sticker, series 193,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1566667448253747201 | year 2022
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Dragapult | Morpeko (はらぺこもよう) [モルペコ（はらぺこもよう）] | Morpeko (まんぷくもよう) [モルペコ（まんぷくもよう）] | Alcremie | Hattrem | Polteageist | Mimikyu | Pumpkaboo | Swirlix | Litwick | Vanillite | Drifblim | Piplup | Umbreon | Oshawott | Cyndaquil | Rowlet | Eevee | Pikachu | Pikachu
 
 @ daiichi194 | snack | https://www.daiichipan.co.jp/decochar/series/194/ | Daiichi Pan bread sticker, series 194,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1585874000470855682 | year 2022
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pichu & Pikachu & Raichu | Toxtricity (ハイなすがた) [ストリンダー（ハイなすがた）] | Toxel | Goodra | Sliggoo | Goomy | Zoroark | Zorua | Blastoise | Wartortle | Squirtle | Charizard | Charmeleon | Charmander | Venusaur | Ivysaur | Bulbasaur | Raichu | Pichu | Pikachu
 
 @ daiichi195 | snack | https://www.daiichipan.co.jp/decochar/series/195/ | Daiichi Pan bread sticker, series 195,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.daiichipan.co.jp/news/416/ | year 2022
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sprigatito & Fuecoco & Quaxly | Talonflame | Luxray | Tyranitar | Gengar | Sylveon | Glaceon | Leafeon | Umbreon | Espeon | Flareon | Jolteon | Vaporeon | Eevee | Miraidon | Koraidon | Quaxly | Fuecoco | Sprigatito | Pikachu
@@ -1185,12 +1300,15 @@ list order
 
 @ daiichi198 | snack | https://www.daiichipan.co.jp/decochar/series/198/ | Daiichi Pan bread sticker, series 198,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1698576630573076498 | year 2023
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. Series 195 came out in December 2022 and series 199 in 2023, so the year follows from its place between them.
 list order
 1: Liko & Sprigatito & Roy & Fuecoco [リコ＆ニャオハ＆ロイ＆ホゲータ] | 黒いRayquaza [黒いレックウザ] | Pawmi | Alcremie | Corviknight | Rockruff | Metagross | Elekid | Skarmory | Chansey | Ceruledge | Amethio [アメジオ] | Friede [フリード] | Roy [ロイ] | Liko [リコ] | Charizard | キャプテンPikachu [キャプテンピカチュウ] | Quaxly | Fuecoco | Sprigatito
 
 @ daiichi199 | snack | https://www.daiichipan.co.jp/decochar/series/199/ | Daiichi Pan bread sticker, series 199,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1698576630573076498 | year 2023
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Greavard | Grafaiai | Smoliv | Fidough | Pawmi | Lechonk | Quaxly | Fuecoco | Sprigatito | Morpeko (まんぷくもよう) [モルペコ（まんぷくもよう）] | Polteageist | Mimikyu | Chandelure | Piplup | Torchic | Gengar | Bulbasaur | Eevee | Pikachu | Pikachu
@@ -1204,6 +1322,7 @@ list order
 
 @ daiichi201 | snack | https://www.daiichipan.co.jp/decochar/series/201/ | Daiichi Pan bread sticker, series 201,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2023/12/27/151282.html | year 2023
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Floragato & Crocalor & Quaxwell | Finizen | Wiglett | Bellibolt | Tadbulb | Charcadet | Wattrel | Squawkabilly (グリーンフェザー) [イキリンコ（グリーンフェザー）] | Arboliva | Dolliv | Maushold (４ひきかぞく) [イッカネズミ（４ひきかぞく）] | Tandemaus | Pawmot | Pawmo | Clodsire | Quaxwell | Wooper (Paldean Form) [ウパー（パルデアのすがた）] | Crocalor | Floragato | Pikachu
@@ -1238,24 +1357,28 @@ list order
 
 @ daiichi206 | snack | https://www.daiichipan.co.jp/decochar/series/206/ | Daiichi Pan bread sticker, series 206,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2024/10/02/160045.html | year 2024
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Greavard | Fidough | Maushold (４ひきかぞく) [イッカネズミ（４ひきかぞく）] | Quaxly | Fuecoco | Sprigatito | Alcremie | Polteageist | Sinistea | Mimikyu | Rowlet | Litwick | Rockruff | Pumpkaboo | Dusknoir | Drifblim | Umbreon | Eevee | Gengar | Pikachu
 
 @ daiichi207 | snack | https://www.daiichipan.co.jp/decochar/series/207/ | Daiichi Pan bread sticker, series 207,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2024/11/06/161152.html | year 2024
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Meowscarada & Skeledirge & Quaquaval | Gimmighoul (はこフォルム) [コレクレー（はこフォルム）] | Baxcalibur | Frigibax | Dondozo | Houndstone | Varoom | Palafin (マイティフォルム) [イルカマン（マイティフォルム）] | Wugtrio | Tinkaton | Tinkatuff | Tinkatink | Flittle | Klawf | Nacli | Dachsbun | Quaquaval | Skeledirge | Meowscarada | Pikachu
 
 @ daiichi208 | snack | https://www.daiichipan.co.jp/decochar/series/208/ | Daiichi Pan bread sticker, series 208,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2025/01/07/163040.html | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sprigatito & Fuecoco & Quaxly | Gholdengo | Iron Treads | Scream Tail | Great Tusk | Kingambit | Annihilape | Dudunsparce (ふたふしフォルム) [ノココッチ（ふたふしフォルム）] | Tinkatink | Scovillain | Capsakid | Kilowattrel | Squawkabilly (ホワイトフェザー) [イキリンコ（ホワイトフェザー）] | Fidough | Tandemaus | Pawmi | Quaxly | Fuecoco | Sprigatito | Pikachu
 
 @ daiichi209 | snack | https://www.daiichipan.co.jp/decochar/series/209/ | Daiichi Pan bread sticker, series 209,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2025/02/28/164823.html | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: キャプテンPikachu [キャプテンピカチュウ] | Quaxly | Fuecoco | Sprigatito | Hattrem | Sharpedo | Quagsire | Aerodactyl | Charizard | 六英雄のKleavor [六英雄のバサギリ] | 六英雄のGalarian Moltres [六英雄のガラルファイヤー] | 白いZygarde (50％フォルム) [白いジガルデ（50％フォルム）] | 白いZygarde (10％フォルム) [白いジガルデ（10％フォルム）] | Terapagos (テラスタルフォルム) [テラパゴス（テラスタルフォルム）] | Terapagos (ノーマルフォルム) [テラパゴス（ノーマルフォルム）] | Dot's Tinkatuff [ドットのナカヌチャン] | キャプテンPikachu [キャプテンピカチュウ] | Quaxwell | Crocalor | Floragato
@@ -1276,24 +1399,28 @@ list order
 
 @ daiichi212 | snack | https://www.daiichipan.co.jp/decochar/series/212/ | Daiichi Pan bread sticker, series 212,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2025/08/18/170622.html | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Gengar | Mega Gengar [メガゲンガー] | Mewtwo | Mega MewtwoX [メガミュウツーX] | Mega MewtwoY [メガミュウツーY] | Sceptile | Mega Sceptile [メガジュカイン] | Blaziken | Mega Blaziken [メガバシャーモ] | Swampert | Mega Swampert [メガラグラージ] | Gardevoir | Mega Gardevoir [メガサーナイト] | Absol | Mega Absol [メガアブソル] | Latias | Mega Latias [メガラティアス] | Latios | Mega Latios [メガラティオス]
 
 @ daiichi213 | snack | https://www.daiichipan.co.jp/decochar/series/213/ | Daiichi Pan bread sticker, series 213,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1972542607340560672 | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Jigglypuff | Zubat | Eevee | Dragonite | Sableye | Banette | Lucario | Zorua | Phantump | Dreepy | Meowscarada | Crocalor | Quaxwell | Ceruledge | Misdreavus & Mismagius | Chikorita | Tepig | Totodile | Eevee & Pikachu
 
 @ daiichi214 | snack | https://www.daiichipan.co.jp/decochar/series/214/ | Daiichi Pan bread sticker, series 214,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1990254314292654562 | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Vulpix (Alolan Form) [ロコン（アローラのすがた）] | Eevee | Chikorita | Tepig | Totodile | Delibird | Stantler | Chimchar | Piplup | Lucario | Chespin | Fennekin | Froakie | Sylveon | Rowlet | Pawmi | Tinkaton | Pikachu & Eevee | Chikorita & Totodile & Tepig
 
 @ daiichi215 | snack | https://www.daiichipan.co.jp/decochar/series/215/ | Daiichi Pan bread sticker, series 215,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/2000808861259747655 | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: キャプテンPikachu [キャプテンピカチュウ] | Meowscarada | Skeledirge | Quaquaval | Terapagos (ノーマルフォルム) [テラパゴス（ノーマルフォルム）] | Armarouge | 黄色いLucario [黄色いルカリオ] | 黄色いMega Lucario [黄色いメガルカリオ] | Kilowattrel | Sableye | Mega Sableye [メガヤミラミ] | Dot's Tinkaton [ドットのデカヌチャン] | Elekid | Scream Tail | 白いZygarde (10％フォルム) [白いジガルデ（10％フォルム）] | 白いZygarde (50％フォルム) [白いジガルデ（50％フォルム）] | 白いZygarde (パーフェクトフォルム) [白いジガルデ（パーフェクトフォルム）] | Liko & Meowscarada [リコ＆マスカーニャ] | Roy & 黄色いLucario [ロイ＆黄色いルカリオ] | ウルト & Sableye [ウルト＆ヤミラミ]
@@ -1328,55 +1455,66 @@ list order
 
 @ daiichi220 | snack | https://www.daiichipan.co.jp/decochar/series/220/ | Daiichi Pan bread sticker, series 220,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/2094259631912825007 | year 2026
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Eevee | Gastly | Cubone | Umbreon | Banette | Spiritomb | Yamask | Zoroark | Litwick | Lampent | Cursola | Flutter Mane | Bulbasaur & Sprigatito | Fuecoco & Charmander | Quaxly & Squirtle | Pumpkaboo & Phantump | Mimikyu & Sableye | Mismagius & Gengar | Eevee & Pikachu
 
 @ daiichi221 | snack | https://www.daiichipan.co.jp/decochar/series/221/ | Daiichi Pan bread sticker, series 221,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2026/12/22/193133.html | year 2026
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 220 and 222 in the maker's list, both from 2026, and the year follows from that.
 list order
 1: キャプテンPikachu & ナヴィのDitto [キャプテンピカチュウ＆ナヴィのメタモン] | Meowscarada | Skeledirge | Quaquaval | Royの色違いのMega LucarioＺ [ロイの色違いのメガルカリオＺ] | Dot's Tinkaton [ドットのデカヌチャン] | Gholdengo | Mega Dragonite [メガカイリュー] | ナヴィのDitto [ナヴィのメタモン] | Mega Starmie [メガスターミー] | Mega CharizardＹ [メガリザードンＹ] | Pecharunt | Okidogi | Munkidori | Fezandipiti | Ogerpon (みどりのめん) [オーガポン（みどりのめん）] | Wo-Chien | Chien-Pao | Ting-Lu | Chi-Yu
 
 @ daiichi222 | snack | https://www.daiichipan.co.jp/decochar/series/222/ | Daiichi Pan bread sticker, series 222,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2026/12/22/193133.html | year 2026
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Jigglypuff | Poliwag | Politoed | Miltank | Celebi | Lotad | Milotic | Nacli | Bulbasaur & Rowlet | Charmander & Cyndaquil | Mudkip & Squirtle | Floette & Sprigatito | Scorbunny & Fuecoco | Piplup & Quaxly | Eevee & Vaporeon | Snorlax & Lucario | Plusle & Minun | Wooper & Wishiwashi | Emolga & Pachirisu
 
 @ daiichi2017 | snack | https://www.daiichipan.co.jp/decochar/series/2017/ | Daiichi Pan bread sticker, Halloween 2017,
-= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan; year 2017
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Mismagius | Banette | Chandelure | Mimikyu | Pikachu | Pikachu | Pikachu | Pikachu
 
 @ daiichi2018 | snack | https://www.daiichipan.co.jp/decochar/series/2018/ | Daiichi Pan bread sticker, Halloween 2018,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://kyodonewsprwire.jp/release/201810028686 | year 2018
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Gourgeist | Cofagrigus | Dusknoir | Gengar | Pikachu | Pikachu | Pikachu | Pikachu
 
 @ daiichic1 | snack | https://www.daiichipan.co.jp/decochar/series/c1/ | Daiichi Pan bread sticker, pound cake series 1,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2021/03/02/060000 | year 2021
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Sobble | Scorbunny | Grookey | Popplio | Litten | Rowlet | Froakie | Fennekin | Chespin | Oshawott | Tepig | Snivy | Piplup | Chimchar | Turtwig | Mudkip | Torchic | Treecko | Totodile | Cyndaquil | Chikorita | Squirtle | Charmander | Bulbasaur | Pikachu
 
 @ daiichic2 | snack | https://www.daiichipan.co.jp/decochar/series/c2/ | Daiichi Pan bread sticker, pound cake series 2,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://pikachu-pcn.hatenablog.com/entry/2021/08/08/180000 | year 2021
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Arceus | Darkrai | Giratina (Altered Forme) [ギラティナ（アナザーフォルム）] | Glaceon | Leafeon | Lucario | Jirachi | Rayquaza | Metagross | Milotic | Flygon | Gardevoir | Lugia | Scizor | Umbreon | Espeon | Marill | Ampharos | Flareon | Jolteon | Vaporeon | Eevee | Lapras | Gengar | Pikachu
 
 @ daiichic3 | snack | https://www.daiichipan.co.jp/decochar/series/c3/ | Daiichi Pan bread sticker, pound cake series 3,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1521701149291728896 | year 2022
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 189 and 190 in the maker's list, both from 2022, and the year follows from that.
 list order
 1: Dragapult | Dracovish | Snom | Alcremie | Yamper | Corviknight | Zeraora | Marshadow | Mimikyu | Silvally | Bewear | Lycanroc (たそがれのすがた) [ルガルガン（たそがれのすがた）] | Diancie | Noivern | Goomy | Dedenne | Sylveon | Talonflame | Hydreigon | Haxorus | Chandelure | Minccino | Zoroark | Lilligant | Pikachu
 
 @ daiichic4 | snack | https://www.daiichipan.co.jp/decochar/series/c4/ | Daiichi Pan bread sticker, pound cake series 4,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1566667448253747201 | year 2022
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 192 and 193 in the maker's list, both from 2022, and the year follows from that.
 list order
 1: Inteleon | Cinderace | Rillaboom | Primarina | Incineroar | Decidueye | Greninja | Delphox | Chesnaught | Samurott | Emboar | Serperior | Empoleon | Infernape | Torterra | Swampert | Blaziken | Sceptile | Feraligatr | Typhlosion | Meganium | Blastoise | Charizard | Venusaur | Pikachu
 
@@ -1388,60 +1526,142 @@ list order
 
 @ daiichic6 | snack | https://www.daiichipan.co.jp/decochar/series/c6/ | Daiichi Pan bread sticker, pound cake series 6,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1698576630573076498 | year 2023
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 198 and 199 in the maker's list, both from 2023, and the year follows from that.
 list order
 1: Hatenna | Wobbuffet | Unown | Ponyta (Galarian Form) [ポニータ（ガラルのすがた）] | Grafaiai | Croagunk | Gulpin | Crobat | Greavard | Sableye | Misdreavus | Haunter | Dwebble | Heracross | Ledyba | Scyther | Farigiraf | Snorlax | Ditto | Jigglypuff | Fuecoco | Ho-Oh | Rapidash | Arcanine | Pikachu
 
 @ daiichic7 | snack | https://www.daiichipan.co.jp/decochar/series/c7/ | Daiichi Pan bread sticker, pound cake series 7,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2024/04/23/154806.html | year 2024
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 202 and 203 in the maker's list, both from 2024, and the year follows from that.
 list order
 1: Krokorok | Gliscor | Groudon | Phanpy | Cetoddle | Cubchoo | Glalie | Vulpix (Alolan Form) [ロコン（アローラのすがた）] | Kubfu | Sirfetch'd | Mienfoo | Timburr | Flamigo | Cramorant | Noibat | Archen | Tatsugiri (そったすがた) [シャリタツ（そったすがた）] | Kommo-o | Salamence | Dragonite | Quaxly | Pyukumuku | Kyogre | Slowpoke | Pikachu
 
 @ daiichic8 | snack | https://www.daiichipan.co.jp/decochar/series/c8/ | Daiichi Pan bread sticker, pound cake series 8,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2024/11/06/161152.html | year 2024
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 206 and 207 in the maker's list, both from 2024, and the year follows from that.
 list order
 1: Gimmighoul (とほフォルム) [コレクレー（とほフォルム）] | Tinkaton | Fidough | Maushold (３びきかぞく) [イッカネズミ（３びきかぞく）] | Wooper (Paldean Form) [ウパー（パルデアのすがた）] | Quaxly | Fuecoco | Sprigatito | Keldeo (いつものすがた) [ケルディオ（いつものすがた）] | Emolga | Zorua | Whimsicott | Audino | Oshawott | Tepig | Snivy | Mewtwo | Eevee | Kangaskhan | Psyduck | Vulpix | Squirtle | Charmander | Bulbasaur | Pikachu
 
 @ daiichic9 | snack | https://www.daiichipan.co.jp/decochar/series/c9/ | Daiichi Pan bread sticker, pound cake series 9,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2025/06/17/168462.html | year 2025
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 210 and 211 in the maker's list, both from 2025, and the year follows from that.
 list order
 1: Pikachu | Chikorita | Cyndaquil | Totodile | Gligar | Teddiursa | Corsola | Houndour | Celebi | Chespin | Fennekin | Froakie | Tyrantrum | Sylveon | Dedenne | Goodra | Zygarde (50％フォルム) [ジガルデ（50％フォルム）] | Grookey | Scorbunny | Sobble | Skwovet | Yamper | Toxtricity (ハイなすがた) [ストリンダー（ハイなすがた）] | Hattrem | Morpeko (まんぷくもよう) [モルペコ（まんぷくもよう）]
 
 @ daiichic10 | snack | https://www.daiichipan.co.jp/decochar/series/c10/ | Daiichi Pan bread sticker, pound cake series 10,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/2000808861259747655 | year 2025
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 214 and 215 in the maker's list, both from 2025, and the year follows from that.
 list order
 1: Pikachu | Treecko | Torchic | Mudkip | Plusle | Minun | Altaria | Milotic | Banette | Turtwig | Chimchar | Piplup | Shinx | Garchomp | Weavile | Riolu | Manaphy | Rowlet | Litten | Popplio | Raichu (Alolan Form) [ライチュウ（アローラのすがた）] | Lycanroc (まひるのすがた) [ルガルガン（まひるのすがた）] | Togedemaru | Mimikyu | Tapu Koko
 
 @ daiichic11 | snack | https://www.daiichipan.co.jp/decochar/series/c11/ | Daiichi Pan bread sticker, pound cake series 11,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.inside-games.jp/article/2026/03/31/179323.html | year 2026
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 216 and 217 in the maker's list, both from 2026, and the year follows from that.
 list order
 1: Pikachu & Dedenne | Charizard & Cinderace | Inteleon & Greninja | Sceptile & Meowscarada | Jigglypuff & Ditto | Snorunt & Vanillite | Machamp & Lucario | Clodsire & Gulpin | Cubone & Diglett | Staraptor & Cramorant | Gardevoir & Hatterene | Kricketot & Ribombee | Tyrantrum & Tyranitar | Gengar & Banette | Dragonite & Altaria | Houndour & Poochyena | Klefki & Jirachi | Scream Tail & Slurpuff | Emolga & Pachirisu | Vulpix & Ponyta | Psyduck & Wooper | Petilil & Bellossom | Minccino & Bidoof | Frigibax & Bagon | Milcery & Floette
 
 @ daiichic12 | snack | https://www.daiichipan.co.jp/decochar/series/c12/ | Daiichi Pan bread sticker, pound cake series 12,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/2094259631912825007 | year 2026
 ? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 219 and 220 in the maker's list, both from 2026, and the year follows from that.
 list order
 1: Pichu & Pikachu | Eevee & Sylveon | Sentret & Furret | Cleffa & Clefairy | Swablu & Altaria | Scraggy & Scrafty | Wooper & Quagsire | Gligar & Gliscor | Sneasel & Weavile | Wynaut & Wobbuffet | Bagon & Salamence | Shinx & Luxray | Buneary & Lopunny | Chingling & Chimecho | Bonsly & Sudowoodo | Gible & Garchomp | Munchlax & Snorlax | Riolu & Lucario | Cottonee & Whimsicott | Zorua & Zoroark | Axew & Haxorus | Capsakid & Scovillain | Pawmi & Pawmot | Fidough & Dachsbun | Charcadet & Armarouge
 
 @ daiichipocoapokemon | snack | https://www.daiichipan.co.jp/decochar/series/pocoapokemon/ | Daiichi Pan bread sticker, ぽこ あ ポケモン series,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.daiichipan.co.jp/news/10448/ | year 2026
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Ditto | Ditto | Ditto (ニンゲンへんしん) [メタモン （ニンゲンへんしん）] | Ditto (ニンゲンへんしん) [メタモン （ニンゲンへんしん）] | Ditto | Ditto & Drifloon | Ditto (ニンゲンへんしん) & Bulbasaur [メタモン （ニンゲンへんしん）＆フシギダネ] | Ditto (ニンゲンへんしん) & Charmander [メタモン （ニンゲンへんしん）＆ヒトカゲ] | Ditto (ニンゲンへんしん) & Squirtle [メタモン （ニンゲンへんしん）＆ゼニガメ] | Ditto (ニンゲンへんしん) & Squirtle & Charmander & Bulbasaur [メタモン （ニンゲンへんしん）＆ゼニガメ＆ヒトカゲ＆フシギダネ] | Ditto (ニンゲンへんしん) & Tangrowth (はかせ) [メタモン （ニンゲンへんしん）＆モジャンボ（はかせ）] | Ditto (ニンゲンへんしん) & Snorlax (こけむし) [メタモン （ニンゲンへんしん）＆カビゴン（こけむし）] | Ditto (ニンゲンへんしん) & Smeargle (ペインター) [メタモン （ニンゲンへんしん）＆ドーブル（ペインター）] | Ditto (ニンゲンへんしん) & Pikachu (うすいろ) [メタモン （ニンゲンへんしん）＆ピカチュウ（うすいろ）] | Ditto & Pikachu (うすいろ) [メタモン＆ピカチュウ（うすいろ）] | Ditto & Pikachu | Ditto & Bulbasaur | Ditto & Charmander | Ditto (ニンゲンへんしん) & Squirtle [メタモン （ニンゲンへんしん）＆ゼニガメ] | Ditto (ニンゲンへんしん) & Charizard [メタモン （ニンゲンへんしん）＆リザードン] | Ditto (ニンゲンへんしん) & Lucario [メタモン （ニンゲンへんしん）＆ルカリオ] | Ditto (ニンゲンへんしん) & Pikachu & Pikachu (うすいろ) [メタモン （ニンゲンへんしん）＆ピカチュウ＆ピカチュウ（うすいろ）]
 
 @ daiichipokemonsleep | snack | https://www.daiichipan.co.jp/decochar/series/pokemonsleep/ | Daiichi Pan bread sticker, Pokémon Sleep series,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.daiichipan.co.jp/news/8286/ | year 2025
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Pikachu | Eevee | Vaporeon | Jolteon | Flareon | Espeon | Leafeon | Umbreon | Glaceon | Sylveon | Jigglypuff | Gengar | Mimikyu | Clodsire | Raikou | Entei | Suicune | Sprigatito | Fuecoco | Quaxly | Charizard | Sableye | Dragonite | Lucario
 
 @ daiichipokepeace2 | snack | https://www.daiichipan.co.jp/decochar/series/pokepeace2/ | Daiichi Pan bread sticker, Poképeace 2 series,
 = product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.daiichipan.co.jp/news/9700/ | year 2026
 ? The maker's catalogue gives no release date or printed number.
 list order
 1: Pikachu | Piplup | Scorbunny | Rowlet & Milcery | Espurr | Pichu | Tandemaus | Pikachu & Pichu | Rowlet & Piplup | Espurr & Scorbunny | Milcery & Tandemaus | ポケピース ポケモン大集合 [ポケピース　ポケモン大集合] | Scorbunny & Piplup | Rowlet & Tandemaus | Pichu & Espurr | Milcery & Pikachu | Pikachu | Piplup | Scorbunny | Rowlet | Espurr | Pichu | Milcery | Tandemaus | Pikachu & Pichu
+
+@ daiichipokepeace | snack | https://www.daiichipan.co.jp/decochar/series/%e3%83%9d%e3%82%b1%e3%83%94%e3%83%bc%e3%82%b9/ | Daiichi Pan bread sticker, Poképeace series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.daiichipan.co.jp/news/466/ | year 2024
+? The maker's catalogue gives no release date or printed number.
+list order
+1: Pikachu | Piplup | Scorbunny | Rowlet | Espurr | Pichu & Milcery | Jirachi | Pikachu | Piplup | Scorbunny | Rowlet | Espurr | Pichu & Milcery | Jirachi | Jirachi | ポケピース ポケモン大集合 | Pikachu | Piplup | Scorbunny | Rowlet | Espurr | Milcery | Pichu | Pikachu & Pichu | Espurr & Scorbunny
+
+@ daiichipokemaze | snack | https://www.daiichipan.co.jp/decochar/series/%e3%83%9d%e3%82%b1%e3%81%be%e3%81%9c/ | Daiichi Pan bread sticker, Pokémon Café ReMix series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://kyodonewsprwire.jp/release/202307197260 | year 2023
+? The maker's catalogue gives no release date or printed number.
+? The maker calls the series ポケまぜ, after the game.
+list order
+1: Pikachu | Eevee | Mew | Typhlosion (Hisuian Form) [バクフーン（ヒスイのすがた）] | Gardevoir | Piplup | Goomy | Inteleon | Yamper | Charizard | Gengar | Latias | Latios | Lucario | Alcremie | Sprigatito | Fuecoco | Quaxly | Fidough | Snorlax | Pichu | Pachirisu | Victini | Greninja | Sylveon
+
+@ daiichi25th | snack | https://www.daiichipan.co.jp/decochar/series/25%e5%91%a8%e5%b9%b4%e8%a8%98%e5%bf%b5%e5%bc%be/ | Daiichi Pan bread sticker, 25th anniversary series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.famitsu.com/news/202305/24303710.html | year 2023
+? The maker's catalogue gives no release date or printed number.
+list order
+1: Pikachu | Pikachu (male & female) [ピカチュウ（オスのすがた＆メスのすがた）] | Pikachu & Pichu | Pikachu & Raichu | Pikachu & Meowth | Pikachu & Mew | Pikachu & Plusle & Minun | Pikachu & Piplup | Pikachu & Dedenne | Pikachu & Mimikyu | Pikachu & Pawmi | Pikachu & Eevee | Pikachu & Vaporeon & Jolteon & Flareon | Pikachu & Espeon & Umbreon | Pikachu & Leafeon & Glaceon | Pikachu & Sylveon | Pikachu & Bulbasaur & Charmander & Squirtle | Pikachu & Chikorita & Cyndaquil & Totodile | Pikachu & Treecko & Torchic & Mudkip | Pikachu & Turtwig & Chimchar & Piplup | Pikachu & Snivy & Tepig & Oshawott | Pikachu & Chespin & Fennekin & Froakie | Pikachu & Rowlet & Litten & Popplio | Pikachu & Grookey & Scorbunny & Sobble | Pikachu & Sprigatito & Fuecoco & Quaxly
+
+@ daiichibrishifes | snack | https://www.daiichipan.co.jp/decochar/series/%e3%83%96%e3%83%aa%e3%82%b7%e3%83%a3%e3%82%a4%e3%83%95%e3%82%a7%e3%82%b9/ | Daiichi Pan bread sticker, ブリシャイフェス series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/daiichiyaseipan/status/1436207816667111424 | year 2021
+? The maker's catalogue gives no release date or printed number.
+? No source dates this series itself. It stands between series 186 and 187 in the maker's list, both from 2021, and the year follows from that.
+list order
+1: Pikachu | Turtwig | Chimchar | Piplup | Luxray | Pachirisu | Lopunny | Garchomp | Lucario | Leafeon | Glaceon | Rotom | Dialga | Palkia | Giratina (Origin Forme) [ギラティナ（オリジンフォルム）] | Manaphy | Darkrai | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Arceus | Pikachu & Chimchar & Turtwig & Piplup
+
+@ daiichi20th2 | snack | https://www.daiichipan.co.jp/decochar/series/20%e5%91%a8%e5%b9%b4%e8%a8%98%e5%bf%b5%e5%bc%be%e2%91%a1/ | Daiichi Pan bread sticker, 20th anniversary series 2,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://x.com/pikachu_pcn/status/1037264690546495488 | year 2018
+? The maker's catalogue gives no release date or printed number.
+list order
+1: Pikachu | Eevee | Mew | Celebi | Jirachi | Deoxys | Manaphy | Darkrai | Shaymin (Land Forme) [シェイミ（ランドフォルム）] | Arceus | Victini | Keldeo (いつものすがた) [ケルディオ（いつものすがた）] | Meloetta (ボイスフォルム) [メロエッタ（ボイスフォルム）] | Genesect | Diancie | Hoopa (いましめられしHoopa) [フーパ（いましめられしフーパ）] | Volcanion | Magearna | Marshadow | Zeraora
+
+@ daiichi20th | snack | https://www.daiichipan.co.jp/decochar/series/20%e5%91%a8%e5%b9%b4%e8%a8%98%e5%bf%b5%e5%bc%be/ | Daiichi Pan bread sticker, 20th anniversary series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.tokubu.com/entry/2018/05/25/143434 | year 2018
+? The maker's catalogue gives no release date or printed number.
+list order
+1: Pikachu | Charmander & Bulbasaur & Squirtle | Cyndaquil & Chikorita & Totodile | Torchic & Treecko & Mudkip | Chimchar & Turtwig & Piplup | Tepig & Snivy & Oshawott | Fennekin & Chespin & Froakie | Litten & Rowlet & Popplio
+
+@ daiichisamuraiblue | snack | https://www.daiichipan.co.jp/decochar/series/%ef%bd%bb%ef%be%91%ef%be%97%ef%bd%b2%ef%be%8c%ef%be%9e%ef%be%99%ef%bd%b0/ | Daiichi Pan bread sticker, Samurai Blue series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://www.walkerplus.com/article/46143/ | year 2014
+? The maker's catalogue gives no release date or printed number.
+? Eleven of the twelve share one name in the maker's list, so the picture is the only way to tell them apart.
+list order
+1: Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pikachu (Samurai Blue version) [ピカチュウ（サムライブルーバージョン）] | Pokémon group (Samurai Blue version) [ポケモン集合（サムライブルーバージョン）]
+
+@ daiichi7th | snack | https://www.daiichipan.co.jp/decochar/series/7%e5%91%a8%e5%b9%b4/ | Daiichi Pan bread sticker, 7th anniversary series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+& https://asami-1120.hatenablog.com/entry/20090910/p1 | year 2005
+? The maker's catalogue gives no release date or printed number.
+list order
+1: Latios & Latias | Meowth & Wobbuffet | Plusle & Minun | Kyogre & Groudon | Pikachu & Torchic | Pichu Brothers [ピチュー兄弟] | Pikachu & Mew
+
+@ daiichiluckyseal | snack | https://www.daiichipan.co.jp/decochar/series/%ef%be%97%ef%bd%af%ef%bd%b7%ef%bd%b0%ef%bd%bc%ef%bd%b0%ef%be%99/ | Daiichi Pan bread sticker, Lucky Seal series,
+= product Daiichi Pan bread stickers; language Japanese; maker Daiichi Pan
+? The maker's catalogue gives no release date or printed number.
+list order
+1: Mew | Jigglypuff | Cyndaquil | Totodile | Bulbasaur | Chikorita | Marill | Celebi | Sentret | Meowth | Squirtle | Eevee | Togepi | Flareon | Teddiursa | Charmander | Bellossom | Pichu | Psyduck | Pikachu

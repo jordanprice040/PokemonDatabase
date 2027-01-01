@@ -1,9 +1,9 @@
 // node tests/store_test.js < steps.json   tests/test_site.py sends the same steps through finder/profiles.py and compares the answers.
 const Store = require('../web/store.js'), Catalogue = require('../web/catalogue.js'), assert = require('assert')
-const { titles, kinds, dexes, steps, backup, facts, parts, names } = JSON.parse(require('fs').readFileSync(0, 'utf8'))
-const ctx = { title: id => Object.hasOwn(titles, id) ? titles[id] : undefined, kinds, dexes, hasPhoto: () => false }
+const { titles, kinds, dexes, steps, backup, facts, parts, names, moved, follow } = JSON.parse(require('fs').readFileSync(0, 'utf8'))
+const ctx = { title: id => Object.hasOwn(titles, id) ? titles[id] : undefined, kinds, dexes, hasPhoto: () => false, moved }
 
-let p = Store.fresh({ name: 'My collection' }); const out = []
+let p = follow?.[0] || Store.fresh({ name: 'My collection' }); const out = []
 for (const [path, body] of steps) { try { p = Store.change(p, path, body, ctx); out.push(structuredClone(p)) } catch (e) { out.push(e.message) } }
 
 const c = backup && Store.readBackup(backup, ctx)
@@ -25,4 +25,4 @@ if (c) {
   const newer = Store.readBackup(JSON.stringify({ ...f, profiles: [{ ...f.profiles[0], theme: 'dark' }] }), ctx).profiles[0]; assert.equal(newer.theme, 'dark')      // kept for a newer version
 }
 const m = parts && Catalogue.merge(parts, names)
-process.stdout.write(JSON.stringify({ out, brought: c && c.profiles, photos: c && [...c.photos].map(([n, b]) => [n, b.length]), item: facts && Catalogue.item(facts[0], facts[1]), catalog: m && m.catalog, where_all: m && Object.fromEntries(m.where), where: m && Object.fromEntries([...m.where].slice(-1)) }))
+process.stdout.write(JSON.stringify({ followed: follow && follow.map(p => Store.follow(p, ctx)), out, brought: c && c.profiles, photos: c && [...c.photos].map(([n, b]) => [n, b.length]), item: facts && Catalogue.item(facts[0], facts[1]), catalog: m && m.catalog, where_all: m && Object.fromEntries(m.where), where: m && Object.fromEntries([...m.where].slice(-1)) }))

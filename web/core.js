@@ -20,9 +20,9 @@ const Core = (() => {
   const spelt = (en, ja, once) => { const s = once(en + ' ' + ja), t = /[^a-z ]/i.test(en) || en.includes(' ') ? joined(en) : ''; return t && !s.includes(t) ? s + ' ' + t : s }
   function make(i, c, maker = '', once = norm) {
     const k = [norm(i.title), once(i.set || ''), once(maker), ...i.dex.map(d => spelt(c.names[d - 1], c.names_ja[d - 1], once))].join(' ')
-    return { ...i, line: i.line || null, set: i.set || null, year: i.year || null, number: i.number || null, poke: i.dex.length ? c.names[i.dex[0] - 1] : null, k, w: ` ${words(k).join(' ')} ` }
+    return { ...i, line: i.line || null, set: i.set || null, year: i.year || null, number: i.number || null, poke: i.dex.length ? c.names[i.dex[0] - 1] : null, k, w: spaced(k) }
   }
-  const words = k => k.split(/[^a-z0-9]+/).filter(Boolean).map(x => x.replace(/^0+(?=\d)/, ''))
+  const spaced = k => ` ${k.replace(/[^a-z0-9]+/g, ' ').trim()} `.replace(/ 0+(?=\d)/g, ' '), words = k => spaced(k).split(' ').filter(Boolean)
 
   // "#25" is a Pokédex number. A bare "25" is any number on the item, or the Pokédex number, with the first ranked higher.
   function rank(it, tokens) {
@@ -63,13 +63,13 @@ const Core = (() => {
 
   const KEY = { dex: i => i.dex[0] ?? null, pokemon: i => i.poke, name: i => i.title, number: i => i.number, year: i => i.year, kind: i => i.kind, line: i => i.line, set: i => i.set, added: i => i.added ?? null, priority: i => i.priority ?? null }
   const cmp = (a, b) => typeof a === 'number' && typeof b === 'number' ? a - b : collate.compare(a, b)
-  // Each different text gets its place in the order once, and items are then compared by place. A rough order by plain characters comes first,
-  // because the exact comparison is slow and sorting what is nearly in order needs few of them. The places are kept while they cover the texts asked for.
-  const placed = {}, rough = v => v.toLowerCase().replace(/\d+/g, d => d.padStart(6, '0'))
+  const az = texts => texts.sort(collate.compare)        // browsers sort much faster when they get their own comparison as it is, not inside another function
+  // Each different text gets its place in the order once, and items are then compared by place. The places are kept while they cover the texts asked for.
+  const placed = {}
   function places(k, vs) {
     const was = placed[k]; if (was && vs.every(v => was.has(v))) return was
-    const all = [...new Set(vs)].map(v => [rough(v), v]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(x => x[1]).sort(cmp), m = new Map; let r = 0
-    all.forEach((v, i) => m.set(v, i && cmp(all[i - 1], v) ? ++r : r)); if (all.length > 500) placed[k] = m; return m
+    const all = az([...new Set(vs)]), m = new Map; let r = 0
+    all.forEach((v, i) => m.set(v, i && collate.compare(all[i - 1], v) ? ++r : r)); if (all.length > 500) placed[k] = m; return m
   }
   // Unknown values go last whichever way the order runs. Ties fall back to Pokédex number, set, item number, then name.
   function sort(items, by, desc = false) {
@@ -264,6 +264,6 @@ const Core = (() => {
     if (at < 0) { const j = joined(t), hits = j ? names.map((x, i) => joined(x) === j ? i : -1).filter(i => i >= 0) : []; if (hits.length === 1) at = hits[0] }        // "nidoran" could be either one
     return at < 0 ? null : at + 1
   }
-  return { trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
+  return { az, trade, tradeText, named, progress, price, sameNumber, stats, table, csv, xlsx, spare, narrow, make, parse, columns, records, matcher, dexIn, FIELDS, norm, unpack, search, filter, sort, layout, label, swap, region }
 })()
 if (typeof module !== 'undefined') module.exports = Core

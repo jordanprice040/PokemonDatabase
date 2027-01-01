@@ -90,6 +90,7 @@ The README explains how to install and run the app. Before you send a change:
 2. For catalogue changes, `python -m pytest tests/test_checklists.py` is the quickest check. It catches repeated ids and lines that can't be read.
 3. If you changed how matching works, run `python bench/run.py dev heldout heldout2 heldout3` and include the scores from before and after. A lower score is fine to report, but don't leave it out.
 4. If you add a saved field in `finder/profiles.py`, add it to `web/store.js` too. The website and the PC app must follow the same rules.
+5. If you take out an entry because it duplicates another, add `"old-id": "new-id"` to `data/merged.json`, so that saved collections follow.
 
 Keep one change to one pull request, and say what you checked and what you couldn't.
 

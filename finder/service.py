@@ -8,6 +8,7 @@ from . import files
 from .browse import rows
 from .contributions import Contributions
 from .corrections import Corrections, fingerprint
+from .merged import load as load_merged
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .library import Library
 from .display import DisplayImages
@@ -26,19 +27,20 @@ def unpack(urls) -> list[bytes]:
 
 
 class Service:
+    moved: dict = {}          # entries merged into another, see merged.py
     def __init__(self, private: Path | None = None):
-        self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); self.library = Library(self.dir / "reference-images", {c.id for c in items}); self.engine = Engine(items, ROOT, self.library)
+        self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); ids = {c.id for c in items}; self.moved = load_merged(ROOT / "data", ids); self.library = Library(self.dir / "reference-images", ids, self.moved); self.engine = Engine(items, ROOT, self.library)
         if len(self.library): threading.Thread(target=self.library.prepare, daemon=True).start()        # the first start works out every picture's points
-        self.corrections = Corrections(self.dir / "corrections.jsonl"); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items)
-        self.contributions = Contributions(self.dir, self.engine.items, self.library, self.profiles)
+        self.corrections = Corrections(self.dir / "corrections.jsonl", self.moved); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items, self.moved)
+        self.contributions = Contributions(self.dir, self.engine.items, self.library, self.profiles, self.moved)
 
     @cached_property
     def display(self):
-        return DisplayImages(self.dir / "display", self.engine.items)
+        return DisplayImages(self.dir / "display", self.engine.items, self.moved)
 
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""
-        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in (self.engine.library or ())], display=self.display.credits)
+        return rows(self.engine.items.values()) | dict(private=[i for i in self.engine.items if i in (self.engine.library or ())], display=self.display.credits, merged=self.moved)
 
     def unsure(self): return json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8"))
 

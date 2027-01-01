@@ -17,6 +17,7 @@ assert.equal(S({ dex_from: 100, dex_to: 151 }), 'de')
 assert.equal(S({ dex_from: 6 }), 'b')
 assert.equal(S({ number: '25' }), 'ab')
 assert.equal(S({ year_to: 1999 }), 'ade')                                  // unknown years never pass a year filter
+assert.deepEqual(C.az(['No. 10', 'no. 9', 'Éclair', 'eclipse', 'No. 009b']), ['Éclair', 'eclipse', 'no. 9', 'No. 009b', 'No. 10'])
 assert.equal(S({ sort: 'year' }), 'adefcb'); assert.equal(S({ sort: 'year', desc: true }), 'cfdeab')     // unknown last both ways
 assert.equal(S({ sort: 'dex' }), 'bcadef'); assert.equal(S({ sort: 'number' }), 'fcebad')
 assert.equal(S({ sort: 'pokemon' }), 'bedcaf')

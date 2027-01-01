@@ -27,7 +27,7 @@
   }
   function route() {
     if (!ready) return; tab(VIEWS.includes(here().split('/')[0]) ? here() : 'search'); const id = itemNow()
-    if (!id) { if ($('sheet').open) $('sheet').close() } else if (id !== shown || !$('sheet').open) { lib.open(id); if (shown === id) return; if (waiting && !where.has(id)) return; if ($('sheet').open) $('sheet').close(); history.replaceState(null, '', url(null, here())); say('That item is not in the catalogue.') }
+    if (!id) { if ($('sheet').open) $('sheet').close() } else if (id !== shown || !$('sheet').open) { lib.open(id); if (shown === itemNow()) return; if (waiting && !where.has(id)) return; if ($('sheet').open) $('sheet').close(); history.replaceState(null, '', url(null, here())); say('That item is not in the catalogue.') }
   }
   const sheet = id => { if (!id && $('sheet').open) return; shown = id; if (id === itemNow()) return; if (id) history[itemNow() ? 'replaceState' : 'pushState'](null, '', url(id, here())); else history.replaceState(null, '', url(null, here())) }
   async function share(id) {
@@ -73,8 +73,8 @@
   // ---- start ---------------------------------------------------------------------------------------------
   const part = late => Promise.all(info.sources.filter(s => !!s.late === late).map(s => get(`data/${s.key}.json`)))
   try {
-    info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; if (info.pictures) m.catalog.display = await get('data/pictures.json'); const late = info.sources.some(s => s.late)
-    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length }, nudge, () => lib?.sync())
+    info = await get('data/index.json'); const m = Catalogue.merge(await part(false), info), titles = new Map(m.catalog.items.map(i => [i[0], i[1]])); where = m.where; m.catalog.merged = await get('data/merged.json'); if (info.pictures) m.catalog.display = await get('data/pictures.json'); const late = info.sources.some(s => s.late)
+    store = await Store.open({ title: id => titles.get(id), kinds: info.kinds, dexes: info.names.length, moved: m.catalog.merged }, nudge, () => lib?.sync())
     lib = Library({ $, esc, api, live: true, factsHtml, go: tab, shot: () => null, host: { pic: store.pic, listings: false, sheet, share, save, where: 'Profiles are saved in this browser on this device only. They have no password, so anyone using this device can open them.', removed: 'This can’t be undone.' } })
     await lib.start(m.catalog); guide = Guide({ $, esc, lib, go: tab, texts: await get('data/guides.json') }); Review({ $, esc, lib, list: await get('data/unsure.json') }); $('loading').hidden = true; $('whoBtn').hidden = false; ready = true; waiting = late; route();
     if (late) more(m, titles); addEventListener('popstate', route); nudge(await store.status())

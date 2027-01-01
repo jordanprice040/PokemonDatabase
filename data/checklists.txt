@@ -3045,7 +3045,8 @@ list order
 
 @ roksch | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-cheetos-pokemon-roks.html | Cheetos Pokémon Rok
 = product Pokémon Roks; set_name Cheetos Roks; maker PepsiCo; language Spanish
-? The number is on the front in a white circle; Chipicao's version has a yellow one and other poses. Numbers 41 to 50 are gold or silver and the same in both versions. One source says about 2007, another 2008, so no year is entered. The names come from one collector's page.
+& https://pokeportuga.pt/outras/coleccoes-pokemon/pokemon-roks/ | name; card_number; product | 01-40
+? The number is on the front in a white circle; Chipicao's version has a yellow one and other poses. Numbers 41 to 50 are gold or silver and the same in both versions. One source says about 2007, another 2008, so no year is entered. A Portuguese collector's page lists the same 40 names and numbers, without saying which version it shows.
 ~ marks white number circle
 01: Turtwig, Grotle, Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Riolu, Lucario, Buizel, Floatzel, Munchlax, Snorlax, Mantyke, Mantine, Sudowoodo, Sneasel, Weavile, Mr. Mime, Manaphy, Chatot, Budew, Roselia, Roserade, Chingling, Chimecho, Happiny, Chansey, Blissey, Misdreavus, Mismagius, Murkrow, Honchkrow, Ambipom, Dialga, Palkia, Bonsly, Mime Jr.
 ~
@@ -3054,7 +3055,8 @@ list order
 @ rokschip | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-chipicao-pokemon-roks.html | Chipicao Pokémon Rok
 = product Pokémon Roks; set_name Chipicao Roks; maker PepsiCo; language Spanish; marks yellow number circle
 & https://pokemania.es/item/checklist-pokemon-roks | product
-? The number is on the front in a yellow circle; the Cheetos version has a white one and other poses. Numbers 41 to 50 are the same as in the Cheetos version and are listed there. One source says about 2007, another 2008, so no year is entered. The names come from one collector's page.
+& https://pokeportuga.pt/outras/coleccoes-pokemon/pokemon-roks/ | name; card_number; product | 01-40
+? The number is on the front in a yellow circle; the Cheetos version has a white one and other poses. Numbers 41 to 50 are the same as in the Cheetos version and are listed there. One source says about 2007, another 2008, so no year is entered. A Portuguese collector's page lists the same 40 names and numbers, without saying which version it shows.
 01: Turtwig, Grotle, Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Riolu, Lucario, Buizel, Floatzel, Munchlax, Snorlax, Mantyke, Mantine, Sudowoodo, Sneasel, Weavile, Mr. Mime, Manaphy, Chatot, Budew, Roselia, Roserade, Chingling, Chimecho, Happiny, Chansey, Blissey, Misdreavus, Mismagius, Murkrow, Honchkrow, Ambipom, Dialga, Palkia, Bonsly, Mime Jr.
 
 @ chapses | tazo | https://draco-collectors.blogspot.com/2021/08/coleccion-tazos-chipicao-pokemon-chaps.html | Chipicao Battle Frontier Chap
@@ -3404,3 +3406,227 @@ list order
 = product Shogakukan Pokémon stamps; set_name Diamond & Pearl campaign; year 2006; language Japanese; maker Shogakukan; size full sheet
 list order
 1: Palkia/Dialga, Infernape, Empoleon, Torterra, Lucario
+
+# Caps, Flippos and Pickers from milkcapmania.co.uk, read on 1 January 2027. The source shows photos of what its owner has, so most sets are incomplete here.
+
+@ capuk151 | tazo | https://www.milkcapmania.co.uk/363-Pok%C3%A9mon.html | UK Pokémon pog
+= product Pokémon pogs; set_name UK set of 151
+? Sold in the UK, 151 in the set. The source shows 11 of them, each with one to four stars on the back, and gives no maker or year.
+? The source files each one under its Pokédex number and doesn't say whether that number is printed.
+list order
+023=23; 025=25; 035=35; 039=39; 054=54; 061=61; 107=107; 125=125; 133=133; 134=134; 149=149
+
+@ captwbattle | tazo | https://www.milkcapmania.co.uk/376-Pok%C3%A9mon-Pokeball-back.html | Taiwanese Pokémon Battle Ace cap
+= product Pokémon Battle Ace caps; set_name Poké Ball back; language Chinese
+? Sold in Taiwan, about 151 in the set. The back says "Pokémon Battle Ace" over a large Poké Ball and comes in nine colours, and some fronts also exist in blue. The source gives no maker or year.
+? The source files each one under its Pokédex number and doesn't say whether that number is printed. It labels one picture 85 Seel, which fits neither number, so that one is left out.
+list order
+002=2; 005=5; 006=6; 008=8; 009=9; 010=10; 012=12; 014=14; 016=16; 020=20; 029=29; 031=31; 036=36; 038=38; 042=42; 048=48; 049=49; 052=52; 058=58; 064=64; 065=65; 071=71; 072=72; 073=73; 074=74; 076=76; 078=78; 083=83; 090=90; 097=97; 100=100; 104=104; 106=106; 110=110; 111=111; 116=116; 119=119; 121=121; 124=124; 125=125; 127=127; 132=132; 137=137; 146=146; 147=147; 150=150; 151=151
+
+@ captwash | tazo | https://www.milkcapmania.co.uk/369-Pok%C3%A9mon-Ash-Pikachu-back.html | Taiwanese Pokémon cap, Ash and Pikachu back,
+= product Pokémon caps; set_name Ash and Pikachu back; language Chinese
+? Sold in Taiwan. The back shows Ash and Pikachu in blue, green, orange or red. The source shows 12 and gives no maker, year or set size.
+? The source files each one under its Pokédex number and doesn't say whether that number is printed.
+list order
+003=3; 026=26; 049=49; 077=77; 080=80; 088=88; 089=89; 098=98; 105=105; 121=121; 131=131; 133=133
+
+@ capzhlarge | tazo | https://www.milkcapmania.co.uk/377-Pok%C3%A9mon-Pokeball-back-Large-sized.html | Chinese-language large Pokémon cap
+= product Pokémon caps; set_name Poké Ball back, large; language Chinese
+? Larger than a normal cap, with Chinese names. The numbers are the set's own, not the Pokédex. The source shows 16 and gives no country, maker, year or set size.
+105: Mewtwo
+106: Ash
+109: Torkoal
+122: Wingull
+128: Tyranitar
+134: Jynx
+138: Linoone
+139: Steven Stone
+160: Magmar
+164: Bellossom
+172: Shuckle
+173: Starmie
+185: Omanyte
+208: Omastar
+216: Magcargo
+220: Voltorb
+
+@ capgslarge | tazo | https://www.milkcapmania.co.uk/1217-Pok%C3%A9mon-Pokeball-back-Large-sized-2.html | Large Gold and Silver Pokémon cap
+= product Pokémon caps; set_name Poké Ball back, large, Gold and Silver; size about 49 mm
+? The source shows 19 and thinks the set may have about 150. It gives no maker or year.
+? The source files each one under its Pokédex number and doesn't say whether that number is printed.
+list order
+152=152; 153=153; 154=154; 156=156; 157=157; 158=158; 159=159; 161=161; 163=163; 165=165; 167=167; 175=175; 179=179; 182=182; 183=183; 199=199; 209=209; 214=214; 232=232
+
+@ capdanone | tazo | https://www.milkcapmania.co.uk/1120-Pok%C3%A9mon-Danone.html | Danone Pokémon cap
+= product Danone Pokémon caps; maker Danone
+? Pop-up caps given with yoghurt, 10 in the set. The source gives no year.
+01: Pikachu, Sandshrew, Nidorina, Nidorino, Clefairy, Vulpix, Diglett, Meowth, Psyduck, Growlithe
+
+@ pickers | tazo | https://www.milkcapmania.co.uk/Magic-Box-Int./1184-Pok%C3%A9mon-Pickers.html | Magic Box Pokémon Picker
+= product Pokémon Pickers; maker Magic Box Int.
+& https://draco-collectors.blogspot.com/2021/11/coleccion-tazos-magic-box-int-pokemon.html | product; maker; year 2005
+? The full set has 240 numbers. Only the ones a source names are here. The last 38 come in silver, gold and green, and the source doesn't say which of those its pictures show.
+120: Cacturne
+
+@ pickersfoil | tazo | https://www.milkcapmania.co.uk/Magic-Box-Int./1189-Pok%C3%A9mon-Pickers-203-240.html | Magic Box Pokémon Picker
+= product Pokémon Pickers; maker Magic Box Int.; finish foil
+& https://draco-collectors.blogspot.com/2021/11/coleccion-tazos-magic-box-int-pokemon.html | product; maker; year 2005
+? The full set has 240 numbers. Only the ones a source names are here. The last 38 come in silver, gold and green, and the source doesn't say which of those its pictures show.
+203: Treecko
+205: Mudkip
+206: Beautifly
+209: Swellow
+210: Hariyama
+212: Skitty
+213: Aggron
+214: Plusle
+215: Minun
+217: Roselia
+220: Torkoal
+221: Cacnea
+222: Seviper
+223: Corphish
+224: Milotic
+225: Kecleon
+226: Chimecho
+227: Pikachu
+228: Wobbuffet
+230: Glalie
+231: Regirock
+233: Registeel
+234: Latias
+235: Latios
+236: Kyogre
+237: Groudon
+238: Rayquaza
+239: Jirachi
+240: Deoxys
+
+@ pickersfoil216 | tazo | https://www.milkcapmania.co.uk/Magic-Box-Int./1189-Pok%C3%A9mon-Pickers-203-240.html | Magic Box Pokémon Picker
+= product Pokémon Pickers; maker Magic Box Int.; finish foil
+& https://draco-collectors.blogspot.com/2021/11/coleccion-tazos-magic-box-int-pokemon.html | product; maker; year 2005
+? The full set has 240 numbers. Only the ones a source names are here. The last 38 come in silver, gold and green, and the source doesn't say which of those its pictures show.
++ printing blue | printing red
+216: Magneton
+
+@ taso4 | tazo | https://www.milkcapmania.co.uk/Taso/974-Taso-4-Pok%C3%A9mone.html | Taso 4 Pokémon
+= product Pokémon Taso; set_name Taso 4
+? The set probably has 150 or 151, and there are two versions with different numbers on the back. The source gives no country, maker or year.
+? The source files each one under its Pokédex number and doesn't say whether that number is printed.
+list order
+001=1; 003=3; 005=5; 006=6; 007=7; 008=8; 009=9; 010=10; 011=11; 012=12; 013=13; 014=14; 015=15; 016=16; 017=17; 018=18; 019=19; 020=20; 021=21; 023=23; 024=24; 025=25; 028=28; 029=29; 030=30; 032=32; 033=33; 034=34; 038=38; 040=40; 041=41; 042=42; 043=43; 044=44; 046=46; 047=47; 048=48; 049=49; 050=50; 051=51; 052=52; 053=53; 054=54; 056=56; 058=58; 059=59; 060=60; 061=61; 064=64; 065=65; 066=66; 068=68; 069=69; 071=71; 072=72; 074=74; 076=76; 077=77; 078=78; 082=82; 083=83; 084=84; 085=85; 086=86; 087=87; 088=88; 089=89; 091=91; 092=92; 094=94; 095=95; 097=97; 099=99; 102=102; 103=103; 104=104; 106=106; 107=107; 108=108; 111=111; 113=113; 114=114; 117=117; 118=118; 120=120; 121=121; 122=122; 125=125; 127=127; 128=128; 129=129; 130=130; 132=132; 133=133; 134=134; 136=136; 138=138; 139=139; 140=140
+
+@ flipposurprise | tazo | https://www.milkcapmania.co.uk/Flippos/85-Surprise-Pokemon.html | Smiths Surprise Flippo
+= product Pokémon Surprise Flippos; maker Smiths; year 2001
+? Crystal Flippos with a sticker on the front, sold in Belgium, names in English and French. The set is numbered 1 to 45, but the source gives Pokédex numbers instead, so no printed number is entered.
+list order
+019=19; 021=21; 027=27; 037=37; 046=46; 048=48; 050=50; 056=56; 058=58; 062=62; 070=70; 072=72; 077=77; 084=84; 086=86; 088=88; 092=92; 096=96; 102=102; 104=104; 109=109; 111=111; 120=120; 123=123; 133=133; 138=138; 153=153; 155=155; 159=159; 163=163; 165=165; 167=167; 175=175; 177=177; 180=180; 183=183; 188=188; 191=191; 194=194; 220=220; 223=223; 228=228; 231=231; 236=236; 247=247
+
+# Polish Tazos, read on 1 January 2027. The names come from pokepolis.com, and Bulbapedia has its own lists of the same sets.
+
+@ tazopl1 | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Tazo 1
+= product Pokémon Tazos; set_name Pokémon Tazo, first set (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Tazos | name; card_number; product; year 2000
+& https://bulbapedia.bulbagarden.net/wiki/Poland | maker
+? Sold in Lay's and Cheetos crisps in Poland, 51 in the set. The same 51 in the same order as Spain's Tazos 1.
+01: Bulbasaur, Charmander, Squirtle, Caterpie, Weedle, Pidgey, Rattata, Spearow, Ekans, Pikachu, Sandshrew, Nidoran♀, Nidoran♂, Vulpix, Jigglypuff, Zubat, Oddish, Paras, Venonat, Diglett, Meowth, Psyduck, Mankey, Growlithe, Poliwag, Abra, Machop, Bellsprout, Tentacool, Geodude, Ponyta, Slowpoke, Magnemite, Grimer, Gastly, Drowzee, Krabby, Voltorb, Exeggcute, Cubone, Koffing, Rhyhorn, Horsea, Goldeen, Staryu, Magikarp, Eevee, Omanyte, Kabuto, Dratini, Ash
+
+@ tazopl2 | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Tazo 1, second set,
+= product Pokémon Tazos; set_name Pokémon Tazo, second set (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Tazos | name; card_number; product; year 2001
+& https://bulbapedia.bulbagarden.net/wiki/Poland | maker
+? Sold in Lay's and Cheetos crisps in Poland, 50 in the set, numbered on from the first.
+52: Raichu, Electabuzz, Nidoking, Golbat, Grimer, Diglett, Marowak, Rhydon, Kadabra, Hypno, Golem, Geodude, Omastar, Kabutops, Primeape, Machoke, Hitmonchan, Charmeleon, Ninetales, Flareon, Blastoise, Golduck, Cloyster, Kingler, Horsea, Goldeen, Caterpie, Beedrill, Pinsir, Scyther, Pidgeot, Rattata, Snorlax, Persian, Farfetch'd, Dodrio, Kangaskhan, Venusaur, Victreebel, Exeggcute, Haunter, Dratini, Dragonite, Tauros, Ash & Pikachu, Joy, Mew, Mewtwo, Ivysaur, Vileplume
+
+@ tazopl3d | tazo | https://pokepolis.com/pokemon-tazo/ | Polish 3D Tazo 2
+= product Pokémon Tazo 2; set_name Tazo 2, 3D (Poland); finish lenticular; maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Tazo_2_tazos | name; card_number; product | 01-83
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; maker; year 2001
+? The picture changes when the Tazo is tilted. Numbers 1 to 50 came first and 51 to 90 later; ten Master Tazos follow as 101 to 110. Bulbapedia's list was read up to number 83, and it prints 28 for Magikarp and 79 for Aerodactyl where the order gives 38 and 69.
+01: Caterpie/Metapod/Butterfree | Weedle/Kakuna/Beedrill | Paras/Parasect | Venonat/Venomoth | Pidgey/Pidgeotto/Pidgeot | Spearow/Fearow | Clefairy/Clefable | Jigglypuff/Wigglytuff | Meowth/Persian | Farfetch'd | Doduo/Dodrio | Lickitung | Eevee | Snorlax | Ekans/Arbok | Zubat/Golbat | Grimer/Muk | Sandshrew/Sandslash | Diglett/Dugtrio | Cubone/Marowak | Rhyhorn/Rhydon | Charmander/Charmeleon/Charizard | Vulpix/Ninetales | Growlithe/Arcanine | Ponyta/Rapidash | Bulbasaur/Ivysaur/Venusaur | Oddish/Gloom/Vileplume | Bellsprout/Weepinbell/Victreebel | Exeggcute/Exeggutor | Squirtle/Wartortle/Blastoise | Psyduck/Golduck | Poliwag/Poliwhirl/Poliwrath | Tentacool/Tentacruel | Shellder/Cloyster | Horsea/Seadra | Goldeen/Seaking | Staryu/Starmie | Magikarp/Gyarados | Pikachu/Raichu | Voltorb/Electrode | Abra/Kadabra/Alakazam | Mankey/Primeape | Machop/Machoke/Machamp | Hitmonlee/Hitmonchan | Geodude/Graveler/Golem | Kabuto/Kabutops | Dratini/Dragonair/Dragonite | Gastly/Haunter/Gengar | Misty | Ash
+51: Ivysaur | Vileplume | Victreebel | Charizard | Ninetales | Arcanine | Rapidash | Squirtle | Butterfree | Kakuna | Clefairy | Lickitung | Arbok | Golbat | Alakazam | Mr. Mime | Mewtwo | Golem | Aerodactyl | Zapdos | Jynx | Articuno | Gengar | Primeape | Hitmonlee | Dragonite | Ash & Pikachu | Jessie, James and Team Rocket | Brock | Slowpoke/Slowbro | Seel/Dewgong | Krabby/Kingler | Omanyte/Omastar | Rattata/Raticate | Nidorina/Nidoqueen | Nidorino/Nidoking | Koffing/Weezing | Drowzee/Hypno | Magnemite/Magneton | Diglett/Dugtrio
+
+@ tazoplmaster | tazo | https://pokepolis.com/pokemon-tazo/ | Polish 3D Master Tazo
+= product Pokémon Tazo 2; set_name Tazo 2 Master (Poland); finish lenticular; maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; set_name; card_number; year 2001
+? Ten in the set, numbered on from Tazo 2. The names come from one source.
+101: Brock | Jenny | Professor Oak | Gary | Misty | Jessie | James | Ash | Ash & Pikachu | Joy
+
+@ tazoplzap | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Zapper Tazo
+= product Pokémon Zapper Tazos; maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Zapper_Tazo | name; card_number; product | 01-16, 19-20
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; year 2001
+? Thicker than a normal Tazo. Numbers 1 to 10 came with Tazo 2 and 11 to 20 with Duo Tazo.
+? The two sources swap 17 and 18: Phanpy is 17 in one and 18 in the other.
+01: Raichu, Kadabra, Golem, Blastoise, Caterpie, Marowak, Charmeleon, Machoke, Venusaur, Grimer, Skiploom, Spinarak, Croconaw, Aipom, Unown, Flaaffy, Phanpy, Swinub, Murkrow, Entei
+
+@ tazoplflesz | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Flesz Tazo
+= product Pokémon Tazo Flesz; maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Flesz_Tazos | name; card_number; product
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; year 2001
+? The outlines glow. 33 in the set.
+01: Chikorita, Bellossom, Hoppip, Sunflora, Cyndaquil, Ho-Oh, Totodile, Marill, Wooper, Quagsire, Slowking, Sentret, Hoothoot, Noctowl, Togepi, Girafarig, Snubbull, Ursaring, Stantler, Miltank, Blissey, Ledyba, Spinarak, Pineco, Heracross, Mareep, Elekid, Gligar, Donphan, Sudowoodo, Wobbuffet, Lugia, Ash & Pikachu
+
+@ tazoplduo | tazo | https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Duo_Tazo | Polish Duo Tazo
+= product Pokémon Duo Tazo; maker Frito-Lay; language Polish
+& https://pokepolis.com/pokemon-tazo/ | card_number; product
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; year 2001
+? A Tazo with a sticker on it, 40 in the set. Where two names are given, Bulbapedia lists the first on the left and the second on the right; pokepolis.com names only the second.
+01: Bayleef/Meganium|Skiploom/Jumpluff|Sunflora/Sunkern|Ledyba/Ledian|Shuckle|Spinarak/Ariados|Yanma|Heracross|Croconaw/Feraligatr|Chinchou/Lanturn|Marill/Azumarill|Psyduck/Mantine|Sentret/Furret|Clefable/Cleffa|Jigglypuff/Igglybuff|Togepi/Togetic|Aipom|Snubbull/Granbull|Teddiursa/Ursaring|Smeargle|Tauros|Stantler|Jenny/Joy|Natu/Xatu|Unown|Flaaffy/Ampharos|Pikachu/Pichu|Phanpy/Donphan|Gligar|Swinub/Piloswine|Onix/Steelix|Murkrow|Hitmonlee/Hitmontop|Entei|Quilava/Typhlosion|Gastly/Haunter|Dratini/Dragonair|Kadabra/Alakazam|Ash/Misty|Gary/Brock
+
+@ tazopltrio | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Trio Tazo
+= product Pokémon Trio Tazos; finish lenticular; maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Trio_tazos | name; product
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; year 2001
+? Triangular, found only in Twistos. Ten in the set. Bulbapedia names the same Pokémon in the same order but gives no numbers.
+01: Wooper/Quagsire | Togepi/Togetic | Wobbuffet | Natu/Xatu | Cyndaquil/Quilava/Typhlosion | Pineco/Forretress | Pichu/Pikachu/Raichu | Elekid/Electabuzz | Phanpy/Donphan | Sudowoodo
+
+@ tazoplmetal1 | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Metal Tazo
+= product Pokémon Metal Tazos; set_name Metal Advanced 1 (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/User:Asmod96/Pok%C3%A9mon_Metal_Tazo | name; card_number; product
+& https://pokepolis.com/pokemon-tazo/ | year 2005
+& https://bulbapedia.bulbagarden.net/wiki/Poland | year 2005
+? Metal, sold in Cheetos.
+01: Treecko, Grovyle, Torchic, Combusken, Mudkip, Marshtomp, Poochyena, Zigzagoon, Wurmple, Silcoon, Lotad, Taillow, Wingull, Kirlia, Vigoroth, Ninjask, Whismur, Loudred, Makuhita, Marill, Skitty, Mawile, Lairon, Plusle, Volbeat, Gulpin, Spoink, Spinda, Trapinch, Vibrava, Cacnea, Swablu, Seviper, Baltoy, Lileep, Anorith, Shuppet, Absol, Pichu, Pikachu, Wynaut, Snorunt, Sealeo, Clamperl, Huntail, Luvdisc, Shelgon, Latios/Latias, Kyogre, Groudon
+
+@ tazoplmetal2 | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Mega Metal Tazo
+= product Pokémon Metal Tazos; set_name Metal Advanced 2, large (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/User:Asmod96/Pok%C3%A9mon_Metal_Tazo | name; card_number; product
+& https://pokepolis.com/pokemon-tazo/ | year 2005
+& https://bulbapedia.bulbagarden.net/wiki/Poland | year 2005
+? Metal and larger than the others, sold in Cheetos.
+51: May with Torchic | Brock with Mudkip | Ash, Pikachu and Treecko | Max, Brock, Ash and May | Jessie and Team Rocket | Team Magma Grunts | James and Team Rocket | Knuckle Badge | Heat Badge | Mind Badge
+
+@ tazoplmetal3 | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Metal Tazo
+= product Pokémon Metal Tazos; set_name Metal Advanced 3 (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/User:Asmod96/Pok%C3%A9mon_Metal_Tazo | name; card_number; product
+? Metal, sold in Cheetos. Bulbapedia also names what each Pokémon evolves into.
+? One source dates this series 2005, the other 2006, so no year is entered.
+61: Bulbasaur, Ivysaur, Oddish, Weepinbell, Exeggcute, Charmander, Charmeleon, Vulpix, Growlithe, Ponyta, Paras, Venonat, Squirtle, Wartortle, Psyduck, Poliwag, Slowpoke, Seel, Horsea, Goldeen, Magikarp, Pidgey, Pidgeotto, Rattata, Spearow, Jigglypuff, Ekans, Nidoran♂, Nidorino, Zubat, Koffing, Pikachu, Voltorb, Magnemite, Mankey, Machop, Sandshrew, Diglett, Rhyhorn, Gastly, Haunter, Dratini, Dragonair, Geodude, Omanyte, Kabuto, Graveler, Abra, Kadabra, Drowzee
+
+@ tazoplmetal4 | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Mega Metal Tazo
+= product Pokémon Metal Tazos; set_name Metal Advanced 4, large (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/User:Asmod96/Pok%C3%A9mon_Metal_Tazo | name; card_number; product
+? Metal and larger than the others, sold in Cheetos.
+? One source dates this series 2005, the other 2006, so no year is entered.
+111: Venusaur, Victreebel, Charizard, Blastoise, Pidgeot, Nidoking, Gengar, Dragonite, Golem, Alakazam
+
+@ tazoplattack | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Metal Attack Tazo
+= product Pokémon Attack Tazos; maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Attack_tazos | name; card_number; product
+? Sold in Cheetos, 50 in the set, each with an attack. One source dates it 2005, the other 2007, so no year is entered.
+01: Sceptile | Beautifly | Volbeat | Sharpedo | Salamence | Rayquaza | Pichu | Pikachu | Swampert | Vigoroth | Breloom | Charizard | Torchic | Blaziken | Torkoal | Taillow | Skarmory | Spoink | Pidgeotto | Ludicolo | Kecleon | Treecko | Venusaur | Grovyle | Tropius | Cacturne | Marshtomp | Spheal | Skitty | Zangoose | Glalie | Rayquaza | Loudred | Milotic | Vibrava | Seviper | Nuzleaf | Latios | Latias | Deoxys (Attack Forme) | Golem | Groudon | Claydol | Flygon | Jirachi | Armaldo | Blastoise | Marshtomp | Surskit | Kyogre
+
+@ rokspl | tazo | https://pokepolis.com/pokemon-tazo/ | Polish Cheetos Pokémon Rok
+= product Pokémon Roks; set_name Roks (Poland); maker Frito-Lay; language Polish
+& https://bulbapedia.bulbagarden.net/wiki/List_of_Polish_Pok%C3%A9mon_Roks_tazos | name; card_number; product
+& https://bulbapedia.bulbagarden.net/wiki/Poland | product; year 2008
+? Domed plastic with holofoil, 40 in the set. The same 40 in the same order as the Spanish Roks.
+01: Turtwig, Grotle, Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Riolu, Lucario, Buizel, Floatzel, Munchlax, Snorlax, Mantyke, Mantine, Sudowoodo, Sneasel, Weavile, Mr. Mime, Manaphy, Chatot, Budew, Roselia, Roserade, Chingling, Chimecho, Happiny, Chansey, Blissey, Misdreavus, Mismagius, Murkrow, Honchkrow, Ambipom, Dialga, Palkia, Bonsly, Mime Jr.
+
+@ tazosid | tazo | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Tazos | Indonesian Tazos ID Card
+= product Tazos ID Card; maker Indofood Fritolay Makmur
+? Indonesia, no year given. The number is the Pokédex number. Ash and Misty have none.
+list order
+001=1; 004=4; 006=6; 007=7; 009=9; 010=10; 012=12; 018=18; 024=24; 025=25; 026=26; 027=27; 033=33; 036=36; 037=37; 039=39; 040=40; 046=46; 048=48; 050=50; 052=52; 054=54; 057=57; 058=58; 059=59; 072=72; 080=80; 082=82; 085=85; 090=90; 094=94; 098=98; 100=100; 103=103; 109=109; 110=110; 112=112; 116=116; 119=119; 122=122; 129=129; 130=130; 133=133; 135=135; 140=140; 143=143
+T1: Ash, Misty
