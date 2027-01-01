@@ -8212,3 +8212,157 @@ list order
 = maker The Pokémon Company; product Pokémon Dolls (plush); set_name DX 2004; year 2004
 list order
 1: Wailord
+
+# Re-Ment start
+@ remterra1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection | Re-Ment Terrarium Collection
+= maker Re-Ment; product Terrarium Collection; set_name Terrarium Collection; year 2017
+list order
+1: Pikachu, Lapras, Snorlax, Bulbasaur, Dragonair, Eevee
+
+@ remterra2 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_2 | Re-Ment Terrarium Collection 2
+= maker Re-Ment; product Terrarium Collection 2; set_name Terrarium Collection 2; year 2018
+list order
+1: Togepi/Pikachu, Squirtle, Charizard, Psyduck/Poliwag, Sandshrew/Cubone, Articuno
+
+@ remterra3 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_3 | Re-Ment Terrarium Collection 3
+= maker Re-Ment; product Terrarium Collection 3; set_name Terrarium Collection 3; year 2018
+list order
+1: Charmander, Zapdos, Cyndaquil, Misdreavus, Vaporeon, Celebi
+
+@ remterra4 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_4 | Re-Ment Terrarium Collection 4
+= maker Re-Ment; product Terrarium Collection 4; set_name Terrarium Collection 4; year 2018
+list order
+1: Gengar, Totodile, Moltres, Slowpoke, Mareep/Pikachu, Umbreon
+
+@ remterra14 | figure | https://www.inside-games.jp/article/2024/12/23/162666.html | Re-Ment Terrarium Collection 14
+= maker Re-Ment; product Terrarium Collection 14; set_name Terrarium Collection 14; year 2024
+list order
+1: Leafeon, Pikachu/Raichu, Tepig, Azumarill, Zorua/Hisuian Zorua, Metagross
+
+@ remterra15 | figure | https://www.inside-games.jp/article/2025/07/28/169908.html | Re-Ment Terrarium Collection 15
+= maker Re-Ment; product Terrarium Collection 15; set_name Terrarium Collection 15; year 2025
+list order
+1: Pikachu/Mew, Mewtwo, Lapras, Charizard, Venusaur, Blastoise
+
+@ remterrarelax | figure | https://dengekionline.com/article/202411/23207 | Re-Ment Terrarium Collection Relaxing Time
+= maker Re-Ment; product Terrarium Collection Relaxing Time; set_name Terrarium Collection Relaxing Time; year 2024
+list order
+1: Psyduck, Quagsire/Clodsire, Trapinch, Slowpoke, Goomy (two), Trubbish/Munchlax
+
+@ remterra10th | figure | https://www.toy-people.com/jp/?p=108980 | Re-Ment Terrarium Collection 10, 30th anniversary version
+= maker Re-Ment; product Terrarium Collection 10; set_name Terrarium Collection 10: 30th anniversary version; year 2026
+list order
+1: Pikachu/Caterpie, Bulbasaur/Gloom, Charmander/Diglett, Squirtle, Vulpix, Mew
+
+@ remwindowsill | figure | https://www.toy-people.com/jp/?p=110682 | Re-Ment Windowsill Collection
+= maker Re-Ment; product Windowsill Collection; set_name Windowsill Collection; year 2026
+list order
+1: Bulbasaur, Yamper/Litten, Pichu/Drifloon, Torchic, Psyduck/Slowpoke, Sylveon
+
+@ rempopmelody | figure | https://www.inside-games.jp/article/2026/07/26/185154.html | Re-Ment Pop Melody
+= maker Re-Ment; product Pop Melody; set_name Pop Melody; year 2026
+& https://dengekionline.com/article/202605/73810 | name; set_name; year; maker | 1-6
+list order
+1: Meloetta/Pikachu, Lapras, Clefairy/Jigglypuff, Sylveon, Chatot/Fuecoco, Jirachi
+
+@ remlantern | figure | https://www.inside-games.jp/article/2025/10/26/173295.html | Re-Ment Lantern Diorama
+= maker Re-Ment; product Lantern Diorama; set_name Lantern Diorama; year 2025
+& https://www.toy-people.com/jp/?p=101270 | name; set_name; year; maker | 1-6
+list order
+1: Pikachu/Pachirisu, Charmander, Jirachi, Chandelure, Lanturn, Morelull/Joltik
+
+@ remromantic1 | figure | https://www.toy-people.com/jp/?p=94536 | Re-Ment Romantic Collection
+= maker Re-Ment; product Romantic Collection; set_name Romantic Collection; year 2025
+list order
+1: Primarina, Sylveon, Sprigatito, Jigglypuff, Alolan Vulpix, Galarian Ponyta
+
+@ remromantic2 | figure | https://www.inside-games.jp/article/2026/08/30/186958.html | Re-Ment Romantic Collection 2
+= maker Re-Ment; product Romantic Collection 2; set_name Romantic Collection 2; year 2026
+list order
+1: Leafeon, Alcremie, Minccino/Pachirisu, Altaria, Vulpix, Kirlia
+
+@ remcircular2 | figure | https://www.inside-games.jp/article/2026/03/09/178317.html | Re-Ment Circular Diorama Collection 2
+= maker Re-Ment; product Circular Diorama Collection 2; set_name Circular Diorama Collection 2; year 2026
+list order
+1: Vulpix/Alolan Vulpix, Primarina, Flygon, Mew, Dragonair, Mimikyu/Phantump
+
+@ remgemstone3 | figure | https://www.inside-games.jp/article/2025/04/21/166587.html | Re-Ment Gemstone Collection, Mysterious Shining Miracle
+= maker Re-Ment; product Gemstone Collection; set_name Gemstone Collection: Mysterious Shining Miracle; year 2025
+list order
+1: Carbink/Pikachu, Latias, Latios, Leafeon, Gengar, Ninetales
+
+@ remaqua2 | figure | https://www.siliconera.com/pokemon-aqua-bottle-collection-features-water-types/ | Re-Ment Aqua Bottle Collection 2
+= maker Re-Ment; product Aqua Bottle Collection 2; set_name Aqua Bottle Collection 2; year 2023
+list order
+1: Horsea/Luvdisc, Lapras, Piplup, Primarina, Relicanth/Clamperl, Seel/Spheal
+
+@ remterra5 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_5 | Re-Ment Terrarium Collection 5
+= maker Re-Ment; product Terrarium Collection 5; set_name Terrarium Collection 5; year 2019
+list order
+1: Pikachu/Pidgeotto, Ampharos, Suicune, Chikorita/Wooper, Espeon, Ponyta
+
+@ remterra6 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_6 | Re-Ment Terrarium Collection 6
+= maker Re-Ment; product Terrarium Collection 6; set_name Terrarium Collection 6; year 2019
+list order
+1: Pikachu/Bellossom, Entei, Mew, Wobbuffet, Treecko, Magnemite
+
+@ remterra7 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_7 | Re-Ment Terrarium Collection 7
+= maker Re-Ment; product Terrarium Collection 7; set_name Terrarium Collection 7; year 2019
+list order
+1: Pikachu/Growlithe, Farfetch'd, Gardevoir, Raikou, Cleffa/Phanpy, Mewtwo
+
+@ remterra8 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_8 | Re-Ment Terrarium Collection 8
+= maker Re-Ment; product Terrarium Collection 8; set_name Terrarium Collection 8; year 2020
+list order
+1: Pikachu/Furret, Clefairy, Mudkip/Lotad, Scizor, Flareon, Jirachi
+
+@ remterradx | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_DX | Re-Ment Terrarium Collection DX
+= maker Re-Ment; product Terrarium Collection DX; set_name Terrarium Collection DX; year 2018
+list order
+1: Pikachu
+
+@ remterraseasons | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_Four_Seasons | Re-Ment Terrarium Collection Four Seasons
+= maker Re-Ment; product Terrarium Collection Four Seasons; set_name Terrarium Collection Four Seasons; year 2020
+list order
+1: Sylveon, Pikachu/Froakie, Wartortle/Sandygast, Lucario, Vulpix, Froslass
+
+@ remforest2 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Forest_2 | Re-Ment Pokémon Forest 2
+= maker Re-Ment; product Pokémon Forest 2; set_name Pokémon Forest 2; year 2018
+list order
+1: Pikachu/Caterpie, Eevee, Charmander, Togepi/Exeggcute, Jigglypuff, Mimikyu, Hoothoot, Jirachi
+
+@ remforest4 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Forest_4 | Re-Ment Pokémon Forest 4
+= maker Re-Ment; product Pokémon Forest 4; set_name Pokémon Forest 4; year 2020
+list order
+1: Pikachu/Hoppip, Torchic, Butterfree, Squirtle, Plusle/Minun, Shaymin
+
+@ remworld1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_World:_Sparkling_Sea | Re-Ment Pokémon World, Sparkling Sea
+= maker Re-Ment; product Pokémon World; set_name Pokémon World: Sparkling Sea; year 2020
+list order
+1: Pikachu/Popplio, Vaporeon, Slowpoke/Pyukumuku, Squirtle/Staryu, Marill/Corsola, Dewgong
+
+@ remterragalar | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection_EX_Galar | Re-Ment Terrarium Collection EX Galar
+= maker Re-Ment; product Terrarium Collection EX Galar; set_name Terrarium Collection EX Galar; year 2020
+list order
+1: Yamper/Pikachu, Sobble, Scorbunny, Grookey, Wooloo/Eevee, Galarian Ponyta
+
+@ rempetite3 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Petite_Fleur_trois | Re-Ment Petite Fleur trois
+= maker Re-Ment; product Petite Fleur trois; set_name Petite Fleur trois; year 2020
+list order
+1: Pikachu, Espeon, Bulbasaur, Jirachi, Jigglypuff, Gardevoir
+
+@ remdecoframe2 | figure | https://www.toy-people.com/jp/?p=106211 | Re-Ment Decorative Frame Collection 2
+= maker Re-Ment; product Decorative Frame Collection 2; set_name Decorative Frame Collection 2; year 2026
+list order
+1: Mewtwo, Mew, Lilligant, Luxray/Pikachu, Altaria, Garchomp
+
+@ remkaichu | figure | https://www.excite.co.jp/news/article/Inside_184452/ | Re-Ment Kaichu Collection
+= maker Re-Ment; product Kaichu Collection; set_name Kaichu Collection; year 2026
+list order
+1: Celebi, Espeon, Milotic, Charcadet, Piplup, Mimikyu
+
+@ remdiamond | figure | https://news.denfaminicogamer.jp/news/2510022o | Re-Ment Diamond Dust
+= maker Re-Ment; product Diamond Dust; set_name Diamond Dust; year 2026
+list order
+1: Articuno, Glaceon, Spheal/Sealeo, Alolan Ninetales, Aurorus, Piplup/Delibird
+# Re-Ment end
