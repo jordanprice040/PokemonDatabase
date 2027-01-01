@@ -136,9 +136,9 @@ Known failures: a missing logo is reported as "not visible, or missing" rather t
 
 ## Automatic tests
 
-GitHub runs every test on Linux for each pull request (`.github/workflows/tests.yml`), and a newer push stops the run before it. Windows runs only when asked (`windows.yml`): press "Run workflow" on the Actions page, or put the label `windows` on a pull request.
+GitHub runs every test on Linux for each pull request that is no longer a draft (`.github/workflows/tests.yml`), and a newer push stops the run before it. Windows runs only when asked (`windows.yml`): press "Run workflow" on the Actions page, or put the label `windows` on a pull request.
 
-This is free while the repository is public. A private one on GitHub's free plan gets $12 of computer time a month. At the prices of January 2027 that is 2,000 minutes on Linux or 1,200 on Windows. Without a payment method GitHub then stops the runs until the next month. With one it charges for more, unless the Actions budget in the account's billing settings is $0.
+This is free while the repository is public. A private one on GitHub's free plan gets $12 of computer time a month. At the prices of January 2027 that is 2,000 minutes on Linux or 1,200 on Windows. A full run took 15 minutes on Linux and 17 on Windows while the repository was public, and private ones get smaller machines, so expect fewer than 130 Linux runs a month. Without a payment method GitHub then stops the runs until the next month. With one it charges for more, unless the Actions budget in the account's billing settings is $0.
 
 ## Layout
 
