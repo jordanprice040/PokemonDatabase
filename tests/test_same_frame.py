@@ -194,3 +194,33 @@ def test_a_printed_number_rules_out_the_card_without_one():
     cat = R.items(); shots = [R.render_view(cat, dict(item="topsun-charizard-blue", face=f, seed=21, tilt=4, spec={})) for f in ("front", "back")]
     r = Engine(items, ROOT).identify(shots); row = r["candidates"][0]
     assert r["outcome"]["verdict"] == "lookalike" and any(k["field"] == "card_number" for k in row["contradictions"])
+
+
+def two(tmp_path, monkeypatch, second, **facts):
+    """Two entries on file in one frame. By default they show different Pokémon."""
+    monkeypatch.setitem(layouts.FRONT, "unmeasured", {"border": "rim", "art": (.06, .06, .94, .94)}); cv2.imwrite(str(tmp_path / "a.png"), art(61)); cv2.imwrite(str(tmp_path / "b.png"), second)
+    mk = lambda i, **f: Collectible(i, i, "seal", {k: Fact(v, "hand_checked", "t") for k, v in f.items()}, {"front": f"{i}.png"}, "unmeasured")
+    return Engine([mk("a", character="Xerneas", card_number="01"), mk("b", **{"character": "Yveltal", "card_number": "02", **facts})], tmp_path)
+
+
+def test_different_pokemon_in_one_frame_are_told_apart_by_their_pictures(tmp_path, monkeypatch):
+    """Two real sheets were held back for a close-up of the number, although their pictures have nothing in common."""
+    e = two(tmp_path, monkeypatch, art(62))
+    for i, seed in (("a", 61), ("b", 62)): o = e.identify([photo(art(seed))])["outcome"]; assert o["verdict"] == "probable" and o["id"] == i
+    assert e.identify([photo(art(63))])["outcome"]["verdict"] == "insufficient"          # a third sheet, which isn't on file
+    o = e.identify([photo(art(61)), photo(art(62), turn=12)])["outcome"]; assert o["verdict"] == "insufficient" and "more than one card" in o["text"]
+
+
+def test_wear_does_not_settle_two_versions_of_one_picture(tmp_path, monkeypatch):
+    """The reference of the other version is worn. That it looks different there proves nothing about which version the photo shows."""
+    worn = swapped(art(61), art(64), 300, 400, 200); e = two(tmp_path, monkeypatch, worn, character="Xerneas", card_number="01", printing="no number")
+    o = e.identify([photo(art(61))])["outcome"]; assert o["verdict"] == "insufficient"
+
+
+@pytest.mark.parametrize("back, want", [("green", "insufficient"), ("blue", "probable"), (None, "probable")])
+def test_a_front_photo_does_not_choose_between_two_backs(one, back, want):
+    """A version known to have another back has the same front, whether or not there is a picture of it."""
+    e = one(back="blue"); a = e.items["a"]; f = {k: v for k, v in a.facts.items() if k != "back"} | ({"back": Fact(back, "documented", "t")} if back else {})
+    e.items["t"] = t = Collectible("t", "Seal 01, other", "seal", f); e.unpictured.append(t); e.who["t"] = e.who["a"]; e.words["t"] = set()
+    r = e.identify([photo(art(1))]); assert r["outcome"]["verdict"] == want
+    if want == "insufficient": assert r["outcome"]["text"].endswith("Add a photo of the back to settle it.")
