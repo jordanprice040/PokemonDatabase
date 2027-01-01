@@ -8554,4 +8554,105 @@ list order
 & https://www.inside-games.jp/article/2025/08/04/170216.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Komala, Swablu/Alolan Vulpix, Maushold, Alcremie, Fidough, Mareep
+
+@ remforesttale1 | figure | https://www.inside-games.jp/article/2024/07/16/157437.html | Re-Ment A Little Tale of the Forest
+= maker Re-Ment; product A Little Tale of the Forest; set_name A Little Tale of the Forest; year 2024
+& https://dengekionline.com/article/202408/13373 | name; set_name; year; maker | 1-6
+list order
+1: Pikachu/Hoppip, Pawmot/Sunkern, Sentret, Sprigatito, Vileplume, Shroomish/Starly
+
+@ remjourney3 | figure | https://www.inside-games.jp/article/2026/11/02/190278.html | Re-Ment Journey with You! Anniversary, The Road to Tomorrow
+= maker Re-Ment; product Journey with You! Anniversary; set_name Journey with You! Anniversary: The Road to Tomorrow; year 2026
+list order
+1: Rowlet/Litten/Popplio, Grookey/Scorbunny/Sobble, Sprigatito/Quaxly/Fuecoco
+
+@ remjourney2 | figure | https://www.inside-games.jp/article/2026/10/19/189490.html | Re-Ment Journey with You! Anniversary, A New Journey Begins
+= maker Re-Ment; product Journey with You! Anniversary; set_name Journey with You! Anniversary: A New Journey Begins; year 2026
+list order
+1: Chimchar/Piplup/Turtwig, Tepig/Oshawott/Snivy, Fennekin/Froakie/Chespin
+
+@ remtown3 | figure | https://www.toy-people.com/?p=79361 | Re-Ment Pokémon Town 3, Sea Breeze Path
+= maker Re-Ment; product Pokémon Town 3; set_name Pokémon Town 3: Sea Breeze Path; year 2023
+list order
+1: Pikachu/Wingull, Smoochum/Pelipper, Sudowoodo, Buizel, Espeon, Meowstic (male and female)
+
+@ remtown2 | figure | https://www.toy-people.com/en/?p=69721 | Re-Ment Pokémon Town 2, Festival Street Corner
+= maker Re-Ment; product Pokémon Town 2; set_name Pokémon Town 2: Festival Street Corner; year 2022
+list order
+1: Pikachu/Ludicolo, Piplup, Snubbull, Pidove/Yamper, Eevee/Smeargle, Cubone/Lucario
+
+@ remnakayoshi2 | figure | https://www.toy-people.com/jp/?p=72933 | Re-Ment Nakayoshi Tree 2
+= maker Re-Ment; product Nakayoshi Tree 2; set_name Nakayoshi Tree 2; year 2022
+list order
+1: Pikachu/Togepi, Pachirisu, Torchic, Taillow/Pidgey/Pidove, Jigglypuff/Igglybuff, Hoppip/Skiploom/Jumpluff
+
+@ remworld2 | figure | https://www.toy-people.com/jp/?p=73565 | Re-Ment Pokémon World 2, Mystic Fountain
+= maker Re-Ment; product Pokémon World 2; set_name Pokémon World 2: Mystic Fountain; year 2022
+& https://www.inside-games.jp/article/2022/11/10/141726.html | name; set_name; year; maker | 1-6
+list order
+1: Pikachu/Lotad, Celebi, Mudkip/Magikarp, Quagsire, Goomy/Wooper, Leafeon
+
+@ remswing2 | figure | https://www.toy-people.com/jp/?p=72932 | Re-Ment Swing Vignette Collection 2
+= maker Re-Ment; product Swing Vignette Collection 2; set_name Swing Vignette Collection 2; year 2022
+list order
+1: Pikachu/Altaria, Bronzong/Unown, Rayquaza, Piplup/Oshawott, Sylveon, Dragapult
+
+@ remforest7 | figure | https://www.toy-people.com/jp/?p=72868 | Re-Ment Pokémon Forest 7
+= maker Re-Ment; product Pokémon Forest 7; set_name Pokémon Forest 7; year 2022
+list order
+1: Sobble, Pikachu/Goomy, Raichu, Castform/Psyduck, Snivy, Latias
+
+@ rembonsai2 | figure | https://www.inside-games.jp/article/2022/11/21/141965.html | Re-Ment Pocket Bonsai 2
+= maker Re-Ment; product Pocket Bonsai 2; set_name Pocket Bonsai 2; year 2022
+list order
+1: Pikachu/Bonsly, Squirtle, Chespin/Fletchling, Froslass, Lugia, Growlithe
+
+@ remterra10 | figure | https://news.denfaminicogamer.jp/news/220418c | Re-Ment Terrarium Collection 10
+= maker Re-Ment; product Terrarium Collection 10; set_name Terrarium Collection 10; year 2022
+& https://www.toy-people.com/?p=68480 | name; set_name; year; maker | 1-6
+list order
+1: Pikachu/Caterpie, Bulbasaur/Oddish, Charmander/Diglett, Squirtle, Vulpix, Mew
+
+@ remterra11 | figure | https://www.toy-people.com/?p=68480 | Re-Ment Terrarium Collection 11
+= maker Re-Ment; product Terrarium Collection 11; set_name Terrarium Collection 11; year 2022
+list order
+1: Pikachu/Turtwig, Teddiursa, Altaria, Spheal, Flygon, Shaymin
+
+@ remstained | figure | https://www.toy-people.com/jp/?p=59512 | Re-Ment Stained Glass Collection
+= maker Re-Ment; product Stained Glass Collection; set_name Stained Glass Collection; year 2021
+list order
+1: Pikachu, Mew, Ho-Oh, Lugia, Umbreon, Gardevoir
+
+@ remdesqbattle | figure | https://www.famitsu.com/news/202110/25238469.html | Re-Ment DesQ Battle on Desk!
+= maker Re-Ment; product DesQ Battle on Desk!; set_name DesQ Battle on Desk!; year 2021
+& https://www.toy-people.com/?p=63555 | name; set_name; year; maker | 1-6
+list order
+1: Pikachu/Lucario, Umbreon, Blaziken, Tyranitar, Chandelure, Decidueye
+
+@ remstarriumwish | figure | https://www.toy-people.com/?p=63542 | Re-Ment Starrium Series, The Wish of a Sparkling Star
+= maker Re-Ment; product Starrium Series; set_name Starrium Series: The Wish of a Sparkling Star; year 2021
+list order
+1: Pikachu/Eevee, Galarian Ponyta (shiny), Plusle/Minun, Flygon, Ampharos, Mew
+
+@ rembonsai1 | figure | https://www.siliconera.com/re-ment-pokemon-bonsai-figures-fit-in-your-palm/ | Re-Ment Pocket Bonsai
+= maker Re-Ment; product Pocket Bonsai; set_name Pocket Bonsai; year 2021
+list order
+1: Pikachu, Alolan Vulpix, Ho-Oh, Poliwag/Goldeen, Mawile, Lucario
+
+@ remterraseason2 | figure | https://www.toy-people.com/jp/?p=60386 | Re-Ment Terrarium Collection, In the Changing Seasons
+= maker Re-Ment; product Terrarium Collection; set_name Terrarium Collection: In the Changing Seasons; year 2021
+& https://www.siliconera.com/re-ment-pokemon-terrariums-will-focus-on-the-four-seasons/ | name; set_name; year; maker | 1-6
+list order
+1: Whimsicott, Pikachu/Mantyke, Pumpkaboo/Mimikyu, Emolga, Glaceon, Fennekin
+
+@ remgemstone1 | figure | https://www.famitsu.com/news/202106/08223049.html | Re-Ment Gemstone Collection
+= maker Re-Ment; product Gemstone Collection; set_name Gemstone Collection; year 2021
+& https://www.siliconera.com/?p=874820 | name; set_name; year; maker | 1-6
+list order
+1: Pikachu/Pichu, Flareon, Milotic, Misdreavus, Absol, Celebi
+
+@ remtown1 | figure | https://www.toy-people.com/?p=57207 | Re-Ment Pokémon Town, Back Alley at Night
+= maker Re-Ment; product Pokémon Town; set_name Pokémon Town: Back Alley at Night; year 2021
+list order
+1: Pikachu/Litwick, Grimer/Lampent, Umbreon, Murkrow/Honchkrow, Gengar, Mimikyu
 # Re-Ment end
