@@ -8230,6 +8230,37 @@ list order
 list order
 1: Ditto (human form with cap), Pikachu (pale), Ditto (as Dragonite), Tangrowth (Professor)
 
+@ bkids25char | figure | https://www.inside-games.jp/article/2025/10/02/172404.html | Bandai food toy, Pokémon Kids, Mega Charizard X & Mega Charizard Y,
+= product Bandai food toy; set_name Pokémon Kids, Mega Charizard X & Mega Charizard Y; language Japanese; maker Bandai
+& https://www.toy-people.com/jp/?p=102905 | year 2025; set_name; maker | 1-15
+list order
+1: Mega Charizard X, Mega Charizard Y, Mega Gengar, Mega Gardevoir, Kleavor (Six Heroes), Gouging Fire, Hattrem, Annihilape, Riolu, Kangaskhan, Dragonite, Emolga, Pichu, Gastrodon (West Sea), Espurr
+
+@ coonuts18r | figure | https://www.famitsu.com/news/201810/22166245.html | Bandai food toy, Coo'nuts Pokémon, red package,
+= product Bandai food toy; set_name Coo'nuts Pokémon, red package; year 2018; language Japanese; maker Bandai
+list order
+1: Pikachu, Eevee, Charmander, Squirtle, Bulbasaur, Ditto, Meowth, Snorlax, Dragonite, Mew
+
+@ coonuts18g | figure | https://www.famitsu.com/news/201810/22166245.html | Bandai food toy, Coo'nuts Pokémon, green package,
+= product Bandai food toy; set_name Coo'nuts Pokémon, green package; year 2018; language Japanese; maker Bandai
+list order
+1: Pikachu (teary eyes), Eevee (winking), Gengar, Piplup, Mimikyu, Rowlet, Litten, Popplio, Darumaka, Quagsire
+
+@ suyafriend | plush | https://www.inside-games.jp/article/2023/11/30/150505.html | Takara Tomy Arts plush, Suyasuya Friend S,
+= product Takara Tomy Arts plush; set_name Suyasuya Friend; size S; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Sprigatito, Charizard, Pachirisu
+
+@ kutakutatta | plush | https://www.inside-games.jp/article/2023/11/30/150505.html | Takara Tomy Arts plush, Kutakutatta! M,
+= product Takara Tomy Arts plush; set_name Kutakutatta!; size M; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Sprigatito, Rockruff, Vaporeon
+
+@ bikkura14 | figure | https://www.inside-games.jp/article/2026/02/24/177756.html | Bandai Bikkura Tamago bath ball mascot, Poké Ball Collection, After the Fierce Battle,
+= product Bandai Bikkura Tamago bath ball mascot; set_name Poké Ball Collection, After the Fierce Battle; year 2026; language Japanese; maker Bandai
+list order
+1: Captain Pikachu, Dot's Tinkaton, Armarouge, Ceruledge, Mega Lucario (Shiny), Meowscarada, Skeledirge, Quaquaval, Dragonite, Rayquaza (black)
+
 # Re-Ment start
 @ remterra1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Terrarium_Collection | Re-Ment Terrarium Collection
 = maker Re-Ment; product Terrarium Collection; set_name Terrarium Collection; year 2017
@@ -8268,15 +8299,17 @@ list order
 list order
 1: Psyduck, Quagsire/Clodsire, Trapinch, Slowpoke, Goomy (two), Trubbish/Munchlax
 
-@ remterra10th | figure | https://www.toy-people.com/jp/?p=108980 | Re-Ment Terrarium Collection 10, 30th anniversary version
+@ remterra10th | figure | https://www.inside-games.jp/article/2026/09/21/188088.html | Re-Ment Terrarium Collection 10, 30th anniversary version
 = maker Re-Ment; product Terrarium Collection 10; set_name Terrarium Collection 10: 30th anniversary version; year 2026
+& https://www.toy-people.com/jp/?p=108980 | set_name; year; maker | 1-6
 list order
-1: Pikachu/Caterpie, Bulbasaur/Gloom, Charmander/Diglett, Squirtle, Vulpix, Mew
+1: Pikachu/Caterpie, Bulbasaur/Oddish, Charmander/Diglett, Squirtle, Vulpix, Mew
 
-@ remwindowsill | figure | https://www.toy-people.com/jp/?p=110682 | Re-Ment Windowsill Collection
+@ remwindowsill | figure | https://www.inside-games.jp/article/2026/06/16/183054.html | Re-Ment Windowsill Collection
 = maker Re-Ment; product Windowsill Collection; set_name Windowsill Collection; year 2026
+& https://www.toy-people.com/jp/?p=110682 | set_name; year; maker | 1-6
 list order
-1: Bulbasaur, Yamper/Litten, Pichu/Drifloon, Torchic, Psyduck/Slowpoke, Sylveon
+1: Bulbasaur, Yamper/Litten, Cleffa/Drifloon, Torchic, Psyduck/Slowpoke, Sylveon
 
 @ rempopmelody | figure | https://www.inside-games.jp/article/2026/07/26/185154.html | Re-Ment Pop Melody
 = maker Re-Ment; product Pop Melody; set_name Pop Melody; year 2026
@@ -8292,6 +8325,7 @@ list order
 
 @ remromantic1 | figure | https://www.toy-people.com/jp/?p=94536 | Re-Ment Romantic Collection
 = maker Re-Ment; product Romantic Collection; set_name Romantic Collection; year 2025
+& https://www.inside-games.jp/article/2025/02/24/164671.html | name; set_name; year; maker | 1-6
 list order
 1: Primarina, Sylveon, Sprigatito, Jigglypuff, Alolan Vulpix, Galarian Ponyta
 
@@ -8373,6 +8407,7 @@ list order
 
 @ remdecoframe2 | figure | https://www.toy-people.com/jp/?p=106211 | Re-Ment Decorative Frame Collection 2
 = maker Re-Ment; product Decorative Frame Collection 2; set_name Decorative Frame Collection 2; year 2026
+& https://www.inside-games.jp/article/2026/04/10/179770.html | name; set_name; year; maker | 1-6
 list order
 1: Mewtwo, Mew, Lilligant, Luxray/Pikachu, Altaria, Garchomp
 
@@ -8390,16 +8425,19 @@ list order
 
 @ removaltique2 | figure | https://www.toy-people.com/jp/?p=107365 | Re-Ment Ovaltique Collection 2
 = maker Re-Ment; product Ovaltique Collection 2; set_name Ovaltique Collection 2; year 2026
+& https://www.inside-games.jp/article/2026/04/30/180705.html | name; set_name; year; maker | 1-6
 list order
 1: Sylveon, Meowscarada, Lapras, Raichu, Absol, Celebi
 
-@ remfunwari | figure | https://www.toy-people.com/jp/?p=103178 | Re-Ment Funwari Yurarin Kazari (hanging ornaments)
+@ remfunwari | figure | https://www.inside-games.jp/article/2025/12/07/174807.html | Re-Ment Funwari Yurarin Kazari (hanging ornaments)
 = maker Re-Ment; product Funwari Yurarin Kazari (hanging ornaments); set_name Funwari Yurarin Kazari (hanging ornaments); year 2025
+& https://www.toy-people.com/jp/?p=103178 | set_name; year; maker | 1-6
 list order
-1: Pikachu/Riolu, Poliwrath, Chimecho/Hisuian Growlithe, Alolan Ninetales, Miraidon, Mew
+1: Pikachu/Riolu, Politoed, Chingling/Hisuian Growlithe, Alolan Ninetales, Tatsugiri, Mew
 
 @ remswing4 | figure | https://www.toy-people.com/jp/?p=103177 | Re-Ment Swing Vignette Collection 4
 = maker Re-Ment; product Swing Vignette Collection 4; set_name Swing Vignette Collection 4; year 2025
+& https://www.inside-games.jp/article/2025/11/17/174058.html | name; set_name; year; maker | 1-6
 list order
 1: Mega Charizard X, Whimsicott/Jumpluff, Dragonite, Pikachu/Musharna, Mega Lucario, Lunatone/Umbreon
 
@@ -8408,38 +8446,45 @@ list order
 list order
 1: Pichu (hanger and case), Eevee (stamp stand), Skitty (tray), Minccino (sticky note stand), Yamper (pen stand), Fidough (card stand)
 
-@ remneon | figure | https://www.toy-people.com/jp/?p=100395 | Re-Ment Pokémon Neon Party
+@ remneon | figure | https://www.inside-games.jp/article/2025/09/29/172252.html | Re-Ment Pokémon Neon Party
 = maker Re-Ment; product Pokémon Neon Party; set_name Pokémon Neon Party; year 2025
+& https://www.toy-people.com/jp/?p=100395 | set_name; year; maker | 1-6
 list order
-1: Pikachu/Galarian Linoone, Mew, Toxtricity (Amped Form), Umbreon, Gengar, Gothita/Hatenna
+1: Pikachu/Galarian Zigzagoon, Mew, Toxtricity (Amped Form), Umbreon, Gengar, Gothorita/Hatenna
 
 @ remnight2 | figure | https://www.toy-people.com/jp/?p=100391 | Re-Ment Little Night Collection 2
 = maker Re-Ment; product Little Night Collection 2; set_name Little Night Collection 2; year 2025
+& https://www.inside-games.jp/article/2025/09/22/171905.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Pumpkaboo, Chandelure, Duskull, Misdreavus, Shedinja, Gengar
 
 @ rembonsai3 | figure | https://www.toy-people.com/jp/?p=96128 | Re-Ment Pocket Bonsai 3
 = maker Re-Ment; product Pocket Bonsai 3; set_name Pocket Bonsai 3; year 2025
+& https://www.inside-games.jp/article/2025/04/28/166837.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Sobble, Greninja, Vulpix, Torterra, Chimecho/Jirachi, Articuno
 
 @ remstarriumdream | figure | https://www.toy-people.com/jp/?p=95325 | Re-Ment Starrium Series, Dreamy Moonlit Night
 = maker Re-Ment; product Starrium Series; set_name Starrium Series: Dreamy Moonlit Night; year 2025
+& https://www.inside-games.jp/article/2025/02/25/164693.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Cleffa, Minccino, Glaceon, Absol, Ponyta, Kirlia/Ralts
 
-@ remdesqanime | figure | https://www.toy-people.com/jp/?p=96151 | Re-Ment DesQ Battle on Desk, Pokémon Horizons version
+@ remdesqanime | figure | https://www.inside-games.jp/article/2025/04/14/166345.html | Re-Ment DesQ Battle on Desk, Pokémon Horizons version
 = maker Re-Ment; product DesQ Battle on Desk; set_name DesQ Battle on Desk: Pokémon Horizons version; year 2025
+& https://www.toy-people.com/jp/?p=96151 | set_name; year; maker | 1-6
 list order
-1: Sprigatito (phone stand), Fuecoco (stamp stand), Captain Pikachu (pen stand), Charizard (sticky note stand), Armarouge (case), Black Rayquaza (memo stand)
+1: Sprigatito (phone stand), Fuecoco (stamp stand), Captain Pikachu (pen stand), Charizard (sticky note stand), Ceruledge (case), Black Rayquaza (memo stand)
 
 @ remsteel | figure | https://www.toy-people.com/jp/?p=94523 | Re-Ment Vintage Collection, Steel type
 = maker Re-Ment; product Vintage Collection; set_name Vintage Collection: Steel type; year 2025
+& https://www.inside-games.jp/article/2025/01/14/163241.html | name; set_name; year; maker | 1-6
 list order
 1: Togedemaru/Pikachu, Gholdengo, Lucario, Tinkaton, Jirachi, Aggron
 
 @ remwanomado | figure | https://www.toy-people.com/jp/?p=92927 | Re-Ment Wa no Mado (Japanese window)
 = maker Re-Ment; product Wa no Mado (Japanese window); set_name Wa no Mado (Japanese window); year 2024
+& https://www.inside-games.jp/article/2024/12/16/162429.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Darumaka, Vaporeon, Hisuian Growlithe, Gyarados, Rowlet, Froslass
 
@@ -8452,11 +8497,13 @@ list order
 
 @ remswing3 | figure | https://www.toy-people.com/jp/?p=91154 | Re-Ment Swing Vignette Collection 3
 = maker Re-Ment; product Swing Vignette Collection 3; set_name Swing Vignette Collection 3; year 2024
+& https://www.inside-games.jp/article/2024/10/28/160854.html | name; set_name; year; maker | 1-6
 list order
 1: Jirachi, Greninja, Psyduck/Slowpoke, Volcarona, Rowlet/Fuecoco, Pikachu/Pelipper
 
 @ remgarden | figure | https://www.toy-people.com/jp/?p=79230 | Re-Ment Pokémon Garden, Afternoon Sunshine
 = maker Re-Ment; product Pokémon Garden; set_name Pokémon Garden: Afternoon Sunshine; year 2023
+& https://www.inside-games.jp/article/2023/04/05/145158.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Cherubi, Chikorita, Teddiursa/Combee, Wooper/Oddish, Rowlet, Eevee/Budew
 
@@ -8470,10 +8517,11 @@ list order
 list order
 1: Pikachu/Dedenne, Alolan Vulpix, Tangela/Banette, Sylveon, Swablu/Wooloo, Eevee
 
-@ remframe | figure | https://www.toy-people.com/jp/?p=90420 | Re-Ment Pokémon Frame, Deep Woods
+@ remframe | figure | https://www.inside-games.jp/article/2024/09/03/159074.html | Re-Ment Pokémon Frame, Deep Woods
 = maker Re-Ment; product Pokémon Frame; set_name Pokémon Frame: Deep Woods; year 2024
+& https://www.toy-people.com/jp/?p=90420 | set_name; year; maker | 1-6
 list order
-1: Bulbasaur, Mudkip, Pikachu, Emolga/Kricketot, Hatenna/Morelull, Decidueye
+1: Bulbasaur, Mudkip, Pikachu, Emolga/Kricketot, Hattrem/Morelull, Decidueye
 
 @ remcircular1 | figure | https://www.inside-games.jp/article/2024/09/03/159059.html | Re-Ment Circular Diorama Collection
 = maker Re-Ment; product Circular Diorama Collection; set_name Circular Diorama Collection; year 2024
@@ -8481,38 +8529,44 @@ list order
 list order
 1: Pikachu/Spheal, Lapras, Galarian Ponyta, Togekiss, Espeon, Umbreon
 
-@ remdecoframe1 | figure | https://www.toy-people.com/jp/?p=91162 | Re-Ment Decorative Frame Collection
+@ remdecoframe1 | figure | https://www.inside-games.jp/article/2024/10/21/160609.html | Re-Ment Decorative Frame Collection
 = maker Re-Ment; product Decorative Frame Collection; set_name Decorative Frame Collection; year 2024
+& https://www.toy-people.com/jp/?p=91162 | set_name; year; maker | 1-6
 list order
-1: Pikachu/Minccino, Alolan Ninetales, Ceruledge, Serperior, Sylveon, Suicune
+1: Pikachu/Cinccino, Alolan Ninetales, Ceruledge, Serperior, Sylveon, Suicune
 
 @ remforesttale2 | figure | https://www.inside-games.jp/article/2025/08/30/171121.html | Re-Ment A Little Tale of the Forest, Peaceful Moments!
 = maker Re-Ment; product A Little Tale of the Forest; set_name A Little Tale of the Forest: Peaceful Moments!; year 2025
 list order
 1: Pikachu/Swablu, Furret, Hoothoot, Skwovet/Pachirisu, Kricketot/Fuecoco, Celebi
 
-@ remruins | figure | https://www.toy-people.com/jp/?p=87054 | Re-Ment Diorama Collection, Old Castle Ruins
+@ remruins | figure | https://www.inside-games.jp/article/2024/06/17/156485.html | Re-Ment Diorama Collection, Old Castle Ruins
 = maker Re-Ment; product Diorama Collection; set_name Diorama Collection: Old Castle Ruins; year 2024
+& https://www.toy-people.com/jp/?p=87054 | set_name; year; maker | 1-6
 list order
-1: Pikachu/Golett, Dratini/Xatu, Aipom/Gimmighoul, Kirlia/Unown, Riolu/Honedge, Lycanroc (Dusk Form)
+1: Pikachu/Golett, Dratini/Natu, Aipom/Gimmighoul, Kirlia/Unown, Riolu/Honedge, Lycanroc (Dusk Form)
 
 @ removaltique1 | figure | https://www.toy-people.com/jp/?p=87056 | Re-Ment Ovaltique Collection
 = maker Re-Ment; product Ovaltique Collection; set_name Ovaltique Collection; year 2024
+& https://www.inside-games.jp/article/2024/05/01/155074.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu, Gardevoir, Dragonite, Roserade, Mimikyu, Mew
 
 @ remdeskpaldea | figure | https://www.toy-people.com/jp/?p=86364 | Re-Ment DesQ Desktop Figure, Paldea
 = maker Re-Ment; product DesQ Desktop Figure; set_name DesQ Desktop Figure: Paldea; year 2024
+& https://www.inside-games.jp/article/2024/03/22/153801.html | name; set_name; year; maker | 1-6
 list order
 1: Quaxly, Fuecoco, Wooper/Clodsire, Sprigatito, Tinkaton, Gholdengo
 
-@ remterrapaldea | figure | https://www.toy-people.com/jp/?p=84066 | Re-Ment Terrarium Collection EX Paldea
+@ remterrapaldea | figure | https://www.famitsu.com/news/202401/29332704.html | Re-Ment Terrarium Collection EX Paldea
 = maker Re-Ment; product Terrarium Collection EX Paldea; set_name Terrarium Collection EX Paldea; year 2024
+& https://www.toy-people.com/jp/?p=84066 | set_name; year; maker | 1-6
 list order
-1: Pawmi/Pikachu, Clodsire, Veluza, Fuecoco, Quaxly, Sprigatito
+1: Pawmi/Pikachu, Clodsire, Tatsugiri, Fuecoco, Quaxly, Sprigatito
 
 @ remathletic | figure | https://www.toy-people.com/jp/?p=83363 | Re-Ment Everyone Gather! Forest Athletic
 = maker Re-Ment; product Everyone Gather! Forest Athletic; set_name Everyone Gather! Forest Athletic; year 2023
+& https://www.inside-games.jp/article/2023/11/27/150392.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu, Togedemaru/Pawmi, Pachirisu, Morpeko/Dedenne, Plusle/Minun, Emolga
 
@@ -8534,16 +8588,19 @@ list order
 
 @ rempopsweet | figure | https://www.toy-people.com/jp/?p=78600 | Re-Ment Pop'n Sweet Collection
 = maker Re-Ment; product Pop'n Sweet Collection; set_name Pop'n Sweet Collection; year 2023
+& https://www.inside-games.jp/article/2023/06/26/146811.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu, Piplup, Eevee, Pachirisu/Emolga, Gengar, Galarian Ponyta
 
-@ remriver | figure | https://www.toy-people.com/jp/?p=78604 | Re-Ment Relaxing Time, Take a Break at the River
+@ remriver | figure | https://www.inside-games.jp/article/2023/06/26/146819.html | Re-Ment Relaxing Time, Take a Break at the River
 = maker Re-Ment; product Relaxing Time; set_name Relaxing Time: Take a Break at the River; year 2023
+& https://www.toy-people.com/jp/?p=78604 | set_name; year; maker | 1-6
 list order
-1: Psyduck, Marshtomp, Slowpoke, Quagsire, Bibarel, Toxicroak/Tympole
+1: Psyduck, Marshtomp, Slowpoke, Quagsire, Bidoof, Croagunk/Tympole
 
 @ remaqua1 | figure | https://www.toy-people.com/jp/?p=74404 | Re-Ment Aqua Bottle Collection
 = maker Re-Ment; product Aqua Bottle Collection; set_name Aqua Bottle Collection; year 2022
+& https://www.inside-games.jp/article/2024/05/15/155438.html | name; set_name; maker | 1-6
 list order
 1: Pikachu/Manaphy, Corsola/Finneon, Wailord, Vaporeon, Milotic, Chinchou/Omanyte
 
@@ -8591,6 +8648,7 @@ list order
 
 @ remtown3 | figure | https://www.toy-people.com/?p=79361 | Re-Ment Pokémon Town 3, Sea Breeze Path
 = maker Re-Ment; product Pokémon Town 3; set_name Pokémon Town 3: Sea Breeze Path; year 2023
+& https://www.famitsu.com/news/202304/04298511.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Wingull, Smoochum/Pelipper, Sudowoodo, Buizel, Espeon, Meowstic (male and female)
 
@@ -8612,6 +8670,7 @@ list order
 
 @ remswing2 | figure | https://www.toy-people.com/jp/?p=72932 | Re-Ment Swing Vignette Collection 2
 = maker Re-Ment; product Swing Vignette Collection 2; set_name Swing Vignette Collection 2; year 2022
+& https://www.inside-games.jp/article/2024/07/31/157950.html | name; set_name; maker | 1-6
 list order
 1: Pikachu/Altaria, Bronzong/Unown, Rayquaza, Piplup/Oshawott, Sylveon, Dragapult
 
@@ -8633,11 +8692,13 @@ list order
 
 @ remterra11 | figure | https://www.toy-people.com/?p=68480 | Re-Ment Terrarium Collection 11
 = maker Re-Ment; product Terrarium Collection 11; set_name Terrarium Collection 11; year 2022
+& https://www.famitsu.com/news/202201/12247565.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Turtwig, Teddiursa, Altaria, Spheal, Flygon, Shaymin
 
 @ remstained | figure | https://www.toy-people.com/jp/?p=59512 | Re-Ment Stained Glass Collection
 = maker Re-Ment; product Stained Glass Collection; set_name Stained Glass Collection; year 2021
+& https://www.siliconera.com/rement-pokemon-stained-glass-figures-released-for-series-anniversary/ | name; set_name; year; maker | 1-6
 list order
 1: Pikachu, Mew, Ho-Oh, Lugia, Umbreon, Gardevoir
 
@@ -8671,6 +8732,7 @@ list order
 
 @ remtown1 | figure | https://www.toy-people.com/?p=57207 | Re-Ment Pokémon Town, Back Alley at Night
 = maker Re-Ment; product Pokémon Town; set_name Pokémon Town: Back Alley at Night; year 2021
+& https://www.famitsu.com/news/202011/11209213.html | name; set_name; year; maker | 1-6
 list order
 1: Pikachu/Litwick, Grimer/Lampent, Umbreon, Murkrow/Honchkrow, Gengar, Mimikyu
 
@@ -8827,7 +8889,7 @@ list order
 @ bkids24liko | figure | https://www.inside-games.jp/article/2024/08/26/158734.html | Bandai food toy, Pokémon Kids, Liko and Her Travelling Companions,
 = product Bandai food toy; set_name Pokémon Kids, Liko and Her Travelling Companions; year 2024; language Japanese; maker Bandai
 list order
-1: Liko, Terapagos (Normal Form), Floragato, Captain Pikachu, Chansey, Shuckle, Rotom Phone, Tatsugiri (Stretchy Form), Dondozo, Flittle, Gimmighoul (Roaming Form), Palafin (Zero Form), Palafin (Hero Form), Espeon, Leafeon
+1: Liko, Terapagos (Normal Form), Floragato, Captain Pikachu, Chansey, Shuckle, Rotom Phone, Tatsugiri (Curly Form), Dondozo, Flittle, Gimmighoul (Roaming Form), Palafin (Zero Form), Palafin (Hero Form), Espeon, Leafeon
 
 @ bkids26v1 | figure | https://www.inside-games.jp/article/2026/03/01/177998.html | Bandai food toy, Pokémon Kids, 30th anniversary special vol. 1,
 = product Bandai food toy; set_name Pokémon Kids, 30th anniversary special vol. 1; year 2026; language Japanese; maker Bandai
@@ -8866,37 +8928,6 @@ list order
 list order
 1: Pikachu, Rowlet, Litten, Popplio, Rotom Pokédex, Rockruff, Togedemaru, Komala
 # Kids end
-
-@ bkids25char | figure | https://www.inside-games.jp/article/2025/10/02/172404.html | Bandai food toy, Pokémon Kids, Mega Charizard X & Mega Charizard Y,
-= product Bandai food toy; set_name Pokémon Kids, Mega Charizard X & Mega Charizard Y; language Japanese; maker Bandai
-& https://www.toy-people.com/jp/?p=102905 | year 2025; set_name; maker | 1-15
-list order
-1: Mega Charizard X, Mega Charizard Y, Mega Gengar, Mega Gardevoir, Kleavor (Six Heroes), Gouging Fire, Hattrem, Annihilape, Riolu, Kangaskhan, Dragonite, Emolga, Pichu, Gastrodon (West Sea), Espurr
-
-@ coonuts18r | figure | https://www.famitsu.com/news/201810/22166245.html | Bandai food toy, Coo'nuts Pokémon, red package,
-= product Bandai food toy; set_name Coo'nuts Pokémon, red package; year 2018; language Japanese; maker Bandai
-list order
-1: Pikachu, Eevee, Charmander, Squirtle, Bulbasaur, Ditto, Meowth, Snorlax, Dragonite, Mew
-
-@ coonuts18g | figure | https://www.famitsu.com/news/201810/22166245.html | Bandai food toy, Coo'nuts Pokémon, green package,
-= product Bandai food toy; set_name Coo'nuts Pokémon, green package; year 2018; language Japanese; maker Bandai
-list order
-1: Pikachu (teary eyes), Eevee (winking), Gengar, Piplup, Mimikyu, Rowlet, Litten, Popplio, Darumaka, Quagsire
-
-@ suyafriend | plush | https://www.inside-games.jp/article/2023/11/30/150505.html | Takara Tomy Arts plush, Suyasuya Friend S,
-= product Takara Tomy Arts plush; set_name Suyasuya Friend; size S; year 2024; language Japanese; maker Takara Tomy Arts
-list order
-1: Sprigatito, Charizard, Pachirisu
-
-@ kutakutatta | plush | https://www.inside-games.jp/article/2023/11/30/150505.html | Takara Tomy Arts plush, Kutakutatta! M,
-= product Takara Tomy Arts plush; set_name Kutakutatta!; size M; year 2024; language Japanese; maker Takara Tomy Arts
-list order
-1: Sprigatito, Rockruff, Vaporeon
-
-@ bikkura14 | figure | https://www.inside-games.jp/article/2026/02/24/177756.html | Bandai Bikkura Tamago bath ball mascot, Poké Ball Collection, After the Fierce Battle,
-= product Bandai Bikkura Tamago bath ball mascot; set_name Poké Ball Collection, After the Fierce Battle; year 2026; language Japanese; maker Bandai
-list order
-1: Captain Pikachu, Dot's Tinkaton, Armarouge, Ceruledge, Mega Lucario (Shiny), Meowscarada, Skeledirge, Quaquaval, Dragonite, Rayquaza (black)
 
 # Gacha start
 @ gachagc1 | capsule | https://www.toy-people.com/jp/?p=95130 | Bandai capsule toy, Gashatto Collect 01,
