@@ -521,6 +521,8 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   for (const d of ['sheet', 'dlg']) $(d).addEventListener('close', () => { if (behind && !document.querySelector('dialog[open]')) { behind = false; draw() } })
   $('sheet').addEventListener('close', () => host.sheet?.(null))
   const tell = async f => { if ($('i-err')) $('i-err').textContent = ''; try { await f() } catch (e) { $('i-err') ? $('i-err').textContent = e.message : toast(e.message) } }
+  // While someone is choosing an order, the slow part of sorting everything is done behind the open menu, a piece at a time.
+  $('search').addEventListener('focusin', e => { if (e.target.id === 'f-sort') ['set', 'number', 'name'].forEach((k, i) => setTimeout(() => Core.ready(every(), k), 60 + i * 60)) })
   $('search').addEventListener('change', e => { const id = e.target.dataset.pick; if (id) { e.target.checked ? chosen.add(id) : chosen.delete(id); picks() } })
   $('import').addEventListener('change', e => { const t = e.target; if (t.id === 'i-file' && t.files[0]) tell(() => readFile(t.files[0])); if (t.dataset.row) { imp.recs[t.dataset.row].pick = t.value; const y = scrollY; draw(); scrollTo(0, y); $('import').querySelector(`[data-row="${t.dataset.row}"]`)?.focus({ preventScroll: true }) } if (t.dataset.col) { imp.map = imp.map.map((m, i) => i === +t.dataset.col ? t.value : t.value && m === t.value ? '' : m); const m = { ...imp }; tell(async () => { if (await judge(m)) { imp = m; draw() } }) } })
   $('sheet').addEventListener('change', sheetSave); $('sheet').addEventListener('submit', e => e.preventDefault())

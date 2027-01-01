@@ -100,6 +100,9 @@ const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other
   const co = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }), K = { dex: i => i.dex[0] ?? null, set: i => i.set, number: i => i.number, name: i => i.title, year: i => i.year }, cmp = (a, b) => typeof a === 'number' ? a - b : co.compare(a, b)
   const plain = (x, by, desc) => [...x].sort((a, b) => { for (const k of [by, ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name'])]) { const p = K[k](a), q = K[k](b), r = p == null ? (q == null ? 0 : 1) : q == null ? -1 : (k === by && desc ? -1 : 1) * cmp(p, q); if (r) return r } return 0 })
   for (const x of [big.slice(0, 700), big, big.slice(300)]) for (const by of Object.keys(K)) for (const desc of [false, true]) assert.deepEqual(C.sort(x, by, desc).map(i => i.id), plain(x, by, desc).map(i => i.id), by)
+  // Names that differ only in capitals, accents or leading zeros share a place, and working the places out early changes nothing.
+  const odd = big.map((it, i) => ({ ...it, title: [it.title.toUpperCase(), it.title + ' é', it.title + ' E', it.title + ' 7', it.title + ' 007'][i % 5] })), names = x => C.sort(x, 'name').map(i => i.id)
+  assert.deepEqual(names(odd), plain(odd, 'name', false).map(i => i.id)); C.ready([...big, ...odd], 'name'); C.ready(odd.slice(0, 9), 'name'); assert.deepEqual(names(odd), plain(odd, 'name', false).map(i => i.id))
 }
 { // a trade list says what the item is and nothing private
   const it = (id, title, o = {}) => ({ id, title, dex: [], set: 'S', number: null, ...o }), priv = { paid: 11111, value: 22222, most: 33333, currency: 'JPY', note: 'SECRET', acquired: '2024-02-03', photo: 'x.jpg' }
