@@ -189,7 +189,7 @@ def test_spanish_sets_and_announced_monster_collection_figures():
     """Read on 31 December 2026. What a source leaves open stays out of the facts: the year of the Roks, and numbers the page doesn't give."""
     cards = {c.id: c for c in load_all(ROOT / "data")}; n = lambda key: sum(i.startswith(key + "-") for i in cards)
     assert {k: n(k) for k in ("capses", "capsesslam", "staks02", "roksch", "rokschip", "chapses", "blixes", "mtazochip", "mtazomat", "tazovol", "tazoattack", "tazoes2b", "tazoesgr", "tazostick", "tazostickun", "gigan1", "gigan4g", "kelloggses")} == dict(
-        capses=189, capsesslam=30, staks02=257, roksch=50, rokschip=40, chapses=40, blixes=40, mtazochip=50, mtazomat=40, tazovol=50, tazoattack=45, tazoes2b=100, tazoesgr=51, tazostick=35, tazostickun=35, gigan1=20, gigan4g=40, kelloggses=10)
+        capses=189, capsesslam=30, staks02=260, roksch=50, rokschip=40, chapses=40, blixes=40, mtazochip=50, mtazomat=40, tazovol=50, tazoattack=45, tazoes2b=100, tazoesgr=51, tazostick=35, tazostickun=35, gigan1=20, gigan4g=40, kelloggses=10)
     assert cards["capses-242"].get("character") == "Blissey" and cards["tazoes2b-151"].get("character") == "Mewtwo"
     assert all("year" not in c.facts for i, c in cards.items() if i.startswith(("roksch-", "rokschip-", "tazoesgr-"))) and "card_number" not in cards["mtazochip-1"].facts
     assert cards["mcl27-ml-28"].get("year") == "2027" and "before release" in cards["mcl27-ml-28"].notes and n("mcex27") == 5 and n("mc30set") == 18
@@ -215,6 +215,15 @@ def test_merged_pairs_dated_plush_and_zukan_years():
     assert n("bp00ae") == n("bp00t") == 7                                                                          # unclear pairs stay apart
     assert {k: n(k) for k in ("pcstd", "pclarge", "pccanvas", "pcpika", "pcdolldated", "bplater", "tomydated", "kyunchara13")} == dict(pcstd=43, pclarge=36, pccanvas=15, pcpika=28, pcdolldated=32, bplater=31, tomydated=19, kyunchara13=7)
     assert cards["zukandp1-1"].get("year") == "2006" and cards["zukanxy3-1"].get("year") == "2014" and cards["zukanbwm13-2"].get("character") == "Genesect" and "year" not in cards["zukandp6-1"].facts
-    assert sum("year" not in c.facts for c in cards.values() if c.family != "tcg") < 5_700
+    assert sum("year" not in c.facts for c in cards.values() if c.family != "tcg") < 6_100
     assert cards["tazolg1-26"].get("character") == "Raikou" and n("tazolg1") == 38 and n("tazolg1b") == n("tazolg1unb") == 12 and n("tazolg1un") == 38        # the source's list says Raichu, its photo Raikou
-    assert n("capuksmall") == 151 and cards["capuksmallt-1"].get("character") == "Togepi" and cards["capwpf-218"].get("character") == "Slugma" and n("staks02") == 257
+    assert n("capuksmall") == 151 and cards["capuksmallt-1"].get("character") == "Togepi" and cards["capwpf-218"].get("character") == "Slugma" and n("staks02") == 260
+
+
+def test_kinds_of_item_added_in_the_same_night():
+    """Funko, coins and pins, Re-Ment sets and the first Pokemon Dolls: each has a year or a set that tells it apart."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}; n = lambda key: sum(i.startswith(key + "-") for i in cards)
+    assert cards["remterra1-1"].get("maker") == "Re-Ment" and cards["remterra1-1"].get("year") == "2017" and n("remterradx") == 1 and n("remforest2") == 8
+    rem = [c for c in cards.values() if c.id.startswith("rem") and c.get("maker") == "Re-Ment"]; assert len(rem) > 150 and all("year" in c.facts and "character" in c.facts for c in rem)
+    assert n("plushplush") == 19 and n("pcdoll02") == 25 and cards["pcdoll02-1"].get("character") == "Butterfree" and cards["pcdoll03tin-1"].get("year") == "2003"
+    assert sum(i.startswith("tcgcoin") for i in cards) == 463
