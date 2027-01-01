@@ -8320,8 +8320,9 @@ list order
 @ kujighost24 | plush | https://www.famitsu.com/article/202409/17473 | Ichiban Kuji lottery prize, Type: Ghost,
 = product Ichiban Kuji; set_name Type: Ghost; year 2024; language Japanese
 ? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+& https://www.inside-games.jp/article/2024/09/09/159241.html | name; set_name; year | 1-6
 list order
-1: Gengar plush (prize A), Mimikyu light (prize B), Mimikyu plush (Last One prize), Litwick plush mascot (prize C), Dreepy plush mascot (prize C)
+1: Gengar plush (prize A), Mimikyu light (prize B), Mimikyu plush (Last One prize), Litwick plush mascot (prize C), Dreepy plush mascot (prize C), Mimikyu plush mascot (prize C)
 
 @ kujicloset23 | plush | https://www.famitsu.com/news/202307/13309621.html | Ichiban Kuji lottery prize, Fantasy Closet,
 = product Ichiban Kuji; set_name Fantasy Closet; year 2023; language Japanese; maker Bandai Spirits
