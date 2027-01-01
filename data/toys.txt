@@ -6194,3 +6194,466 @@ list order
 = maker Banpresto; product Ichiban Kuji; set_name January 2013; year 2013
 list order
 1: Pikachu (prize A) | Charmander (prize B)
+
+@ funkopop | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Shop-only boxes and sticker versions are not told apart here.
+? Four more were announced and not yet released: 1355 Chikorita, 1356 Nidoking, 1357 Nidoqueen, 1358 Vaporeon.
+~ year 2018
+353: Pikachu
+~ year 2019
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+553: Pikachu (waving)
+577: Eevee
+~ year 2020
+579: Pichu
+580: Vulpix
+581: Mewtwo
+582: Mr. Mime
+595: Rattata
+596: Cubone
+597: Growlithe
+598: Pikachu (grumpy)
+626: Eevee (standing)
+627: Vaporeon
+628: Jolteon
+629: Flareon
+~ year 2021
+643: Mew
+644: Ponyta
+645: Raichu
+779: Pikachu (attack stance)
+780: Meowth
+781: Psyduck
+842: Pikachu (sitting)
+843: Charizard
+844: Horsea
+848: Caterpie
+849: Pidgeotto
+850: Dragonite
+~ year 2022
+855: Alakazam
+856: Lucario
+857: Sylveon
+864: Lapras
+865: Piplup
+866: Leafeon
+~ year 2023
+884: Espeon
+885: Munchlax
+886: Oshawott
+920: Arcanine
+921: Glaceon
+922: Scorbunny
+947: Aipom
+948: Umbreon
+~ year 2024
+949: Sobble
+956: Luxray
+957: Grookey
+958: Wooloo
+963: Chimchar
+964: Snubbull
+968: Greninja
+983: Blaziken
+984: Sprigatito
+985: Teddiursa
+1011: Alolan Raichu
+1012: Quaxly
+1013: Mimikyu
+~ year 2025
+1030: Fuecoco
+1031: Gengar
+1032: Zorua
+1050: Dratini
+1051: Fidough
+1052: Gardevoir
+1076: Ceruledge
+1077: Slowpoke
+1078: Turtwig
+1090: Absol
+1091: Ninetales
+1092: Rowlet
+~ year 2026
+1124: Electabuzz
+1125: Magmar
+1126: Ivysaur
+1155: Goomy
+1156: Zoroark
+1157: Charmeleon
+1210: Lycanroc (Midday Form)
+1211: Lycanroc (Midnight Form)
+1212: Wartortle
+1269: Armarouge
+1270: Gallade
+1271: Morpeko (Full Belly Mode)
+1272: Morpeko (Hangry Mode)
+
+@ funkoprem | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Premium figure
+= product Funko Pop! Games; maker Funko; set_name Premium
+~ year 2026
+1127: Pikachu
+1158: Venusaur
+1213: Charizard
+1273: Blastoise
+
+@ funkojumbo | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! 10 inch figure
+= product Funko Pop! Games; maker Funko; set_name Jumbo; size 10 in
+~ year 2018
+353: Pikachu
+~ year 2019
+454: Bulbasaur
+456: Charmander
+505: Squirtle
+540: Eevee
+~ year 2020
+599: Vulpix
+583: Mewtwo
+619: Cubone
+~ year 2021
+851: Charizard
+852: Mew
+~ year 2022
+863: Lucario
+867: Lapras
+~ year 2023
+917: Munchlax
+930: Glaceon
+~ year 2024
+950: Umbreon
+959: Luxray
+940: Arceus
+965: Cresselia
+980: Greninja
+996: Dialga
+997: Palkia
+1014: Sprigatito
+~ year 2025
+1020: Mimikyu
+1048: Suicune
+1049: Gengar
+1070: Entei
+1088: Slowpoke
+1104: Raikou
+1107: Ninetales
+~ year 2026
+1149: Ceruledge
+1186: Ivysaur
+1195: Charmeleon
+1267: Wartortle
+1268: Pikachu (sitting)
+
+@ funko18 | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! 18 inch figure
+= product Funko Pop! Games; maker Funko; set_name 18 inch; size 18 in; year 2020
+01: Pikachu
+
+@ funkoflock | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Flocked means a fuzzy coating.
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish flocked; year 2020
+353: Pikachu
+~ finish flocked
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+553: Pikachu (waving)
+577: Eevee
+579: Pichu
+580: Vulpix
+581: Mewtwo
+597: Growlithe
+598: Pikachu (grumpy)
+884: Espeon
+921: Glaceon
+947: Aipom
+948: Umbreon
+957: Grookey
+
+@ funkosilver | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish silver metallic; year 2021
+353: Pikachu
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+
+@ funkojumbosilver | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! 10 inch figure
+= product Funko Pop! Games; maker Funko; set_name Jumbo; size 10 in; year 2021
+~ finish silver metallic
+353: Pikachu
+454: Bulbasaur
+
+@ funkometal | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish metallic
+455: Charmander
+
+@ funkodiamond | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish Diamond Collection glitter
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+553: Pikachu (waving)
+626: Eevee (standing)
+627: Vaporeon
+628: Jolteon
+629: Flareon
+842: Pikachu (sitting)
+
+@ funkopearl | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish pearlescent
+353: Pikachu
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+581: Mewtwo
+596: Cubone
+627: Vaporeon
+628: Jolteon
+629: Flareon
+643: Mew
+645: Raichu
+843: Charizard
+850: Dragonite
+856: Lucario
+864: Lapras
+865: Piplup
+1031: Gengar
+1077: Slowpoke
+
+@ funkosoft | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pop! Games figure
+= product Funko Pop! Games; maker Funko; size about 4 in
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish soft color
+353: Pikachu
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+843: Charizard
+850: Dragonite
+884: Espeon
+
+@ funkopocket | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pocket Pop! figure
+= product Funko Pocket Pop!; maker Funko
+? A small version of the figure with this number.
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+553: Pikachu (waving)
+577: Eevee
+579: Pichu
+580: Vulpix
+581: Mewtwo
+582: Mr. Mime
+595: Rattata
+596: Cubone
+597: Growlithe
+598: Pikachu (grumpy)
+626: Eevee (standing)
+627: Vaporeon
+628: Jolteon
+629: Flareon
+643: Mew
+644: Ponyta
+645: Raichu
+779: Pikachu (attack stance)
+780: Meowth
+781: Psyduck
+843: Charizard
+844: Horsea
+848: Caterpie
+849: Pidgeotto
+850: Dragonite
+855: Alakazam
+856: Lucario
+857: Sylveon
+864: Lapras
+865: Piplup
+866: Leafeon
+884: Espeon
+885: Munchlax
+886: Oshawott
+920: Arcanine
+922: Scorbunny
+948: Umbreon
+
+@ funkopocketsilver | figure | https://bulbapedia.bulbagarden.net/wiki/Funko_Pop! | Funko Pocket Pop! figure
+= product Funko Pocket Pop!; maker Funko
+? Same number on the box as the plain figure. The source gives no separate release date where the year is missing.
+~ finish silver metallic
+453: Bulbasaur
+455: Charmander
+504: Squirtle
+553: Pikachu (waving)
+
+@ pitapoke | figure | https://bulbapedia.bulbagarden.net/wiki/PitaPok%C3%A9 | PitaPoké magnetic figure
+= product PitaPoké; maker Takara Tomy
+list order
+1: Bulbasaur, Charmander, Squirtle, Pikachu, Eevee, Vaporeon, Flareon, Jolteon, Espeon, Umbreon, Leafeon, Glaceon, Victini, Snivy, Tepig, Oshawott, Cubchoo, Tympole, Litwick, Whimsicott, Lilligant, Pansage/Sewaddle, Panpour/Vanillite, Pansear/Emolga
+
+@ pitapokeset | figure | https://bulbapedia.bulbagarden.net/wiki/PitaPok%C3%A9 | PitaPoké set,
+= product PitaPoké; maker Takara Tomy
+list order
+1: PitaPita Set (Pikachu Snivy and Eevee)
+~ year 2013
+2: PitaPita House (Pikachu Eevee Pichu and Piplup)
+~
+3: Tree House
+
+@ pitapoke14 | figure | https://bulbapedia.bulbagarden.net/wiki/PitaPok%C3%A9 | PitaPoké magnetic figure, second release,
+= product PitaPoké; maker Takara Tomy; set_name second release; year 2014
+list order
+1: Pikachu, Chespin, Fennekin, Froakie, Dedenne, Pancham, Chespin/Helioptile, Fennekin/Swirlix, Froakie/Fletchling
+
+@ pbblaster | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Ball_Blaster | Poké Ball Blaster
+= product Poké Ball Blaster; maker Hasbro
+? Each pack holds a launcher and three figures.
+? The Cloyster and Primeape packs were sold at Walmart.
+list order
+~ year 1998
+1: Charmander/Charmeleon/Charizard, Pikachu (three), Squirtle/Wartortle/Blastoise
+~
+4: Poliwag/Poliwhirl/Poliwrath
+~ year 1999
+5: Pikachu/Chansey/Scyther, Articuno/Zapdos/Moltres, Bulbasaur/Ivysaur/Venusaur
+~
+8: Farfetch'd/Doduo/Dodrio, Pidgeot/Raichu/Eevee, Rattata/Geodude/Gengar, Pidgey/Raticate/Surfing Pikachu, Abra/Kadabra/Alakazam, Kangaskhan/Tauros/Porygon, Pidgeotto/Ninetales/Oddish, Bellsprout/Weepinbell/Victreebel, Chikorita/Bayleef/Meganium, Cyndaquil/Quilava/Typhlosion, Machop/Machoke/Machamp, Nidorina/Chansey/Blissey, Cloyster/Scyther/Gyarados, Primeape/Growlithe/Shellder
+
+@ grabber | toy | https://bulbapedia.bulbagarden.net/wiki/Grabber_Ball | Grabber Ball
+= product Grabber Ball; maker Hasbro
+list order
+~ marks with Cascade Badge
+1: Rattata/Dewgong
+~ marks with Thunder Badge
+2: Pidgey/Electabuzz
+~ marks with Rainbow Badge
+3: Lickitung/Eevee
+~ marks with Volcano Badge
+4: Arcanine/Gengar
+~
+5: Hypno/Aerodactyl
+
+@ grabbermb | toy | https://bulbapedia.bulbagarden.net/wiki/Grabber_Ball | Tomy Grabber Ball
+= product Grabber Ball; maker Tomy
+? The number is the code in the source's list.
+MB-1: Master Ball
+MB-2: Charmander
+MB-3: Squirtle
+MB-4: Bulbasaur
+MB-5: Charmeleon
+MB-6: Wartortle
+MB-102: Ivysaur
+MB-103: Venusaur
+MB-106: Blastoise
+MB-107: Pikachu
+MB-109: Moltres
+MB-111: Zapdos
+MB-117: Gyarados
+MB-119: Raichu
+MB-123: Mew
+MB-128: Flareon
+MB-130: Surfing Pikachu
+MB-135: Wigglytuff
+MB-136: Vaporeon
+MB-161: Jolteon
+
+@ gigneo | figure | https://bulbapedia.bulbagarden.net/wiki/Pocket_Monsters_Gigantic_Series_NEO | Gigantic Series NEO figure
+= product Pocket Monsters Gigantic Series NEO; maker X-Plus; year 2017
+list order
+1: Charizard, Mewtwo, Rayquaza
+
+@ amiibo | figure | https://bulbapedia.bulbagarden.net/wiki/Amiibo | amiibo figure
+= product amiibo; maker Nintendo
+? The year is that of the first release anywhere.
+list order
+~ set_name Super Smash Bros.; year 2014
+1: Pikachu
+~ set_name Super Smash Bros.; year 2015
+2: Lucario, Charizard, Greninja, Jigglypuff, Mewtwo
+~ set_name Pokémon; year 2018
+7: Detective Pikachu
+~ set_name Super Smash Bros.; year 2019
+8: Pichu, Pokémon Trainer, Squirtle, Ivysaur, Incineroar
+
+@ amiibocard | other | https://bulbapedia.bulbagarden.net/wiki/Amiibo | amiibo card
+= product amiibo; maker Nintendo; year 2016
+? Packed with first copies of Pokkén Tournament for Wii U.
+list order
+1: Shadow Mewtwo
+
+@ basicfun | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Keychain | Basic Fun keychain
+= product Pokémon Keychain; maker Basic Fun
+? Most series have no date in the source, which says the first came out around 1999.
+list order
+~ printing series 1
+1: Squirtle, Psyduck, Eevee, Snorlax
+~ printing series 2
+5: Ivysaur, Charmeleon, Blastoise, Pikachu, Poliwhirl
+~ printing series 3
+10: Bulbasaur, Charmander, Meowth, Gengar
+~ printing series 4
+14: Charizard, Mewtwo, Mew, Togepi
+~ printing series 5
+18: Jigglypuff, Horsea, Lapras, Flareon
+~ printing series 6; year 2000
+22: Raichu, Kadabra, Chansey, Dratini, Dragonite
+~ printing series 7; year 2000
+27: Hoothoot, Ledyba, Marill, Slowking, Lugia
+~ printing series 8
+32: Chikorita, Cyndaquil, Totodile, Elekid
+~ printing series 9
+36: Treecko, Torchic, Mudkip
+~ printing series 10
+39: Seviper, Kyogre, Groudon, Jirachi
+~ printing series 11; year 2005
+43: Vigoroth, Skitty, Sharpedo, Cacturne
+~ printing series 12
+47: Poochyena, Shroomish, Aron, Duskull
+~ printing series 13
+51: Bonsly, Mime Jr., Lucario, Weavile
+~ printing series 14
+55: Buizel, Chatot, Mantyke, Manaphy
+~ printing series 15
+59: Pikachu, Turtwig, Chimchar, Piplup
+~ printing series 16
+63: Staravia, Pachirisu, Buneary, Croagunk
+~ printing series 17
+67: Lickilicky, Dialga, Palkia, Darkrai
+~ printing series 18
+71: Grotle, Monferno, Prinplup, Riolu
+~ printing series 19; year 2009
+75: Shinx, Cranidos, Shieldon, Happiny
+~ printing series 20; year 2009
+79: Magnezone, Regigigas, Giratina (Altered Forme), Shaymin (Land Forme)
+~ printing series 21; year 2010
+83: Swinub, Ambipom, Giratina (Origin Forme), Shaymin (Sky Forme)
+~ printing series 22
+87: Torterra, Infernape, Empoleon, Electivire
+~ printing series 23; year 2011
+91: Snivy, Tepig, Oshawott, Zorua
+~ printing series 24
+95: Pidove, Pansage, Woobat, Axew
+~ printing series 25
+99: Servine, Pignite, Dewott, Scraggy
+
+@ basicfuntag | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Keychain | Basic Fun Tag Alongs keychain
+= product Pokémon Tag Alongs; maker Basic Fun; year 2000
+? Half the size of the plain keychains. Sold in pairs.
+list order
+1: Squirtle, Marill, Ivysaur, Pikachu, Jigglypuff, Psyduck, Chansey, Horsea, Lapras, Eevee, Flareon, Snorlax, Mew, Togepi
+
+@ basicfunx | toy | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Keychain | Basic Fun keychain,
+= product Pokémon Keychain; maker Basic Fun; year 2005
+list order
+1: Latios (Flashlight Keychain), Blastoise (Squirtz)
