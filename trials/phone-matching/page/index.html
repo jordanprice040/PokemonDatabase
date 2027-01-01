@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Phone matching test</title>
-<meta name="claude:search" content="A speed test for matching photos of cards inside a phone's browser. Press one button; it matches eight made-up card photos against thirty drawn cards, times each step, and gives results to copy. Black and white, one column, like a small benchmark tool.">
+<meta name="claude:search" content="A speed test for matching photos of cards inside a phone's browser. Press one button; it decides which of thirty drawn cards eight made-up ones are, or what is missing to be sure, times each step, and gives results to copy. Black and white, one column, like a small benchmark tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#111,#f3f3f3);--soft:light-dark(#efefef,#1d1d1d);--mute:light-dark(#555,#b0b0b0);--hot:light-dark(#d9480f,#ff8a4c)}
@@ -14,36 +14,33 @@ dl{display:grid;grid-template-columns:1fr auto;margin:0}dt,dd{margin:0;padding:9
 @media(max-width:480px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main>
 <h1>Can this phone match cards by itself?</h1>
-<p>Press the button and keep this page open. It matches eight made-up photos to drawn test cards, then searches a list the size of the bread sticker collection. Everything runs on this device and no photo is sent anywhere.</p>
+<p>Press the button and keep this page open. It works out which of 30 drawn test cards eight made-up ones are, or what is missing to be sure, then searches a list the size of the bread sticker collection. Everything runs on this device and no photo is sent anywhere.</p>
 <button id="go">Run the test</button><p id="say" role="status"></p>
 <div id="grid"></div>
 <section id="out" hidden><h2>Times on this device</h2><dl id="list"></dl><p style="margin-top:18px">Copy these and paste them into the project thread.</p><button id="copy" class="two">Copy results</button><textarea id="text" readonly aria-label="Results"></textarea></section>
 </main><script type="module">
 {
-const $=i=>document.getElementById(i),say=(t,bad)=>{$('say').textContent=t;$('say').className=bad?'bad':''},pause=()=>new Promise(r=>setTimeout(r,30)),mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1],LONG=1000;
+const $=i=>document.getElementById(i),say=(t,bad)=>{$('say').textContent=t;$('say').className=bad?'bad':''},pause=()=>new Promise(r=>setTimeout(r,30)),mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1],SHOWN=["dev-01","dev-05","dev-16","held-09","held2-04","held2-11","held3-04","held3-10"];
 const keep=v=>{try{v===null?localStorage.removeItem('step'):localStorage.setItem('step',v)}catch{}}; let before=null;try{before=localStorage.getItem('step')}catch{}
 if(before)say('The last run stopped during: '+before+'. The browser may have run out of memory.',true);
-const cards=await(await fetch('cards.json')).json();
-$('grid').append(...cards.photos.map((p,i)=>{const f=document.createElement('figure');f.innerHTML='<div><img alt=""></div><figcaption></figcaption>';f.querySelector('img').src=`photo-${p.name}.jpg`;f.querySelector('img').alt='Made-up card photo '+(i+1);f.id='p'+i;return f}));
+const json=async u=>(await fetch(u)).json(),all=await json('cards.json'),cases=SHOWN.map(i=>all.find(c=>c.id===i)),files=c=>c.sizes.map((_,i)=>`photo-${c.id}-${i}.jpg`),CLAIM=['exact','probable'];
+$('grid').append(...cases.map((c,i)=>{const f=document.createElement('figure');f.innerHTML='<div><img></div><figcaption></figcaption>';Object.assign(f.querySelector('img'),{src:files(c)[0],alt:'Made-up card photo '+(i+1)});f.id='p'+i;return f}));
 async function pixels(url,long){const b=await createImageBitmap(await(await fetch(url)).blob());const k=Math.min(1,long/Math.max(b.width,b.height)),w=Math.round(b.width*k),h=Math.round(b.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,w,h);b.close();return{d:x.getImageData(0,0,w,h).data,w,h}}
-async function run(photos=cards.photos,show=true){
+const score=(c,r)=>{const v=c.kind==='listing'?r.verdict:r.outcome.verdict,got=c.kind==='listing'?CLAIM.includes(v)?c.target:null:r.outcome.id,claim=CLAIM.includes(v),want=c.expect.map(x=>x==='exact'?'probable':x);return{verdict:v,got,ok:want.includes(v)&&(claim&&!c.never_exact?got===c.truth:true)}};
+async function run(list=cases,show=true){
  const T={},add=(k,t)=>(T[k]??=[]).push(t),time=async(k,f)=>{const t=performance.now(),r=await f();add(k,performance.now()-t);return r};
- keep('starting the matcher');const make=(await import('./match.mjs')).default,m=await time('start',()=>make());
- const put=(p,n,c,kind)=>{const a=m._malloc(p.d.length);m.HEAPU8.set(p.d,a);const id=m._load(a,p.w,p.h,n,c,kind,0);m._free(a);return id};
- keep('reading the test cards');const per=60,refs=cards.refs,D=m._malloc(refs.length*per*32),O=m._malloc(refs.length*per*4),B=m._malloc(100),S=m._malloc(100),H=m._malloc(80);let n=0;const pic=[];
- for(const[i,r]of refs.entries()){if(show){say(`Reading test card ${i+1} of ${refs.length}`);await pause()}pic[i]=await pixels(`ref-${r.id}.jpg`,860);const id=put(pic[i],per,0,1),k=m._descriptors(id,D+n*32);for(let j=0;j<k;j++)new Int32Array(m.HEAPU8.buffer,O,n+k)[n+j]=i;n+=k;m._drop(id)}
- const res=[];for(const[i,p]of photos.entries()){keep('photo '+(i+1));if(show){say(`Matching photo ${i+1} of ${photos.length}`);await pause()}const t=performance.now(),px=await time('open',()=>pixels(`photo-${p.name}.jpg`,LONG));
-  const o=await time('quick points',()=>put(px,400,0,1));const c=m._vote(o,D,O,n,refs.length,B,S);m._drop(o);const top=[...new Int32Array(m.HEAPU8.buffer,B,c)],sc=[...new Float32Array(m.HEAPU8.buffer,S,c)];
-  const s=await time('photo points',()=>put(px,2500,.02,0));let best=null,score=0,ref=-1,tried=0;const groups=new Set;
-  for(let j=0;j<c&&tried<4;j++){const g=refs[top[j]].group;if(sc[j]<=0)break;if(groups.has(g))continue;groups.add(g);tried++;const q=await time('card points',()=>put(pic[top[j]],2500,.02,0));const k=await time('line up',()=>m._reg(s,q,.75,...refs[top[j]].art,H));if(k>score){score=k;best=g;if(ref>=0)m._drop(ref);ref=q}else m._drop(q)}
-  if(best)await time('fine alignment',()=>{m._reg(s,ref,.75,...refs.find(r=>r.group===best).art,H);m._refine(s,ref,H)});if(ref>=0)m._drop(ref);m._drop(s);const ms=performance.now()-t;add('whole photo',ms);res.push({name:p.name,got:best,want:p.group,score,ms});
-  if(show)$('p'+i).querySelector('figcaption').textContent=(best===p.group?'Right card, ':best?'Wrong card, ':'No match, ')+(ms/1000).toFixed(1)+' s'}
- const N=4817,X=m._malloc(N*per*32),Y=m._malloc(N*per*4),y=new Int32Array(m.HEAPU8.buffer,Y,N*per);for(let i=0;i<N*per;i++)y[i]=i/per|0;for(let i=0;i<N*per*32;i+=65536)crypto.getRandomValues(m.HEAPU8.subarray(X+i,X+Math.min(i+65536,N*per*32)));
- keep('searching the long list');if(show){say('Searching a list of 4,817');await pause()}const o=put(await pixels(`photo-${photos[0].name}.jpg`,LONG),400,0,1);for(let i=0;i<3;i++)await time('search 4817',()=>m._vote(o,X,Y,N*per,N,B,S));
+ keep('starting the matcher');const{phone,LONG}=await import('./phone.mjs'),{cap}=await import('./engine.mjs'),make=(await import('./match.mjs')).default,m=await time('start',()=>make()),rules=await json('rules.json');
+ keep('reading the test cards');if(show){say('Reading the test cards');await pause()}const e=await time('read cards',()=>phone(m,rules,k=>pixels(`ref-${k.replace('|','-')}.jpg`,860)));
+ const look=e.look.bind(e),judge=e._judge.bind(e);e.look=px=>time('photo',()=>look(px));let rule=0;e._judge=(...a)=>{const t=performance.now(),r=judge(...a);rule+=performance.now()-t;return r};
+ const res=[];for(const[i,c]of list.entries()){keep('card '+(i+1));if(show){say(`Matching card ${i+1} of ${list.length}`);await pause()}const t=performance.now();rule=0;const ph=[];for(const f of files(c))ph.push(await time('open',()=>pixels(f,LONG)));
+  const r=cap(c.kind==='listing'?await e.check_listing(c.target,c.text,ph,c.want):await e.identify(ph,c.text)),ms=performance.now()-t,s=score(c,r);add('rules',rule);add('whole card',ms);add('per photo',ms/ph.length);res.push({id:c.id,...s,ms});
+  if(show)$('p'+i).querySelector('figcaption').textContent=`${s.ok?'As expected':'Not as expected'}: ${{probable:'probably '+(r.title??r.outcome.text),insufficient:'needs another photo',lookalike:'a lookalike'}[s.verdict]??'no match'}. ${(ms/1000).toFixed(1)} s`}
+ const N=4817,per=60,X=m._malloc(N*per*32),Y=m._malloc(N*per*4),B=m._malloc(200),y=new Int32Array(m.HEAPU8.buffer,Y,N*per);for(let i=0;i<N*per;i++)y[i]=i/per|0;for(let i=0;i<N*per*32;i+=65536)crypto.getRandomValues(m.HEAPU8.subarray(X+i,X+Math.min(i+65536,N*per*32)));
+ keep('searching the long list');if(show){say('Searching a list of 4,817');await pause()}const o=e.V.load(await pixels(files(list[0])[0],LONG),400,0,1);for(let i=0;i<3;i++)await time('search 4817',()=>m._vote(o,X,Y,N*per,N,B,B+100));
  keep(null);return{res,T,mb:Math.round(m.HEAPU8.length/1048576)}}
-window.runTest=run;
-$('go').onclick=async()=>{$('go').disabled=true;$('out').hidden=true;try{const r=await run(),ok=r.res.filter(x=>x.got===x.want).length;say(`Finished. ${ok} of ${r.res.length} matched to the right card.`);
- const rows=[['Right card',`${ok} of ${r.res.length}`],['Whole photo, middle time',(mid(r.T['whole photo'])/1000).toFixed(2)+' s'],['Whole photo, slowest',(Math.max(...r.T['whole photo'])/1000).toFixed(2)+' s'],['Search 4,817 pictures',(mid(r.T['search 4817'])/1000).toFixed(2)+' s'],['Start the matcher',(r.T.start[0]/1000).toFixed(2)+' s'],['Memory used by the matcher',r.mb+' MB']];
+window.runTest=run;window.allCases=all;
+$('go').onclick=async()=>{$('go').disabled=true;$('out').hidden=true;try{const r=await run(),ok=r.res.filter(x=>x.ok).length;say(`Finished. ${ok} of ${r.res.length} answered as expected.`);
+ const rows=[['Answered as expected',`${ok} of ${r.res.length}`],['One photo with all checks, middle time',(mid(r.T['per photo'])/1000).toFixed(2)+' s'],['One card, slowest',(Math.max(...r.T['whole card'])/1000).toFixed(2)+' s'],['Search 4,817 pictures',(mid(r.T['search 4817'])/1000).toFixed(2)+' s'],['Start the matcher',(r.T.start[0]/1000).toFixed(2)+' s'],['Memory used by the matcher',r.mb+' MB']];
  $('list').replaceChildren(...rows.flatMap(([a,b])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;return[x,y]}));$('text').value=rows.map(x=>x.join(': ')).join('\n')+'\nSteps (ms): '+Object.entries(r.T).map(([k,v])=>k+' '+Math.round(mid(v))).join(', ')+'\n'+navigator.userAgent;$('out').hidden=false}catch(e){say('The test failed: '+e.message,true);keep(null)}$('go').disabled=false};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='Copied'}catch{$('text').focus();$('text').select();$('copy').textContent='Select and copy the text below'}};
 }

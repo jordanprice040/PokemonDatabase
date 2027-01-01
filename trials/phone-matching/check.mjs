@@ -1,17 +1,28 @@
-// Holds the browser build against native.json: same cards lined up, same point counts, same alignment. Run after build.sh and prepare.py: node check.mjs
-import make from './page/match.mjs'; import fs from 'fs';
-const here = new URL('.', import.meta.url), m = await make(), N = JSON.parse(fs.readFileSync(new URL('native.json', here))), W = 590, H = 860, out = m._malloc(80), refs = {};
-const load = (name, w, h) => { const b = fs.readFileSync(new URL(`raw/${name}.rgba`, here)), p = m._malloc(b.length); m.HEAPU8.set(b, p); const id = m._load(p, w, h, 2500, .02, 0, 0); m._free(p); return id; };
-const adj = ([A, B, C, D, E, F, G, I, J]) => [E * J - F * I, C * I - B * J, B * F - C * E, F * G - D * J, A * J - C * G, C * D - A * F, D * I - E * G, B * G - A * I, A * E - B * D];
-const at = (M, x, y) => { const z = M[6] * x + M[7] * y + M[8]; return [(M[0] * x + M[1] * y + M[2]) / z, (M[3] * x + M[4] * y + M[5]) / z]; };
-for (const k in N.refs) refs[k] = load(`ref-${k}`, W, H);
-let same = 0, counts = 0, pairs = 0; const err = [];
-for (const p of N.photos) {
-  const id = load(p.name, p.w, p.h); let best, top = 0;
-  for (const k in refs) { const n = m._reg(id, refs[k], .75, ...N.refs[k].art, out); if (n || p.inliers[k]) { pairs++; counts += n === (p.inliers[k] || 0); } if (n > top) { top = n; best = k; } }
-  if (best === p.best) same++; else console.log('different card', p.name, p.best, best);
-  if (p.best) { m._reg(id, refs[p.best], .75, ...N.refs[p.best].art, out); m._refine(id, refs[p.best], out); const M = [...m.HEAPF64.subarray(out / 8, out / 8 + 9)], I = adj(p.M);
-    const e = Math.max(...[[0, 0], [W, 0], [W, H], [0, H]].map(([x, y]) => { const r = at(M, ...at(I, x, y)); return Math.hypot(r[0] - x, r[1] - y); })); err.push(e); if (e > .5) console.log('alignment differs', p.name, e.toFixed(1), 'px'); }
-  m._drop(id);
+// Holds the phone version against native.json, what the current matcher answers: every verdict, reason, warning and request, word for word.
+// node check.mjs          same photos, every picture tried, on all processors        node check.mjs --phone   as the page does it: photos at 1000 px, ORB shortlist
+import make from './page/match.mjs'; import { Engine } from './page/engine.mjs'; import { phone } from './page/phone.mjs'; import fs from 'fs'; import os from 'os'; import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
+const read = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url))), cases = read('native.json'), PHONE = process.argv.includes('--phone'), only = process.argv.find(a => a.startsWith('--only='))?.slice(7).split(',');
+const raw = (n, w, h) => ({ d: fs.readFileSync(new URL(`raw/${n}.rgba`, import.meta.url)), w, h }), CLAIM = ['exact', 'probable'];
+// the order of warnings can differ because Python's sets have no order; numbers of matching points are compared too
+const plain = r => ({ verdict: r.verdict, strength: r.strength, signals: r.signals?.map(k => k.text + (k.rules_out || []).join()).sort(), contradictions: r.contradictions?.map(k => k.text).sort(), flags: [...r.flags || []].sort(), unresolved: r.unresolved && Object.fromEntries(Object.entries(r.unresolved).sort()), ask: r.ask });
+const whole = (r, kind) => kind === 'listing' ? { ...plain(r), copy: r.copy } : { outcome: r.outcome, copy: r.copy, unpictured: r.unpictured.map(x => x.id + x.beside), candidates: r.candidates.map(x => ({ id: x.id, ...plain(x) })) };
+const points = s => JSON.stringify(s).replace(/"strength":\d+/g, '').replace(/\d+ matching points/g, ''), score = (c, r) => { const v = c.kind === 'listing' ? r.verdict : r.outcome.verdict, got = c.kind === 'listing' ? CLAIM.includes(v) ? c.target : null : r.outcome.id, truth = c.kind === 'listing' && !c.expect?.some(x => CLAIM.includes(x)) ? null : c.truth; return { verdict: v, got, right: got === truth, ok: !!c.expect?.includes(v) && (CLAIM.includes(v) && !c.never_exact ? got === truth : true) }; };
+if (isMainThread) {
+  const todo = cases.filter(c => only ? only.includes(c.id) : !PHONE || !c.rules), n = Math.min(os.cpus().length, todo.length), out = []; let next = 0;
+  await Promise.all(Array.from({ length: n }, () => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2) }); w.on('error', no); w.on('message', r => { if (r.id) out.push(r); if (next < todo.length) w.postMessage(todo[next++].id); else { w.postMessage(null); ok(); } }); })));
+  out.sort((a, b) => a.id < b.id ? -1 : 1); for (const r of out) if (!r.sameAnswer || !PHONE && !r.same) console.log(r.sameAnswer ? 'wording differs' : 'ANSWER DIFFERS', r.id, r.py.verdict, r.py.got, '->', r.js.verdict, r.js.got, only ? '\n' + r.why : '');
+  const sum = f => out.filter(f).length; console.log(`${out.length} cases: same answer ${sum(r => r.sameAnswer)}, same in every word ${sum(r => r.same)}, same but for point counts ${sum(r => r.near)}`);
+  const B = out.filter(r => r.scored), S = f => B.filter(f).length; for (const k of ['py', 'js']) console.log(k === 'py' ? 'current matcher, text reader off:' : 'phone version:', B.length, 'benchmark cases, as expected', B.filter(r => r[k].ok).length, '| exact', S(r => r[k].verdict === 'exact'), 'right', S(r => r[k].verdict === 'exact' && r[k].right), '| probable', S(r => r[k].verdict === 'probable'), 'right', S(r => r[k].verdict === 'probable' && r[k].right));
+  console.log('seconds a photo, all processors busy:', (out.reduce((a, r) => a + r.s, 0) / out.reduce((a, r) => a + r.photos, 0)).toFixed(2), '| most memory', Math.max(...out.map(r => r.mb)), 'MB'); if (!PHONE && sum(r => !r.sameAnswer)) process.exitCode = 1;
+} else {
+  const m = await make(), rules = read('page/rules.json'), pixels = k => raw('ref-' + k.replace('|', '-'), 590, 860), main = PHONE ? await phone(m, rules, pixels) : new Engine(m, rules, pixels, null, true), odd = {}; if (!PHONE) for (const [k, v] of Object.entries(read('odd-rules.json'))) odd[k] = new Engine(m, v, pixels, null, true); parentPort.postMessage({});
+  parentPort.on('message', async id => {
+    if (id === null) process.exit(); const c = cases.find(x => x.id === id), t = performance.now(), ph = c.sizes.map(([w, h], i) => raw(`${id}-${i}`, w, h)).map(p => PHONE ? shrink(p, 1000) : p);
+    const e = c.rules ? odd[c.rules] : main, r = c.kind === 'listing' ? await e.check_listing(c.target, c.text, ph, c.want) : await e.identify(ph, c.text), a = whole(c.python, c.kind), b = whole(r, c.kind), A = score(c, c.python), B = score(c, r);
+    parentPort.postMessage({ id, scored: !!c.expect, same: JSON.stringify(a) === JSON.stringify(b), near: points(a) === points(b), sameAnswer: A.verdict === B.verdict && A.got === B.got, py: A, js: B, photos: ph.length, s: (performance.now() - t) / 1000, mb: Math.round(m.HEAPU8.length / 1048576), why: only ? JSON.stringify(a, null, 1) + '\n-----\n' + JSON.stringify(b, null, 1) : '' });
+  });
 }
-console.log(`same card ${same}/${N.photos.length}, same point count ${counts}/${pairs}, corners within half a pixel ${err.filter(e => e <= .5).length}/${err.length}`);
+function shrink(p, long) {       // each new pixel is the average of the old ones it covers, close to what the page's canvas does
+  const k = long / Math.max(p.w, p.h); if (k >= 1) return p; const w = Math.round(p.w * k), h = Math.round(p.h * k), d = new Uint8ClampedArray(w * h * 4), span = (i, n, N) => { const a = i * N / n, b = (i + 1) * N / n, o = []; for (let x = Math.floor(a); x < b; x++) o.push([Math.min(x, N - 1), Math.min(b, x + 1) - Math.max(a, x)]); return o; }, X = Array.from({ length: w }, (_, i) => span(i, w, p.w));
+  for (let y = 0; y < h; y++) { const Y = span(y, h, p.h); for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) { let s = 0, n = 0; for (const [yy, a] of Y) for (const [xx, b] of X[x]) { s += p.d[(yy * p.w + xx) * 4 + c] * a * b; n += a * b; } d[(y * w + x) * 4 + c] = s / n; } } return { d, w, h };
+}

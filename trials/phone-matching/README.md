@@ -1,8 +1,34 @@
 # Trial: photo matching in a phone's browser
 
-Not part of the app or the website. It asks whether the matcher in `finder/` can run on the website without sending photos anywhere. Measured 2026-12-29.
+Not part of the app or the website. It asks whether the matcher in `finder/` can run on the website without sending photos anywhere. Measured 2026-12-29; decision rules added and measured 2027-01-01.
 
 **Answer: yes for the technique, unproven on a real phone and on real cards.** SIFT, which the ready-made browser OpenCV lacks, compiles into a build that downloads in under 1 MB and picks the same card as the current matcher.
+
+## Decision rules, 2027-01-01
+
+The phone version now gives a full answer, not only "same card": it has the glare, cut, border, unlisted-print and another-picture checks and every rule of `finder/engine.py` as of main at 36f2e0b.
+
+| Held against the current matcher with its text reader off | Same answer |
+|---|---|
+| 66 benchmark cases, full-size photos, every picture tried | 66 of 66 |
+| 76 more: mixed-up photos, unlisted prints, covers, crops, glare, other cards in the same frame | 76 of 76 |
+| 66 benchmark cases as a phone runs them (1000 px, ORB shortlist) | 65 of 66 |
+| 54 of the 76 more, as a phone runs them | 53 of 54 |
+
+"Same answer" means the same verdict and the same card, before the cap below. At full size the reasons, warnings and requests are also the same word for word in 121 of the 142 cases; the rest differ by a matching point or two, a thousandth in the cut, or where a mark was seen, and in one foil case (dev-11) by alignment. Both phone-mode differences are more cautious: "needs another photo" for "probable" (held-03) and "probable" for "exact" (more-02).
+
+The same answers include the same mistakes. With the text reader off, the current matcher names a card in 34 of the 66 cases, and in 8 of them the photo shows a version that is not in the catalogue. One of those 8 was "exact", so the phone stops at "probable" (`cap` in `engine.mjs`).
+
+In Chromium on one core of a 2.1 GHz server: 2.3 s a photo with all checks, of which the rules are about 0.7 s a card, and 229 MB. The download is 1.07 MB (Brotli).
+
+Left out: the text reader, the owner's private pictures (`_from_library`) and the search by words alone (`_by_text`), which the website has.
+
+### Keeping it up to date
+
+`page/engine.mjs` and `page/vision.mjs` mirror `finder/engine.py` and `finder/vision.py` function for function, and the pixel work is in `match.cpp` under the same names.
+
+- Limits named in capitals in the Python (such as `DIFFERS` or `UNSEEN`), region boxes, title patterns and catalogue entries are read from `finder/` by `prepare.py`. Changing them needs no change here.
+- When a rule itself changes, `prepare.py` lists the Python functions that differ from the ones this was written from. Copy those across, run `check.mjs`, then run `prepare.py --ported`.
 
 ## Options
 
@@ -41,6 +67,8 @@ With 400 photo points ORB got 98 of 100 on the medium set. So ORB is good at fin
 
 ## The combination
 
+Measured 2026-12-29, before the rules were added.
+
 ORB narrows the list, then SIFT confirms up to four pictures. In Chromium with 1000 px photos and 30 cards it found the same card as the current matcher on 63 of 65 photos and nothing on the other two. On the 25 photos where the current matcher finds no front, it also found none.
 
 Times on one core of a 2.1 GHz server processor, in Chromium:
@@ -54,16 +82,15 @@ Times on one core of a 2.1 GHz server processor, in Chromium:
 - **No phone was used.** The "phone" was desktop Chromium. Safari, an iPhone's speed and its memory limit are untested.
 - **No real card photos.** Drawn cards and altered copies of reference pictures are easier than photos.
 - **Alignment is not identical.** Final alignment agreed within half a pixel on 61 of 65 photos. Two were off by 1.6 and 2.5 px, and two foil cards by 34 and 44 px. All four had few matching points (13 to 18).
-- **Only the core is ported**: finding points, lining up, fine alignment and comparing one region between two versions. On 35 region comparisons it gave the same vote as Python. The decision rules, glare, cut and unknown-print checks are not ported.
-- **No text reader.** The current one needs 13.7 MB of models plus a runtime. Without it a browser version should never say "exact".
+- **No text reader.** The current one needs 13.7 MB of models plus a runtime. Without it the browser version never says "exact".
 - The website has no real reference pictures it may publish, so there is nothing to match real cards against yet.
 
 ## Repeat it
 
 ```
 OPENCV=/path/to/opencv bash trials/phone-matching/build.sh     # see the top of the file for what it needs
-python trials/phone-matching/prepare.py                       # draws the photos and records the current answers
-node trials/phone-matching/check.mjs                          # about 3 minutes
+python trials/phone-matching/prepare.py                       # draws the photos and records the current answers, about 3 minutes
+node trials/phone-matching/check.mjs                          # about 2 minutes; --phone for the way a phone runs it
 python -m http.server -d trials/phone-matching/page 8790      # then open http://localhost:8790
 ```
 
