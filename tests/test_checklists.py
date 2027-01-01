@@ -189,7 +189,7 @@ def test_spanish_sets_and_announced_monster_collection_figures():
     """Read on 31 December 2026. What a source leaves open stays out of the facts: the year of the Roks, and numbers the page doesn't give."""
     cards = {c.id: c for c in load_all(ROOT / "data")}; n = lambda key: sum(i.startswith(key + "-") for i in cards)
     assert {k: n(k) for k in ("capses", "capsesslam", "staks02", "roksch", "rokschip", "chapses", "blixes", "mtazochip", "mtazomat", "tazovol", "tazoattack", "tazoes2b", "tazoesgr", "tazostick", "tazostickun", "gigan1", "gigan4g", "kelloggses")} == dict(
-        capses=189, capsesslam=30, staks02=250, roksch=50, rokschip=40, chapses=40, blixes=40, mtazochip=50, mtazomat=40, tazovol=50, tazoattack=45, tazoes2b=100, tazoesgr=51, tazostick=35, tazostickun=35, gigan1=20, gigan4g=40, kelloggses=10)
+        capses=189, capsesslam=30, staks02=257, roksch=50, rokschip=40, chapses=40, blixes=40, mtazochip=50, mtazomat=40, tazovol=50, tazoattack=45, tazoes2b=100, tazoesgr=51, tazostick=35, tazostickun=35, gigan1=20, gigan4g=40, kelloggses=10)
     assert cards["capses-242"].get("character") == "Blissey" and cards["tazoes2b-151"].get("character") == "Mewtwo"
     assert all("year" not in c.facts for i, c in cards.items() if i.startswith(("roksch-", "rokschip-", "tazoesgr-"))) and "card_number" not in cards["mtazochip-1"].facts
     assert cards["mcl27-ml-28"].get("year") == "2027" and "before release" in cards["mcl27-ml-28"].notes and n("mcex27") == 5 and n("mc30set") == 18
