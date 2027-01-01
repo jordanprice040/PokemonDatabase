@@ -17,6 +17,12 @@ assert.equal(S({ dex_from: 100, dex_to: 151 }), 'de')
 assert.equal(S({ dex_from: 6 }), 'b')
 assert.equal(S({ number: '25' }), 'ab')
 assert.equal(S({ year_to: 1999 }), 'ade')                                  // unknown years never pass a year filter
+{ // a random item: cards at most one time in four beside other items, by their share when that is smaller, and never the item just shown
+  const mk = (n, kind) => Array.from({ length: n }, (_, i) => ({ id: kind + i, kind })), T = mk(90, 'TCG cards'), O = mk(10, 'Plush'), rolls = (...r) => () => r.shift()
+  assert.equal(C.random([...T, ...O], null, rolls(.24, 0)).id, 'TCG cards0'); assert.equal(C.random([...T, ...O], null, rolls(.26, .999)).id, 'Plush9')
+  assert.equal(C.random([T[0], ...O], null, rolls(.1, 0)).id, 'Plush0'); assert.equal(C.random(T, null, rolls(.99, .999)).id, 'TCG cards89'); assert.equal(C.random(O, null, rolls(0, 0)).id, 'Plush0')
+  assert.equal(C.random(O.slice(0, 2), 'Plush0', rolls(.5, 0)).id, 'Plush1'); assert.equal(C.random([O[0]], 'Plush0'), undefined); assert.equal(C.random([]), undefined)
+}
 assert.deepEqual(C.az(['No. 10', 'no. 9', 'Éclair', 'eclipse', 'No. 009b']), ['Éclair', 'eclipse', 'no. 9', 'No. 009b', 'No. 10'])
 assert.equal(S({ sort: 'year' }), 'adefcb'); assert.equal(S({ sort: 'year', desc: true }), 'cfdeab')     // unknown last both ways
 assert.equal(S({ sort: 'dex' }), 'bcadef'); assert.equal(S({ sort: 'number' }), 'fcebad')
