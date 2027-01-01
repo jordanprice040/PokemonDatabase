@@ -7,7 +7,7 @@ let ready
 const load = () => ready ||= (async () => {
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL('reader/', location).href
   const get = async f => { const r = await fetch('reader/' + f); if (!r.ok) throw Error(f); return r }, open = async f => ort.InferenceSession.create(new Uint8Array(await (await get(f)).arrayBuffer()), { executionProviders: ['wasm'] })
-  const letters = ['', ...(await (await get('letters.txt')).text()).split('\n'), ' ']; return { letters, find: await open('find.onnx'), read: await open('read.onnx') }
+  const letters = ['', ...(await (await get('letters.txt')).text()).split(/\r?\n/), ' ']; return { letters, find: await open('find.onnx'), read: await open('read.onnx') }
 })().catch(e => { ready = null; throw e })
 
 const canvas = (w, h) => { const g = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; return g }
