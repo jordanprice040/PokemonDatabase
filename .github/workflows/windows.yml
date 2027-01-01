@@ -1,5 +1,5 @@
 # Runs every test on Windows, only when asked: "Run workflow" on the Actions page, or the label "windows" on a pull request.
-# A full run took about 39 minutes on a Windows PC, and Windows minutes cost more of the free allowance than Linux ones.
+# The first run took 17 minutes, while the repository was public. Windows minutes cost more of the free allowance than Linux ones.
 name: Tests on Windows
 on:
   workflow_dispatch:
