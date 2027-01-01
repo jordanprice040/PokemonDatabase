@@ -1,0 +1,31 @@
+# Runs every test on Linux for each pull request that is no longer a draft. Windows costs more, so it has its own file and runs only when asked.
+# In a private repository this draws on GitHub's free monthly allowance, which README.md explains under "Automatic tests".
+name: Tests
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:          # a newer push stops the run of the one before it
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 60          # 15 while the repository was public; a private one gets a smaller machine
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }
+      - run: pip install -r requirements.txt pytest-xdist
+      - name: Get a browser for the browser tests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.63
+          cd "$RUNNER_TEMP/browser" && npx playwright install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: python -m pytest -n auto --dist loadfile -rs --durations=10
