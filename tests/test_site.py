@@ -130,6 +130,7 @@ def test_sources_are_kept_apart(dist, tmp_path):
     assert not any(i[0].startswith("tcg-") for f in ("bulbapedia", "stickerpedia", "daiichi", "others") for i in json.loads((dist / f"data/{f}.json").read_text(encoding="utf-8"))["items"]) and "facts-tcgdex-0" not in sw and "facts-bulbapediatcg-0" not in sw and "data/tcgdex.json" in sw
     for f in ("bulbapedia", "bulbapediatcg"): assert json.loads((dist / f"data/{f}.json").read_text(encoding="utf-8"))["licence_name"].startswith("CC BY-NC-SA")
     p = json.loads((dist / "data/pokewikitcg.json").read_text(encoding="utf-8")); assert p["licence_name"].startswith("CC BY-SA") and p["late"] and len(p["items"]) == 353
+    p = json.loads((dist / "data/cardcorpus.json").read_text(encoding="utf-8")); assert p["licence_name"] == "CC BY 4.0" and p["late"] and len(p["items"]) > 2300
     r = site.build(tmp_path / "d", without=["bulbapedia"]); assert "bulbapedia" not in r["sources"] and not list((tmp_path / "d/data").glob("*bulbapedia*")) and r["entries"] > 5000
     with pytest.raises(SystemExit): site.build(tmp_path / "d", without=["typo"])
 
@@ -137,7 +138,7 @@ def test_sources_are_kept_apart(dist, tmp_path):
 def test_nothing_private_or_borrowed_is_published(dist):
     names = {p.relative_to(dist).as_posix() for p in dist.rglob("*") if p.is_file()}; assert not [n for n in names if n.endswith((".jpg", ".jpeg", ".webp", ".zip", ".csv", ".pdf"))] and {n for n in names if n.endswith(".png")} == {"icon-180.png", "icon-192.png", "icon-512.png"}
     assert "noindex" in (dist / "index.html").read_text(encoding="utf-8") and "{{" not in (dist / "index.html").read_text(encoding="utf-8") + (dist / "sw.js").read_text(encoding="utf-8")
-    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-", "data/facts-bulbapediatcg-", "data/facts-pokewikitcg-"))} - {"index.html", "sw.js", "_headers"} | {"./"}
+    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-", "data/facts-bulbapediatcg-", "data/facts-pokewikitcg-", "data/facts-cardcorpus-"))} - {"index.html", "sw.js", "_headers"} | {"./"}
 
 
 def test_a_folder_with_other_things_in_it_is_left_alone(tmp_path):
