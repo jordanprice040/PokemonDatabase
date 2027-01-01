@@ -18,6 +18,7 @@ W, H = 590, 860
 MIN_ART_INLIERS = 12
 WINDOW = 11              # pixels of a flattened card at half size that are compared at a time
 TINT = 36      # how far a plain part's colour may be from any light on the reference's colour. Shine on a real right card reached 30
+PRINT = .005   # the smallest piece of print, as a share of the card, that tells two foil versions apart
 PATTERN_POINTS, PATTERN_SHARE = 120, .65       # the best wrong picture out of 518 scored 235 points and a .56 share, and none passed both
 INK = {"blue": (185, 260), "green": (90, 170)}  # hue in degrees, with a gap left between the two
 _sift = cv2.SIFT_create(nfeatures=2500, contrastThreshold=.02)
@@ -107,6 +108,29 @@ def _flatten(p, M, n, area):
     flat = cv2.warpPerspective(p.img, M, (W, H), flags=cv2.INTER_LINEAR).astype(np.float32)
     seen = cv2.warpPerspective(np.full((h, w), 255, np.uint8), M, (W, H), flags=cv2.INTER_NEAREST) > 0
     return Registration(n, M, flat, cv2.erode(seen.astype(np.uint8), np.ones((5, 5))) > 0, float(np.sqrt(area / (W * H))))
+
+
+def onto(a: Ref, b: Ref) -> np.ndarray | None:
+    """Moves picture b onto picture a, for two versions of one card whose pictures were not cropped at quite the same place. None if they already agree, or don't line up well enough to say."""
+    if min(len(a.kp), len(b.kp)) < 8: return None
+    good = [x for x, y in (m for m in cv2.BFMatcher().knnMatch(b.des, a.des, k=2) if len(m) == 2) if x.distance < .75 * y.distance]
+    if len(good) < 2 * MIN_ART_INLIERS: return None
+    T, ok = cv2.findHomography(b.kp[[g.queryIdx for g in good]], a.kp[[g.trainIdx for g in good]], cv2.USAC_MAGSAC, 3.0, maxIters=5000, confidence=.999)
+    if T is None or ok.sum() < 2 * MIN_ART_INLIERS: return None
+    q = np.float32([[[0, 0], [W, 0], [W, H], [0, H]]]); off = np.abs(cv2.perspectiveTransform(q, T) - q).max()
+    return T if 1.5 < off < 45 else None
+
+
+def moved(ref: Ref, T: np.ndarray | None) -> Ref:
+    """The same picture in another one's place. Its points are left out, because only its print is compared."""
+    return ref if T is None else Ref(cv2.warpPerspective(ref.img, T, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), ref.kp, ref.des, ref.in_art, ref.shape)
+
+
+def shifted(p: Photo, reg: Registration, T: np.ndarray | None, n: int) -> Registration:
+    """The photo laid on another version's picture, where T moves this one onto that."""
+    if T is None: return Registration(n, reg.M, reg.flat, reg.seen, reg.zoom)
+    x = _flatten(p, T @ reg.M, n, reg.zoom ** 2 * W * H); x.seen &= cv2.warpPerspective(reg.seen.astype(np.uint8), T, (W, H), flags=cv2.INTER_NEAREST) > 0
+    return x
 
 
 def text_pattern(p: Photo, ref: Ref) -> tuple[int, np.ndarray] | None:
@@ -344,6 +368,30 @@ def foil_against(p: Photo, reg: Registration, ref: Ref) -> float:
     other = cv2.morphologyEx(other.astype(np.uint8), cv2.MORPH_OPEN, np.ones((41, 41)))         # a strip one patch wide is only the edge of a shadow
     _, _, st, _ = cv2.connectedComponentsWithStats(other)
     return max((int(x[4]) for x in st[1:]), default=0) / float(inside.sum())
+
+
+def _detail_match(q, r, z=15):
+    """How well the fine detail of each patch agrees, at half size, and how much detail each of the two has there. Foil can turn light print dark, so the reverse counts as agreeing too."""
+    def even(a): a = cv2.resize(a.astype(np.float32).mean(2), (W // 2, H // 2), interpolation=cv2.INTER_AREA); d = cv2.GaussianBlur(a, (0, 0), .8) - cv2.GaussianBlur(a, (0, 0), 9); return d / (np.sqrt(cv2.GaussianBlur(d * d, (0, 0), 12)) + 6)
+    def spread(a): m = box(a); return m, np.sqrt(np.maximum(box(a * a) - m * m, 1e-6))
+    box = lambda a: cv2.boxFilter(a, -1, (z, z)); q, r = even(q), even(r); (mq, sq), (_, sr) = spread(q), spread(r); best = np.full(q.shape, -1, np.float32)
+    for dx in range(-2, 3):
+        for dy in range(-2, 3): t = np.roll(r, (dy, dx), (0, 1)); mt, st = spread(t); best = np.maximum(best, np.abs((box(q * t) - mq * mt) / (sq * st + .05)))
+    return best, sq, sr
+
+
+def print_apart(reg: Registration, a: Ref, b: Ref) -> str | None:
+    """For foil, where colours prove nothing: does the photo show a large piece of print that only one of two references has? 'a', 'b' or None.
+
+    It speaks only for print that is there. Print that isn't there may just not catch the light, so that is never an answer."""
+    small = lambda m: cv2.resize(m, (W // 2, H // 2), interpolation=cv2.INTER_NEAREST); (ca, _, sa), (cb, _, sb), (same, _, _) = _detail_match(reg.flat, a.img), _detail_match(reg.flat, b.img), _detail_match(a.img, b.img)
+    on = small(reg.seen.astype(np.uint8)) > 0; on[:14] = on[-14:] = on[:, :14] = on[:, -14:] = False; found = set()
+    for who, mine, other, s, ref in (("a", ca, cb, sa, b), ("b", cb, ca, sb, a)):
+        m = cv2.morphologyEx((on & (same < .35) & (s > .35) & (mine > .6) & (other < .35)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7))); n, lab, st, _ = cv2.connectedComponentsWithStats(m); pale = small(ref.img).min(2) > 150
+        for i in range(1, n):       # two photos of one real card differed by .0009 at most, the gold name on a sticker was .0078 or more. A pale patch may be shine on the other reference
+            at = lab == i
+            if st[i][4] >= PRINT * m.size and np.median(mine[at]) > .8 and np.median(other[at]) < .3 and pale[at].mean() < .05: found.add(who)
+    return found.pop() if len(found) == 1 else None
 
 
 def parts(mask: np.ndarray): return cv2.connectedComponents(mask.astype(np.uint8))
