@@ -138,7 +138,7 @@ def restore(ps: Profiles, d, without_missing=False) -> dict:
     if (gone := _absent(d["profiles"], photos)) and not without_missing: raise MissingPhotos(_incomplete(gone))
     undo_unfinished(ps)          # one that failed earlier and could not be taken out then. If it still can't, this one doesn't start
     try:
-        coming = [_profile(ps, x, photos) for x in d["profiles"]]; json.dumps(coming, ensure_ascii=False, allow_nan=False).encode()
+        coming = [ps.now(_profile(ps, x, photos)) for x in d["profiles"]]; json.dumps(coming, ensure_ascii=False, allow_nan=False).encode()
     except (TypeError, AttributeError, RecursionError, UnicodeError): raise ValueError(DAMAGED) from None
     renamed = _settle(ps, photos)
     for p in coming:
