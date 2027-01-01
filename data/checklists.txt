@@ -3040,8 +3040,15 @@ list order
 @ staks02 | panini | https://draco-collectors.blogspot.com/2025/10/coleccion-staks-panini-pokemon-johto_28.html | Panini Johto League Champions Stak
 = product Pokémon Staks magnets; set_name Johto League Champions; maker Panini; year 2002; language Spanish; size 4 x 4 cm
 & https://pokemania.es/item/checklist-pokemon-staks-2002 | product; year
-? Square magnets. The source says 1 to 250 follow the Pokédex; 70 of these are shiny "Mega" Staks, and it doesn't say which. Ten more are lettered A to J.
+? Square magnets. The source says 1 to 250 follow the Pokédex; 70 of these are shiny "Mega" Staks, and it doesn't say which. Ten more are lettered A to J; F, H and J show Pikachu, Pichu or Ash, and the photo doesn't settle which, so they are left out.
 1-250=1-250
+A: Pikachu
+B: Ash and Pikachu
+C: Misty
+D: Brock
+E: Team Rocket
+G: Chikorita
+I: Entei
 
 @ roksch | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-cheetos-pokemon-roks.html | Cheetos Pokémon Rok
 = product Pokémon Roks; set_name Cheetos Roks; maker PepsiCo; language Spanish
@@ -3143,9 +3150,28 @@ list order
 @ tazolg1 | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league.html | Matutano Tazos League, with sticker,
 = product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker on top
 & https://pokemania.es/item/pokemon-tazos-league-1-con | set_name; year
-? The set has 50 stickers of 38 Pokémon: Tyranitar has three, and Blastoise, Pikachu, Hitmonlee, Feraligatr, Ursaring, Entei, Steelix, Mewtwo, Skarmory and Lugia two each. The source doesn't say how the repeats differ. The tazo has no set number. The number printed on it is the Pokédex number.
+? The set has 50 stickers of 38 Pokémon: Tyranitar has three, and Blastoise, Pikachu, Hitmonlee, Feraligatr, Ursaring, Entei, Steelix, Mewtwo, Skarmory and Lugia two each. The repeats show two Pokémon fighting and are listed on their own. The tazo has no set number. The number printed on it is the Pokédex number. The source's list calls one of them 26 Raichu, but its photo shows 243 Raikou.
 list order
-6=6; 9=9; 24=24; 25=25; 26=26; 34=34; 57=57; 65=65; 68=68; 76=76; 78=78; 94=94; 95=95; 106=106; 112=112; 123=123; 125=125; 126=126; 130=130; 134=134; 135=135; 136=136; 141=141; 142=142; 150=150; 157=157; 160=160; 196=196; 197=197; 208=208; 214=214; 217=217; 227=227; 229=229; 244=244; 248=248; 249=249; 250=250
+26: Raikou
+6=6; 9=9; 24=24; 25=25; 34=34; 57=57; 65=65; 68=68; 76=76; 78=78; 94=94; 95=95; 106=106; 112=112; 123=123; 125=125; 126=126; 130=130; 134=134; 135=135; 136=136; 141=141; 142=142; 150=150; 157=157; 160=160; 196=196; 197=197; 208=208; 214=214; 217=217; 227=227; 229=229; 244=244; 248=248; 249=249; 250=250
+
+@ tazolg1b | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league.html | Matutano Tazos League, with sticker,
+= product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker on top
+? These 12 of the 50 show two Pokémon fighting. The source names one of the two.
+list order
+1: Hitmonlee (battle scene), Tyranitar (battle scene 1), Mewtwo (battle scene), Blastoise (battle scene), Entei (battle scene), Feraligatr (battle scene), Skarmory (battle scene), Pikachu (battle scene), Ursaring (battle scene), Steelix (battle scene), Lugia (battle scene), Tyranitar (battle scene 2)
+
+@ tazolg1un | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html | Matutano Tazos League, sticker removed,
+= product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker removed
+? The set has 50, without numbers of their own. The number on each is the Pokédex number. The source's list calls one of them 26 Raichu; a photo of the version with its sticker shows 243 Raikou, so check that one.
+list order
+6=6; 9=9; 24=24; 25=25; 34=34; 57=57; 65=65; 68=68; 76=76; 78=78; 94=94; 95=95; 106=106; 112=112; 123=123; 125=125; 126=126; 130=130; 134=134; 135=135; 136=136; 141=141; 142=142; 150=150; 157=157; 160=160; 196=196; 197=197; 208=208; 214=214; 217=217; 227=227; 229=229; 244=244; 248=248; 249=249; 250=250; 243=243
+
+@ tazolg1unb | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league_6.html | Matutano Tazos League, sticker removed,
+= product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League; year 2002; marks sticker removed
+? These 12 of the 50 show two Pokémon fighting. The source names one of the two.
+list order
+1: Hitmonlee (battle scene), Tyranitar (battle scene 1), Mewtwo (battle scene), Blastoise (battle scene), Entei (battle scene), Feraligatr (battle scene), Skarmory (battle scene), Pikachu (battle scene), Ursaring (battle scene), Steelix (battle scene), Lugia (battle scene), Tyranitar (battle scene 2)
 
 @ tazolg2 | tazo | https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league-2.html | Matutano Tazos League 2, with sticker,
 = product Pokémon Tazos; maker Matutano; set_name Pokémon Tazos League 2; year 2002; marks sticker on top
@@ -3415,6 +3441,34 @@ list order
 ? The source files each one under its Pokédex number and doesn't say whether that number is printed.
 list order
 023=23; 025=25; 035=35; 039=39; 054=54; 061=61; 107=107; 125=125; 133=133; 134=134; 149=149
+
+@ capuksmall | tazo | https://www.milkcapmania.co.uk/1100-Pok%C3%A9mon-small.html | UK small Pokémon pog
+= product Pokémon pogs; set_name UK small set of 152; size about 35 mm
+? Sold in the UK. The source says the set has the first 151 Pokémon and a Togepi without a number, and gives no maker or year.
+1-151=1-151
+
+@ capuksmallt | tazo | https://www.milkcapmania.co.uk/1100-Pok%C3%A9mon-small.html | UK small Pokémon pog
+= product Pokémon pogs; set_name UK small set of 152; size about 35 mm
+? Sold in the UK. The one pog of its set without a number.
+list order
+1: Togepi
+
+@ capball2 | tazo | https://www.milkcapmania.co.uk/1001-Pok%C3%A9mon-Pok%C3%A9ball-back-2.html | Pokémon cap, Poké Ball back 2,
+= product Pokémon caps; set_name Poké Ball back 2
+? The back has another Poké Ball than the other sets. The source shows 3 and gives no country, maker, year or set size.
+list order
+152=152; 158=158; 214=214
+
+@ capmovie1 | tazo | https://www.milkcapmania.co.uk/459-Pok%C3%A9mon-The-First-Movie-Caps.html | Pokémon The First Movie cap
+= product Pokémon caps; set_name The First Movie
+? Characters and scenes from the film. The source shows this one and gives no country, maker, year or set size.
+172: Mew
+
+@ capwpf | tazo | https://www.milkcapmania.co.uk/World-POG-Federation-WPF/458-Pok%C3%A9mon.html | World POG Federation Pokémon cap
+= product Pokémon caps; set_name World POG Federation; year 2001; language French
+? Sold in France. The back gives the French name. The source shows 2 and gives no set size.
+list order
+171=171; 218=218
 
 @ captwbattle | tazo | https://www.milkcapmania.co.uk/376-Pok%C3%A9mon-Pokeball-back.html | Taiwanese Pokémon Battle Ace cap
 = product Pokémon Battle Ace caps; set_name Poké Ball back; language Chinese

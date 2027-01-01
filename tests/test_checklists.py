@@ -215,4 +215,6 @@ def test_merged_pairs_dated_plush_and_zukan_years():
     assert n("bp00ae") == n("bp00t") == 7                                                                          # unclear pairs stay apart
     assert {k: n(k) for k in ("pcstd", "pclarge", "pccanvas", "pcpika", "pcdolldated", "bplater", "tomydated", "kyunchara13")} == dict(pcstd=43, pclarge=36, pccanvas=15, pcpika=28, pcdolldated=32, bplater=31, tomydated=19, kyunchara13=7)
     assert cards["zukandp1-1"].get("year") == "2006" and cards["zukanxy3-1"].get("year") == "2014" and cards["zukanbwm13-2"].get("character") == "Genesect" and "year" not in cards["zukandp6-1"].facts
-    assert sum("year" not in c.facts for c in cards.values() if c.family != "tcg") < 5_500
+    assert sum("year" not in c.facts for c in cards.values() if c.family != "tcg") < 5_700
+    assert cards["tazolg1-26"].get("character") == "Raikou" and n("tazolg1") == 38 and n("tazolg1b") == n("tazolg1unb") == 12 and n("tazolg1un") == 38        # the source's list says Raichu, its photo Raikou
+    assert n("capuksmall") == 151 and cards["capuksmallt-1"].get("character") == "Togepi" and cards["capwpf-218"].get("character") == "Slugma" and n("staks02") == 257
