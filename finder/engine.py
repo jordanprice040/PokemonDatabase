@@ -387,6 +387,7 @@ class Engine:
         if pics and not set(V.regions(c.layout, "front")) - {"border", "art"}:       # a kind of card nobody has measured
             if shines(c): need["unchecked"] = dict(item="", fields=["printing"], ask="close-ups of the lettering and small print, and compare them with the reference yourself"); flags.append("On this foil, only the outline of the picture was compared. Another version may look the same here.")
             else: flags.append("The number and small print were not checked, because nobody has measured where they are on this kind of card.")
+        elif pics and shines(c): need.setdefault("unchecked", dict(item="", fields=["finish"], ask=ASK["finish"])); flags.append("The foil pattern was not checked. Another version may have the same print on another foil.")
         for f in neither - {"border", "back"}: flags.append(f"The {name(f)} matches none of the known versions.")
         soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
         if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
@@ -460,7 +461,7 @@ class Engine:
             if len(x) > 1 and len(set(x)) == 1 and x[0] in ("extra", "differs"):       # two photos agree that this part is not as it should be
                 need["part"] = dict(item="", fields=[REGION_FIELD.get(r, "artwork")], ask=f"a sharp close-up of the {LABEL[r]}, which doesn't match any version on file")
             read = r == "card_number" and own and any(v["number"] and v["number"][0] == own for v in pics)
-            if r in ("card_number", "printing", "marks") and "differs" in x and "ok" not in x and not read:       # a spot this item has print in, and the photo clearly shows something else or nothing there
+            if REGION_FIELD[r] in ("card_number", "printing", "marks") and not {"ok", "faint", "extra"} & set(x) and not read and not self._absent(c, REGION_FIELD[r]):       # this item has print here, and no photo shows it. Missing print looks much like print under shine
                 need.setdefault("part", dict(item="", fields=[REGION_FIELD[r]], ask=f"a sharp close-up of the {LABEL[r]}"))
             if "extra" in x: flags.append(f"There is print or a mark in the {LABEL[r]} that this version should not have.")
             elif "differs" in x: flags.append(f"The {LABEL[r]} does not look like the reference.")
