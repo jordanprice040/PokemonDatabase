@@ -6753,7 +6753,8 @@ list order
 
 @ rumbleu | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rumble_U_NFC_Figures | Pokémon Rumble U NFC figure
 = product Pokémon Rumble U NFC figures
-? The source gives no release dates.
+& https://www.nintendolife.com/news/2013/03/pokemon_scramble_u_set_to_be_the_first_wii_u_title_to_use_the_nfc_feature | year 2013 | 1-7
+? The first figures came out in Japan on the same day as the game, 24 April 2013. The sources give no dates for later waves.
 list order
 ~ set_name wave 1
 1: Bulbasaur, Pikachu, Torchic, Piplup, Lucario, Victini, Pikachu (Shiny)
@@ -6764,7 +6765,11 @@ list order
 ~ set_name promotional
 22: Black Kyurem, White Kyurem
 ~ set_name Japan only
-24: Pikachu (Pokémon Center), Lucario (Pokémon Smash), Genesect (Red), Genesect (Burn Drive), Genesect (Chill Drive), Genesect (Douse Drive), Genesect (Shock Drive)
+24: Pikachu (Pokémon Center)
+~ set_name Japan only; year 2013
+25: Lucario (Pokémon Smash)
+~ set_name Japan only
+26: Genesect (Red), Genesect (Burn Drive), Genesect (Chill Drive), Genesect (Douse Drive), Genesect (Shock Drive)
 
 @ kaiyodogame | figure | https://bulbapedia.bulbagarden.net/wiki/Kaiyodo | Kaiyodo figure, game pre-order bonus,
 = product game pre-order bonus figure; maker Kaiyodo
@@ -8783,3 +8788,31 @@ list order
 list order
 1: Magikarp/Geodude, Psyduck, Squirtle, Butterfree/Caterpie, Dugtrio/Diglett, Pikachu, Bulbasaur/Oddish, Vulpix
 # Re-Ment end
+
+# Kids start
+@ bkids26v4 | figure | https://www.gamespark.jp/article/2026/07/17/169406.html | Bandai food toy, Pokémon Kids, 30th anniversary special vol. 4,
+= product Bandai food toy; set_name Pokémon Kids, 30th anniversary special vol. 4; year 2026; language Japanese; maker Bandai
+list order
+1: Pikachu (Thunderbolt), Pikachu (Volt Tackle), Pikachu (Thunder Punch), Grookey, Scorbunny, Sobble, Sprigatito, Fuecoco, Quaxly, Mega Dragonite, Mega Rayquaza (black), Surfing Pikachu (pink surfboard), Surfing Pikachu (blue surfboard)
+
+@ bkids26v2 | figure | https://www.inside-games.jp/article/2026/05/06/180925.html | Bandai food toy, Pokémon Kids, 30th anniversary special vol. 2,
+= product Bandai food toy; set_name Pokémon Kids, 30th anniversary special vol. 2; year 2026; language Japanese; maker Bandai
+& https://www.toy-people.com/jp/?p=108087 | name; set_name; year; maker | 1-12
+list order
+1: Pikachu/Eevee, Pikachu/Ditto, Pikachu/Dedenne, Snivy, Tepig, Oshawott, Chespin, Fennekin, Froakie, Mega Kangaskhan, Mega Gyarados, Ditto
+
+@ bkids26re | figure | https://www.inside-games.jp/article/2026/12/17/192876.html | Bandai food toy, Pokémon Kids, 30th anniversary reissue,
+= product Bandai food toy; set_name Pokémon Kids, 30th anniversary reissue; year 2026; language Japanese; maker Bandai
+list order
+1: Pikachu, Charizard, Raichu, Gengar, Chansey, Ditto, Eevee, Dragonair, Dragonite, Mew, Pikachu (clear version)
+
+@ bkids24liko | figure | https://www.inside-games.jp/article/2024/08/26/158734.html | Bandai food toy, Pokémon Kids, Liko and Her Travelling Companions,
+= product Bandai food toy; set_name Pokémon Kids, Liko and Her Travelling Companions; year 2024; language Japanese; maker Bandai
+list order
+1: Liko, Terapagos (Normal Form), Floragato, Captain Pikachu, Chansey, Shuckle, Rotom Phone, Tatsugiri (Stretchy Form), Dondozo, Flittle, Gimmighoul (Roaming Form), Palafin (Zero Form), Palafin (Hero Form), Espeon, Leafeon
+# Kids end
+
+@ mcpokopia | figure | https://www.toy-people.com/jp/?p=113535 | Moncollé figure, Pokémon Pokopia,
+= product Moncollé; set_name Pokémon Pokopia; maker Takara Tomy; year 2026; language Japanese
+list order
+1: Ditto (human form with cap), Pikachu (pale), Ditto (as Dragonite), Tangrowth (Professor)
