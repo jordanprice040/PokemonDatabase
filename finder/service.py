@@ -32,6 +32,7 @@ class Service:
         self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); ids = {c.id for c in items}; self.moved = load_merged(ROOT / "data", ids); self.library = Library(self.dir / "reference-images", ids, self.moved); self.engine = Engine(items, ROOT, self.library)
         if len(self.library): threading.Thread(target=self.library.prepare, daemon=True).start()        # the first start works out every picture's points
         self.corrections = Corrections(self.dir / "corrections.jsonl", self.moved); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items, self.moved)
+        self.corrections.spare(); files.spare(self.book, self._parse)
         self.contributions = Contributions(self.dir, self.engine.items, self.library, self.profiles, self.moved)
 
     @cached_property
@@ -57,10 +58,16 @@ class Service:
         return r
 
     # ---- listings the person has saved -------------------------------------------------
-    def _rows(self): return json.loads(self.book.read_text(encoding="utf-8")) if self.book.exists() else []
+    @staticmethod
+    def _parse(text: str) -> list[dict]:
+        rows = json.loads(text)
+        if not isinstance(rows, list) or not all(isinstance(r, dict) and {"id", "title", "images"} <= r.keys() and isinstance(r["images"], list) for r in rows): raise ValueError("not a list of listings")
+        return rows
+
+    def _rows(self): return files.read_twice(self.book, self._parse) or []
 
     def _write(self, rows):
-        files.write(self.book, json.dumps(rows, ensure_ascii=False, indent=1))
+        files.write_twice(self.book, json.dumps(rows, ensure_ascii=False, indent=1))
 
     def add_listing(self, d: dict, images: list[bytes]) -> dict:
         url = (d.get("url") or "").strip()
@@ -71,10 +78,11 @@ class Service:
                     observed_at=date.today().isoformat(), evidence=(d.get("evidence") or "")[:300])
         if not l.title: raise ValueError("Add the listing title.")
         for b in images: decode(b)          # refuse an unreadable photo before anything is saved
+        rows = self._rows()                 # and a damaged list, before its photos are
         (self.dir / "photos").mkdir(parents=True, exist_ok=True)
         for i, b in enumerate(images):
             p = self.dir / "photos" / f"{l.id}-{i}.img"; p.write_bytes(b); l.images.append(p.name)
-        self._write(self._rows() + [l.__dict__]); return l.__dict__
+        self._write(rows + [l.__dict__]); return l.__dict__
 
     def remove_listing(self, lid: str):
         """The list is saved first. The other way round, a save that fails would leave a listing without its photos."""
