@@ -2325,6 +2325,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | n
 met | MET | 基本【鋼】エネルギー | Basic Metal Energy |  | 2025 | non-holo
 
 @ cerulean-city-gym-deck | Gym Deck: Cerulean City Gym (Misty) (ポケモンジム第1弾「ハナダシティジム カスミ」) | cerulean-city-gym-deck
+& https://bulbapedia.bulbagarden.net/wiki/Hanada_City_Gym_(TCG) | all
 no-054 |  | カスミのコダック | Misty's Psyduck | 54 | 1998 | non-holo |  |  |  |  | dex
 no-060 |  | カスミのニョロモ | Misty's Poliwag | 60 | 1998 | non-holo |  |  |  |  | dex
 no-072 |  | カスミのメノクラゲ | Misty's Tentacool | 72 | 1998 | non-holo |  |  |  |  | dex
@@ -2351,6 +2352,7 @@ poke-ball |  | モンスターボール | Poké Ball |  | 1998 | non-holo
 potion |  |  | Potion |  | 1998 | non-holo
 
 @ pewter-city-gym-deck | Gym Deck: Pewter City Gym (Brock) (ポケモンジム第1弾「ニビシティジム タケシ」) | pewter-city-gym-deck
+& https://bulbapedia.bulbagarden.net/wiki/Nivi_City_Gym_(TCG) | all
 no-027 |  | タケシのサンド | Brock's Sandshrew | 27 | 1998 | non-holo |  |  |  |  | dex
 no-028 |  | タケシのサンドパン | Brock's Sandslash | 28 | 1998 | non-holo |  |  |  |  | dex
 no-037 |  | タケシのロコン | Brock's Vulpix | 37 | 1998 | non-holo |  |  |  |  | dex
@@ -2379,6 +2381,7 @@ revive |  |  | Revive |  | 1998 | non-holo
 switch |  |  | Switch |  | 1998 | non-holo
 
 @ celadon-city-gym-deck | Gym Deck: Celadon City Gym (Erika) (ポケモンジム第2弾「タマムシシティジム エリカ」) | celadon-city-gym-deck
+& https://bulbapedia.bulbagarden.net/wiki/Tamamushi_City_Gym_(TCG) | all
 no-035 |  | エリカのピッピ | Erika's Clefairy | 35 | 1998 | non-holo |  |  |  |  | dex
 no-043-erika-s-oddish-v1 |  | エリカのナゾノクサ | Erika's Oddish | 43 | 1998 | non-holo |  | art by Atsuko Nishida |  |  | dex
 no-043-erika-s-oddish-v2 |  | エリカのナゾノクサ | Erika's Oddish | 43 | 1998 | non-holo |  | art by Ken Sugimori |  |  | dex
@@ -2409,6 +2412,7 @@ recycle |  | リサイクル | Recycle |  | 1998 | non-holo
 switch |  |  | Switch |  | 1998 | non-holo
 
 @ vermilion-city-gym-deck | Gym Deck: Vermilion City Gym (Lt. Surge) (ポケモンジム第2弾「クチバシティジム マチス」) | vermilion-city-gym-deck
+& https://bulbapedia.bulbagarden.net/wiki/Kuchiba_City_Gym_(TCG) | all
 no-019 |  | マチスのコラッタ | Lt. Surge's Rattata | 19 | 1998 | non-holo |  |  |  |  | dex
 no-020 |  | マチスのラッタ | Lt. Surge's Raticate | 20 | 1998 | non-holo |  |  |  |  | dex
 no-021 |  | マチスのオニスズメ | Lt. Surge's Spearow | 21 | 1998 | non-holo |  |  |  |  | dex
@@ -2497,6 +2501,7 @@ no-137 |  | ポリゴン | Porygon | 137 | 1998 | no-rarity-non-holo |  |  |  | 
 gambler |  |  | Gambler |  | 1998 | no-rarity-non-holo
 
 @ cinnabar-city-gym-deck | Gym Deck: Cinnabar City Gym (Blaine) (ポケモンジム第3弾「グレンタウンジム カツラ」) | cinnabar-city-gym-deck
+& https://bulbapedia.bulbagarden.net/wiki/Guren_Town_Gym_(TCG) | all
 no-004 |  | カツラのヒトカゲ | Blaine's Charmander | 4 | 1999 | non-holo |  |  |  |  | dex
 no-037-blaine-s-vulpix-v1 |  | カツラのロコン | Blaine's Vulpix | 37 | 1999 | non-holo |  |  |  |  | dex
 no-037-blaine-s-vulpix-v2 |  |  | Blaine's Vulpix | 37 | 1999 | non-holo |  |  |  |  | dex
@@ -2524,6 +2529,7 @@ potion |  |  | Potion |  | 1999 | non-holo
 switch |  |  | Switch |  | 1999 | non-holo
 
 @ saffron-city-gym-deck | Gym Deck: Saffron City Gym (Sabrina) (ポケモンジム第3弾「ヤマブキシティジム ナツメ」) | saffron-city-gym-deck
+& https://bulbapedia.bulbagarden.net/wiki/Yamabuki_City_Gym_(TCG) | all
 no-063-sabrina-s-abra-v1 |  | ナツメのケーシィ | Sabrina's Abra | 63 | 1999 | non-holo |  |  |  |  | dex
 no-063-sabrina-s-abra-v2 |  |  | Sabrina's Abra | 63 | 1999 | non-holo |  |  |  |  | dex
 no-064 |  | ナツメのユンゲラー | Sabrina's Kadabra | 64 | 1999 | non-holo |  |  |  |  | dex
@@ -4195,6 +4201,7 @@ darkness-energy |  | 悪エネルギー | Darkness Energy |  | 2004 | plain
 024+first-edition-non-holo | 024/024 | δレインボーエネルギー | δ Rainbow Energy |  | 2006 | first-edition-non-holo
 
 @ shockwave-tyranitar-ex-constructed-standard-deck | Shockwave! Tyranitar ex Constructed Standard Deck | shockwave-tyranitar-ex-constructed-standard-deck
+& https://bulbapedia.bulbagarden.net/wiki/Shockwave!_Tyranitar_ex_Constructed_Standard_Deck_(TCG) | 1-24
 001 | 001/024 | グライガー | Gligar δ | 207 | 2006 | unlimited-non-holo
 001+first-edition-non-holo | 001/024 | グライガー | Gligar δ | 207 | 2006 | first-edition-non-holo
 002 | 002/024 | ヨーギラス | Larvitar δ | 246 | 2006 | unlimited-non-holo
@@ -5017,6 +5024,7 @@ energy-pickup |  | エネルギーパッチ | Energy Pickup |  | 2008 | first-ed
 012 | 012/012 | 時空のゆがみ | Time-Space Distortion |  | 2009 | holo
 
 @ arceus-lv-x-deck-grass-fire | Arceus LV.X Deck: Grass & Fire (Pt) | arceus-lv-x-deck-grass-fire
+& https://bulbapedia.bulbagarden.net/wiki/Arceus_LV.X_Deck:_Grass_%26_Fire_(TCG) | 1-17
 001 | 001/017 | モンジャラ | Tangela | 114 | 2009 | unlimited-non-holo
 001+first-edition-non-holo | 001/017 | モンジャラ | Tangela | 114 | 2009 | first-edition-non-holo
 002 | 002/017 | キモリ | Treecko | 252 | 2009 | unlimited-non-holo
@@ -5053,6 +5061,7 @@ energy-pickup |  | エネルギーパッチ | Energy Pickup |  | 2008 | first-ed
 017+first-edition-non-holo | 017/017 | ママのきづかい | Mom's Kindness |  | 2009 | first-edition-non-holo
 
 @ arceus-lv-x-deck-lightning-psychic | Arceus LV.X Deck: Lightning & Psychic (Pt) | arceus-lv-x-deck-lightning-psychic
+& https://bulbapedia.bulbagarden.net/wiki/Arceus_LV.X_Deck:_Lightning_%26_Psychic_(TCG) | 1-17
 001 | 001/017 | ラクライ | Electrike | 309 | 2009 | unlimited-non-holo
 001+first-edition-non-holo | 001/017 | ラクライ | Electrike | 309 | 2009 | first-edition-non-holo
 002 | 002/017 | ライボルト | Manectric | 310 | 2009 | unlimited-non-holo
@@ -5727,6 +5736,7 @@ water-energy |  | 基本水エネルギー | Water Energy |  | 2012 | non-holo
 40 | 40/34 |  | Basic Lightning Energy |  | 2012 | non-holo-oshawott-silhouette-stamp
 
 @ master-deck-build-box-ex | Master Deck Build Box EX (MDB) | master-deck-build-box-ex
+& https://bulbapedia.bulbagarden.net/wiki/Master_Deck_Build_Box_EX_(TCG) | 1-46
 001 | 001/046 | ビクティニ | Victini | 494 | 2012 | non-holo
 002 | 002/046 | ポカブ | Tepig | 498 | 2012 | non-holo
 003 | 003/046 | チャオブー | Pignite | 499 | 2012 | non-holo
@@ -5943,6 +5953,7 @@ dar | DAR | 基本悪エネルギー | Darkness Energy |  | 2012 | non-holo
 psy | PSY | 基本超エネルギー | Psychic Energy |  | 2012 | non-holo
 
 @ blastoise-kyurem-ex-combo-deck | Blastoise + Kyurem-EX Combo Deck (K+K) | blastoise-kyurem-ex-combo-deck
+& https://bulbapedia.bulbagarden.net/wiki/Blastoise_+_Kyurem-EX_Combo_Deck_(TCG) | 1-18
 001 | 001/018 | ゼニガメ | Squirtle | 7 | 2013 | non-holo
 002 | 002/018 | カメール | Wartortle | 8 | 2013 | non-holo
 003 | 003/018 | カメックス | Blastoise | 9 | 2013 | non-holo
@@ -5966,6 +5977,7 @@ psy | PSY | 基本超エネルギー | Psychic Energy |  | 2012 | non-holo
 wat | WAT | 基本【水】エネルギー | Water Energy |  | 2013 | non-holo
 
 @ mewtwo-vs-genesect-deck-kit-genesect | Mewtwo vs Genesect Deck Kit (Genesect) (MG) | mewtwo-vs-genesect-deck-kit-genesect
+& https://bulbapedia.bulbagarden.net/wiki/Mewtwo_vs_Genesect_Deck_Kit_(TCG) | 1-16
 001 | 001/016 | モンジャラ | Tangela | 114 | 2013 | non-holo
 002 | 002/016 | モジャンボ | Tangrowth | 465 | 2013 | non-holo
 003 | 003/016 | チェリンボ | Cherubi | 420 | 2013 | non-holo
@@ -5985,6 +5997,7 @@ wat | WAT | 基本【水】エネルギー | Water Energy |  | 2013 | non-holo
 grass-energy |  | 基本草エネルギー | Grass Energy |  | 2013 | non-holo
 
 @ mewtwo-vs-genesect-deck-kit-mewtwo | Mewtwo vs Genesect Deck Kit (Mewtwo) (MG) | mewtwo-vs-genesect-deck-kit-mewtwo
+& https://bulbapedia.bulbagarden.net/wiki/Mewtwo_vs_Genesect_Deck_Kit_(TCG) | 1-16
 001 | 001/016 | ミュウツー | Mewtwo | 150 | 2013 | holo
 002 | 002/016 | ムウマ | Misdreavus | 200 | 2013 | non-holo
 003 | 003/016 | ムウマージ | Mismagius | 429 | 2013 | non-holo
@@ -6293,6 +6306,7 @@ psy | PSY | 基本超エネルギー | Psychic Energy |  | 2015 | non-holo-emboa
 049 | 049/049 | ダブル無色エネルギー | Double Colorless Energy |  | 2015 | non-holo
 
 @ m-master-deck-build-box-speed-style | M Master Deck Build Box Speed Style (MMB) | m-master-deck-build-box-speed-style
+& https://www.pokewiki.de/M-Master_Deck_Build_Box_Speed_Style_(TCG) | 1-49
 001 | 001/049 | キモリ | Treecko | 252 | 2015 | non-holo
 002 | 002/049 | ジュプトル | Grovyle | 253 | 2015 | non-holo
 003 | 003/049 | ジュカイン | Sceptile | 254 | 2015 | non-holo
@@ -6344,6 +6358,7 @@ psy | PSY | 基本超エネルギー | Psychic Energy |  | 2015 | non-holo-emboa
 049 | 049/049 | ダブル無色エネルギー | Double Colorless Energy |  | 2015 | non-holo
 
 @ noivern-break-evolution-pack | Noivern BREAK Evolution Pack (SNP) | noivern-break-evolution-pack
+& https://www.pokewiki.de/BREAK_Shinka_Pack_Onvern_BREAK_(TCG) | 1-10
 001 | 001/010 | オンバーン | Noivern | 715 | 2015 | holo
 002 | 002/010 | オンバーンBREAK | Noivern BREAK | 715 | 2015 | holo
 003 | 003/010 | ペラップ | Chatot | 441 | 2015 | non-holo
@@ -6389,6 +6404,7 @@ psy | PSY | 基本超エネルギー | Psychic Energy |  | 2015 | non-holo-emboa
 wat | WAT | 基本水エネルギー | Water Energy |  | 2015 | non-holo
 
 @ fire-lightning-battle-strength-set | Fire/Lightning Battle Strength Set | fire-lightning-battle-strength-set
+& https://bulbapedia.bulbagarden.net/wiki/Fire/Lightning_Battle_Strength_Set_(TCG) | all
 014 | 014/070 | マグマッグ | Slugma | 218 | 2015 | non-holo
 015 | 015/070 | マグカルゴ | Magcargo | 219 | 2015 | non-holo
 016 | 016/021 | 鍛冶屋 | Blacksmith |  | 2015 | non-holo
@@ -6399,6 +6415,7 @@ wat | WAT | 基本水エネルギー | Water Energy |  | 2015 | non-holo
 080 | 080/081 | フラッシュエネルギー | Flash Energy |  | 2015 | non-holo
 
 @ grass-fighting-battle-strength-set | Grass/Fighting Battle Strength Set (バトル強化セット) | grass-fighting-battle-strength-set
+& https://bulbapedia.bulbagarden.net/wiki/Grass/Fighting_Battle_Strength_Set_(TCG) | all
 009 | 009/060 | メェークル | Skiddo | 672 | 2015 | non-holo
 010 | 010/060 | ゴーゴート | Gogoat | 673 | 2015 | non-holo
 040 | 040/081 | レジロック | Regirock | 377 | 2015 | non-holo
@@ -6409,6 +6426,7 @@ wat | WAT | 基本水エネルギー | Water Energy |  | 2015 | non-holo
 096 | 096/096 | ストロングエネルギー | Strong Energy |  | 2015 | non-holo
 
 @ water-psychic-battle-strength-set | Water/Psychic Battle Strength Set | water-psychic-battle-strength-set
+& https://bulbapedia.bulbagarden.net/wiki/Water/Psychic_Battle_Strength_Set_(TCG) | all
 018 | 018/060 | ラプラス | Lapras | 131 | 2015 | non-holo
 026 | 026/060 | バネブー | Spoink | 325 | 2015 | non-holo
 027 | 027/060 | ブーピッグ | Grumpig | 326 | 2015 | non-holo
@@ -7020,6 +7038,7 @@ lig | LIG | 基本【雷】エネルギー | Basic Lightning Energy |  | 2018 | 
 wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2018 | plain
 
 @ tag-team-gx-premium-trainer-box | Tag Team GX Premium Trainer Box (SMJ) | tag-team-gx-premium-trainer-box
+& https://www.pokewiki.de/Premium_Trainer_Box_TAG_TEAM_GX_(TCG) | 1-35
 001 | 001/035 | カリキリ | Fomantis | 753 | 2018 | non-holo
 002 | 002/035 | ラランテス | Lurantis | 754 | 2018 | non-holo
 003 | 003/035 | ウパー | Wooper | 194 | 2018 | non-holo
@@ -7100,6 +7119,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2018 | plai
 031 | 031/031 | ダブル無色エネルギー | Double Colorless Energy |  | 2019 | non-holo
 
 @ tag-team-gx-deck-build-box | Tag Team GX Deck Build Box (SMN) | tag-team-gx-deck-build-box
+& https://www.pokewiki.de/Deck_Build_BOX_TAG_TEAM_GX_(TCG) | 1-29
 001 | 001/029 | カプ・テテフGX | Tapu Lele-GX | 786 | 2019 | non-holo
 002 | 002/029 | エネルギーリサイクル | Energy Recycler |  | 2019 | non-holo
 003 | 003/029 | エレキパワー | Electropower |  | 2019 | non-holo
@@ -7131,6 +7151,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2018 | plai
 029 | 029/029 | レインボーエネルギー | Rainbow Energy |  | 2019 | non-holo
 
 @ sun-moon-family-pokemon-card-game | Sun & Moon Family Pokémon Card Game (SML) | sun-moon-family-pokemon-card-game
+& https://bulbapedia.bulbagarden.net/wiki/Sun_%26_Moon_Family_Pok%C3%A9mon_Card_Game_(TCG) | 1-51
 001 | 001/051 | キャタピー | Caterpie | 10 | 2019 | non-holo-charizard-silhouette-stamp
 002 | 002/051 | トランセル | Metapod | 11 | 2019 | non-holo-charizard-silhouette-stamp
 003 | 003/051 | バタフリー | Butterfree | 12 | 2019 | non-holo-charizard-silhouette-stamp
@@ -7208,6 +7229,7 @@ psy | PSY | 基本超エネルギー | Basic Psychic Energy |  | 2019 | plain
 wat | WAT | 基本水エネルギー | Basic Water Energy |  | 2019 | plain
 
 @ great-detective-pikachu | Great Detective Pikachu (SMP2) | great-detective-pikachu
+& https://bulbapedia.bulbagarden.net/wiki/Detective_Pikachu_(TCG) | 1-25
 001 | 001/024 | フシギダネ | Bulbasaur | 1 | 2019 | holo
 002 | 002/024 | フシギダネ | Bulbasaur | 1 | 2019 | holo
 003 | 003/024 | ルンパッパ | Ludicolo | 272 | 2019 | holo
@@ -7329,6 +7351,7 @@ psy | PSY | 基本【超】エネルギー | Basic Psychic Energy |  | 2019 | pl
 wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2019 | plain
 
 @ fighting-starter-set-v | Fighting Starter Set V (SA) | fighting-starter-set-v
+& https://bulbapedia.bulbagarden.net/wiki/V_Starter_Sets_(TCG) | 1-24
 001 | 001/024 | ディグダ | Diglett | 50 | 2019 | non-holo
 001+reverse-holo | 001/024 | ディグダ | Diglett | 50 | 2019 | reverse-holo
 002 | 002/024 | ダグトリオ | Dugtrio | 51 | 2019 | non-holo
@@ -7481,6 +7504,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2019 | plai
 023+reverse-holo | 023/023 | マリィ | Marnie |  | 2019 | reverse-holo
 
 @ lightning-starter-set-v | Lightning Starter Set V (SA) | lightning-starter-set-v
+& https://bulbapedia.bulbagarden.net/wiki/V_Starter_Sets_(TCG) | 1-24
 001 | 001/024 | ピカチュウ | Pikachu | 25 | 2019 | non-holo
 001+reverse-holo | 001/024 | ピカチュウ | Pikachu | 25 | 2019 | reverse-holo
 002 | 002/024 | ライチュウ | Raichu | 26 | 2019 | non-holo
@@ -7531,6 +7555,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2019 | plai
 024+reverse-holo | 024/024 | マリィ | Marnie |  | 2019 | reverse-holo
 
 @ water-starter-set-v | Water Starter Set V (SA) | water-starter-set-v
+& https://bulbapedia.bulbagarden.net/wiki/V_Starter_Sets_(TCG) | 1-23
 001 | 001/023 | シェルダー | Shellder | 90 | 2019 | non-holo
 001+reverse-holo | 001/023 | シェルダー | Shellder | 90 | 2019 | reverse-holo
 002 | 002/023 | パルシェン | Cloyster | 91 | 2019 | non-holo
@@ -7581,6 +7606,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2019 | plai
 023+reverse-holo | 023/023 |  | Marnie |  | 2019 | reverse-holo
 
 @ sword-shield-premium-trainer-box | Sword & Shield Premium Trainer Box (SB) | sword-shield-premium-trainer-box
+& https://www.pokewiki.de/Premium_Trainer_Box_Sword_%26_Shield_(TCG) | 1-24
 001 | 001/024 | エネルギー回収 | Energy Retrieval |  | 2019 | non-holo
 002 | 002/024 | エネルギーつけかえ | Energy Switch |  | 2019 | non-holo
 003 | 003/024 | クイックボール | Quick Ball |  | 2019 | non-holo
@@ -7607,6 +7633,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2019 | plai
 024 | 024/024 | トリプル加速エネルギー | Triple Acceleration Energy |  | 2019 | non-holo
 
 @ zacian-zamazenta-box | Zacian + Zamazenta Box (SP1) | zacian-zamazenta-box
+& https://www.pokewiki.de/Zacian_%2B_Zamazenta_BOX_(TCG) | 1-7
 001 | 001/007 | ガラル ニャース | Galarian Meowth | 52 | 2019 | non-holo
 002 | 002/007 | ガラル ニャイキング | Galarian Perrserker | 863 | 2019 | non-holo
 003 | 003/007 | ザシアン | Zacian | 888 | 2019 | holo
@@ -7746,6 +7773,7 @@ wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2019 | plai
 127 | 127/127 | ツインエネルギー | Twin Energy |  | 2020 | non-holo
 
 @ vmax-special-set | VMAX Special Set (SP2) | vmax-special-set
+& https://bulbapedia.bulbagarden.net/wiki/VMAX_Special_Set_(TCG) | 1-4
 001 | 001/004 | ダダリンVMAX | Dhelmise VMAX | 781 | 2020 | holo
 002 | 002/004 | エースバーンVMAX | Cinderace VMAX | 815 | 2020 | holo
 003 | 003/004 | モルペコVMAX | Morpeko VMAX | 877 | 2020 | holo
@@ -7779,6 +7807,7 @@ wat | WAT |  | Water Energy |  | 2020 | holo
 020 | 020/020 | ルリナ | Nessa |  | 2020 | non-holo
 
 @ charizard-vmax-starter-set-december-2020 | Charizard VMAX Starter Set (December 2020) (SC2) | charizard-vmax-starter-set-december-2020
+& https://www.pokewiki.de/Starter_Set_VMAX_Lizardon_(TCG) | 1-21
 001 | 001/021 | リザードンV | Charizard V | 6 | 2020 | holo
 002 | 002/021 | リザードンVMAX | Charizard VMAX | 6 | 2020 | holo
 003 | 003/021 | ビクティニ | Victini | 494 | 2020 | non-holo
@@ -7826,6 +7855,7 @@ wat | WAT |  | Water Energy |  | 2020 | holo
 021 | 021/021 | ヤロー | Milo |  | 2020 | non-holo
 
 @ single-strike-rapid-strike-premium-trainer-boxes | Single Strike & Rapid Strike Premium Trainer Boxes (SF) | single-strike-rapid-strike-premium-trainer-boxes
+& https://bulbapedia.bulbagarden.net/wiki/Single_Strike_%26_Rapid_Strike_Premium_Trainer_Boxes_(TCG) | 1-33
 001 | 001/033 | ユキハミ | Snom | 872 | 2021 | non-holo
 002 | 002/033 | モスノウ | Frosmoth | 873 | 2021 | non-holo
 003 | 003/033 | ビリリダマ | Voltorb | 100 | 2021 | non-holo
@@ -7861,6 +7891,7 @@ wat | WAT |  | Water Energy |  | 2020 | holo
 033 | 033/033 | れんげきエネルギー | Rapid Strike Energy |  | 2021 | non-holo
 
 @ silver-lance-jet-black-spirit-jumbo-pack-set | Silver Lance & Jet-Black Spirit Jumbo Pack Set (SP3) | silver-lance-jet-black-spirit-jumbo-pack-set
+& https://bulbapedia.bulbagarden.net/wiki/Silver_Lance_%26_Jet-Black_Spirit_Jumbo_Pack_Set_(TCG) | 1-6
 001 | 001/006 | はくばバドレックスV | Ice Rider Calyrex V | 898 | 2021 | holo
 002 | 002/006 | こくばバドレックスV | Shadow Rider Calyrex V | 898 | 2021 | holo
 003 | 003/006 | 妖しいカンヅメ | Suspicious Food Tin |  | 2021 | holo
@@ -7869,6 +7900,7 @@ wat | WAT |  | Water Energy |  | 2020 | holo
 006 | 006/006 | ホラー超エネルギー | Horror Psychic Energy |  | 2021 | holo
 
 @ eevee-heroes-vmax-special-set | Eevee Heroes VMAX Special Set (SP4) | eevee-heroes-vmax-special-set
+& https://bulbapedia.bulbagarden.net/wiki/Eevee_Heroes_VMAX_Special_Set_(TCG) | 1-4
 001 | 001/004 | ブースターVMAX | Flareon VMAX | 136 | 2021 | holo
 002 | 002/004 | シャワーズVMAX | Vaporeon VMAX | 134 | 2021 | holo
 003 | 003/004 | サンダースVMAX | Jolteon VMAX | 135 | 2021 | holo
@@ -7879,6 +7911,7 @@ psy | PSY | 基本超エネルギー | Psychic Energy |  | 2021 | holo
 wat | WAT | 基本水エネルギー | Water Energy |  | 2021 | holo
 
 @ gengar-vmax-high-class-deck | Gengar VMAX High-Class Deck (SGG) | gengar-vmax-high-class-deck
+& https://www.pokewiki.de/High-Class_Deck_Gangar_VMAX_(TCG) | 1-20
 001 | 001/019 | ゲンガーV | Gengar V | 94 | 2021 | holo
 002 | 002/019 | ゲンガーVMAX | Gengar VMAX | 94 | 2021 | holo
 003 | 003/019 | クロバットV | Crobat V | 169 | 2021 | holo
@@ -7902,6 +7935,7 @@ wat | WAT | 基本水エネルギー | Water Energy |  | 2021 | holo
 dar | DAR | 基本悪エネルギー | Darkness Energy |  | 2021 | holo
 
 @ inteleon-vmax-high-class-deck | Inteleon VMAX High-Class Deck (SGI) | inteleon-vmax-high-class-deck
+& https://www.pokewiki.de/High-Class_Deck_Intereon_VMAX_(TCG) | 1-23
 001 | 001/022 | ラプラス | Lapras | 131 | 2021 | holo
 002 | 002/022 | テッポウオ | Remoraid | 223 | 2021 | holo
 003 | 003/022 | オクタン | Octillery | 224 | 2021 | holo
@@ -8674,6 +8708,7 @@ psy | PSY | 基本【超】エネルギー | Psychic Energy |  | 2021 | holo
 wat | WAT | 基本【水】エネルギー | Water Energy |  | 2021 | holo
 
 @ 25th-anniversary-creatures-deck | 25th Anniversary Creatures Deck | 25th-anniversary-creatures-deck
+& https://www.pokewiki.de/Creatures_Deck_(TCG) | all
 chansey |  | ラッキー | Chansey | 113 | 2021 | holo-25th-anniversary-stamp
 no-006 |  | リザードン | Charizard | 6 | 2021 | holo-25th-anniversary-stamp |  |  |  |  | dex
 rainbow-energy |  | レインボーエネルギー | Rainbow Energy |  | 2021 | holo-25th-anniversary-stamp
@@ -8704,6 +8739,7 @@ basic-fighting-energy |  |  | Basic Fighting Energy |  | 2021 | holo-25th-annive
 011-history-gate | 011/008 | ヒストリーゲート | History Gate |  | 2021 | holo-25th-anniversary-stamp
 
 @ charizard-vstar-vs-rayquaza-vmax-special-deck-set | Charizard VSTAR vs Rayquaza VMAX Special Deck Set (SO) | charizard-vstar-vs-rayquaza-vmax-special-deck-set
+& https://bulbapedia.bulbagarden.net/wiki/Charizard_VSTAR_vs_Rayquaza_VMAX_Special_Deck_Set_(TCG) | 1-30
 001 | 001/030 | リザードンV | Charizard V | 6 | 2022 | holo
 002 | 002/030 | リザードンVSTAR | Charizard VSTAR | 6 | 2022 | holo
 003 | 003/030 | ロコン | Vulpix | 37 | 2022 | holo
@@ -9235,6 +9271,7 @@ fighting-energy |  |  | Fighting Energy |  | 2023 | holo
 grass-energy |  |  | Grass Energy |  | 2023 | holo
 
 @ svg-special-deck-set | SVG Special Deck Set (SVG) | svg-special-deck-set
+& https://bulbapedia.bulbagarden.net/wiki/Venusaur_%26_Charizard_%26_Blastoise_Special_Deck_Set_ex_(TCG) | 1-52
 001 | 001/049 | フシギダネ | Bulbasaur | 1 | 2023 | non-holo
 002 | 002/049 | フシギソウ | Ivysaur | 2 | 2023 | non-holo
 003 | 003/049 | フシギバナex | Venusaur ex | 3 | 2023 | holo
@@ -9289,6 +9326,7 @@ grass-energy |  |  | Grass Energy |  | 2023 | holo
 052 | 052/049 | ゼニガメ | Squirtle | 7 | 2023 | holo
 
 @ ancient-koraidon-ex-starter-deck-build-set | Ancient Koraidon ex Starter Deck & Build Set (SVHK) | ancient-koraidon-ex-starter-deck-build-set
+& https://bulbapedia.bulbagarden.net/wiki/Starter_Deck_%26_Build_Sets_(TCG) | 1-53
 001 | 001/053 | ポニータ | Ponyta | 77 | 2024 | non-holo
 002 | 002/053 | ギャロップ | Rapidash | 78 | 2024 | non-holo
 003 | 003/053 | バクガメス | Turtonator | 776 | 2024 | non-holo
@@ -9344,6 +9382,7 @@ grass-energy |  |  | Grass Energy |  | 2023 | holo
 053 | 053/053 | ルミナスエネルギー | Luminous Energy |  | 2024 | non-holo
 
 @ future-miraidon-ex-starter-deck-build-set | Future Miraidon ex Starter Deck & Build Set (SVHM) | future-miraidon-ex-starter-deck-build-set
+& https://bulbapedia.bulbagarden.net/wiki/Starter_Deck_%26_Build_Sets_(TCG) | 1-53
 001 | 001/053 | ネオラントV | Lumineon V | 457 | 2024 | non-holo
 002 | 002/053 | マナフィ | Manaphy | 490 | 2024 | non-holo
 003 | 003/053 | かがやくゲッコウガ | Radiant Greninja | 658 | 2024 | holo
@@ -9538,6 +9577,7 @@ psy+non-holo-pikachu-silhouette-stamp | PSY | 基本【超】エネルギー | B
 wat | WAT | 基本水エネルギー | Basic Water Energy |  | 2024 | non-holo-greninja-silhouette-stamp
 
 @ chien-pao-ex-battle-master-deck | Chien-Pao ex Battle Master Deck (SVJP) | chien-pao-ex-battle-master-deck
+& https://bulbapedia.bulbagarden.net/wiki/Battle_Master_Decks_(TCG) | 1-19
 001 | 001/019 | オリジンパルキアV | Origin Forme Palkia V | 484 | 2024 | non-holo
 002 | 002/019 | オリジンパルキアVSTAR | Origin Forme Palkia VSTAR | 484 | 2024 | non-holo
 003 | 003/019 | かがやくゲッコウガ | Radiant Greninja | 658 | 2024 | holo
@@ -9559,6 +9599,7 @@ wat | WAT | 基本水エネルギー | Basic Water Energy |  | 2024 | non-holo-g
 019 | 019/019 | ビーチコート | Beach Court |  | 2024 | non-holo
 
 @ terastal-charizard-ex-battle-master-deck | Terastal Charizard ex Battle Master Deck (SVJL) | terastal-charizard-ex-battle-master-deck
+& https://bulbapedia.bulbagarden.net/wiki/Battle_Master_Decks_(TCG) | 1-21
 001 | 001/021 | ヒトカゲ | Charmander | 4 | 2024 | non-holo
 002 | 002/021 | リザード | Charmeleon | 5 | 2024 | non-holo
 003 | 003/021 | かがやくリザードン | Radiant Charizard | 6 | 2024 | holo
@@ -9816,6 +9857,7 @@ psy | PSY | 基本【超】エネルギー | Basic Psychic Energy |  | 2025 | pl
 wat | WAT | 基本【水】エネルギー | Basic Water Energy |  | 2025 | plain
 
 @ ex-starter-set-steven-s-beldum-metagross-ex | ex Starter Set Steven's Beldum & Metagross ex (SVOD) | ex-starter-set-steven-s-beldum-metagross-ex
+& https://bulbapedia.bulbagarden.net/wiki/Ex_Starter_Set_Steven's_Beldum_%26_Metagross_ex_(TCG) | 1-19
 001 | 001/018 | ダイゴのヤジロン | Steven's Baltoy | 343 | 2025 | non-holo
 002 | 002/018 | ダイゴのネンドール | Steven's Claydol | 344 | 2025 | non-holo
 003 | 003/018 | ダイゴのメレシー | Steven's Carbink | 703 | 2025 | non-holo
@@ -9839,6 +9881,7 @@ met | MET | 基本【鋼】エネルギー | Basic Metal Energy |  | 2025 | plai
 psy | PSY | 基本【超】エネルギー | Basic Psychic Energy |  | 2025 | plain
 
 @ marnie-s-morpeko-grimmsnarl-ex-starter-set-ex | Marnie's Morpeko & Grimmsnarl ex Starter Set ex (SVOM) | marnie-s-morpeko-grimmsnarl-ex-starter-set-ex
+& https://www.pokewiki.de/Starter_Set_ex_Mary_no_Morpeko_%26_Ohlonge_ex_(TCG) | 1-20
 001 | 001/019 | マリィのチョロネコ | Marnie's Purrloin | 509 | 2025 | non-holo
 002 | 002/019 | マリィのレパルダス | Marnie's Liepard | 510 | 2025 | non-holo
 003 | 003/019 | マリィのズルッグ | Marnie's Scraggy | 559 | 2025 | non-holo
@@ -9908,6 +9951,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 043 | 043/043 | プリズムエネルギー | Prism Energy |  | 2025 | non-holo
 
 @ mega-diancie-ex-starter-set-mega | Mega Diancie ex Starter Set MEGA (MBD) | mega-diancie-ex-starter-set-mega
+& https://www.pokewiki.de/Starter_Set_MEGA_Mega_Diancie_ex_(TCG) | 1-22
 001 | 001/021 | ブルー | Snubbull | 209 | 2025 | non-holo
 002 | 002/021 | グランブル | Granbull | 210 | 2025 | non-holo
 003 | 003/021 | クレセリア | Cresselia | 488 | 2025 | non-holo
@@ -9932,6 +9976,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 022 | 022/021 | メロエッタ | Meloetta | 648 | 2025 | holo
 
 @ start-deck-100-battle-collection-corociao-version | Start Deck 100 Battle Collection CoroCiao Version (MP1) | start-deck-100-battle-collection-corociao-version
+& https://bulbapedia.bulbagarden.net/wiki/Start_Deck_100_Battle_Collection_CoroCiao_Version_(TCG) | 1-23
 001 | 001/023 |  | Durant | 632 | 2025 | non-holo
 002 | 002/023 |  | Virizion | 640 | 2025 | non-holo
 003 | 003/023 |  | Sprigatito | 906 | 2025 | non-holo
@@ -9957,6 +10002,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 023 | 023/023 |  | Lillie's Determination |  | 2025 | non-holo
 
 @ eevee-ex-starter-set-ex | Eevee ex Starter Set ex (MEE) | eevee-ex-starter-set-ex
+& https://bulbapedia.bulbagarden.net/wiki/Ex_Starter_Sets_2026_(TCG) | 1-20
 001 | 001/019 | サンダース | Jolteon | 135 | 2026 | non-holo
 002 | 002/019 | ロトム | Rotom | 479 | 2026 | non-holo
 003 | 003/019 | パモ | Pawmi | 921 | 2026 | non-holo
@@ -9979,6 +10025,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 020 | 020/019 | イーブイ | Eevee | 133 | 2026 | holo
 
 @ sprigatito-meowscarada-ex-starter-set-ex | Sprigatito & Meowscarada ex Starter Set ex (MEM) | sprigatito-meowscarada-ex-starter-set-ex
+& https://bulbapedia.bulbagarden.net/wiki/Ex_Starter_Sets_2026_(TCG) | 1-18
 001 | 001/017 | シェイミ | Shaymin | 492 | 2026 | non-holo
 002 | 002/017 | ビリジオン | Virizion | 640 | 2026 | non-holo
 003 | 003/017 | ニャオハ | Sprigatito | 906 | 2026 | non-holo
@@ -9999,6 +10046,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 018 | 018/017 | ニャオハ | Sprigatito | 906 | 2026 | holo
 
 @ zorua-zoroark-ex-starter-set-ex | Zorua & Zoroark ex Starter Set ex (MEZ) | zorua-zoroark-ex-starter-set-ex
+& https://bulbapedia.bulbagarden.net/wiki/Ex_Starter_Sets_2026_(TCG) | 1-20
 001 | 001/019 | キバニア | Carvanha | 318 | 2026 | non-holo
 002 | 002/019 | サメハダー | Sharpedo | 319 | 2026 | non-holo
 003 | 003/019 | ダークライ | Darkrai | 491 | 2026 | non-holo
@@ -10021,6 +10069,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 020 | 020/019 | ゾロア | Zorua | 570 | 2026 | holo
 
 @ special-deck-set-mega | Special Deck Set MEGA (MG) | special-deck-set-mega
+& https://www.pokewiki.de/Special_Deck_Set_MEGA_Mega_Ordile_%E2%80%A2_Mega_Kairyu_%E2%80%A2_Mega_Gangar_(TCG) | 1-38
 001 | 001/038 | ワニノコ | Totodile | 158 | 2026 | non-holo
 001+holo | 001/038 | ワニノコ | Totodile | 158 | 2026 | holo
 002 | 002/038 | アリゲイツ | Croconaw | 159 | 2026 | non-holo
@@ -10184,6 +10233,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 114 | 114/078 | メガルカリオZex | Mega Lucario Z ex | 448 | 2026 | plain
 
 @ charizard-vmax-starter-set | Charizard VMAX Starter Set (SC) | charizard-vmax-starter-set
+& https://www.pokewiki.de/Starter_Set_VMAX_Lizardon_(TCG) | 1-21
 001 | 001/021 | リザードンV | Charizard V | 6 | 2020 | holo
 002 | 002/021 | リザードンVMAX | Charizard VMAX | 6 | 2020 | holo
 003 | 003/021 | ビクティニ | Victini | 494 | 2020 | non-holo
@@ -10253,6 +10303,7 @@ dar | DAR | 基本【悪】エネルギー | Basic Darkness Energy |  | 2025 | p
 metal-energy |  | 基本鋼エネルギー | Metal Energy |  | 2014 | non-holo
 
 @ steelix-constructed-standard-deck | Steelix Constructed Standard Deck (L2) | steelix-constructed-standard-deck
+& https://bulbapedia.bulbagarden.net/wiki/Steelix_Constructed_Standard_Deck_(TCG) | 1-19
 001 | 001/019 | ストライク | Scyther | 123 | 2010 | unlimited-non-holo
 001+first-edition-non-holo | 001/019 | ストライク | Scyther | 123 | 2010 | first-edition-non-holo
 002 | 002/019 | カイロス | Pinsir | 127 | 2010 | unlimited-non-holo
@@ -10295,6 +10346,7 @@ metal-energy |  | 基本鋼エネルギー | Metal Energy |  | 2014 | non-holo
 019+first-edition-non-holo | 019/019 | 特殊鋼エネルギー | Metal Energy |  | 2010 | first-edition-non-holo
 
 @ tyranitar-constructed-standard-deck | Tyranitar Constructed Standard Deck (L2) | tyranitar-constructed-standard-deck
+& https://bulbapedia.bulbagarden.net/wiki/Tyranitar_Constructed_Standard_Deck_(TCG) | 1-19
 001 | 001/019 | サワムラー | Hitmonlee | 106 | 2010 | unlimited-non-holo
 001+first-edition-non-holo | 001/019 | サワムラー | Hitmonlee | 106 | 2010 | first-edition-non-holo
 002 | 002/019 | エビワラー | Hitmonchan | 107 | 2010 | unlimited-non-holo
