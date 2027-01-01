@@ -1,6 +1,6 @@
 // The search, collection, wishlist and binder pages. index.html calls Library(...) once the catalogue has loaded.
 const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) => {
-  // host lets another page reuse these screens: pic(name), listings, sheet(id or null), share(id), where, removed and backup. Left out, everything works as in the app on a computer.
+  // host lets another page reuse these screens: pic(name), all() (resolves once the whole catalogue is there), listings, sheet(id or null), share(id), where, removed and backup. Left out, everything works as in the app on a computer.
   let sets = [], items = [], byId = new Map(), names = [], kinds = [], profs = [], P = null, shown = 60, open = null, page = 0, moving = null, picked = null, undo = null, C = null, several = false, chosen = new Set(), match = null, imp = null
   const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-'), n = x => x.toLocaleString('en-US'), many = (c, w, ws = w + 's') => `${n(c)} ${c === 1 ? w : ws}`
   const opt = (v, t, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(t)}</option>`, val = i => $(i).value.trim()
@@ -420,7 +420,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   // Matches every row of m, stopping now and then so the page stays usable. False when a newer list or profile took its place.
   let judging = null
   async function judge(m) {
-    const me = judging = {}, who = P, wait = $('i-wait'); if (wait) wait.textContent = 'Reading the list…'; await breath()
+    const me = judging = {}, who = P, wait = $('i-wait'); if (wait) wait.textContent = 'Reading the list…'; await breath(); await host.all?.()        // the whole catalogue, or its cards would come out as not found
     const f = matching(), recs = Core.records(m.head ? m.rows.slice(1) : m.rows, m.map, { today: today(), list: m.list }), out = [], owns = new Map(Object.entries(P.custom || {}).reverse().map(x => [Core.norm(x[1].title), x])); let t = performance.now()
     const one = rec => { const m = f(rec), id = m.state === 'sure' && m.options[0].id, own = owns.get(Core.norm(rec.name)), dup = id && (P.owned[id] || rec.list === 'wanted' && P.wanted[id]); return own && !id ? { rec, state: 'have', options: [ownItem(...own)], pick: '' } : { rec, ...m, state: dup ? 'have' : m.state, pick: id && !dup ? id : '' } }
     for (const rec of recs) { out.push(one(rec)); if (performance.now() - t > 80) { if (wait) wait.textContent = `Matched ${n(out.length)} of ${n(recs.length)} rows…`; await breath(); if (judging !== me || P.id !== who.id) return false; t = performance.now() } }
@@ -552,7 +552,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     async add(c) {
       const more = await steps(c, items.length)
       sets = c.sets; C = c; items = items.concat(more); for (const i of more) { byId.set(i.id, i); if (c.display?.[i.id]) i.display = c.display[i.id] } match = lines.all = PRESETS.all = null
-      const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName); if (view === 'search') results(); else if (document.querySelector('dialog[open]')) { behind = true; if ($('sheet').open && !typing) sheetDraw() } else if (!typing) draw(); else if ($(view + '-out')) view === 'mine' ? mineOut() : wishOut()
+      const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName); if (view === 'search') results(); else if (document.querySelector('dialog[open]')) { behind = true; if ($('sheet').open && !typing && more.some(i => i.id === sheetId)) sheetDraw() } else if (view === 'import' && !imp) { /* left as it is: a file may be being picked, or a list just pasted */ } else if (!typing) draw(); else if ($(view + '-out')) view === 'mine' ? mineOut() : wishOut()
     },
     review: (profile, id, make) => inTurn(async () => take(await call('/api/review', { ...make(profs.find(x => x.id === profile)?.reviews?.[id]), profile, id }))), save, toast,
     reload
