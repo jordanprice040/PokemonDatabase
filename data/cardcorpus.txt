@@ -10383,3 +10383,112 @@ no-502+holo-champion-champions-league-2026-aichi-may-stamp |  | 勝利のしる�
 no-502+holo-champion-champions-league-2026-fukuoka-stamp |  | 勝利のしるし | Victory Symbol |  |  | holo-champion-champions-league-2026-fukuoka-stamp | Champions League 2026 Fukuoka |  | The Mega Evolution-era print of Victory Symbol, the trophy card of Japan's Champions League, which had been awarded since 2023.
 no-502+holo-champion-champions-league-2026-osaka-stamp |  | 勝利のしるし | Victory Symbol |  |  | holo-champion-champions-league-2026-osaka-stamp | Champions League 2026 Osaka |  | The Mega Evolution-era print of Victory Symbol, the trophy card of Japan's Champions League, which had been awarded since 2023.
 no-502+holo-champion-champions-league-2026-yokohama-stamp |  | 勝利のしるし | Victory Symbol |  |  | holo-champion-champions-league-2026-yokohama-stamp | Champions League 2026 Yokohama |  | The Mega Evolution-era print of Victory Symbol, the trophy card of Japan's Champions League, which had been awarded since 2023.
+
+@ ADV1 | 拡張パック (ADV1) | adv-expansion-pack
+darkness-energy |  | 悪エネルギー | Darkness Energy |  | 2003 | plain
+metal-energy |  | 鋼エネルギー | Metal Energy |  | 2003 | plain
+
+@ VS1 | ポケモンカード★VS (VS1) | pokemon-vs
+142 | 142/141 | R団のバンギラス | Rocket's Tyranitar | 248 | 2001 | first-edition-holo
+
+@ web1 | ポケモンカード★web (web1) | pokemon-web
+039 | 039/048 | ロケット団のニャース | Team Rocket's Meowth | 52 | 2001 | unlimited-non-holo
+039+first-edition-non-holo | 039/048 | ロケット団のニャース | Team Rocket's Meowth | 52 | 2001 | first-edition-non-holo
+
+@ XY7 | バンデットリング (XY7) | bandit-ring
+094 | 094/081 | ゲンシグラードンEX | Primal Groudon-EX | 383 | 2015 | first-edition-holo
+094+unlimited-holo | 094/081 | ゲンシグラードンEX | Primal Groudon-EX | 383 | 2015 | unlimited-holo
+095 | 095/081 | MレックウザEX | M Rayquaza-EX | 384 | 2015 | first-edition-holo
+095+unlimited-holo | 095/081 | MレックウザEX | M Rayquaza-EX | 384 | 2015 | unlimited-holo
+096 | 096/081 | エネルギー回収 | Energy Retrieval |  | 2015 | first-edition-holo
+096+unlimited-holo | 096/081 | エネルギー回収 | Energy Retrieval |  | 2015 | unlimited-holo
+097 | 097/081 | トレーナーズポスト | Trainers' Mail |  | 2015 | first-edition-holo
+097+unlimited-holo | 097/081 | トレーナーズポスト | Trainers' Mail |  | 2015 | unlimited-holo
+
+@ SM1p | サン＆ムーン (SM1p) | enhanced-expansion-pack-sun-moon
+069 | 069/051 | 基本【草】エネルギー | Grass Energy |  | 2017 | holo
+070 | 070/051 | 基本炎エネルギー | Fire Energy |  | 2017 | holo
+071 | 071/051 | 基本超エネルギー | Psychic Energy |  | 2017 | holo
+072 | 072/051 | 基本鋼エネルギー | Metal Energy |  | 2017 | holo
+073 | 073/051 | 基本【妖】エネルギー | Fairy Energy |  | 2017 | holo
+
+@ SM2p | 新たなる試練の向こう (SM2p) | facing-a-new-trial
+066 | 066/049 | 基本【悪】エネルギー | Darkness Energy |  | 2017 | holo
+
+@ SM2K | キミを待つ島々 (SM2K) | islands-await-you
+062 | 062/050 | 基本【雷】エネルギー | Lightning Energy |  | 2017 | holo
+
+@ SM4A | 超次元の暴獣 (SM4A) | ultradimensional-beasts
+062 | 062/050 | 基本【水】エネルギー | Water Energy |  | 2017 | holo
+
+@ S2 | 反逆クラッシュ (S2) | rebellion-crash
+106 | 106/096 | ボスの指令 | Boss's Orders |  | 2020 | holo
+107 | 107/096 | ストリンダーVMAX | Toxtricity VMAX | 849 | 2020 | holo
+108 | 108/096 | ドラパルトVMAX | Dragapult VMAX | 887 | 2020 | holo
+109 | 109/096 | カラマネロVMAX | Malamar VMAX | 687 | 2020 | holo
+110 | 110/096 | ダイオウドウVMAX | Copperajah VMAX | 879 | 2020 | holo
+111 | 111/096 | オリーヴ | Oleana |  | 2020 | holo
+112 | 112/096 | ボスの指令 | Boss's Orders |  | 2020 | holo
+113 | 113/096 | ガラル ニャイキング | Galarian Perrserker | 863 | 2020 | holo
+114 | 114/096 | 回収ネット | Scoop Up Net |  | 2020 | holo
+115 | 115/096 | ツールスクラッパー | Tool Scrapper |  | 2020 | holo
+
+@ S4a | シャイニースターV (S4a) | shiny-star-v
+327 | 327/190 | ムゲンダイナV | Eternatus V | 890 | 2020 | holo
+328 | 328/190 | ムゲンダイナVMAX | Eternatus VMAX | 890 | 2020 | holo
+329 | 329/190 | ザシアンV | Zacian V | 888 | 2020 | holo
+330 | 330/190 | ザマゼンタV | Zamazenta V | 889 | 2020 | holo
+
+@ S5a | 双璧のファイター (S5a) | matchless-fighters
+096 | 096/070 | 基本【闘】エネルギー | Fighting Energy |  | 2021 | holo
+
+@ S7R | 蒼空ストリーム (S7R) | blue-sky-stream
+090 | 090/067 | 基本【雷】エネルギー | Lightning Energy |  | 2021 | holo
+
+@ S8a | 25th アニバーサリーコレクション (S8a) | 25th-anniversary-collection
+026 | 026/028 | ピカチュウV-UNION | Pikachu V-UNION | 25 | 2021 | holo-25th-anniversary-stamp
+027 | 027/028 | ピカチュウV-UNION | Pikachu V-UNION | 25 | 2021 | holo
+028 | 028/028 | ピカチュウV-UNION | Pikachu V-UNION | 25 | 2021 | holo
+030 | 030/028 | ミュウ | Mew | 151 | 2021 | holo-25th-anniversary-stamp
+
+@ S12a | VSTARユニバース (S12a) | vstar-universe
+251 | 251/172 | 基本草エネルギー | Grass Energy |  | 2022 | holo
+252 | 252/172 | 基本炎エネルギー | Fire Energy |  | 2022 | holo
+253 | 253/172 | 基本水エネルギー | Water Energy |  | 2022 | holo
+254 | 254/172 | 基本雷エネルギー | Lightning Energy |  | 2022 | holo
+
+@ SN | SN | start-deck-100-corocoro-comic-version
+lig | LIG | 基本雷エネルギー | Lightning Energy |  | 2022 | holo
+
+@ WCS23 | ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」 (WCS23) | 2023-pokemon-world-championships-yokohama-deck-pikachu
+002 | 002/030 | コイル | Magnemite | 81 | 2023 | holo
+003 | 003/030 | パモ | Pawmi | 921 | 2023 | holo
+004 | 004/030 | パモット | Pawmo | 922 | 2023 | holo
+005 | 005/030 | パーモット | Pawmot | 923 | 2023 | holo
+006 | 006/030 | ズピカ | Tadbulb | 938 | 2023 | holo
+007 | 007/030 | カイデン | Wattrel | 940 | 2023 | holo
+008 | 008/030 | タイカイデン | Kilowattrel | 941 | 2023 | holo
+009 | 009/030 | ミライドン | Miraidon | 1008 | 2023 | holo
+010 | 010/030 | マンキー | Mankey | 56 | 2023 | holo
+011 | 011/030 | オコリザル | Primeape | 57 | 2023 | holo
+012 | 012/030 | コノヨザル | Annihilape | 979 | 2023 | holo
+013 | 013/030 | コライドン | Koraidon | 1007 | 2023 | holo
+014 | 014/030 | イキリンコ | Squawkabilly | 931 | 2023 | holo
+015 | 015/030 | モトトカゲ | Cyclizar | 967 | 2023 | holo
+016 | 016/030 | エネルギー回収 | Energy Retrieval |  | 2023 | holo
+017 | 017/030 | エネルギー転送 | Energy Search |  | 2023 | holo
+018 | 018/030 | スーパーボール | Great Ball |  | 2023 | holo
+019 | 019/030 | ハイパーボール | Ultra Ball |  | 2023 | holo
+020 | 020/030 | ポケモンいれかえ | Switch |  | 2023 | holo
+021 | 021/030 | ポケモンキャッチャー | Pokémon Catcher |  | 2023 | holo
+022 | 022/030 | 学習装置 | Exp. Share |  | 2023 | holo
+023 | 023/030 | キハダ | Dendra |  | 2023 | holo
+024 | 024/030 | ジニア | Jacq |  | 2023 | holo
+025 | 025/030 | ジャッジマン | Judge |  | 2023 | holo
+026 | 026/030 | たんぱんこぞう | Youngster |  | 2023 | holo
+027 | 027/030 | ネモ | Nemona |  | 2023 | holo
+028 | 028/030 | ネモ | Nemona |  | 2023 | holo
+029 | 029/030 | 博士の研究 | Professor's Research |  | 2023 | holo
+030 | 030/030 | 博士の研究 | Professor's Research |  | 2023 | holo
+fig | FIG |  | Basic Fighting Energy |  | 2023 | holo
+lig | LIG |  | Basic Lightning Energy |  | 2023 | holo

@@ -54,6 +54,23 @@ DECKS = """cerulean-city-gym-deck pewter-city-gym-deck celadon-city-gym-deck ver
         grimmsnarl-vmax-starter-set dialga-ex-aegislash-ex-hyper-metal-chain-deck steelix-constructed-standard-deck tyranitar-constructed-standard-deck""".split()
 # Sets another list has most of: only the numbers it lacks, under the set name already used there.
 REST = {"sword-shield-promos": ("S-P", "S-P"), "scarlet-violet-promos": ("SV-P", "スカーレット&バイオレット プロモカード (SV-P)"), "mega-evolution-promos": ("M-P", "メガ プロモカード (M-P)")}
+# Cards that the other lists leave out of a set they cover (the first set's Charizard is in catalog.json): its name for the set -> our set name, and its ids for the cards ("001-": all after 001).
+MISSING = {"adv-expansion-pack": ("ADV1", "拡張パック (ADV1)", "darkness-energy metal-energy"),
+           "pokemon-vs": ("VS1", "ポケモンカード★VS (VS1)", "142"),
+           "pokemon-web": ("web1", "ポケモンカード★web (web1)", "039"),
+           "bandit-ring": ("XY7", "バンデットリング (XY7)", "094 095 096 097"),
+           "enhanced-expansion-pack-sun-moon": ("SM1p", "サン＆ムーン (SM1p)", "069 070 071 072 073"),
+           "facing-a-new-trial": ("SM2p", "新たなる試練の向こう (SM2p)", "066"),
+           "islands-await-you": ("SM2K", "キミを待つ島々 (SM2K)", "062"),
+           "ultradimensional-beasts": ("SM4A", "超次元の暴獣 (SM4A)", "062"),
+           "rebellion-crash": ("S2", "反逆クラッシュ (S2)", "106 107 108 109 110 111 112 113 114 115"),
+           "shiny-star-v": ("S4a", "シャイニースターV (S4a)", "327 328 329 330"),
+           "matchless-fighters": ("S5a", "双璧のファイター (S5a)", "096"),
+           "blue-sky-stream": ("S7R", "蒼空ストリーム (S7R)", "090"),
+           "25th-anniversary-collection": ("S8a", "25th アニバーサリーコレクション (S8a)", "026 027 028 030"),
+           "vstar-universe": ("S12a", "VSTARユニバース (S12a)", "251 252 253 254"),
+           "start-deck-100-corocoro-comic-version": ("SN", "SN", "lig"),
+           "2023-pokemon-world-championships-yokohama-deck-pikachu": ("WCS23", "ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」 (WCS23)", "001-")}
 HAVE = {("miscellaneous-promos", "ancient-mew", "cosmos-holo")}         # already in tcg.txt
 # Lists elsewhere that give the same names for the same numbers, compared on 1 January 2027.
 SEREBII, POKEWIKI, BULBAPEDIA = "https://www.serebii.net/card/{}/", "https://www.pokewiki.de/{}_(TCG)", "https://bulbapedia.bulbagarden.net/wiki/{}_(TCG)"
@@ -81,12 +98,13 @@ def first(text: str) -> str:
     return re.split(r"(?<=[^.\s]{3}[.!?])\s+(?=[A-Z])", text.strip().replace("\n", " "))[0].replace("|", "/")
 
 
-def lines(folder: Path, name: str, sid: str, label: str | None, have: set[str]) -> list[str]:
+def lines(folder: Path, name: str, sid: str, label: str | None, have: set[str], only: str = "") -> list[str]:
     d = json.loads((folder / f"v1/sets/japanese/{name}.json").read_text(encoding="utf-8")); en, ja = d["englishName"], d["name"]
     if name in DECKS and d.get("code"): label = f"{en} ({d['code']})"
     label = label or (f"{en} ({sid})" if sid != name else f"{en} ({ja})" if re.search("[ぁ-ヿ一-鿿]", ja) else en)
     out = [f"@ {sid} | {label} | {name}", *(f"& {u} | {n}" for u, n in CHECKED.get(sid, []))]; rows, who = [], []
     for c in d["cards"]:
+        if only and not (c["id"] > only[:-1] if only.endswith("-") else c["id"] in only.split()): continue
         no = (c.get("number") or {}).get("printed") or ""; text = (c.get("description") or {}).get("text", "")
         dexno = no.startswith("No. ") and int(no[4:]) in [s["id"] for s in c.get("species") or []]
         if no.startswith("No. ") or not re.search(r"\d|^[A-Z]{3}$", no): no = ""          # a Pokédex number, or a place in the list
@@ -124,6 +142,7 @@ def main(folder: Path, out: Path) -> None:
     for name, sid in SETS.items(): text += lines(folder, name, sid or name, None, set())
     for name in DECKS: text += lines(folder, name, name, None, set())
     for name, (sid, label) in REST.items(): text += lines(folder, name, sid, label, have[sid])
+    for name, (sid, label, only) in MISSING.items(): text += lines(folder, name, sid, label, set(), only)
     old = {c.id for c in cardcorpus(out)} if out.exists() else set(); new = out.with_suffix(".new"); new.write_text("\n".join(text), encoding="utf-8")
     ids = [c.id for c in cardcorpus(new)]; gone = old - set(ids)
     if gone or len(ids) != len(set(ids)): raise SystemExit(f"Refused: {len(gone)} ids would be lost ({sorted(gone)[:5]}), {len(ids) - len(set(ids))} doubled. See {new}.")
