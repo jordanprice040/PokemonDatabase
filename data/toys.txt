@@ -8666,4 +8666,120 @@ list order
 = maker Re-Ment; product Floral Cup Collection 2; set_name Floral Cup Collection 2; year 2019
 list order
 1: Pikachu, Cleffa/Togepi, Ninetales, Bellossom, Piplup, Zorua
+
+@ remmansion2 | figure | https://news.denfaminicogamer.jp/news/240909i | Re-Ment Midnight Mansion 2
+= maker Re-Ment; product Midnight Mansion 2; set_name Midnight Mansion 2; year 2024
+& https://www.toy-people.com/jp/?p=90439 | name; set_name; year; maker | 1-4
+list order
+1: Eevee/Greavard, Litwick, Misdreavus, Mimikyu
+
+@ remswing1 | figure | https://www.toy-people.com/?p=58856 | Re-Ment Swing Vignette Collection
+= maker Re-Ment; product Swing Vignette Collection; set_name Swing Vignette Collection; year 2021
+list order
+1: Pikachu/Butterfree, Charizard, Drifloon/Mimikyu, Flygon, Chandelure, Mew
+
+@ remnakayoshi1 | figure | https://www.famitsu.com/news/202106/30225472.html | Re-Ment Nakayoshi Tree
+= maker Re-Ment; product Nakayoshi Tree; set_name Nakayoshi Tree; year 2021
+list order
+1: Pikachu/Pichu, Starly, Wooloo/Mareep, Rowlet, Goomy/Ditto, Piplup
+
+@ remdreaming3 | figure | https://nintendowire.com/news/2021/05/10/re-ment-releasing-pokemon-pocket-bonsai-and-dreaming-case-3-figures-this-august/ | Re-Ment Dreaming Case 3
+= maker Re-Ment; product Dreaming Case 3; set_name Dreaming Case 3; year 2021
+list order
+1: Pikachu, Alolan Vulpix, Galarian Ponyta, Alcremie, Minccino, Whimsicott
+
+@ rempetiteseason | figure | https://www.famitsu.com/news/202106/16223933.html | Re-Ment Petite Fleur Seasonal Flowers
+= maker Re-Ment; product Petite Fleur Seasonal Flowers; set_name Petite Fleur Seasonal Flowers; year 2021
+list order
+1: Pikachu/Cherrim, Bellossom, Mudkip, Lapras, Furret, Glaceon
+
+@ remjourney1 | figure | https://www.inside-games.jp/article/2026/10/05/188781.html | Re-Ment Journey with You! Anniversary, The Dawn of Adventure
+= maker Re-Ment; product Journey with You! Anniversary; set_name Journey with You! Anniversary: The Dawn of Adventure; year 2026
+list order
+1: Charmander/Squirtle/Bulbasaur, Cyndaquil/Totodile/Chikorita, Torchic/Mudkip/Treecko
+
+@ remstarrium1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Starrium_on_a_Starry_Night | Re-Ment Starrium on a Starry Night
+= maker Re-Ment; product Starrium on a Starry Night; set_name Starrium on a Starry Night; year 2020
+list order
+1: Pikachu, Lapras, Jirachi, Gardevoir, Umbreon, Espeon
+
+@ remforest3 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Forest_3 | Re-Ment Pokémon Forest 3
+= maker Re-Ment; product Pokémon Forest 3; set_name Pokémon Forest 3; year 2019
+list order
+1: Pikachu, Murkrow, Ditto/Cubone, Litwick/Pumpkaboo, Piplup/Shuppet, Mew, Paras/Abra, Gengar
+
+@ remforest5 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Forest_5 | Re-Ment Pokémon Forest 5
+= maker Re-Ment; product Pokémon Forest 5; set_name Pokémon Forest 5; year 2020
+list order
+1: Pikachu/Emolga, Cyndaquil, Vulpix, Pachirisu/Munchlax, Eevee, Greninja
+
+@ rempetite2 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Petite_Fleur_deux | Re-Ment Petite Fleur deux
+= maker Re-Ment; product Petite Fleur deux; set_name Petite Fleur deux; year 2019
+list order
+1: Pikachu/Pichu, Vulpix, Mew, Dragonair, Shaymin, Umbreon
+
+@ rempittori1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Pittori_Collection | Re-Ment Pittori Collection
+= maker Re-Ment; product Pittori Collection; set_name Pittori Collection; year 2019
+list order
+1: Pikachu, Eevee, Rowlet, Ditto, Slowpoke, Squirtle, Charmander, Mimikyu
+
+@ remsteps2 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Pok%C3%A9mon%27s_Steps_2 | Re-Ment Pokémon's Steps 2
+= maker Re-Ment; product Pokémon's Steps 2; set_name Pokémon's Steps 2; year 2019
+list order
+1: Pikachu, Charmander, Wooper/Ditto, Larvitar, Rockruff, Umbreon
+
+@ remsteps1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Pok%C3%A9mon%27s_Steps | Re-Ment Pokémon's Steps
+= maker Re-Ment; product Pokémon's Steps; set_name Pokémon's Steps; year 2019
+list order
+1: Pikachu, Eevee, Piplup, Pichu/Cleffa, Rowlet, Espeon
+
+@ remutatane | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Utatane_Basket | Re-Ment Utatane Basket
+= maker Re-Ment; product Utatane Basket; set_name Utatane Basket; year 2020
+list order
+1: Pikachu, Bulbasaur, Alolan Vulpix, Pichu, Jigglypuff, Vileplume
+
+@ remcord3 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Cord_Keeper!_3 | Re-Ment Cord Keeper! 3
+= maker Re-Ment; product Cord Keeper! 3; set_name Cord Keeper! 3; year 2019
+list order
+1: Pikachu, Metapod, Alolan Vulpix, Bewear, Charmander, Swablu, Lotad, Dedenne
+
+@ remdesksocute | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Desktop_Figure_-so_cute- | Re-Ment Desktop Figure -so cute-
+= maker Re-Ment; product Desktop Figure -so cute-; set_name Desktop Figure -so cute-; year 2019
+list order
+1: Pikachu (sticky note stand), Marill (tray), Vulpix (memo stand), Slowbro (glasses stand), Sylveon (pen stand), Plusle/Minun (memo stand), Whimsicott (stamp stand), Mew (tray)
+
+@ remdesk3 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Desktop_Figure_3 | Re-Ment Desktop Figure 3
+= maker Re-Ment; product Desktop Figure 3; set_name Desktop Figure 3; year 2019
+list order
+1: Pikachu (clip holder), Ho-Oh (pen stand), Lugia (pen stand), Cyndaquil (card stand), Totodile (cord reel), Chikorita (stamp stand), Porygon (phone stand), Dragonite (rubber band holder)
+
+@ remterraalola2 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Sun_%26_Moon:_Terrarium_Collection_EX_Alola_2 | Re-Ment Terrarium Collection EX Alola 2
+= maker Re-Ment; product Terrarium Collection EX Alola 2; set_name Terrarium Collection EX Alola 2; year 2019
+list order
+1: Pikachu/Cosmog, Rowlet, Alolan Vulpix, Tsareena, Lycanroc (Dusk Form), Alolan Raichu
+
+@ remterraalola1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Sun_%26_Moon:_Terrarium_Collection_EX_Alola | Re-Ment Terrarium Collection EX Alola
+= maker Re-Ment; product Terrarium Collection EX Alola; set_name Terrarium Collection EX Alola; year 2018
+list order
+1: Pikachu/Rowlet, Litten, Popplio, Mimikyu, Alolan Vulpix, Bewear
+
+@ remdreaming1 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Dreaming_Case | Re-Ment Dreaming Case
+= maker Re-Ment; product Dreaming Case; set_name Dreaming Case; year 2018
+list order
+1: Eevee, Jolteon, Flareon, Vaporeon
+
+@ remquestcord | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Quest:_Cord_Keeper! | Re-Ment Pokémon Quest Cord Keeper!
+= maker Re-Ment; product Pokémon Quest Cord Keeper!; set_name Pokémon Quest Cord Keeper!; year 2018
+list order
+1: Pikachu, Eevee, Bulbasaur, Charmander, Squirtle, Magikarp, Slowpoke, Snorlax
+
+@ remeraser3 | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_BIG_Eraser_Figure_3_-_Johto_Let%27s_Go! | Re-Ment Big Eraser Figure 3, Johto Let's Go!
+= maker Re-Ment; product Big Eraser Figure 3; set_name Big Eraser Figure 3: Johto Let's Go!; year 2018
+list order
+1: Pikachu/Pichu, Skiploom/Hoppip, Cyndaquil, Corsola, Totodile, Slowpoke, Larvitar, Wooper
+
+@ remdiodesk | figure | https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon:_Diorama_Desktop_Figure | Re-Ment Diorama Desktop Figure
+= maker Re-Ment; product Diorama Desktop Figure; set_name Diorama Desktop Figure; year 2018
+list order
+1: Magikarp/Geodude, Psyduck, Squirtle, Butterfree/Caterpie, Dugtrio/Diglett, Pikachu, Bulbasaur/Oddish, Vulpix
 # Re-Ment end
