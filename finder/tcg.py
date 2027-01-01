@@ -91,3 +91,48 @@ def load(path: Path) -> list[Collectible]:
             f, words = _version(code) if code else ({}, ""); iid = re.sub(r"[^a-z0-9!?]+", "-", f"{stem}-{code}".lower()).strip("-")
             out.append(Collectible(iid, f"{shown}{'' if plain else ' ' + no}, {label}" + (f" ({words})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=(note + (MISNAMED if odd and not who and shown == name else "")).replace("  ", " ").strip()))
     return out
+
+
+CORPUS = "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/japanese/{}.json"
+FOIL = (("first edition ", "", "1st edition"), ("no rarity ", "", "no rarity symbol"), ("unlimited ", "", "unlimited"), ("non holo", "not holo", ""), ("mirror holo", "mirror holo", ""), ("mirage holo", "mirage holo", ""), ("reverse cosmos holo", "reverse holo, cosmos pattern", ""), ("reverse holo", "reverse holo", ""),
+        ("cosmos holo", "holo, cosmos pattern", ""), ("speckle holo", "holo, speckle pattern", ""), ("holo", "holo", ""), ("glossy", "glossy", ""))
+
+ODD = {"nintedo error": '"Nintedo" error', "tane text print": "たね spelled out", "ken sugimori illustrator error": "Ken Sugimori credited by mistake"}
+
+
+def _corpus_version(code: str) -> dict[str, str]:
+    """non-holo-battle-festa-2013-stamp -> its facts. "plain" says nothing about the finish, so it stays unknown."""
+    w = code.replace("-", " "); f: dict[str, str] = {}; printing = []
+    for start, finish, print_ in FOIL:
+        if (w + " ").startswith(start + ("" if start.endswith(" ") else " ")):
+            w = w[len(start):].strip()
+            if finish and "finish" not in f: f["finish"] = finish
+            if print_: printing.append(print_)
+    if w.endswith("jumbo"): f["size"] = "jumbo"; w = w[:-5].strip()
+    if w.endswith((" stamp", " logo")): f["marks"] = re.sub(r"\d(Nd|Rd|St|Th)\b", lambda m: m[0].lower(), w[:-5].title()).replace("Pokemon", "Pokémon").replace("Pokekyun", "PokéKyun").replace("Corocoro", "CoroCoro").replace("Xy Z", "XY&Z").replace("Champion ", "Champion, ").replace(" Place ", " place, ") + w[-5:]
+    elif w and w != "plain": printing.append(ODD.get(w, w))
+    if printing: f["printing"] = ", ".join(printing)
+    return f
+
+
+def cardcorpus(path: Path) -> list[Collectible]:
+    """Japanese promos and special cards from CardCorpus (see data/build_cardcorpus.py)."""
+    out, made, seconds = [], {}, []
+    for l in path.read_text(encoding="utf-8").splitlines():
+        if not l or l[0] == "#": continue
+        if l[0] == "@":
+            sid, label, name = l[2:].split(" | "); src = CORPUS.format(name); made, seconds = {}, []
+            base = {k: Fact(v, "documented", src) for k, v in (("product", "Pokémon Trading Card Game"), ("set_name", label), ("language", "Japanese"))}; continue
+        if l[0] == "&":
+            url, nos = l[2:].split(" | "); seconds.append((url, None if nos == "all" else {i for p in nos.split(", ") for a, _, b in [p.partition("-")] for i in range(int(a), int(b or a) + 1)})); continue
+        cid, no, ja, en, dex, year, code, where, which, says, lang, dexno = [x.strip() for x in (l + "|" * 11).split("|")][:12]
+        n = int(m[0]) if (m := re.match(r"\d+", no)) else None; also = tuple(u for u, nos in seconds if nos is None or n in nos)
+        def fact(v, also=()): return made.get((v, also)) or made.setdefault((v, also), Fact(v, "documented", src, list(also)))
+        who = [EN[int(d) - 1] for d in dex.split(",") if d and 0 < int(d) <= len(EN)] or characters(en); f = _corpus_version(code); facts = dict(base) | ({"year": fact(year)} if year else {})
+        if lang: facts["language"] = fact(lang)
+        if who: facts["character"] = fact(" & ".join(dict.fromkeys(who)), also)
+        if not dexno: facts["card_number"] = fact(no or "none printed", also if no else ())
+        given = where.split("; ")[0]; words = [x for x in ("" if no else given, lang, which, "" if no else year, *f.values()) if x]
+        note = f"Card facts from CardCorpus (CC BY 4.0). {says + ' ' if says else 'Given out: ' + where + '. ' if where else ''}{'' if no else 'Its only number is the Pokédex one. ' if dexno else 'The card prints no number of its own. '}"
+        out.append(Collectible(re.sub(r"[^a-z0-9]+", "-", f"tcg-ja-{sid}-{cid}".lower()).strip("-"), f"{en}{f' ({ja})' if ja else ''}{' ' + no if no else ''}, {label}" + (f" ({', '.join(words)})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=note.strip()))
+    return out
