@@ -8384,11 +8384,28 @@ list order
 list order
 1: Mimikyu plush (prize A) | Mimikyu trinket box figure (prize B) | Mimikyu plush, Last One version (Last One prize)
 
+@ kujimimikyu20 | plush | https://www.famitsu.com/news/202009/14205706.html | Ichiban Kuji lottery prize, Mimikyu's Antique & Tea,
+= product Ichiban Kuji; set_name Mimikyu's Antique & Tea; year 2020; language Japanese; maker Bandai Spirits
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Mimikyu pocket watch (prize A) | Mimikyu plush (prize B) | Mimikyu disguise plush (Last One prize)
+
+@ kujimimikyu22 | plush | https://www.inside-games.jp/article/2022/09/05/140231.html | Ichiban Kuji lottery prize, Mimikyu's Cafe Time,
+= product Ichiban Kuji; set_name Mimikyu's Cafe Time; year 2022; language Japanese; maker Bandai Spirits
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Mimikyu plush (prize A) | Mimikyu plush, Last One version (Last One prize)
+
+@ gachapokedexbw4 | capsule | https://dengekionline.com/elem/000/000/542/542664/ | Takara Tomy Arts capsule toy, 3D Pokédex Best Wishes 4,
+= product Takara Tomy Arts capsule toy; set_name 3D Pokédex Best Wishes 4; year 2012; language Japanese; maker Takara Tomy Arts
+list order
+1: Landorus (Therian Forme), Tornadus (Therian Forme), Thundurus (Therian Forme), Oshawott/Dewott/Samurott, Dratini/Dragonair/Dragonite, Dratini
+
 @ kujimasters26 | figure | https://www.inside-games.jp/article/2026/06/24/183502.html | Ichiban Kuji lottery prize, Pokémon Masters EX 7th Anniversary,
 = product Ichiban Kuji; set_name Pokémon Masters EX 7th Anniversary; year 2026; language Japanese; maker Bandai Spirits
 ? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
 list order
-1: Sygna Suit Red with Charizard panel (prize A) | Lillie (Anniversary 2021) with Lunala panel (prize B) | Lillie (Anniversary 2024) with Solgaleo panel (Last One prize)
+1: Sygna Suit Red with Charizard panel (prize A) | Lillie (Anniversary 2021) with Lunala panel (prize B) | Lillie (Anniversary 2024) with Solgaleo panel (Last One prize) | N plush-style mini figure (prize D) | Raihan plush-style mini figure (prize D) | Marnie plush-style mini figure (prize D)
 
 @ nfig26 | figure | https://www.inside-games.jp/article/2026/04/07/179599.html | Kawada n-fig figure,
 = product n-fig Pokémon; maker Kawada; year 2026; language Japanese
