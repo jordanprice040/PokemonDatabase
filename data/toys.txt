@@ -6057,6 +6057,7 @@ list order
 
 @ pcdolldated | plush | https://pokemoncatalogue.weebly.com/pcpokedoll.html | Pokémon Dolls plush, dated release,
 = maker The Pokémon Company; product Pokémon Dolls (plush); set_name dated releases
+& https://zephielcollectiondb.com/pokedoll-2004/ | name; product; year | 2
 ? One release each. The general Pokémon Dolls entry covers every release of that Pokémon.
 list order
 ~ year 2004
@@ -8144,3 +8145,70 @@ list order
 44: Groudon/Kyogre
 ~ set_name PAX East; year 2023
 45: Sprigatito
+
+@ plushplush | plush | https://zephielcollectiondb.com/plushplush/ | PlushPlush plush
+= maker The Pokémon Company; product PlushPlush; year 2001
+? Sold at Pokémon Centers. The line came before the Pokémon Dolls.
+list order
+1: Bulbasaur, Charmander, Squirtle, Pikachu, Clefairy, Oddish, Meowth, Psyduck, Poliwhirl, Gengar, Eevee, Chikorita, Cyndaquil, Totodile, Pichu, Wobbuffet, Porygon2, Larvitar, Celebi
+
+@ plushbadge | other | https://zephielcollectiondb.com/plushplush/ | PlushPlush can badge
+= maker The Pokémon Company; product PlushPlush can badges; year 2001
+? The set has 18. The source names these 12 and shows a few more.
+list order
+1: Bulbasaur, Charmander, Pikachu, Clefairy, Oddish, Meowth, Eevee, Cyndaquil, Totodile, Pichu, Larvitar, Celebi
+
+@ pcdoll02 | plush | https://zephielcollectiondb.com/pokedoll-2002/ | Pokémon Dolls plush, 2002 release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name 2002; year 2002
+? One release each; the source has 25 of 27. The general Pokémon Dolls entry covers every release of that Pokémon.
+list order
+1: Butterfree, Pikachu, Jigglypuff, Grimer, Magikarp, Mew, Noctowl, Pichu (tufty), Cleffa, Igglybuff, Togepi, Natu, Marill, Wooper, Espeon, Umbreon, Wobbuffet, Teddiursa, Corsola, Houndour, Phanpy, Smoochum, Elekid, Magby, Celebi
+
+@ pcdoll02dx | plush | https://zephielcollectiondb.com/pokedoll-2002/ | Pokémon Dolls DX plush, 2002 release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name DX 2002; year 2002
+list order
+1: Pikachu, Wobbuffet
+
+@ pcdoll02key | plush | https://zephielcollectiondb.com/pokedoll-2002/ | Pokémon Dolls plush keychain
+= maker The Pokémon Company; product Pokémon Dolls keychains; year 2002
+? The set has 6; the source has these 3.
+list order
+1: Pikachu, Cyndaquil, Porygon2
+
+@ pcdoll02strap | figure | https://zephielcollectiondb.com/pokedoll-2002/ | Pokémon Dolls figure strap
+= maker The Pokémon Company; product Pokémon Dolls straps; year 2002
+list order
+1: Pikachu
+
+@ pcdoll03 | plush | https://zephielcollectiondb.com/pokedoll-2003-2/ | Pokémon Dolls plush, 2003 release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name 2003; year 2003
+? The source's list is not complete.
+list order
+1: Torchic, Skitty, Plusle, Spinda (first spot pattern), Spinda (second spot pattern), Altaria, Absol
+
+@ pcdoll03key | figure | https://zephielcollectiondb.com/pokedoll-2003-2/ | Pokémon Dolls figure keychain
+= maker The Pokémon Company; product Pokémon Dolls keychains; year 2003
+list order
+1: Treecko, Mudkip
+
+@ pcdoll03tin | other | https://zephielcollectiondb.com/pokedoll-2003-2/ | Pokémon Dolls metal tin
+= maker The Pokémon Company; product Pokémon Dolls tin; year 2003
+? One tin with 15 Pokémon on it: Treecko, Torchic, Mudkip, Lotad, Gardevoir, Whismur, Skitty, Plusle, Minun, Gulpin, Wailord, Spinda, Altaria, Snorunt and Jirachi.
+list order
+1: Hoenn Pokémon
+
+@ pcdoll04 | plush | https://zephielcollectiondb.com/pokedoll-2004/ | Pokémon Dolls plush, 2004 release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name 2004; year 2004
+? The source's list is not complete.
+list order
+1: Sceptile, Blaziken, Corphish, Salamence, Metagross
+
+@ pcdoll04big | plush | https://zephielcollectiondb.com/pokedoll-2004/ | Pokémon Dolls oversize plush, 2004 release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name oversize 2004; year 2004
+list order
+1: Bulbasaur, Charmander, Squirtle, Treecko, Torchic, Jirachi
+
+@ pcdoll04dx | plush | https://zephielcollectiondb.com/pokedoll-2004/ | Pokémon Dolls DX plush, 2004 release,
+= maker The Pokémon Company; product Pokémon Dolls (plush); set_name DX 2004; year 2004
+list order
+1: Wailord
