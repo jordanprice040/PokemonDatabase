@@ -9,6 +9,9 @@ from finder.engine import Engine                        # noqa: E402
 from finder.schema import Collectible, Fact, load_all   # noqa: E402
 
 
+PAD = 150
+
+
 def art(seed):
     """A picture of its own inside a frame, title and footer that every card of the set has."""
     im = np.full((1000, 720, 3), 235, np.uint8); rng = np.random.default_rng(seed)
@@ -20,9 +23,11 @@ def art(seed):
     return im
 
 
-def photo(im, k=.8, turn=0):
+def photo(im, k=.8, turn=0, over=None):
+    """over: what lies on the card and reaches past its edge, as (picture, how much it covers), PAD pixels larger on every side."""
     bed = np.full((1200, 1000, 3), 45, np.uint8); M = cv2.getPerspectiveTransform(np.float32([[0, 0], [720, 0], [720, 1000], [0, 1000]]), np.float32([[130, 90], [850, 110], [870, 1105], [115, 1090]]) + np.float32([[turn, 0], [0, turn], [-turn, 0], [0, -turn]]))
     w = cv2.warpPerspective(im, M, (1000, 1200)); on = cv2.warpPerspective(np.full(im.shape[:2], 255, np.uint8), M, (1000, 1200)) > 0; bed[on] = (w[on] * k + 12).astype(np.uint8)
+    if over: f, a = (cv2.warpPerspective(x, M @ np.float32([[1, 0, -PAD], [0, 1, -PAD], [0, 0, 1]]), (1000, 1200)) for x in over); bed = (bed * (1 - a[..., None]) + (f * k + 12) * a[..., None]).astype(np.uint8)
     return cv2.imencode(".jpg", cv2.GaussianBlur(bed, (0, 0), .8))[1].tobytes()
 
 
@@ -108,17 +113,18 @@ def test_added_print_is_asked_about_and_the_place_is_named(one):
         r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "detail" in of(r)["unresolved"] and "lower" in of(r)["ask"]
 
 
-def finger(im, at=(150, 300), r=45, edge=0):
-    """A fingertip that comes in over the left edge: shaded at the sides, with a nail."""
-    m = np.zeros(im.shape[:2], np.uint8); cv2.line(m, (edge - 60, at[1] - 20), at, 255, 2 * r); d = cv2.distanceTransform(m, cv2.DIST_L2, 5); f = np.float32([140, 170, 225]) * (.72 + .28 * np.clip(d / r, 0, 1) ** .5)[..., None]
+def finger(at=(150, 300), r=45, start=None):
+    """A fingertip that comes in over the left edge, or from start: shaded at the sides, with a nail. It goes on outside the card."""
+    at, start = (at[0] + PAD, at[1] + PAD), (start[0] + PAD, start[1] + PAD) if start else (-60, at[1] + PAD - 20)
+    m = np.zeros((1000 + 2 * PAD, 720 + 2 * PAD), np.uint8); cv2.line(m, start, at, 255, 2 * r); d = cv2.distanceTransform(m, cv2.DIST_L2, 5); f = np.float32([140, 170, 225]) * (.72 + .28 * np.clip(d / r, 0, 1) ** .5)[..., None]
     nail = np.zeros_like(m); cv2.ellipse(nail, at, (r // 2, r // 3), 0, 0, 360, 255, -1); f[nail > 0] = f[nail > 0] * .85 + 45
-    a = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None] / 255.; return (im * (1 - a) + f * a).astype(np.uint8)
+    return f, cv2.GaussianBlur(m, (0, 0), 1.2).astype(np.float32) / 255
 
 
 @pytest.mark.parametrize("r", [45, 70])
 def test_a_second_photo_clears_a_finger_of_any_size(one, r):
     """The larger one used to be answered with "one card at a time"."""
-    a, b, same = photo(finger(art(1), r=r)), photo(art(1), .7, 40), photo(art(1), .7)
+    a, b, same = photo(art(1), over=finger(r=r)), photo(art(1), .7, 40), photo(art(1), .7)
     x = one().identify([a]); assert x["outcome"]["verdict"] == "insufficient" and "detail" in of(x)["unresolved"] and "nothing over the upper left" in of(x)["ask"]
     for shots in ([a, b], [b, a]): x = one().identify(shots); assert x["outcome"]["verdict"] == "probable" and any("Something covers" in f for f in of(x)["flags"])
     for shots in ([a, same], [same, a]): x = one().identify(shots); assert x["outcome"]["verdict"] == "insufficient" and "another angle" in of(x)["ask"]
@@ -130,6 +136,20 @@ def test_a_clean_photo_of_another_card_does_not_clear_a_real_difference(one):
     for im in (other, said):
         for shots in ([photo(im), photo(art(1), .7, 40)], [photo(art(1)), photo(im, .7, 40)]):
             r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "mixed" in of(r)["unresolved"] and "one card at a time" in of(r)["ask"]
+
+
+def test_a_finger_over_a_plain_part_is_still_a_finger(one, tmp_path):
+    """There only its colour gives it away, and the outer strip is left out of the colour check, so it seems to start inside the card."""
+    im = art(1); im[160:790, :480] = (120, 200, 140); cv2.imwrite(str(tmp_path / "a.png"), im); e = one()
+    for at, r in (((150, 300), 45), ((130, 500), 60)): assert e.identify([photo(im, over=finger(at, r)), photo(im, .7, 40)])["outcome"]["verdict"] == "probable"
+
+
+@pytest.mark.parametrize("box,colour", [((0, 370, 170, 460), (40, 85, 160)), ((0, 370, 170, 460), (160, 85, 40)), ((300, 860, 460, 1000), (140, 170, 225)), ((0, 500, 80, 570), (90, 120, 180))])
+def test_a_printed_stripe_at_the_edge_is_no_finger(one, box, colour):
+    """Found by Codex on 2027-01-01. It stops where the card does, so a clean photo of another card must not clear it."""
+    im = art(1); cv2.rectangle(im, box[:2], box[2:], colour, -1)
+    for shots in ([photo(im)], [photo(im), photo(art(1), turn=18)], [photo(art(1), turn=18), photo(im)], [photo(cv2.GaussianBlur(im, (0, 0), 11)), photo(art(1), turn=18)]):
+        assert one().identify(shots)["outcome"]["verdict"] == "insufficient"
 
 
 def test_a_photo_too_blurred_to_judge_names_the_card_and_asks_for_a_sharper_one(one):

@@ -258,6 +258,21 @@ class Held:
     seen: np.ndarray        # where there was something to compare
 
 
+def _comes_from_outside(p: Photo, reg: Registration, part, light) -> bool:
+    """Does this plain part go on past the card's edge? A finger does. A printed stripe stops where the card does, and so can't be told from a finger when the photo ends there too."""
+    h, w = part.shape; z = 24; to = np.float32([[.5, 0, z], [0, .5, z], [0, 0, 1]]) @ reg.M; size = (w + 2 * z, h + 2 * z); like = lambda a, b: np.linalg.norm(a - b) < 30 * light
+    im = cv2.GaussianBlur(cv2.warpPerspective(p.img, to, size, flags=cv2.INTER_AREA), (0, 0), 1.5).astype(np.float32); on = cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), to, size, flags=cv2.INTER_NEAREST) > 0
+    for turn in range(4):       # each edge in turn is the left one
+        a, i, o = np.rot90(part, turn), np.rot90(im, turn), np.rot90(on, turn); first = int(np.flatnonzero(a.any(0))[0])
+        if first > 36: continue         # the colour check leaves the outer strip out
+        at = np.flatnonzero(a[:, first:first + 8].any(1)); at = at[len(at) // 4:len(at) - len(at) // 4] + z; off = slice(z - 16, z - 5); tone = lambda rows, cols: np.median(i[rows, cols].reshape(-1, 3), 0)
+        if len(at) < 4 or o[at][:, off].mean() < .9: continue
+        wide = at[-1] - at[0] + 24; rows = np.r_[z:max(at[0] - wide, z), min(at[-1] + wide, len(a) + z):len(a) + z]; skin, beside = tone(at, slice(z + first + 2, z + first + 12)), tone(at, off)
+        # The same colour all the way from the part to outside the card, and not simply the colour of what the card lies on.
+        if len(rows) > 20 and like(skin, beside) and all(like(skin, tone(at, slice(x, x + 6))) for x in range(z + 2, z + first, 6)) and not like(beside, tone(rows, off)): return True
+    return False
+
+
 def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = None, skip=()) -> Held:
     """The whole front against the reference, one small window at a time, so that a shared frame can't make up for another picture.
 
@@ -302,9 +317,9 @@ def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = Non
     near = cv2.connectedComponents(cv2.dilate(other, np.ones((25, 25))))[1]; fingers, shines, bare = set(), set(), {}
     for n_ in range(1, num):
         x, y, a, b, _ = st[n_]; part = cv2.erode((lab == n_).astype(np.uint8), np.ones((5, 5))) > 0; part = part if part.any() else lab == n_; bare[n_] = np.median(rough[part]) / light, near[part][0]
-        if min(x - k, y - k, w - k - x - a, h - k - y - b) <= 6 and bare[n_][0] < 5: fingers.add(n_)        # it comes in over the edge, and has no print on it
+        if bare[n_][0] < 5 and _comes_from_outside(p, reg, lab == n_, light): fingers.add(n_)
         if np.percentile(lift[part], 10) > .05 and np.percentile(rest[part], 75) < 9 * light: shines.add(n_)       # every colour moved the same way towards white
-    reach = {bare[f][1] for f in fingers}; tops = {n_ for n_, (m, g) in bare.items() if g in reach and m < 10}       # the nail, or a tip that the middle of the finger doesn't join because it happens to match
+    beside = {bare[f][1] for f in fingers}; tops = {n_ for n_, (m, g) in bare.items() if g in beside and m < 10}       # the nail, or a tip that the middle of the finger doesn't join because it happens to match
     covers = fingers | shines | tops; cover = np.isin(lab, list(covers)) if covers else no
     print_, covers = ([int(st[n_][4]) for n_ in range(1, num) if (n_ in covers) == c] + [0] for c in (False, True))
     return Held(other > 0, cover, max(print_) / seen, max(covers) / seen, 1 - float((inside & ~blank).sum()) / whole, inside & ~blank)
