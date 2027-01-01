@@ -8250,6 +8250,10 @@ list order
 = product Bandai food toy; set_name Coo'nuts Pokémon 10; year 2025; language Japanese; maker Bandai
 1: Pikachu (fired up), Pikachu (teary), Pikachu (female), Eevee (smiling), Eevee (ouch), Eevee (female), Chikorita, Tepig, Totodile, Bulbasaur, Charmander, Squirtle, Lucario, Dragonite, Psyduck, Ditto
 
+@ misdo19 | figure | https://www.famitsu.com/news/201912/21189173.html | Mister Donut Kids Set finger puppet, December 2019,
+= product Mister Donut Kids Set finger puppet; set_name Mister Donut Kids Set, December 2019; year 2019; language Japanese
+1: Pikachu, Grookey, Scorbunny, Sobble
+
 @ suyafriend | plush | https://www.inside-games.jp/article/2023/11/30/150505.html | Takara Tomy Arts plush, Suyasuya Friend S,
 = product Takara Tomy Arts plush; set_name Suyasuya Friend; size S; year 2024; language Japanese; maker Takara Tomy Arts
 list order
@@ -9070,7 +9074,7 @@ list order
 @ gachakata7 | capsule | https://www.toy-people.com/jp/?p=97625 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 7,
 = product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 7; year 2025; language Japanese; maker Takara Tomy Arts
 list order
-1: Tatsugiri (Curly Form), Quaxly, Flutter Mane, Maushold
+1: Tatsugiri (Curly Form), Quaxly, Scream Tail, Tandemaus
 
 @ gachakata6 | capsule | https://www.toy-people.com/jp/?p=93199 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 6,
 = product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 6; year 2024; language Japanese; maker Takara Tomy Arts
@@ -9232,7 +9236,7 @@ list order
 @ gachagem13 | capsule | https://www.inside-games.jp/article/2026/08/23/186619.html | Bandai capsule toy, Gemries 13 Summer,
 = product Bandai capsule toy; set_name Gemries 13 Summer; year 2026; language Japanese; maker Bandai
 list order
-1: Popplio, Marill, Manaphy, Wugtrio
+1: Popplio, Marill, Manaphy, Wiglett
 
 @ gachapokecharm1 | capsule | https://www.inside-games.jp/article/2026/06/02/182274.html | Takara Tomy Arts capsule toy, Poké-Charm 30th anniversary logo mascot,
 = product Takara Tomy Arts capsule toy; set_name Poké-Charm 30th anniversary logo mascot; year 2026; language Japanese; maker Takara Tomy Arts
@@ -9398,4 +9402,59 @@ list order
 = product Takara Tomy Arts capsule toy; set_name Everyone's Bubbly Mascot; year 2020; language Japanese; maker Takara Tomy Arts
 list order
 1: Pikachu, Squirtle, Minccino, Mudkip, Slowbro
+
+@ gachapetawater2 | capsule | https://www.inside-games.jp/article/2024/06/21/156665.html | Takara Tomy Arts capsule toy, Petanko Mascot Type:Water 2,
+= product Takara Tomy Arts capsule toy; set_name Petanko Mascot Type:Water 2; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Quaxly, Slowpoke, Poliwag, Chinchou, Staryu
+
+@ gachapukapuka | capsule | https://www.inside-games.jp/article/2024/07/10/157270.html | Pokémon Center capsule toy, Swimming!? Pokémon Floating Mascot Collection,
+= product Pokémon Center capsule toy; set_name Swimming!? Pokémon Floating Mascot Collection; year 2024; language Japanese; maker The Pokémon Company
+list order
+1: Pikachu, Wiglett, Clodsire, Marill, Eiscue, Piplup
+
+@ gachametamoncharm | capsule | https://www.inside-games.jp/article/2026/09/16/187794.html | Takara Tomy Arts capsule toy, Ditto Bad at Transforming, Charm Mascot,
+= product Takara Tomy Arts capsule toy; set_name Ditto Bad at Transforming, Charm Mascot; year 2026; language Japanese; maker Takara Tomy Arts
+list order
+1: Ditto, Ditto (as Pikachu), Ditto (as Bulbasaur), Ditto (as Charmander), Ditto (as Squirtle)
+
+@ gachaglow | capsule | https://www.inside-games.jp/article/2025/06/11/168281.html | Pokémon Center capsule toy, Glow in the Dark Figure Charm,
+= product Pokémon Center capsule toy; set_name Glow in the Dark Figure Charm; year 2025; language Japanese; maker The Pokémon Company
+list order
+1: Umbreon, Morelull, Meowth, Clefairy, Misdreavus
+
+@ gacharelax4 | capsule | https://www.inside-games.jp/article/2024/10/30/160965.html | Takara Tomy Arts capsule toy, Ouchi de! Relaxtion Mascot Part 4,
+= product Takara Tomy Arts capsule toy; set_name Ouchi de! Relaxtion Mascot Part 4; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Fuecoco, Gible, Pawmo, Mew
+
+@ gachakumi26raichu | capsule | https://www.inside-games.jp/article/2026/12/14/192657.html | Bandai capsule toy, Posable Kit, Mega Raichu X and Mega Raichu Y,
+= product Bandai capsule toy; set_name Posable Kit, Mega Raichu X and Mega Raichu Y; year 2026; language Japanese; maker Bandai
+list order
+1: Mega Raichu X, Mega Raichu Y
+
+@ gachanetsuke19 | capsule | https://www.famitsu.com/news/201910/14184689.html | Takara Tomy Arts capsule toy, Netsuke Mascot, New Adventure,
+= product Takara Tomy Arts capsule toy; set_name Netsuke Mascot, New Adventure; year 2019; language Japanese; maker Takara Tomy Arts
+list order
+1: Scorbunny, Sobble, Grookey, Pikachu, Snorlax
+
+@ gachaouen | capsule | https://www.famitsu.com/news/202005/24198261.html | Takara Tomy Arts capsule toy, Everyone's Cheering Mascot,
+= product Takara Tomy Arts capsule toy; set_name Everyone's Cheering Mascot; year 2020; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Piplup, Plusle, Minun, Chansey
+
+@ gachaochiba | capsule | https://www.famitsu.com/news/201909/08182460.html | Takara Tomy Arts capsule toy, Harahara Ochiba Asobi (playing with fallen leaves),
+= product Takara Tomy Arts capsule toy; set_name Harahara Ochiba Asobi (playing with fallen leaves); year 2019; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Whimsicott, Ditto, Stufful, Psyduck
+
+@ gachafacering | capsule | https://www.famitsu.com/news/202110/24236662.html | Takara Tomy Arts capsule toy, Face Ring Mascot,
+= product Takara Tomy Arts capsule toy; set_name Face Ring Mascot; year 2021; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Squirtle, Charmander, Bulbasaur, Snorlax
+
+@ gachawazatail | capsule | https://www.famitsu.com/news/202112/05240246.html | Takara Tomy Arts capsule toy, Waza Snap, Tail Whip,
+= product Takara Tomy Arts capsule toy; set_name Waza Snap, Tail Whip; year 2021; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Eevee, Squirtle, Yamper, Alolan Vulpix
 # Gacha end
