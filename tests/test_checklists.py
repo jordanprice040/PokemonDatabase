@@ -149,6 +149,21 @@ def test_official_cards_from_other_lists():
     assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")
 
 
+def test_japanese_decks_from_cardcorpus():
+    """Every deck or box whose cards print a total has all its numbers, and a 1st edition never leaves its other printing unnamed."""
+    import re
+    from finder.tcg import cardcorpus
+    sets: dict[str, list] = {}; c = cardcorpus(ROOT / "data/cardcorpus.txt")
+    for x in c: sets.setdefault(x.facts["set_name"].value, []).append(x)
+    decks = {k: v for k, v in sets.items() if re.search(r"Deck|Starter|Box|Kit|Aura Seeker", k) and "Promo" not in k and "25th Anniversary Creatures" not in k}; assert len(decks) > 150
+    for name, cards in decks.items():
+        printed = [m for x in cards if (m := re.match(r"(\d+)/(\d+)$", x.facts["card_number"].value if "card_number" in x.facts else ""))]
+        for total in {m[2] for m in printed}: assert {int(m[1]) for m in printed if m[2] == total} >= set(range(1, int(total) + 1)), name
+        both = {(x.title.split(", ")[0]) for x in cards if "1st edition" in x.title}
+        assert all("1st edition" in x.title or "unlimited" in x.title for x in cards if x.title.split(", ")[0] in both), name
+    assert next(x for x in c if x.id == "tcg-ja-aura-seeker-057").facts["card_number"].value == "057/078"
+
+
 def test_japanese_promos_from_cardcorpus():
     """cardcorpus.txt: whole number runs, places in a list are never given as card numbers, and no two titles are the same."""
     from finder.tcg import cardcorpus
