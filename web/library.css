@@ -74,3 +74,7 @@ body.papered>:not(#paper,#toast){display:none!important}#paper{color-scheme:ligh
 @container(max-width:104px){.tile span{display:none}}@container(max-width:84px){.tile small{-webkit-line-clamp:4}}
 @media(max-width:360px){h1{font-size:20px;gap:8px}.mark{width:26px;height:26px}header .in{column-gap:10px}#whoBtn{max-width:40vw}.sheet{grid-template-columns:84px minmax(0,1fr)}}
 @media(pointer:coarse){#sheet dd button.quiet{min-height:28px!important;padding-block:2px!important}}        /* room for a finger where the links stand close together */
+/* Scan */
+.scan-what{max-width:68ch}.scan-go{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px}.btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.scan-go>*{position:relative;display:inline-flex;align-items:center;gap:9px}.btn:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.scan-pic{display:block;width:100%;max-height:420px;object-fit:contain;background:var(--soft);border-radius:var(--r);margin-bottom:10px}#scan-film video{display:block;width:100%;max-width:720px;border-radius:var(--r);background:#000}.scan-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:860px){.scan-two{gap:16px}.scan-pic{max-height:220px}.scan-go>.main{flex:1 1 100%;justify-content:center}.scan-go>.btn:not(.main){flex:1 1 100%;justify-content:center}}

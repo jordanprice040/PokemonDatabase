@@ -138,13 +138,29 @@ def test_sources_are_kept_apart(dist, tmp_path):
 def test_nothing_private_or_borrowed_is_published(dist):
     names = {p.relative_to(dist).as_posix() for p in dist.rglob("*") if p.is_file()}; assert not [n for n in names if n.endswith((".jpg", ".jpeg", ".webp", ".zip", ".csv", ".pdf"))] and {n for n in names if n.endswith(".png")} == {"icon-180.png", "icon-192.png", "icon-512.png"}
     assert "noindex" in (dist / "index.html").read_text(encoding="utf-8") and "{{" not in (dist / "index.html").read_text(encoding="utf-8") + (dist / "sw.js").read_text(encoding="utf-8")
-    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-", "data/facts-bulbapediatcg-", "data/facts-pokewikitcg-", "data/facts-cardcorpus-"))} - {"index.html", "sw.js", "_headers"} | {"./"}
+    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-", "data/facts-bulbapediatcg-", "data/facts-pokewikitcg-", "data/facts-cardcorpus-", "reader/"))} - {"index.html", "sw.js", "_headers"} | {"./"}
 
 
 def test_a_folder_with_other_things_in_it_is_left_alone(tmp_path):
     (tmp_path / "mine.txt").write_text("x")
     with pytest.raises(SystemExit): site.build(tmp_path)
     assert (tmp_path / "mine.txt").exists()
+
+
+@node
+def test_what_a_photo_says(): r = subprocess.run(["node", str(ROOT / "tests/clues_test.js")], capture_output=True, text=True, encoding="utf-8"); assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_the_pc_app_serves_every_part_of_the_photo_reader():
+    import app
+    assert {"/" + f for f in ("clues.js", "scan.js", "reader.js", *(f"reader/{n}" for n in site.READER if not n.startswith("LICENSE")))} <= set(app.WEB) and all((ROOT / "web" / p[1:]).is_file() for p in app.WEB)
+    assert "wasm-unsafe-eval" in app.POLICY and "wasm-unsafe-eval" in (ROOT / "web/site.html").read_text(encoding="utf-8")
+
+
+def printed(turn=0):      # a drawn card with a name and a number in Japanese print
+    from PIL import ImageDraw, ImageFont
+    im = Image.new("RGB", (900, 1260), "#e8d9a0"); d = ImageDraw.Draw(im); f = lambda s: ImageFont.truetype(str(ROOT / "assets/ipag.ttf"), s); d.rectangle((60, 200, 840, 900), fill="#8fb7d8"); d.ellipse((250, 350, 650, 750), fill="#f2d33a")
+    d.text((80, 70), "ピカチュウ", "#111", f(90)); d.text((620, 95), "No.025", "#111", f(56)); d.text((80, 960), "ねずみポケモン", "#111", f(50)); b = io.BytesIO(); im.rotate(turn).save(b, "JPEG", quality=90); return b.getvalue()
 
 
 def has_browser(): return shutil.which("node") and not subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, cwd=ROOT).returncode
@@ -155,7 +171,7 @@ def test_in_a_real_browser(dist, tmp_path):
     """Saving, item addresses, offline use, Excel lists, backups, two open tabs, phone width and updates."""
     import zipfile
     pr = Profiles(tmp_path, ITEMS); pid = pr.all()[0]["id"]; pr.save(dict(id=pid, name="PC collection", colour="green")); ids = [i for i in ITEMS if i.startswith("topsun97-")][:60]; b = io.BytesIO(); Image.new("RGB", (600, 860), "#c33").save(b, "JPEG")
-    pr.marks(dict(profile=pid, marks=[dict(item=i, owned={}) for i in ids])); pr.photo(dict(profile=pid, item=ids[0]), [b.getvalue()]); (tmp_path / "b.json").write_bytes(backup.make(pr)); (tmp_path / "p.jpg").write_bytes(b.getvalue())
+    pr.marks(dict(profile=pid, marks=[dict(item=i, owned={}) for i in ids])); pr.photo(dict(profile=pid, item=ids[0]), [b.getvalue()]); (tmp_path / "b.json").write_bytes(backup.make(pr)); (tmp_path / "p.jpg").write_bytes(b.getvalue()); (tmp_path / "scan.jpg").write_bytes(printed()); (tmp_path / "scan-turned.jpg").write_bytes(printed(180))
     ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
     with zipfile.ZipFile(tmp_path / "l.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("xl/workbook.xml", f'<workbook {ns} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Cards" r:id="r1"/></sheets></workbook>')

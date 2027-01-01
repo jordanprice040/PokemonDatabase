@@ -124,7 +124,8 @@ def test_the_ordinary_website_has_no_pictures(builds):
 def test_a_build_with_approved_pictures_holds_those_and_nothing_else(builds):
     out, r = builds["some"]; shown = json.loads((out / "data/pictures.json").read_text(encoding="utf-8"))
     assert r["pictures"] == 2 and set(shown) == {A, LATE} and {p.name for p in (out / "pictures").iterdir()} == {v[3].split("/")[1] for v in shown.values()} and len(r["kept_out"]) == 2
-    everything = b"".join(p.read_bytes() for p in out.rglob("*") if p.is_file())
+    reader = [p for p in (out / "reader").iterdir()]; assert all(p.read_bytes() == (Path(site.__file__).parent / "reader" / p.name).read_bytes() for p in reader)      # other people's files, just as they came. One of them has the word "candidate" in a message
+    everything = b"".join(p.read_bytes() for p in out.rglob("*") if p.is_file() and p not in reader)
     for secret in (b"SECRET-PROOF", b"SECRET-NAME", b"candidate", drawn("navy"), drawn("red")): assert secret not in everything
     assert (out / "sw.js").read_text(encoding="utf-8").count('"pictures/"') == 1 and shown[A][4:] == ["https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"]
 
