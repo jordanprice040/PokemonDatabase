@@ -35,7 +35,8 @@ def _join(k, a: dict, b: dict) -> dict | None:
     if rest(a) != rest(b) or k == "owned" and any(a.get(x) is not None for x in ONE_COPY): return None
     first = min(a["added"], b["added"])
     if k == "wanted": return a | dict(added=first, priority=min(a["priority"], b["priority"], key=["high", "normal", "low"].index))
-    qty = (a.get("qty") or 1) + (b.get("qty") or 1); return None if qty > 9999 else a | dict(added=first, qty=qty, keep=max(a.get("keep") or 1, b.get("keep") or 1))
+    qty = (a.get("qty") or 1) + (b.get("qty") or 1); safe = lambda r: min(r.get("qty") or 1, r.get("keep") or 1)
+    return None if qty > 9999 else a | dict(added=first, qty=qty, keep=safe(a) + safe(b))          # the copies that were spare before are the ones that are spare now
 
 
 def follow(p: dict, to: dict, title) -> dict:

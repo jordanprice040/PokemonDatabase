@@ -12,14 +12,17 @@ const Review = (() => {
   function page({ $, esc, lib, list, top = () => { } }) {
     const box = $('unsure'), drafts = new Map, line = (c, m, t) => `<li class="${c}" data-m="${m}">${t}</li>`; let only = '', shown = null, wait
     const key = id => lib.me().id + ' ' + id, saved = id => lib.me().reviews?.[id], note = id => drafts.get(key(id)) ?? saved(id)?.note ?? ''
+    // Also written down at once, because a page that is reloaded doesn't wait for a save.
+    const NOTED = 'noted ', jot = (k, v) => { try { v == null ? localStorage.removeItem(NOTED + k) : localStorage.setItem(NOTED + k, v) } catch { } }
+    try { for (const k of Object.keys(localStorage)) if (k.startsWith(NOTED) && list.some(u => u.id === k.split(' ')[2])) drafts.set(k.slice(NOTED.length), localStorage.getItem(k)) } catch { }
     const all = () => { const r = { ...lib.me().reviews }; for (const u of list) if (drafts.has(key(u.id))) r[u.id] = { answer: '', name: u.name, ...r[u.id], note: note(u.id) }; return r }
     const fits = u => !only || answered(all()[u.id]) === (only === 'done')
     async function put(pid, id, change) {
       const name = list.find(u => u.id === id).name
-      try { await lib.review(pid, id, was => ({ answer: was?.answer || '', note: was?.note || '', name, ...change })); return true } catch (e) { lib.toast(e.message); return false }
+      try { await lib.review(pid, id, was => ({ answer: was?.answer || '', note: was?.note || '', name, ...change })); return true } catch (e) { if (/no longer exists/.test(e.message)) return true; lib.toast(e.message); return false }        // a note for a profile that was removed has nowhere to go
     }
     // A note is saved shortly after the last key, and at once when the page is put away.
-    const flush = () => { clearTimeout(wait); return Promise.all([...drafts].map(async ([k, v]) => { const [pid, id] = k.split(' '); if (await put(pid, id, { note: v }) && drafts.get(k) === v) drafts.delete(k); counts() })) }
+    const flush = () => { clearTimeout(wait); return Promise.all([...drafts].map(async ([k, v]) => { const [pid, id] = k.split(' '); if (await put(pid, id, { note: v }) && drafts.get(k) === v) { drafts.delete(k); jot(k) } counts() })) }
     function counts() {
       const r = all(), k = list.filter(u => answered(r[u.id])).length; if (!$('u-count')) return
       $('u-count').textContent = `${k} of ${list.length} answered`; $('u-send').hidden = !Object.values(r).some(answered); $('u-none').hidden = !$('u-send').hidden; if ($('u-send').hidden) $('u-text').hidden = true
@@ -33,7 +36,7 @@ const Review = (() => {
       if (shown === lib.me().id && box.contains(document.activeElement) && document.activeElement.matches('textarea')) return counts()      // don't take the field away from someone typing in it
       shown = lib.me().id; const rows = list.filter(fits)
       box.innerHTML = `<h2>${list.length} things we could not confirm</h2><p class="dim lead">None of these are in the catalogue as facts. Say if you own one, add what you know, or skip it.</p>
-        <div class="say"><h3 id="u-count" role="status"></h3><p>Your answers are saved with your collection. They don’t change the catalogue, and nothing is sent until you send it.</p><p id="u-none" class="dim">Once you answer one, you can copy your answers or save them as a file here.</p>
+        <div class="say"><div role="status"><h3 id="u-count"></h3></div><p>Your answers are saved with your collection. They don’t change the catalogue, and nothing is sent until you send it.</p><p id="u-none" class="dim">Once you answer one, you can copy your answers or save them as a file here.</p>
         <div id="u-send" class="chips" hidden><button class="main" data-u="copy">Copy my answers</button><button data-u="file">Save as a file</button></div><textarea id="u-text" rows="8" readonly hidden aria-label="Your answers as text"></textarea></div>
         <div class="chips" role="group" aria-label="Show">${[['', 'All'], ['todo', 'Not answered'], ['done', 'Answered']].map(([v, t]) => `<button data-u="only" data-id="${v}">${t}</button>`).join('')}</div>` +
         ([...new Set(rows.map(u => u.group))].map(g => `<div class="sec"><h2>${esc(g)}</h2>${rows.filter(u => u.group === g).map(card).join('')}</div>`).join('') || `<div class="empty"><h3>${only === 'done' ? 'No answers yet' : 'You’ve answered all of them'}</h3></div>`)
@@ -48,10 +51,10 @@ const Review = (() => {
       file: async () => { const t = now(); flush(); try { await lib.save('oddbinder-review-answers.txt', t, 'text/plain') } catch (e) { if (e.name !== 'AbortError') lib.toast(e.message) } }
     }
     box.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) U[b.dataset.u](b.dataset) })
-    box.addEventListener('input', e => { const id = e.target.dataset.note; if (!id) return; drafts.set(key(id), e.target.value); counts(); clearTimeout(wait); wait = setTimeout(flush, 600) })
+    box.addEventListener('input', e => { const id = e.target.dataset.note; if (!id) return; drafts.set(key(id), e.target.value); jot(key(id), e.target.value); counts(); clearTimeout(wait); wait = setTimeout(flush, 600) })
     box.addEventListener('change', e => { if (e.target.dataset.note) flush() })
     document.addEventListener('visibilitychange', () => { if (document.hidden) flush() }); addEventListener('pagehide', flush)
-    lib.also('unsure', draw)
+    lib.also('unsure', draw); if (drafts.size) flush()
   }
   return Object.assign(page, { text })
 })()
