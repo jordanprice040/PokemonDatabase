@@ -39,7 +39,7 @@ def rules(cat, at=ROOT):
     blank = lambda c: [r for r in V.regions(c.layout, "front") if r not in ("border", "art") and V.is_blank(eng.refs[c.id, "front"], c.layout, r)] if (c.id, "front") in eng.refs else []
     return eng, dict(vision=num(V) | dict(INK=V.INK), engine=num(E) | dict(PLAIN=E.PLAIN, ASK=E.ASK, SOFT=E.SOFT, FITS=sorted(E.FITS)), layouts=dict(FRONT=L.FRONT, BACK=L.BACK, PATTERN_BACK=sorted(L.PATTERN_BACK), RIM=L.RIM, LABEL=L.LABEL, REGION_FIELD=L.REGION_FIELD),
                      claims=dict(RULES=C.RULES, FAMILY=C.FAMILY, ALSO={k: sorted(v) for k, v in C.ALSO.items()}, TRAITS=C.TRAITS, NAMES=N._TO, NAME_RX=N._RX.pattern),
-                     items=[item(c) | dict(layout=c.layout, faces=list(c.images), blank=blank(c)) for c in eng.pictured], unpictured=[item(c) for c in near])
+                     items=[item(c) | dict(layout=c.layout, faces=list(c.images), blank=blank(c), same_front=sorted({o.id for o in eng._same_front(c)} & {s.id for s in near})) for c in eng.pictured], unpictured=[item(c) for c in near])
 
 
 def more(drawn):
@@ -75,7 +75,14 @@ def frame():
     for i, (x, col) in enumerate((((0, 370, 170, 460), (40, 85, 160)), ((0, 370, 170, 460), (160, 85, 40)), ((300, 860, 460, 1000), (140, 170, 225)), ((0, 500, 80, 570), (90, 120, 180)))):       # printed stripes that end where the card does
         im = a.copy(); cv2.rectangle(im, x[:2], x[2:], col, -1); shots |= {f"stripe{i}": [im], f"stripe{i}b": [im, p(a, turn=18)], f"stripe{i}c": [soft(im, 11), p(a, turn=18)]}
     plain = {"frame-green": dict(right=[green], finger=[over(green, (150, 300), 45)], finger2=[over(green, (150, 300), 45), p(green, .7, 40)], finger3=[over(green, (130, 500), 60), p(green, .7, 40)], change=[a]), "frame-violet": dict(right=[violet], patch=[brown], patch2=[brown, p(violet, .7, 40)], spot=[T.spot(violet, 300, 330, 60), p(violet, .7, 40)])}
-    return {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")], "frame-green": [make("green", "green")], "frame-violet": [make("violet", "violet")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[x if isinstance(x, bytes) else T.photo(x) for x in v], text="", truth=None, expect=None) for n, s in (("frame", shots), ("frame-foil", shots), *plain.items()) for k, v in s.items()]
+    pair, worn = T.art(61), T.swapped(T.art(61), T.art(64), 300, 400, 200); other = T.art(62)          # two entries in one frame, and a version known by its back alone
+    for k, im in dict(one=pair, two=other, worn=worn).items(): cv2.imwrite(str(RAW / f"{k}.png"), im)
+    bare = lambda i, **f: (lambda c: Collectible(c.id, c.title, c.family, c.facts))(make(i, **f))
+    plain |= {"frame-two": dict(one=[pair], two=[other], third=[T.art(63)], mixed=[pair, p(other, turn=12)], same=[pair, p(pair, .7, 40)], small=[T.swapped(pair, T.art(65), 300, 400, 100)], large=[T.swapped(other, T.art(66), 120, 200, 400)], glare=[T.spot(pair, 360, 480, 300)], finger=[p(other, over=T.finger()), p(other, .7, 40)], soft=[soft(pair, 15)], dark=[T.shade(other, .45)]),
+              "frame-worn": dict(one=[pair], worn=[worn]), "frame-backs": dict(front=[a], twice=[a, p(a, .7, 40)], other=[b]), "frame-nobacks": dict(front=[a])}
+    two = {"frame-two": [make("xerneas", "one"), make("yveltal", "two", character="Yveltal", card_number="02")], "frame-worn": [make("fresh", "one"), make("used", "worn", printing="no number")],
+           "frame-backs": [make("blueback", back="blue"), bare("greenback", back="green")], "frame-nobacks": [make("blueback2", back="blue"), bare("anyback")]}
+    return two | {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")], "frame-green": [make("green", "green")], "frame-violet": [make("violet", "violet")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[x if isinstance(x, bytes) else T.photo(x) for x in v], text="", truth=None, expect=None) for n, s in (("frame", shots), ("frame-foil", shots), *plain.items()) for k, v in s.items()]
 
 
 def shortlist(eng, per=60):

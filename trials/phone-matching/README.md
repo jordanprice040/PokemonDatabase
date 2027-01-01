@@ -24,20 +24,20 @@ The 12 s were 30 pictures opened one after another, about 0.4 s each. Opening a 
 
 ## Decision rules, 2027-01-01
 
-The phone version now gives a full answer, not only "same card": it has the glare, cut, border, unlisted-print and another-picture checks and every rule of `finder/engine.py` as of main at 5dd2f7b, including PR 31: fingers and shine are told from print, plain parts are compared by colour, and a very blurred photo only names the card.
+The phone version now gives a full answer, not only "same card": it has the glare, cut, border, unlisted-print and another-picture checks and every rule of `finder/engine.py` as of main at e9b988e, including PR 31 (fingers and shine are told from print, plain parts are compared by colour, and a very blurred photo only names the card) and PR 35 (different Pokémon in one frame are told apart by their pictures, and a front photo doesn't choose between two backs).
 
 | Held against the current matcher with its text reader off | Same answer |
 |---|---|
 | 66 benchmark cases, full-size photos, every picture tried | 66 of 66 |
-| 157 more: mixed-up photos, unlisted prints, crops, glare, small changes, fingers, printed stripes, heavy blur and other cards in the same frame | 157 of 157 |
+| 174 more: mixed-up photos, unlisted prints, crops, glare, small changes, fingers, printed stripes, heavy blur, other cards in the same frame and versions with the same front | 174 of 174 |
 | 66 benchmark cases as a phone runs them (1000 px, ORB shortlist) | 65 of 66 |
-| The 157 more at 1000 px (54 of them with the shortlist, the 103 same-frame ones have a single picture to try) | 156 of 157 |
+| The 174 more at 1000 px (54 of them with the shortlist, the 120 same-frame ones have only one or two pictures to try) | 173 of 174 |
 
-"Same answer" means the same verdict and the same card, before the cap below. At full size the reasons, warnings and requests are also the same word for word in 165 of the 223 cases; the rest differ by a few matching points or a thousandth or two in the cut. Both phone-mode differences are more cautious: "needs another photo" for "probable" (held-03) and "probable" for "exact" (more-02).
+"Same answer" means the same verdict and the same card, before the cap below. At full size the reasons, warnings and requests are also the same word for word in 178 of the 240 cases; the rest differ by a few matching points or a thousandth or two in the cut. Both phone-mode differences are more cautious: "needs another photo" for "probable" (held-03) and "probable" for "exact" (more-02).
 
 The same answers include the same mistakes. With the text reader off, the current matcher names a card in 30 of the 66 cases, and in 4 of them the photo shows a version that is not in the catalogue. One of those 4 was "exact", so the phone stops at "probable" (`cap` in `engine.mjs`).
 
-In Chromium on one core of a 2.1 GHz server: 2.6 s a photo with all checks, of which the rules are about 0.9 s a card, and 229 MB (2.2 s and 0.7 s before PR 31). The download is 1.13 MB (Brotli). The iPhone run above was before PR 31.
+In Chromium on one core of a 2.1 GHz server: 2.6 s a photo with all checks, of which the rules are about 0.9 s a card, and 229 MB (2.2 s and 0.7 s before PR 31). The download is 1.13 MB (Brotli). The iPhone run above was before PRs 31 and 35.
 
 Left out: the text reader, the owner's private pictures (`_from_library`) and the search by words alone (`_by_text`), which the website has.
 
@@ -97,7 +97,7 @@ Times on one core of a 2.1 GHz server processor, in Chromium:
 
 ## What this does not show
 
-- **One phone, one run.** An iPhone in Safari ran the 8-card test page. The 223-case comparison ran on a computer. Heavily blurred photos were only tried with one picture to compare, not with the shortlist. Older phones, Android and an iPhone's memory limit are untested.
+- **One phone, one run.** An iPhone in Safari ran the 8-card test page. The 240-case comparison ran on a computer. Heavily blurred photos were only tried with one or two pictures to compare, not with the shortlist. Older phones, Android and an iPhone's memory limit are untested.
 - **No real card photos.** Drawn cards and altered copies of reference pictures are easier than photos.
 - **Alignment is not identical.** Final alignment agreed within half a pixel on 61 of 65 photos. Two were off by 1.6 and 2.5 px, and two foil cards by 34 and 44 px. All four had few matching points (13 to 18).
 - **No text reader.** The current one needs 13.7 MB of models plus a runtime. Without it the browser version never says "exact".

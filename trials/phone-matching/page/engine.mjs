@@ -84,7 +84,7 @@ export class Engine {
   // ---- verdicts ----
   async identify(photos, text = '') {
     const views = []; for (const p of photos) views.push(await this.look(p)); const said = this.C.parse(text), used = views.filter(v => v.face), fronts = used.filter(v => v.face === 'front');
-    const cands = [...this.items.values()].map(c => this._judge(c, used, fronts, said, photos.length > 0)).filter(Boolean), near = fronts.length ? this._neighbours(cands) : [];
+    const cands = [...this.items.values()].map(c => this._judge(c, used, fronts, said, photos.length > 0)).filter(Boolean), near = fronts.length ? this._neighbours(cands) : []; if (near.length && !used.some(v => v.face === 'back')) this._unseen_back(cands, near);
     cands.sort((a, b) => ORDER[a.verdict] - ORDER[b.verdict] || b.strength - a.strength || (a.id < b.id ? -1 : 1)); const shifts = fronts.map(v => v.shift).filter(Boolean); this.release();
     return { candidates: cands, outcome: this._outcome(cands, photos, used), unpictured: near, copy: this._copy(shifts), said, photos: views.map(v => ({ face: v.face, blur: v.blur ?? null })) };
   }
@@ -99,6 +99,12 @@ export class Engine {
       if (mine.length) { near.push(...mine); r.flags.push(`${mine[0].title} is also on file without a picture${mine.length > 1 ? `, and so are ${mine.length - 1} more like it` : ''}, so this photo can't rule that out.`); r.verdict = PROBABLE; }
     }
     return near;
+  }
+  _unseen_back(cands, near) {       // a version without a picture whose only known difference may be its back: the same front fits both, so a front photo can't name either
+    const back = this.E.ASK.back; for (const r of cands) {
+      const c = this.items.get(r.id); for (const n of near) { if (n.beside !== c.id || !c.same_front.includes(n.id)) continue; const s = this.R.unpictured.find(x => x.id === n.id), a = this.get(c, 'back'), b = this.get(s, 'back'); if (a && b && a !== b) r.unresolved[s.id] = { item: s.title, fields: ['back'], ask: back }; }
+      if (Object.keys(r.unresolved).length && (r.verdict === EXACT || r.verdict === PROBABLE)) { r.verdict = INSUFFICIENT; r.ask = back; }
+    }
   }
   _judge(c, used, fronts, said, had_photo) {
     const sig = [], contra = [], need = new Map, { ASK } = this.E, g = f => this.get(c, f), seen = used.filter(v => v.regs.has(c.id)), strength = seen.reduce((n, v) => n + v.regs.get(c.id).inliers, 0);
@@ -135,6 +141,7 @@ export class Engine {
         else if (pics.length < 2 && w.every(f => this._absent(c, f))) once.add(w[0]); continue;
       }
       if (close.length) { need.set(s.id, { item: s.title, fields: close, ask: ASK[close[0]] ?? 'another photo' }); continue; }
+      if (this._drawn_apart(c, s, looks)) continue;
       let diff = Object.keys(ASK).filter(f => (g(f) || h(f)) && this._differs(f, g(f), h(f))); if (!diff.length) diff = ['artwork'];
       const hint = diff.filter(f => f in said.fields && g(f) === said.fields[f] && h(f));
       if (hint.length) { by_text = true; sig.push({ field: hint[0], text: `The text says ${name(hint[0])} is ${g(hint[0])}. Not confirmed by a photo.`, source: 'text' }); }
@@ -176,6 +183,10 @@ export class Engine {
     const { differs, unseen, covered, cover } = this._held(c, v); if (differs > this.E.DIFFERS) return 'other'; if (v.soft) return 'soft';
     if (this.V.likeness(v.regs.get(c.id), this.ref(c.id, 'front'), v.blur) < this.E.ALIKE) return 'weak'; return unseen + cover > this.E.UNSEEN ? 'hidden' : differs > this.E.DETAIL ? 'detail' : covered > this.E.DETAIL ? 'covered' : 'same';
   }
+  _drawn_apart(c, s, looks) {       // different Pokémon in one frame: a photo fits this picture all over, and a large part of it is not what the other one has there. Never for two versions of one Pokémon
+    if (!c.who.length || !s.who.length || c.who.some(w => s.who.includes(w))) return false; const both = looks.filter(([v]) => v.regs.has(s.id)).map(([v, x]) => [x, this._looks(s, v)]);
+    return both.some(([x, y]) => x === 'same' && y === 'other') && both.every(([, y]) => y === 'other');
+  }
   _details(c, views) { return this.V.details(views.map(v => this._held(c, v).id), views.flatMap(v => views.map(w => +(this._distinct([v, w], c.id).length > 1))), this.E.DETAIL / 2); }       // glare and fingers move, print doesn't
   _check_front(c, pics, contra, flags, need) {       // hold every named part of the front against this item's own reference
     const seen = new Map, offs = [], { LABEL } = this.L; for (const v of pics) {
@@ -196,7 +207,8 @@ export class Engine {
   _row(c, verdict, strength, signals, contradictions, need, flags = []) { return { id: c.id, title: c.title, family: c.family, verdict, strength, signals, contradictions, flags, unresolved: Object.fromEntries(need), ask: [...need.values()].find(n => n.ask)?.ask ?? null }; }
   _outcome(cands, photos, used) {
     const top = cands[0]?.verdict, mixed = cands.filter(c => 'mixed' in c.unresolved), open = cands.filter(c => c.verdict === INSUFFICIENT);
-    if (top !== EXACT && top !== PROBABLE && mixed.length) return { verdict: INSUFFICIENT, id: null, options: mixed.map(c => c.id), text: 'These photos show more than one card or item. Search one at a time.' };
+    const whole = used.length > 0 && open.some(c => !('mixed' in c.unresolved) && !('unlike' in c.unresolved) && used.every(v => v.regs.has(c.id)));       // one item explains every photo
+    if (top !== EXACT && top !== PROBABLE && !whole && mixed.length) return { verdict: INSUFFICIENT, id: null, options: mixed.map(c => c.id), text: 'These photos show more than one card or item. Search one at a time.' };
     if (top === EXACT || top === PROBABLE) return { verdict: top, id: cands[0].id, text: cands[0].title };
     if (open.length) { const ask = open.find(c => c.ask)?.ask; return { verdict: INSUFFICIENT, id: null, options: open.map(c => c.id), text: `Could be ${open.length} different item${open.length > 1 ? 's' : ''}. ` + (ask ? `Add ${ask} to settle it.` : 'A clear photo is needed.') }; }
     if (cands.length) return { verdict: LOOKALIKE, id: null, text: 'Close, but every known version is contradicted. This may be a version that is not in the catalogue.' };
