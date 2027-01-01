@@ -25,6 +25,8 @@ from icons import icons
 from pictures import approved
 
 NAME = "Oddbinder"
+# What the Scan page needs to read photos on the device. Sizes and origins are in web/reader/README.md.
+READER = ("ort.wasm.min.js", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm", "find.onnx", "read.onnx", "letters.txt", "LICENSE-onnxruntime.txt", "LICENSE-paddleocr.txt")
 CHUNK = 1000
 # An entry goes with the first source here that any of its facts came from, so leaving a source out leaves out everything that relied on it.
 # An entry first taken from Bulbapedia stays in its file even when another source now says the same (Collectible.bulbapedia() is "none"): the wording came from there.
@@ -79,7 +81,8 @@ def build(out: Path, public=False, without=(), pictures: Path | None = None, com
         files[f"data/{s['key']}.json"] = js(dict(credit, chunk=CHUNK, **{k: r[k] for k in ("sets", "items", "lines", "languages", "details")})); sources.append(credit | dict(count=len(items)))
         if s.get("licence", "").startswith("data/"): files[s["licence"]] = (ROOT / s["licence"]).read_bytes()
         for i in range(0, len(items), CHUNK): files[f"data/facts-{s['key']}-{i // CHUNK}.json"] = js({k: credit[k] for k in ("name", "licence") if k in credit} | facts_file(items[i:i + CHUNK]))
-    for n in ("shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    for n in ("shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "clues.js", "scan.js", "reader.js", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"): files[n] = web(n).encode()
+    reader = {f"reader/{n}": (ROOT / "web/reader" / n).read_bytes() for n in READER}; files.update(reader)
     files["data/unsure.json"] = js(json.loads((ROOT / "data/unsure.json").read_text(encoding="utf-8")))
     files["data/merged.json"] = js({a: b for a, b in moved.items() if b in there})
     files["data/guides.json"] = js(json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8")))
@@ -93,8 +96,9 @@ def build(out: Path, public=False, without=(), pictures: Path | None = None, com
                                             icons=[dict(src=f"icon-{n}.png", sizes=f"{n}x{n}", type="image/png", purpose=p) for n in (192, 512) for p in ("any", "maskable")]))
     version = hashlib.sha256(b"".join(k.encode() + hashlib.sha256(v).digest() for k, v in sorted(files.items()))).hexdigest()[:12]
     files["data/index.json"] = js(dict(version=version, made=date.today().isoformat(), kinds=kinds, names=EN, names_ja=JA, sources=sources) | (dict(pictures=len(shown)) if shown else {}))
-    late = (*(f"data/facts-{s['key']}-" for s in SOURCES if s.get("late")), *(["pictures/"] if shown else [])); offline = ["./"] + sorted(f for f in files if f != "index.html" and not f.startswith(late))
-    files["sw.js"] = web("sw.js").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(offline)).replace("{{LATER}}", json.dumps(late)).encode()
+    late = (*(f"data/facts-{s['key']}-" for s in SOURCES if s.get("late")), *(["pictures/"] if shown else [])); offline = ["./"] + sorted(f for f in files if f != "index.html" and not f.startswith((*late, "reader/")))
+    kept = hashlib.sha256(b"".join(hashlib.sha256(v).digest() for _, v in sorted(reader.items()))).hexdigest()[:12]
+    files["sw.js"] = web("sw.js").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(offline)).replace("{{LATER}}", json.dumps(late)).replace("{{READER}}", kept).encode()
     files["_headers"] = b"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: frame-ancestors 'none'\n/sw.js\n  Cache-Control: no-cache\n"
     if out.exists():
         if any(out.iterdir()) and not (out / "sw.js").exists(): raise SystemExit(f"{out} holds something else, so it was left alone.")

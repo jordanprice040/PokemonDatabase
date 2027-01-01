@@ -32,6 +32,7 @@ Your browser opens http://127.0.0.1:8765. After the first setup, double-click `S
 - **Random**, beside the search results, opens an item picked at random, and "Another random item" shows the next. It picks from what your search finds, so with no filters that is the whole catalogue. Official TCG cards come up at most one time in four, because they are well over half of the entries.
 - **Adding many items**: press "Select several" in the search results, or import a list from Excel (`.xlsx`, first sheet), CSV or pasted text. Only a match that fits every word is chosen for you. The other rows wait for your choice, and a batch can be undone.
 - **Your own items**: add anything the catalogue lacks, with only the details you know. Those items work in search, the collection, the wishlist and binders, and stay in your profile.
+- **Scan**: take or choose a photo, and the app reads the name and number printed on the item, in English or Japanese, and suggests entries that fit. You pick the right one and add it to the collection, with the photo, or to the wishlist. Suggestions come from the print alone, so they never count as a match, and items without print need a name typed in. Reading happens on the device (`web/reader.js`, `web/reader/README.md`), and `web/clues.js` ranks the entries.
 - **From a photo**: a match under "Identify a photo" can go straight to the collection or wishlist, with your photo as its picture.
 - **Collection**: copies, condition, price paid, date, notes and your own photo for each item, and how much of each set you have. Prices are only the ones you type.
 - **Wishlist**: priority and the most you'd pay. Tick an item to move it to the collection.
@@ -77,7 +78,8 @@ A contributor can take their photos back at any time; once their profile has bee
 - **Offline**: after the first visit the whole site works without a connection, and it can be installed on a phone or computer. That needs https, or localhost.
 - **Item addresses**: `?item=<id>` opens one item. Shared links and saved collections both depend on the ids, so an id must never change once the site is public. An entry that turns out to be a duplicate is taken out with a line in `data/merged.json`, never just deleted.
 - **Sources stay apart**: each source has its own catalogue file with its credit, and Bulbapedia's carries its CC BY-NC-SA licence. `--without bulbapedia` leaves one out.
-- **Not included**: photo matching and marketplace listings. Pictures are left out unless you ask for approved ones (below). A test build asks search engines not to list it; `--public` removes that.
+- **Scanning**: the same Scan page as the app. The first scan downloads the reader, about 20 MB, which then stays on the device and works offline.
+- **Not included**: exact photo matching and marketplace listings. Pictures are left out unless you ask for approved ones (below). A test build asks search engines not to list it; `--public` removes that.
 
 ### Pictures on the website
 

@@ -6,9 +6,10 @@
 <!--FONT-->
 <link rel="stylesheet" href="/look.css"><link rel="stylesheet" href="/library.css"><link rel="stylesheet" href="/guide.css"></head><body>
 <header class="band"><div class="in"><div class="top"><div><h1>Oddbinder</h1></div><button id="whoBtn" data-a="who" aria-label="Profiles"></button></div>
-<nav aria-label="Pages"><button id="t-search">Search</button><button id="t-find">Identify</button><button id="t-mine">Collection</button><button id="t-wish">Wishlist</button><button id="t-binders">Binders</button><div class="extra"><button id="t-sets">Sets</button><button id="t-guide">Which version?</button><button id="t-photos" hidden>Photos</button><button id="t-list">Compare listings</button><button id="t-unsure">For your review</button><button id="t-fix">My corrections</button></div></nav></div></header><script src="/shell.js"></script>
+<nav aria-label="Pages"><button id="t-search">Search</button><button id="t-scan" hidden>Scan</button><button id="t-find">Identify</button><button id="t-mine">Collection</button><button id="t-wish">Wishlist</button><button id="t-binders">Binders</button><div class="extra"><button id="t-sets">Sets</button><button id="t-guide">Which version?</button><button id="t-photos" hidden>Photos</button><button id="t-list">Compare listings</button><button id="t-unsure">For your review</button><button id="t-fix">My corrections</button></div></nav></div></header><script src="/shell.js"></script>
 <main class="band"><div class="in">
 <section id="search"></section>
+<section id="scan" hidden></section>
 <section id="find" class="two" hidden><div>
  <div class="drop" id="drop"><p><b>Add photos of one card</b><br><small>Front, and back if you have it</small></p><button id="pick">Choose photos</button><input id="files" type="file" accept="image/*,.heic,.heif" multiple hidden><div class="thumbs" id="thumbs"></div></div>
  <label>What you know about it (optional)<input id="text" placeholder="e.g. Topsun Charizard, green back"></label>
@@ -40,6 +41,7 @@
 <script src="/library.js"></script>
 <script src="/contribute.js"></script>
 <script src="/guide.js"></script><script src="/review.js"></script>
+<script src="/clues.js"></script><script src="/scan.js"></script>
 <script>{
 Shell.listening=true;const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),live=!window.DEMO
 let demo=window.DEMO,cat=[],target='',unsure=[],photos=[],last=null,guide=null,exOn=null,mem=[],sample=false,ready=false,seen=null
@@ -77,12 +79,12 @@ async function groups(){let rows=[],t=target,w=$('want').value?['miscut']:[];$('
  $('groups').innerHTML=rows.length?G.map(([g,h,d])=>{const x=rows.filter(r=>r.group===g).sort((a,b)=>order[a.match.verdict]-order[b.match.verdict]);return!x.length?'':`<div class="sec"><h2>${h}</h2><p class="dim">${d}</p>${x.map(r=>{const l=r.listing,m=r.match,k='l'+l.id;keyed[k]={c:m,ids:r.photo_ids};const im=l.images[0];return`<div class="lst">${im?`<img alt="" src="${esc(sample?im:'/photos/'+im)}">`:'<span class="dim">No photo</span>'}<div><h3>${l.url&&!sample?`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`:esc(l.title)}</h3><span class="v ${m.rejected?'rej':m.verdict}">${m.rejected?'Rejected by you':V[m.verdict]}</span>${why(m)}${rejBtn(m,k)}</div>
  <div><div class="price">${l.price==null?'Price not recorded':money(l.price,l.currency)}</div><p class="dim">${l.shipping==null?'Shipping unknown':l.shipping===0?'Free shipping':'plus '+money(l.shipping,l.currency)+' shipping'}<br>${esc(l.condition||'Condition not stated')}<br>${esc(l.seller?'Seller: '+l.seller:'Seller not recorded')}${l.marketplace?' on '+esc(l.marketplace):''}<br>${l.sale_date?(l.status==='sold'?'Sold ':'Ended ')+esc(l.sale_date)+'<br>':''}Seen ${esc(l.observed_at||'date unknown')}${l.evidence?'<br>'+esc(l.evidence):''}</p>${r.counts_as_comp?'<p class="exact"><b>Counts as a sale of this exact version</b></p>':''}${sample?'':`<button class="quiet" data-del="${esc(l.id)}">Remove</button>`}</div></div>`}).join('')}</div>`}).join(''):`<div class="sec"><h2>No listings yet</h2><p>${live?'Add one you found, and it will be checked against the card you chose.':'Choose “Topsun Charizard #6, blue back” to see sample listings.'}</p></div>`}
 async function fixes(){const rows=live?await api('/api/corrections'):mem,n=Object.fromEntries(cat.map(c=>[c.id,c.title]));$('fix').innerHTML=`<h2>${rows.length?'What you rejected':'Nothing rejected yet'}</h2><p class="dim" style="max-width:68ch">A rejection only counts for the photos it was made on. Turn on “always check” if that detail must be visible in a photo before this item can ever be called exact.</p>`+rows.map(r=>`<div class="card"><div class="top"><h3>${esc(n[r.item]||r.item)}</h3><small>${esc(new Date(r.at).toLocaleDateString())}</small></div><p>${esc(F[r.reason])}${r.note?': '+esc(r.note):''}</p><button data-chk="${esc(r.id)}" aria-pressed="${r.always_check}">${r.always_check?'Always checking this':'Always check this'}</button> <button class="quiet" data-undo="${esc(r.id)}">Undo rejection</button></div>`).join('')}
-const VIEWS=['search','sets','guide','find','mine','wish','binders','import','list','photos','unsure','fix']
+const VIEWS=['search','scan','sets','guide','find','mine','wish','binders','import','list','photos','unsure','fix']
 function tab(to){const [t,...rest]=to.split('/'),at=t==='import'?'mine':t;for(const x of VIEWS){$(x).hidden=x!==t;const b=$('t-'+x);if(b)x===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}$('t-'+at).scrollIntoView({block:'nearest',inline:'nearest'});if(location.hash!=='#'+to)history[location.hash?'pushState':'replaceState'](null,'','#'+to)
- if(t==='find'&&exOn===null&&!photos.length&&!$('out').innerHTML&&demo.examples.length)pickEx(0);if(t==='list')groups();if(t==='fix')fixes();if(t==='photos'){if(!live)return tab('search');offer.show()}guide.at(t,rest.join('/'));lib.show(t)}
+ if(t==='find'&&exOn===null&&!photos.length&&!$('out').innerHTML&&demo.examples.length)pickEx(0);if(t==='list')groups();if(t==='fix')fixes();if(t==='scan'&&!live)return tab('search');if(t==='photos'){if(!live)return tab('search');offer.show()}guide.at(t,rest.join('/'));lib.show(t)}
 const route=()=>{if(!ready)return;const h=location.hash.slice(1);tab(VIEWS.includes(h.split('/')[0])?h:'search')}
 const lib=Library({$,esc,api,live,demo,factsHtml:facts,go:tab,shot:()=>seen,host:live?{backup:'/api/backup',restore:(f,without)=>api('/api/restore'+(without?'/without-photos':''),f),extra:id=>offer.extra(id)}:{}})
-const offer=live?Contribute({$,esc,api,go:tab,me:lib.me,open:lib.open,redraw:lib.redraw}):null;$('t-photos').hidden=!live
+const offer=live?Contribute({$,esc,api,go:tab,me:lib.me,open:lib.open,redraw:lib.redraw}):null;$('t-photos').hidden=$('t-scan').hidden=!live
 function aim(id){target=id;$('targetQ').value=cat.find(c=>c.id===id)?.title||'';$('targetHits').innerHTML=''}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset
  if(b.id.startsWith('t-')){const t=b.id.slice(2);ready?tab(t):history.replaceState(null,'','#'+t)}if(d.ex)pickEx(+d.ex);if(d.want){aim(d.want);tab('list')}if(d.aim){aim(d.aim);groups()}
@@ -100,5 +102,5 @@ $('l-add').onclick=async()=>{const g=i=>$('l-'+i).value.trim();$('l-err').textCo
 ;(async()=>{if(live){cat=await lib.start(await api('/api/catalog'));await offer.load();unsure=await api('/api/unsure');try{demo=await api('/api/demo')}catch{demo={examples:[],listings:{}}}}else{cat=await lib.start(demo.catalog);unsure=demo.unsure;$('demoNote').hidden=false;$('drop').hidden=$('go').hidden=$('clear').hidden=$('addBox').hidden=true;$('text').disabled=true}
  aim('topsun-charizard-blue')
  
- $('ex').innerHTML=demo.examples.map((x,i)=>`<button data-ex="${i}"><img src="${x.photos[0]}" alt=""><span>${esc(x.label)}</span></button>`).join('');guide=Guide({$,esc,lib,go:tab,texts:live?await api('/api/guides'):demo.guides});Review({$,esc,lib,list:unsure,top:el=>live&&offer.unsettled(el)});ready=true;route()})()
+ $('ex').innerHTML=demo.examples.map((x,i)=>`<button data-ex="${i}"><img src="${x.photos[0]}" alt=""><span>${esc(x.label)}</span></button>`).join('');guide=Guide({$,esc,lib,go:tab,texts:live?await api('/api/guides'):demo.guides});Review({$,esc,lib,list:unsure,top:el=>live&&offer.unsettled(el)});if(live)Scan({$,esc,lib,go:tab,check:p=>{photos=[p];exOn=null;$('text').value='';thumbs();tab('find');find()}});ready=true;route()})()
 }</script></body></html>

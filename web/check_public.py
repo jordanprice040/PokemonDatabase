@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT / "web")
 from icons import icons, is_ours
 
 PLAIN = {"index.html", "favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "sw.js", "_headers", "data/index.json", "data/unsure.json", "data/guides.json", "data/pictures.json", "data/tcg-LICENSE.txt",
-         "fonts/gabarito.woff2", "fonts/gabarito-LICENSE.txt", "shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css"}
+         "fonts/gabarito.woff2", "fonts/gabarito-LICENSE.txt", "shell.js", "core.js", "library.js", "guide.js", "review.js", "look.css", "library.css", "guide.css", "catalogue.js", "store.js", "xlsx.js", "site.js", "site.css",
+         "clues.js", "scan.js", "reader.js", *(f"reader/{n}" for n in ("ort.wasm.min.js", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm", "find.onnx", "read.onnx", "letters.txt", "LICENSE-onnxruntime.txt", "LICENSE-paddleocr.txt"))}
 PICTURE = (b"\x89PNG", b"\xff\xd8\xff", b"RIFF", b"GIF8", b"\0\0\1\0", b"BM", b"II*\0", b"MM\0*")
 TEXT = {".html", ".js", ".css", ".json", ".txt", ".webmanifest", ".md", ".py", ".csv", ".bat", ".tsv", ".cjs", ""}
 PRIVATE = {"a folder on somebody's computer": rb"[A-Za-z]:(?:\\\\?|/)Users(?:\\\\?|/)(?!you\b|name\b)\w|/(?:home|Users|mnt|sessions)/[a-z][\w-]+/|OneDrive[\\/]",
