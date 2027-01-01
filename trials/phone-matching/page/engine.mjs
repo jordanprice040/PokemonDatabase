@@ -24,7 +24,7 @@ export class Engine {
   // pixels(key) gives {d, w, h} of a reference picture 590 by 860, key "id|face". shortlist(px) may narrow the pictures to try; without it every one is tried
   constructor(wasm, rules, pixels, shortlist = null, keep = false) {
     this.R = rules; this.E = rules.engine; this.L = rules.layouts; this.V = new Vision(wasm, rules); this.C = new Claims(rules.claims); this.pixels = pixels; this.shortlist = shortlist; this.keep = keep;
-    this.items = new Map(rules.items.map(c => [c.id, c])); this.keys = rules.items.flatMap(c => c.faces.map(f => c.id + '|' + f)); this.has = new Set(this.keys); this.loaded = new Map; this.regs = [];
+    this.items = new Map(rules.items.map(c => [c.id, c])); this.keys = rules.items.flatMap(c => c.faces.map(f => c.id + '|' + f)); this.has = new Set(this.keys); this.loaded = new Map; this.regs = []; this.helds = [];
   }
   get(c, f) { return c.facts[f]?.[0] ?? null; }
   shines(c) { const f = this.get(c, 'finish'); return !!f && !this.E.PLAIN.some(p => f.startsWith(p)); }
@@ -33,7 +33,7 @@ export class Engine {
     const had = this.loaded.get(key); if (had && (had.points || !points)) return had.id; if (had) this.V.drop(had.id);
     const id = this.V.load(await this.pixels(key), 2500, .02, points ? 0 : 2); this.loaded.set(key, { id, points }); return id;
   }
-  release() { for (const r of this.regs) this.V.drop(r); this.regs = []; if (!this.keep) { for (const x of this.loaded.values()) this.V.drop(x.id); this.loaded.clear(); } }
+  release() { for (const r of this.regs) this.V.drop(r); for (const h of this.helds) this.V.let_go(h); this.regs = []; this.helds = []; if (!this.keep) { for (const x of this.loaded.values()) this.V.drop(x.id); this.loaded.clear(); } }
 
   // ---- what each photo shows ----
   async look(px) {
@@ -111,7 +111,7 @@ export class Engine {
     else sig.push({ field: 'back', text: seen.every(v => 'ink' in v) ? 'The back has the text pattern this set shares. It does not say which character is on the front.' : `Back lines up with the reference (${strength} matching points).`, source: 'photo' });
     let by_text = false; const neither = new Set, flags = [], once = new Set;
     for (const ink of uniq(seen.filter(v => 'ink' in v).map(v => v.ink)).filter(x => x !== 'unclear' && x !== g('back')).sort()) contra.push({ field: 'back', text: ink === 'neither' ? 'The photo shows a back colour that matches none of the known versions.' : `The photo shows a ${ink} back. This item has ${this._val(c, 'back')}.`, source: 'photo' });
-    const looks = seen.filter(v => v.face === 'front').map(v => [v, this._looks(c, v)]), how = new Set(looks.map(x => x[1])), pics = this._distinct(looks.filter(([, x]) => x === 'same' || !how.has('same')).map(x => x[0]), c.id);
+    const looks = seen.filter(v => v.face === 'front').map(v => [v, this._looks(c, v)]), how = new Set(looks.map(x => x[1])), fits = x => x === 'same' || x === 'detail', pics = this._distinct(looks.filter(([, x]) => fits(x) || ![...how].some(fits)).map(x => x[0]), c.id);
     for (const s of this.items.values()) {
       if (s.id === c.id || s.family !== c.family || !seen.some(v => v.regs.has(s.id))) continue;
       if (fronts.length && !fronts.some(v => v.regs.has(s.id))) continue;       // a shared back does not make another character a rival
@@ -137,13 +137,20 @@ export class Engine {
     }
     for (const f of once) flags.push(`Only one photo shows that the ${f === 'printing' ? 'rarity symbol' : name(f)} is missing, and glare or a finger can hide it. Add a second photo from another angle.`);
     for (const [f, v] of Object.entries(said.fields)) if (g(f) && this._differs(f, g(f), v)) { if (sig.some(k => k.field === f && k.source === 'photo')) flags.push(`The text says ${name(f)} is ${v}, but the photo shows ${g(f)}.`); else contra.push({ field: f, text: `The text says ${v}; this item is ${g(f)}.`, source: 'text' }); }
-    if (how.has('same') && how.has('other')) need.set('mixed', { item: '', fields: ['artwork'], ask: 'photos of one card at a time' });       // before anything a second card could contradict
+    if (how.has('other') && [...how].some(fits)) need.set('mixed', { item: '', fields: ['artwork'], ask: 'photos of one card at a time' });       // before anything a second card could contradict
     else if (!contra.length) this._check_front(c, pics, contra, flags, need);
     for (const v of seen) if (v.face === 'front') { const odd = this.V.unexplained(v.regs.get(c.id), this.ref(c.id, 'front'), c.layout, v.blur, this.shines(c) ? ['art'] : []); if (odd.length) flags.push(`Something in the ${uniq(odd).sort().join(' and ')} is not on the reference: possibly an unlisted stamp or version, or something covering the card.`); }
-    if (!contra.length && !need.has('mixed') && (how.has('other') || how.has('odd') || how.has('weak') && !how.has('same'))) { need.set('unlike', { item: '', fields: ['artwork'], ask: 'a sharp, straight photo of the front without glare or shadow' }); flags.push("Some points line up, but part of the front doesn't look like the reference. It may be another item with the same frame or logo."); }
-    else if (!contra.length && how.size === 1 && how.has('hidden')) { need.set('hidden', { item: '', fields: ['artwork'], ask: 'a photo of the whole front without glare or shadow' }); flags.push('Too much of the front is hidden by glare or shadow, or is outside the photo.'); }
+    if (!contra.length && !need.has('mixed') && looks.length) {
+      if (how.has('other') || how.size === 1 && how.has('weak')) { need.set('unlike', { item: '', fields: ['artwork'], ask: 'a sharp, straight photo of the front without glare or shadow' }); flags.push("Some points line up, but part of the front doesn't look like the reference. It may be another item with the same frame or logo."); }
+      else if (![...how].some(fits)) { need.set('hidden', { item: '', fields: ['artwork'], ask: 'a photo of the whole front without glare or shadow' }); flags.push('Too much of the front is hidden by glare or shadow, or is outside the photo.'); }
+      else if (how.has('detail')) {
+        const [left, gone] = this._details(c, looks.filter(x => fits(x[1])).map(x => x[0]));
+        if (left.length) { need.set('detail', { item: '', fields: ['artwork'], ask: `a second photo of the front from another angle, with the ${left[0]} sharp` }); flags.push(`The ${left.join(' and ')} doesn't look like the reference. It may be another version, or something covering the card.`); }
+        else if (gone.length) flags.push(`One photo shows something in the ${gone.join(' and ')} that another photo doesn't.`);
+      }
+    }
     if (pics.length && !Object.keys(this.V.regions(c.layout, 'front')).some(r => r !== 'border' && r !== 'art')) {       // a kind of card nobody has measured
-      if (this.shines(c)) { need.set('unchecked', { item: '', fields: ['printing'], ask: 'close-ups of the lettering and small print, and compare them with the reference yourself' }); flags.push('On this foil, only the outline of the picture was compared. A version with other lettering would look the same here.'); }
+      if (this.shines(c)) { need.set('unchecked', { item: '', fields: ['printing'], ask: 'close-ups of the lettering and small print, and compare them with the reference yourself' }); flags.push('On this foil, only the outline of the picture was compared. Another version may look the same here.'); }
       else flags.push('The number and small print were not checked, because nobody has measured where they are on this kind of card.');
     }
     for (const f of neither) if (f !== 'border' && f !== 'back') flags.push(`The ${name(f)} matches none of the known versions.`);
@@ -154,10 +161,15 @@ export class Engine {
     if (!front && !contra.length) row(need, 'front', { item: '', fields: ['artwork'], ask: 'a photo of the front' });
     return this._row(c, verdict, strength, sig, contra, need, flags);
   }
-  _looks(c, v) {       // same, other, odd, weak or hidden: what one photo of the front says
-    const reg = v.regs.get(c.id), ref = this.ref(c.id, 'front'), [differs, unseen] = this.V.held_against(reg, ref); if (differs > this.E.DIFFERS) return 'other';
-    if (!this.shines(c) && this.V.strange_share(reg, ref, c.layout, v.blur) > this.E.STRANGE) return 'odd'; if (this.V.likeness(reg, ref, v.blur) < this.E.ALIKE) return 'weak'; return unseen > this.E.UNSEEN ? 'hidden' : 'same';
+  _held(c, v) {
+    const memo = v.held ??= new Map; if (memo.has(c.id)) return memo.get(c.id); const reg = v.regs.get(c.id), ref = this.ref(c.id, 'front'), foil = this.shines(c), h = this.V.held_against(reg, ref, c.layout, foil ? ['art'] : []);
+    if (foil) h.differs = Math.max(h.differs, this.V.foil_against(reg, ref)); this.helds.push(h.id); memo.set(c.id, h); return h;
   }
+  _looks(c, v) {       // same, detail, other, weak or hidden: what one photo of the front says
+    const { differs, unseen } = this._held(c, v); if (differs > this.E.DIFFERS) return 'other';
+    if (this.V.likeness(v.regs.get(c.id), this.ref(c.id, 'front'), v.blur) < this.E.ALIKE) return 'weak'; return unseen > this.E.UNSEEN ? 'hidden' : differs > this.E.DETAIL ? 'detail' : 'same';
+  }
+  _details(c, views) { return this.V.details(views.map(v => this._held(c, v).id), views.flatMap(v => views.map(w => +(this._distinct([v, w], c.id).length > 1))), this.E.DETAIL / 2); }       // glare and fingers move, print doesn't
   _check_front(c, pics, contra, flags, need) {       // hold every named part of the front against this item's own reference
     const seen = new Map, offs = [], { LABEL } = this.L; for (const v of pics) {
       const reg = v.regs.get(c.id), ref = this.ref(c.id, 'front'), b = this.V.border(reg, ref, c.layout, v.blur); for (const [r, x] of Object.entries(this.V.check_regions(reg, ref, c.layout, v.blur))) row(seen, r, []).push(x.state);

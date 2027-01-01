@@ -64,7 +64,10 @@ def frame():
     sys.path.insert(0, str(ROOT / "tests")); import test_same_frame as T; L.FRONT["unmeasured"] = {"border": "rim", "art": (.06, .06, .94, .94)}; a, b = T.art(1), T.art(2); RAW.mkdir(exist_ok=True); cv2.imwrite(str(RAW / "frame.png"), a)
     facts = dict(character="Xerneas", card_number="01"); make = lambda i, **f: Collectible(i, f"Seal 01 {i}", "seal", {k: Fact(v, "hand_checked", "t") for k, v in (facts | f).items()}, {"front": "raw/frame.png"}, "unmeasured")
     shots = dict(right=[a], twice=[a, a], other=[b], both=[a, b], swapped=[T.swapped(a, b, 120, 200, 400)], glare=[T.spot(a, 360, 480, 300)], spot=[T.spot(a, 360, 480, 100)], glare2=[T.spot(a, 360, 480, 300), a], dark=[T.shade(a, .3)], shade=[T.shade(a, .6)], blurred=[cv2.GaussianBlur(a, (0, 0), 11)])
-    return {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[T.photo(x) for x in v], text="", truth=None, expect=None) for n in ("frame", "frame-foil") for k, v in shots.items()]
+    num = a.copy(); cv2.putText(num, "No.25", (400, 740), 2, 1.8, (20, 20, 160), 5, cv2.LINE_AA); fin = T.finger(a); p = lambda *x: ("photo", *x)          # small differences; p names the light and the angle
+    shots |= dict(small1=[T.swapped(a, T.art(41), 300, 400, 100)], small2=[p(T.swapped(a, T.art(42), 150, 620, 100), .45)], small3=[T.swapped(a, T.art(43), 480, 250, 130)], small4=[p(T.swapped(a, T.art(44), 220, 300, 130), .45)], **{"print": [num]}, print2=[num, p(num, .6, 40)],
+                  finger=[fin], finger2=[fin, p(a, .7, 40)], finger3=[p(a, .7, 40), fin], finger4=[fin, p(a, .7)], halfdark=[T.shade(a, .45)])
+    return {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[T.photo(*x[1:]) if isinstance(x, tuple) else T.photo(x) for x in v], text="", truth=None, expect=None) for n in ("frame", "frame-foil") for k, v in shots.items()]
 
 
 def start():
