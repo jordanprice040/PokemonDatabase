@@ -192,3 +192,15 @@ def test_spanish_sets_and_announced_monster_collection_figures():
     assert cards["capses-242"].get("character") == "Blissey" and cards["tazoes2b-151"].get("character") == "Mewtwo"
     assert all("year" not in c.facts for i, c in cards.items() if i.startswith(("roksch-", "rokschip-", "tazoesgr-"))) and "card_number" not in cards["mtazochip-1"].facts
     assert cards["mcl27-ml-28"].get("year") == "2027" and "before release" in cards["mcl27-ml-28"].notes and n("mcex27") == 5 and n("mc30set") == 18
+
+
+def test_polish_tazos_caps_and_the_years_of_the_bread_stickers():
+    """Read on 1 January 2027. A year worked out from the neighbouring series says so, and a year two sources disagree on stays out."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}; n = lambda key: sum(i.startswith(key + "-") for i in cards)
+    assert {k: n(k) for k in ("tazopl1", "tazopl2", "tazopl3d", "tazoplmaster", "tazoplzap", "tazoplflesz", "tazoplduo", "tazopltrio", "tazoplmetal1", "tazoplmetal2", "tazoplmetal3", "tazoplmetal4", "tazoplattack", "rokspl", "tazosid", "flipposurprise")} == dict(
+        tazopl1=51, tazopl2=50, tazopl3d=90, tazoplmaster=10, tazoplzap=20, tazoplflesz=33, tazoplduo=40, tazopltrio=10, tazoplmetal1=50, tazoplmetal2=10, tazoplmetal3=50, tazoplmetal4=10, tazoplattack=50, rokspl=40, tazosid=48, flipposurprise=45)
+    assert cards["tazopl2-101"].get("character") == "Vileplume" and cards["tazoplmetal3-110"].get("character") == "Drowzee" and cards["tazoplattack-50"].get("character") == "Kyogre" and cards["tazopl3d-90"].get("character") == "Diglett / Dugtrio"
+    assert all("year" not in c.facts for i, c in cards.items() if i.startswith(("tazoplattack-", "tazoplmetal3-", "tazoplmetal4-"))) and len(cards["roksch-01"].facts["character"].also) == 1 and not cards["roksch-41"].facts["character"].also
+    assert not cards["tazoplzap-17"].facts["character"].also and cards["tazoplzap-18"].facts["character"].value == "Swinub" and "card_number" not in cards["captwbattle-151"].facts
+    assert {k: n("daiichi" + k) for k in ("pokepeace", "pokemaze", "25th", "brishifes", "20th2", "20th", "samuraiblue", "7th", "luckyseal")} == dict(pokepeace=25, pokemaze=25, brishifes=20, samuraiblue=12, luckyseal=20, **{"25th": 25, "20th2": 20, "20th": 8, "7th": 7})
+    assert cards["daiichi1-1"].get("year") == "1998" and cards["daiichi158-1"].get("year") == "2017" and "the year follows from" in cards["daiichi74-1"].notes and "year" not in cards["daiichi2-1"].facts
