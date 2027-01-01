@@ -514,6 +514,8 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.type === 'search' && matchMedia('(pointer:coarse)').matches) e.target.blur() })        // puts the phone's keyboard away
   document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset, b); else if (e.target.closest('[data-want]')) $('sheet').close(); else if (e.target.tagName === 'DIALOG') e.target.close() })
   for (const d of ['sheet', 'dlg']) $(d).addEventListener('close', () => { if (up && $(d).contains(T)) { (document.querySelector('dialog[open]') || document.body).append(T); T.showPopover() } })      // keep the way back after the dialog it appeared in
+  let behind = false        // the page under an open dialog still lacks the entries that arrived meanwhile
+  for (const d of ['sheet', 'dlg']) $(d).addEventListener('close', () => { if (behind && !document.querySelector('dialog[open]')) { behind = false; draw() } })
   $('sheet').addEventListener('close', () => host.sheet?.(null))
   const tell = async f => { if ($('i-err')) $('i-err').textContent = ''; try { await f() } catch (e) { $('i-err') ? $('i-err').textContent = e.message : toast(e.message) } }
   $('search').addEventListener('change', e => { const id = e.target.dataset.pick; if (id) { e.target.checked ? chosen.add(id) : chosen.delete(id); picks() } })
@@ -550,7 +552,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     async add(c) {
       const more = await steps(c, items.length)
       sets = c.sets; C = c; items = items.concat(more); for (const i of more) { byId.set(i.id, i); if (c.display?.[i.id]) i.display = c.display[i.id] } match = lines.all = PRESETS.all = null
-      if (view === 'search') results(); else if (!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) draw()
+      const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName); if (view === 'search') results(); else if (document.querySelector('dialog[open]')) { behind = true; if ($('sheet').open && !typing) sheetDraw() } else if (!typing) draw(); else if ($(view + '-out')) view === 'mine' ? mineOut() : wishOut()
     },
     review: (profile, id, make) => inTurn(async () => take(await call('/api/review', { ...make(profs.find(x => x.id === profile)?.reviews?.[id]), profile, id }))), save, toast,
     reload
