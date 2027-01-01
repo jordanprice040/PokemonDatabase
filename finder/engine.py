@@ -144,6 +144,7 @@ class Engine:
             r = self._judge(c, used, fronts, said, bool(images))
             if r: cands.append(r)
         near = self._neighbours(cands, fronts) if fronts else []
+        if near and not any(v["face"] == "back" for v in used): self._unseen_back(cands, near)
         cands.sort(key=lambda r: (ORDER[r["verdict"]], -r["strength"], r["id"])); more = part = 0
         private = self._from_library(views, said) if images and not used and self.library else []
         if private: cands = private
@@ -254,6 +255,14 @@ class Engine:
                 r["verdict"] = PROBABLE
         return near
 
+    def _unseen_back(self, cands, near):
+        """A version without a picture whose only known difference may be its back: the same front fits both, so a front photo can't name either."""
+        for r in cands:
+            c = self.items[r["id"]]; same = {o.id for o in self._same_front(c)}
+            for s in (self.items[n["id"]] for n in near if n["beside"] == c.id and n["id"] in same):
+                if c.get("back") and s.get("back") and c.get("back") != s.get("back"): r["unresolved"][s.id] = dict(item=s.title, fields=["back"], ask=ASK["back"])
+            if r["unresolved"] and r["verdict"] in (EXACT, PROBABLE): r["verdict"] = INSUFFICIENT; r["ask"] = ASK["back"]
+
     def _word_score(self, c, words, said):
         n = V.norm_number(said["number"])
         return 3 * len(words & self.words[c.id]) + 3 * bool(n and V.norm_number(c.get("card_number"))) + 3 * sum(c.get(f) == v for f, v in said["fields"].items()) + 3 * (c.family == said["family"]) + (len(self.who[c.id]) == 1)
@@ -330,6 +339,7 @@ class Engine:
                 elif len(pics) < 2 and all(self._absent(c, f) for f in wins if f in sure): once.add(next(f for f in wins if f in sure))
                 continue
             if close: need[s.id] = dict(item=s.title, fields=close, ask=ASK.get(close[0], "another photo")); continue
+            if self._drawn_apart(c, s, looks): continue
             diff = [f for f in ASK if (c.get(f) or s.get(f)) and self._differs(f, c.get(f), s.get(f))] or ["artwork"]
             hint = [f for f in diff if f in said["fields"] and c.get(f) == said["fields"][f] and s.get(f)]
             if hint:
@@ -391,6 +401,14 @@ class Engine:
         if v.get("soft"): return "soft"
         if V.likeness(v["regs"][c.id], self.refs[c.id, "front"], v["blur"]) < ALIKE: return "weak"
         return "hidden" if h.unseen + h.cover.mean() > UNSEEN else "detail" if h.differs > DETAIL else "covered" if h.covered > DETAIL else "same"
+
+    def _drawn_apart(self, c, s, looks) -> bool:
+        """Whether the front itself settles it: the two show different Pokémon, a photo fits this item's picture all over, and a large part of it is not what the other one has there.
+
+        Two versions of one picture never count as settled by this: wear or an off-centre cut can make a copy differ that much from its own reference."""
+        if not self.who[c.id] or not self.who[s.id] or self.who[c.id] & self.who[s.id]: return False
+        both = [(x, self._looks(s, v)) for v, x in looks if s.id in v["regs"]]
+        return ("same", "other") in both and all(y == "other" for _, y in both)
 
     def _details(self, c, views) -> tuple[list, list, list]:
         """Small differences, by what the other photos say. Left: no photo from another angle shows the spot as it should be. Gone: one does, and what lay there was a finger or shine.
@@ -463,7 +481,8 @@ class Engine:
     @staticmethod
     def _outcome(cands, images, used, more=0, part=0):
         top = cands[0]["verdict"] if cands else None
-        if top not in (EXACT, PROBABLE) and any("mixed" in c["unresolved"] for c in cands):
+        whole = any(c["verdict"] == INSUFFICIENT and not {"mixed", "unlike"} & set(c["unresolved"]) and used and all(c["id"] in v["regs"] for v in used) for c in cands)       # one item explains every photo
+        if top not in (EXACT, PROBABLE) and not whole and any("mixed" in c["unresolved"] for c in cands):
             return dict(verdict=INSUFFICIENT, id=None, options=[c["id"] for c in cands if "mixed" in c["unresolved"]], text="These photos show more than one card or item. Search one at a time.")
         if top in (EXACT, PROBABLE): return dict(verdict=top, id=cands[0]["id"], text=cands[0]["title"])
         open_ = [c for c in cands if c["verdict"] == INSUFFICIENT]
