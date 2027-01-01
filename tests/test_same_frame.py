@@ -150,6 +150,21 @@ def test_a_shadow_across_most_of_the_right_card_is_no_difference(one):
         assert one().identify([photo(im.astype(np.uint8))])["outcome"]["verdict"] == "probable"
 
 
+def test_a_plain_patch_in_another_colour_is_no_shine(one, tmp_path):
+    """Brown over violet with nothing drawn on it: dimmed print under a haze could nearly look like that."""
+    plain = np.full((1000, 720, 3), (200, 140, 150), np.uint8); im = art(1); im[200:460, 180:440] = plain[200:460, 180:440]; changed = im.copy(); changed[250:410, 230:390] = (120, 150, 180)
+    cv2.imwrite(str(tmp_path / "a.png"), im); p = one(); assert p.identify([photo(im)])["outcome"]["verdict"] == "probable"
+    assert p.identify([photo(changed)])["outcome"]["verdict"] == "insufficient"
+
+
+def test_a_miscut_of_the_right_card_is_still_that_card():
+    """Its print is shifted, so a strip along one edge shows the border where the picture should be."""
+    cat = R.items(); e = Engine([c for c in load_all(ROOT / "data") if c.id == "topsun-gengar-blue"], ROOT)
+    for cut in ((60, 8), (-60, 0)):
+        o = e.identify([R.render_view(cat, dict(item="topsun-gengar-blue", face=f, seed=18, photo=dict(seed=18), **({"miscut": list(cut)} if f == "front" else {}))) for f in ("front", "back")])["outcome"]
+        assert o["verdict"] in ("exact", "probable") and o["id"] == "topsun-gengar-blue"
+
+
 def test_foil_of_an_unmeasured_kind_is_never_claimed(one):
     r = one(finish="holo").identify([photo(art(1))]); assert r["outcome"]["verdict"] == "insufficient" and "unchecked" in r["candidates"][0]["unresolved"]
 

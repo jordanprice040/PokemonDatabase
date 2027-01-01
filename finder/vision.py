@@ -17,6 +17,7 @@ from .layouts import RIM, boxes, regions
 W, H = 590, 860
 MIN_ART_INLIERS = 12
 WINDOW = 11              # pixels of a flattened card at half size that are compared at a time
+TINT = 36      # how far a plain part's colour may be from any light on the reference's colour. Shine on a real right card reached 30
 PATTERN_POINTS, PATTERN_SHARE = 120, .65       # the best wrong picture out of 518 scored 235 points and a .56 share, and none passed both
 INK = {"blue": (185, 260), "green": (90, 170)}  # hue in degrees, with a gap left between the two
 _sift = cv2.SIFT_create(nfeatures=2500, contrastThreshold=.02)
@@ -279,19 +280,21 @@ def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = Non
     q, r = soft(q, .6), soft(best[1], .6); use = inside & (q.min(2) < 232) & (r.min(2) > 25); use = use if use.sum() > 500 else inside
     ratio = q[use].mean(1) / (r[use].mean(1) + 1e-3); light = max(float(np.median(ratio)), .05); bright = max(light, float(np.percentile(ratio, 75)))      # bright: the lit part, when a shadow covers the rest
     r = r * np.float32([np.median(q[use][:, c] / (r[use][:, c] + 1e-3) / (ratio + 1e-3)) for c in range(3)])       # the colour of the light
-    mq = box(q * o) / n; ms = mq.mean(2); vq = np.maximum(box(q * q * o) / n - mq * mq, 0).mean(2); off = np.full((h, w), 1e9, np.float32)
+    mq = box(q * o) / n; ms = mq.mean(2); vq = np.maximum(box(q * q * o) / n - mq * mq, 0).mean(2); off, tint = np.full((h, w), 1e9, np.float32), np.full((h, w), 1e9, np.float32); cq = mq - ms[..., None]
     for dx, dy in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), *((x, y) for x in (-2, 0, 2) for y in (-2, 0, 2) if x or y)]:
         t = np.roll(r, (dy, dx), (0, 1)); mr = box(t * o) / n; rs = mr.mean(2); vr = np.maximum(box(t * t * o) / n - mr * mr, 0).mean(2); cv = (box(q * t * o) / n - mq * mr).mean(2)
         mean = (ms + 4) / (rs + 4); a = np.clip((cv + (mq * mr).mean(2) - ms * rs + 30 * mean) / (vr + (mr * mr).mean(2) - rs * rs + 30), .3 * mean, 1.3 * mean)
         d = mq - a[..., None] * mr; d = np.maximum(np.abs(d - d.mean(2, keepdims=True)) - 14 * light, 0)         # shine has a little colour of its own
         off = np.minimum(off, np.maximum(vq - 2 * a * cv + a * a * vr, 0) + (d * d).mean(2))
+        cr = mr - rs[..., None]; a = np.clip((cq * cr).sum(2) / ((cr * cr).sum(2) + 30), .3 * mean, 1.3 * mean); tint = np.minimum(tint, np.linalg.norm(cq - a[..., None] * cr, axis=2))        # colour alone, where there is no drawing to compare
     # White where the card is white is no glare. Print that is missing there is caught as blank below.
     even = (vq + mq.var(2) < 80) & (box(q.max(2) - q.min(2)) < 22); low = box(q.min(2)); wide = np.ones((WINDOW + 4, WINDOW + 4))
     glare = cv2.dilate(((q.min(2) > 232) & (r.min(2) * bright < 215)).astype(np.uint8), np.ones((WINDOW, WINDOW))) | cv2.dilate((even & (low > 120) & (low > 1.25 * bright * box(r.mean(2)))).astype(np.uint8), wide)
     left_out = np.zeros((h, w), np.uint8)
     for z in skip: left_out |= cv2.dilate(_px(regions(layout, "front")[z])[::2, ::2].astype(np.uint8), np.ones((WINDOW, WINDOW)))
     limit = 20 if best[2] < 3 else 12        # blur softens a difference too. In a sharp photo, shine on real cards already comes close to 17
-    inside &= glare == 0; other = ((np.sqrt(off) > limit * light) & inside & (left_out == 0)).astype(np.uint8); other = cv2.morphologyEx(other, cv2.MORPH_OPEN, np.ones((WINDOW + 2, WINDOW + 2)))      # a thinner strip is the edge of a shadow
+    inside &= glare == 0; tint[:28] = tint[-28:] = tint[:, :28] = tint[:, -28:] = 0        # on a miscut the border shows here
+    other = (((np.sqrt(off) > limit * light) | (tint > TINT * light)) & inside & (left_out == 0)).astype(np.uint8); other = cv2.morphologyEx(other, cv2.MORPH_OPEN, np.ones((WINDOW + 2, WINDOW + 2)))      # a thinner strip is the edge of a shadow
     spread = lambda a, z=2 * WINDOW - 7: np.sqrt(np.maximum(box(a * a, z) - box(a, z) ** 2, 0)); blank = (spread(r.mean(2)) > 9) & (spread(grey) <= .25 * spread(r.mean(2))) & (other == 0)
     num, lab, st, _ = cv2.connectedComponentsWithStats(other); seen = max(float(inside.sum()), 1.)
     rough = np.sqrt(np.maximum(box(grey * grey, 5) - box(grey, 5) ** 2, 0)); gap = 255 - r * bright; over = q - r * bright
