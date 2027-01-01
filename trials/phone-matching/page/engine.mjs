@@ -49,7 +49,7 @@ export class Engine {
     regs = new Map([...regs].filter(([k, r]) => k.endsWith('|' + face) && r.inliers >= .5 * most).map(([k, r]) => [k.split('|')[0], r]));       // only references that explain the picture about as well as the best one share its artwork
     const c = this.items.get(best), flat = { ...regs.get(best) }, blur = this.V.refine(flat, this.ref(best, face)), f = face === 'front' ? 'artwork' : 'character';
     const kin = [...this.items.values()].filter(o => this.has.has(o.id + '|' + face) && o.family === c.family && (o.id === best || this.get(o, f) === this.get(c, f))).map(o => o.id);       // every catalogued version of this card must be considered
-    const refs = []; for (const k of kin) refs.push(await this.need(k + '|' + face, false)); this.V.hide_glare(flat, refs, blur);
+    this.warm?.([...new Set([...kin, ...regs.keys()])].map(k => k + '|' + face).filter(k => !this.loaded.has(k))); const refs = []; for (const k of kin) refs.push(await this.need(k + '|' + face, false)); this.V.hide_glare(flat, refs, blur);
     for (const k of regs.keys()) await this.need(k + '|' + face, false);
     for (const k of kin) regs.set(k, { ...flat, inliers: regs.get(k)?.inliers ?? this.R.vision.MIN_ART_INLIERS });       // versions of one card share a layout, so they share one alignment
     return { photo, face, regs, best, blur, layout: c.layout, number: null, shift: face === 'front' ? this.V.cut_shift(regs.get(best)) : null, pairs: new Map, firm: new Map };

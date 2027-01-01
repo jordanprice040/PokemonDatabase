@@ -2,7 +2,25 @@
 
 Not part of the app or the website. It asks whether the matcher in `finder/` can run on the website without sending photos anywhere. Measured 2026-12-29; decision rules added and measured 2027-01-01.
 
-**Answer: yes for the technique, unproven on a real phone and on real cards.** SIFT, which the ready-made browser OpenCV lacks, compiles into a build that downloads in under 1 MB and picks the same card as the current matcher.
+**Answer: yes for the technique and on an iPhone, unproven on real cards.** SIFT, which the ready-made browser OpenCV lacks, compiles into a build that downloads in about 1 MB and picks the same card as the current matcher.
+
+## On an iPhone, 2027-01-01
+
+The test page (8 drawn cards, 30 reference pictures) in Safari on the owner's iPhone, before the reference cards were prepared ahead of time:
+
+| | |
+|---|---|
+| Answered as expected | 8 of 8 |
+| One photo with all checks, middle time | 0.99 s |
+| One card, slowest | 2.64 s |
+| Search a list of 4,817 pictures | 0.10 s |
+| Start the matcher | 2.53 s |
+| Read the 30 reference cards | 12.26 s |
+| Memory used by the matcher | 229 MB |
+
+The 12 s were 30 pictures opened one after another, about 0.4 s each. Opening a picture again took 0.013 s, so nearly all of it was probably waiting for the download. It would also have grown with the list.
+
+`prepare.py` now works out the shortlist points and writes them to `page/points.bin` (57.6 KB for 30 pictures, 1.9 KB each). The phone loads that one file, then fetches only the pictures a photo may show, side by side. In desktop Chromium, with every file made to take 0.4 s to arrive, reading the cards took 12.9 s before, and loading the points file takes 0.43 s now. The pictures a photo needs are now fetched when it is matched, and that wait counts in the photo and card times: 2.78 s a photo instead of 2.70 s, and 6.7 s instead of 5.9 s for the slowest card. The whole test took 33 s instead of 45 s. Answers agree with the current matcher as often as before (162 of 164 with phone settings). **The new version has not been timed on a phone.**
 
 ## Decision rules, 2027-01-01
 
@@ -79,7 +97,7 @@ Times on one core of a 2.1 GHz server processor, in Chromium:
 
 ## What this does not show
 
-- **No phone was used.** The "phone" was desktop Chromium. Safari, an iPhone's speed and its memory limit are untested.
+- **One phone, one run.** An iPhone in Safari ran the 8-card test page. The 164-case comparison ran on a computer. Older phones, Android and an iPhone's memory limit are untested.
 - **No real card photos.** Drawn cards and altered copies of reference pictures are easier than photos.
 - **Alignment is not identical.** Final alignment agreed within half a pixel on 61 of 65 photos. Two were off by 1.6 and 2.5 px, and two foil cards by 34 and 44 px. All four had few matching points (13 to 18).
 - **No text reader.** The current one needs 13.7 MB of models plus a runtime. Without it the browser version never says "exact".

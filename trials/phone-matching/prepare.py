@@ -70,6 +70,15 @@ def frame():
     return {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[T.photo(*x[1:]) if isinstance(x, tuple) else T.photo(x) for x in v], text="", truth=None, expect=None) for n in ("frame", "frame-foil") for k, v in shots.items()]
 
 
+def shortlist(eng, per=60):
+    """The ORB points that narrow the list, worked out here so that the phone needn't open every picture first. points.bin holds 32 bytes a point, picture after picture."""
+    orb = cv2.ORB_create(per, 1.2, 10, 31, 0, 2, cv2.ORB_HARRIS_SCORE, 31, 8); keys, data = [], b""
+    for (k, face), r in eng.refs.items():
+        if face == "back" and eng.items[k].layout in L.PATTERN_BACK: continue
+        d = orb.detectAndCompute(cv2.cvtColor(r.img, cv2.COLOR_BGR2GRAY), None)[1]; d = d[:per] if d is not None else np.zeros((0, 32), np.uint8); keys.append([f"{k}|{face}", len(d)]); data += d.tobytes()
+    (PAGE / "points.bin").write_bytes(data); return keys
+
+
 def start():
     """The current matcher without the parts the phone version leaves out: the text reader and the search by words alone."""
     global ENG
@@ -90,7 +99,7 @@ def save(name, im): cv2.cvtColor(im, cv2.COLOR_BGR2RGBA).tofile(RAW / f"{name}.r
 
 if __name__ == "__main__":
     if "--ported" in sys.argv: (HERE / "ported.json").write_text(json.dumps(written_from(), indent=0) + "\n"); sys.exit("Recorded the current finder/ as the one the phone version was written from.")
-    RAW.mkdir(exist_ok=True); eng, rule = rules(load_all(ROOT / "data")); (PAGE / "rules.json").write_text(json.dumps(rule, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    RAW.mkdir(exist_ok=True); eng, rule = rules(load_all(ROOT / "data")); rule["shortlist"] = shortlist(eng); (PAGE / "rules.json").write_text(json.dumps(rule, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     sets, framed = frame(); odd = {k: rules(v, HERE) for k, v in sets.items()}; (HERE / "odd-rules.json").write_text(json.dumps({k: v for k, (_, v) in odd.items()}, ensure_ascii=False))
     for e, _ in odd.values():
         for (k, face), r in e.refs.items(): save(f"ref-{k}-{face}", r.img)

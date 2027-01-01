@@ -30,7 +30,7 @@ const score=(c,r)=>{const v=c.kind==='listing'?r.verdict:r.outcome.verdict,got=c
 async function run(list=cases,show=true){
  const T={},add=(k,t)=>(T[k]??=[]).push(t),time=async(k,f)=>{const t=performance.now(),r=await f();add(k,performance.now()-t);return r};
  keep('starting the matcher');const{phone,LONG}=await import('./phone.mjs'),{cap}=await import('./engine.mjs'),make=(await import('./match.mjs')).default,m=await time('start',()=>make()),rules=await json('rules.json');
- keep('reading the test cards');if(show){say('Reading the test cards');await pause()}const e=await time('read cards',()=>phone(m,rules,k=>pixels(`ref-${k.replace('|','-')}.jpg`,860)));
+ const e=await time('card list',async()=>phone(m,rules,new Uint8Array(await(await fetch('points.bin')).arrayBuffer()),k=>{const t=performance.now();return pixels(`ref-${k.replace('|','-')}.jpg`,860).then(p=>(add('open card picture',performance.now()-t),p))}));
  const look=e.look.bind(e),judge=e._judge.bind(e);e.look=px=>time('photo',()=>look(px));let rule=0;e._judge=(...a)=>{const t=performance.now(),r=judge(...a);rule+=performance.now()-t;return r};
  const res=[];for(const[i,c]of list.entries()){keep('card '+(i+1));if(show){say(`Matching card ${i+1} of ${list.length}`);await pause()}const t=performance.now();rule=0;const ph=[];for(const f of files(c))ph.push(await time('open',()=>pixels(f,LONG)));
   const r=cap(c.kind==='listing'?await e.check_listing(c.target,c.text,ph,c.want):await e.identify(ph,c.text)),ms=performance.now()-t,s=score(c,r);add('rules',rule);add('whole card',ms);add('per photo',ms/ph.length);res.push({id:c.id,...s,ms});
@@ -40,7 +40,7 @@ async function run(list=cases,show=true){
  keep(null);return{res,T,mb:Math.round(m.HEAPU8.length/1048576)}}
 window.runTest=run;window.allCases=all;
 $('go').onclick=async()=>{$('go').disabled=true;$('out').hidden=true;try{const r=await run(),ok=r.res.filter(x=>x.ok).length;say(`Finished. ${ok} of ${r.res.length} answered as expected.`);
- const rows=[['Answered as expected',`${ok} of ${r.res.length}`],['One photo with all checks, middle time',(mid(r.T['per photo'])/1000).toFixed(2)+' s'],['One card, slowest',(Math.max(...r.T['whole card'])/1000).toFixed(2)+' s'],['Search 4,817 pictures',(mid(r.T['search 4817'])/1000).toFixed(2)+' s'],['Start the matcher',(r.T.start[0]/1000).toFixed(2)+' s'],['Memory used by the matcher',r.mb+' MB']];
+ const rows=[['Answered as expected',`${ok} of ${r.res.length}`],['One photo with all checks, middle time',(mid(r.T['per photo'])/1000).toFixed(2)+' s'],['One card, slowest',(Math.max(...r.T['whole card'])/1000).toFixed(2)+' s'],['Search 4,817 pictures',(mid(r.T['search 4817'])/1000).toFixed(2)+' s'],['Ready to match after',(r.T.start[0]/1000+r.T['card list'][0]/1000).toFixed(2)+' s'],['Memory used by the matcher',r.mb+' MB']];
  $('list').replaceChildren(...rows.flatMap(([a,b])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;return[x,y]}));$('text').value=rows.map(x=>x.join(': ')).join('\n')+'\nSteps (ms): '+Object.entries(r.T).map(([k,v])=>k+' '+Math.round(mid(v))).join(', ')+'\n'+navigator.userAgent;$('out').hidden=false}catch(e){say('The test failed: '+e.message,true);keep(null)}$('go').disabled=false};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='Copied'}catch{$('text').focus();$('text').select();$('copy').textContent='Select and copy the text below'}};
 }
