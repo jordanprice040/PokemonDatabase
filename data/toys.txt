@@ -8338,9 +8338,68 @@ list order
 
 @ kuji30v1 | plush | https://www.famitsu.com/article/202605/76402 | Ichiban Kuji lottery prize, 30th Anniversary vol. 1,
 = product Ichiban Kuji; set_name 30th Anniversary vol. 1; year 2026; language Japanese
+& https://game.watch.impress.co.jp/docs/news/2111857.html | name; set_name; year; maker Bandai Spirits | 1-13
 ? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
 list order
 1: Bulbasaur plush (prize C), Charmander plush (prize C), Squirtle plush (prize C), Chikorita plush (prize D), Cyndaquil plush (prize D), Totodile plush (prize D), Treecko plush (prize E), Torchic plush (prize E), Mudkip plush (prize E), Turtwig plush (prize F), Chimchar plush (prize F), Piplup plush (prize F), Pikachu (male) plush (Last One prize)
+
+@ kuji30v2 | plush | https://game.watch.impress.co.jp/docs/news/2125148.html | Ichiban Kuji lottery prize, 30th Anniversary vol. 2,
+= product Ichiban Kuji; set_name 30th Anniversary vol. 2; year 2026; language Japanese; maker Bandai Spirits
+& https://game.watch.impress.co.jp/docs/news/2166307.html | name; set_name; year; maker | 1-16
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+? The source names the first partners by region only, three to a prize.
+list order
+1: Snivy plush (prize C) | Tepig plush (prize C) | Oshawott plush (prize C) | Chespin plush (prize D) | Fennekin plush (prize D) | Froakie plush (prize D) | Rowlet plush (prize E) | Litten plush (prize E) | Popplio plush (prize E) | Grookey plush (prize F) | Scorbunny plush (prize F) | Sobble plush (prize F) | Sprigatito plush (prize G) | Fuecoco plush (prize G) | Quaxly plush (prize G) | Pikachu (female) plush (Last One prize)
+
+@ kujimega25 | plush | https://www.famitsu.com/article/202508/51042 | Ichiban Kuji lottery prize, Mega Evolution,
+= product Ichiban Kuji; set_name Mega Evolution; year 2025; language Japanese
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Mega Charizard X plush (prize A) | Mega Charizard Y plush (prize B) | Mega Gengar plush (prize C) | Mega Gardevoir plush (prize D) | Mega Gyarados bowl (prize E) | Mega Lucario plush (Last One prize)
+
+@ kujiwalk25 | plush | https://www.inside-games.jp/article/2025/10/15/172868.html | Pokémon Collection Kuji lottery prize, Let's Go for a Walk, November 2025,
+= product Pokémon Collection Kuji; set_name Let's Go for a Walk, November 2025; year 2025; language Japanese; maker Bandai Spirits
+& https://game.watch.impress.co.jp/docs/news/2055054.html | name; set_name; year; maker | 1-3
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Chikorita, Tepig and Totodile plush with game cushion (prize A) | Snorlax and Pikachu plush (prize B) | Pikachu soft vinyl figure with tray (Last One prize)
+
+@ kujipokepeace26 | plush | https://www.inside-games.jp/article/2025/12/10/174932.html | Ichiban Kuji lottery prize, Poképeace Diner,
+= product Ichiban Kuji; set_name Poképeace Diner; year 2026; language Japanese; maker Bandai Spirits
+& https://game.watch.impress.co.jp/docs/news/2070066.html | name; set_name; year; maker | 1-5
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Munchlax plush (prize A) | Pikachu plush (prize B) | Rowlet plush (prize C) | Pikachu burger cushion (prize D) | Piplup plush (Last One prize) | Scorbunny plush mascot (prize F) | Espurr plush mascot (prize F) | Tandemaus plush mascot (prize F)
+
+@ kujiyumyum23 | plush | https://www.famitsu.com/news/202305/20302858.html | Ichiban Kuji lottery prize, Yum Yum Sweets,
+= product Ichiban Kuji; set_name Yum Yum Sweets; year 2023; language Japanese; maker Bandai Spirits
+& https://www.inside-games.jp/article/2023/04/21/145499.html | name; set_name; year; maker | 1-4
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Pikachu plush (prize A) | Slowpoke plush (prize B) | Pikachu and Eevee tray figure (prize C) | Eevee plush (Last One prize)
+
+@ kujimimikyu21 | plush | https://www.famitsu.com/news/202108/17230511.html | Ichiban Kuji lottery prize, Mimikyu's Sweets Party,
+= product Ichiban Kuji; set_name Mimikyu's Sweets Party; year 2021; language Japanese; maker Bandai Spirits
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Mimikyu plush (prize A) | Mimikyu trinket box figure (prize B) | Mimikyu plush, Last One version (Last One prize)
+
+@ kujimasters26 | figure | https://www.inside-games.jp/article/2026/06/24/183502.html | Ichiban Kuji lottery prize, Pokémon Masters EX 7th Anniversary,
+= product Ichiban Kuji; set_name Pokémon Masters EX 7th Anniversary; year 2026; language Japanese; maker Bandai Spirits
+? Only prizes whose Pokémon the source names; cups, towels, stickers and other small prizes are left out.
+list order
+1: Sygna Suit Red with Charizard panel (prize A) | Lillie (Anniversary 2021) with Lunala panel (prize B) | Lillie (Anniversary 2024) with Solgaleo panel (Last One prize)
+
+@ nfig26 | figure | https://www.inside-games.jp/article/2026/04/07/179599.html | Kawada n-fig figure,
+= product n-fig Pokémon; maker Kawada; year 2026; language Japanese
+? Each comes with a Poké Ball charm and a key chain that can be taken off.
+list order
+1: Pikachu, Charmander, Bulbasaur, Squirtle
+
+@ gachakeyreel12 | capsule | https://dengekionline.com/elem/000/000/542/542664/ | Takara Tomy Arts capsule toy, Key Reel Holder, Best Wishes,
+= product Takara Tomy Arts capsule toy; set_name Key Reel Holder, Best Wishes; year 2012; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Axew, Pansage, Eevee, Lucario, Garchomp, Dragonite, Thundurus (Therian Forme), Tornadus (Therian Forme), Landorus (Therian Forme)
 
 @ scalepaldea1 | toy | https://www.famitsu.com/news/202308/18313630.html | Pokémon Scale World figure, Paldea Region Set,
 = product Pokémon Scale World; set_name Paldea Region Set; maker Bandai; size 1/20 scale; year 2023; language Japanese
