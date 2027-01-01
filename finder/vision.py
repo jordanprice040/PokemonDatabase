@@ -6,7 +6,7 @@ are cropped, too blurred or blown out return no answer instead of a guess.
 """
 from __future__ import annotations
 import io, re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import cv2, numpy as np
 from PIL import Image, ImageOps
 try:        # iPhones save HEIC by default
@@ -37,10 +37,19 @@ class Ref:
     des: np.ndarray
     in_art: np.ndarray
     shape: np.ndarray       # size and angle of each point
+    blurred: dict = field(default_factory=dict)     # the same picture out of focus, made when a photo needs it
 
 
 def make_ref(path, layout, face) -> Ref:
-    img = cv2.resize(cv2.imdecode(np.fromfile(str(path), np.uint8), cv2.IMREAD_COLOR), (W, H), interpolation=cv2.INTER_AREA)
+    return _ref(cv2.resize(cv2.imdecode(np.fromfile(str(path), np.uint8), cv2.IMREAD_COLOR), (W, H), interpolation=cv2.INTER_AREA), layout, face)
+
+
+def out_of_focus(ref: Ref, by: int, layout: str, face: str) -> Ref:
+    if by not in ref.blurred: ref.blurred[by] = _ref(cv2.GaussianBlur(ref.img, (0, 0), by), layout, face)
+    return ref.blurred[by]
+
+
+def _ref(img, layout, face) -> Ref:
     k, d = _sift.detectAndCompute(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), None)
     pts = np.float32([x.pt for x in k])
     l, t, r, b = boxes(regions(layout, face)["art" if face == "front" else "back"], W, H)[0]
@@ -238,25 +247,35 @@ def likeness(reg: Registration, ref: Ref, blur: float) -> float:
     return float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) if len(x) else 0.
 
 
-def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = None, skip=()) -> tuple[np.ndarray, float, float, np.ndarray]:
+@dataclass
+class Held:
+    other: np.ndarray       # where the photo shows something else, at half size
+    cover: np.ndarray       # the part of that which looks like a finger from the edge or a shine on top, not like print
+    differs: float          # the largest part that looks like print, as a share of what can be seen
+    covered: float          # the largest part that looks like a cover
+    unseen: float           # the share of the front with nothing to compare: under glare, in the dark, or outside the photo
+    seen: np.ndarray        # where there was something to compare
+
+
+def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = None, skip=()) -> Held:
     """The whole front against the reference, one small window at a time, so that a shared frame can't make up for another picture.
 
     A window agrees if some light turns the reference into the photo: any brightness, as in a shadow, and any even haze on top, as from shine.
     Each is tried a few pixels aside too, because cards bend. So a shadow or a sheen is no difference, and another drawing is one even where it is small.
 
-    Returns where the photo shows something else (half size), the largest such part as a share of what can be seen, the share of the front
-    with nothing to compare (under glare, in the dark, or outside the photo), and where there was something to compare. skip names parts to leave out.
+    skip names parts to leave out.
     """
     w, h = W // 2, H // 2; small = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32); soft = lambda a, s: cv2.GaussianBlur(a, (0, 0), s)
     on = cv2.resize(cv2.warpPerspective(np.full(p.img.shape[:2], 255, np.uint8), reg.M, (W, H), flags=cv2.INTER_NEAREST), (w, h), interpolation=cv2.INTER_NEAREST) > 0
     k = int(RIM * W * .25) + 2; inside = np.zeros((h, w), bool); inside[k:-k, k:-k] = True; whole = float(inside.sum()); o = on.astype(np.float32)[..., None]
     box = lambda a, z=WINDOW: cv2.boxFilter(a, -1, (z, z)); n = box(o) + 1e-6; n = n[..., None] if n.ndim == 2 else n; inside &= on & (n[..., 0] > .6)
-    if inside.sum() < 1250: return np.zeros((h, w), bool), 0., 1., inside
+    no = np.zeros((h, w), bool)
+    if inside.sum() < 1250: return Held(no, no, 0., 0., 1., inside)
     q = small(reg.flat); grey = q.mean(2); best = None
     for s in (.4, 1.2, 2.3, 4, 5.5, 7.5):       # as blurred as the photo is, judged by the detail that does agree
         r = small(soft(ref.img, s)); g = r.mean(2); x, y = grey - box(grey), g - box(g); yy = np.maximum(box(y * y), 0); c = (box(x * y) / (np.sqrt(np.maximum(box(x * x), 0) * yy) + 1))[inside & (yy > 25)]
         fit = float(np.median(c)) if len(c) else 0.
-        if best is None or fit > best[0] + .002: best = fit, r
+        if best is None or fit > best[0] + .002: best = fit, r, s
     q, r = soft(q, .6), soft(best[1], .6); use = inside & (q.min(2) < 232) & (r.min(2) > 25); use = use if use.sum() > 500 else inside
     ratio = q[use].mean(1) / (r[use].mean(1) + 1e-3); light = max(float(np.median(ratio)), .05); bright = max(light, float(np.percentile(ratio, 75)))      # bright: the lit part, when a shadow covers the rest
     r = r * np.float32([np.median(q[use][:, c] / (r[use][:, c] + 1e-3) / (ratio + 1e-3)) for c in range(3)])       # the colour of the light
@@ -271,10 +290,21 @@ def held_against(p: Photo, reg: Registration, ref: Ref, layout: str | None = Non
     glare = cv2.dilate(((q.min(2) > 232) & (r.min(2) * bright < 215)).astype(np.uint8), np.ones((WINDOW, WINDOW))) | cv2.dilate((even & (low > 120) & (low > 1.25 * bright * box(r.mean(2)))).astype(np.uint8), wide)
     left_out = np.zeros((h, w), np.uint8)
     for z in skip: left_out |= cv2.dilate(_px(regions(layout, "front")[z])[::2, ::2].astype(np.uint8), np.ones((WINDOW, WINDOW)))
-    inside &= glare == 0; other = ((np.sqrt(off) > 20 * light) & inside & (left_out == 0)).astype(np.uint8); other = cv2.morphologyEx(other, cv2.MORPH_OPEN, np.ones((WINDOW + 2, WINDOW + 2)))      # a thinner strip is the edge of a shadow
+    limit = 20 if best[2] < 3 else 12        # blur softens a difference too. In a sharp photo, shine on real cards already comes close to 17
+    inside &= glare == 0; other = ((np.sqrt(off) > limit * light) & inside & (left_out == 0)).astype(np.uint8); other = cv2.morphologyEx(other, cv2.MORPH_OPEN, np.ones((WINDOW + 2, WINDOW + 2)))      # a thinner strip is the edge of a shadow
     spread = lambda a, z=2 * WINDOW - 7: np.sqrt(np.maximum(box(a * a, z) - box(a, z) ** 2, 0)); blank = (spread(r.mean(2)) > 9) & (spread(grey) <= .25 * spread(r.mean(2))) & (other == 0)
-    _, lab, st, _ = cv2.connectedComponentsWithStats(other); seen = max(float(inside.sum()), 1.)
-    return other > 0, max((int(x[4]) for x in st[1:]), default=0) / seen, 1 - float((inside & ~blank).sum()) / whole, inside & ~blank
+    num, lab, st, _ = cv2.connectedComponentsWithStats(other); seen = max(float(inside.sum()), 1.)
+    rough = np.sqrt(np.maximum(box(grey * grey, 5) - box(grey, 5) ** 2, 0)); gap = 255 - r * bright; over = q - r * bright
+    lift = np.clip((over * gap).sum(2) / ((gap * gap).sum(2) + 1), 0, 1); rest = np.abs(over - lift[..., None] * gap).mean(2)
+    near = cv2.connectedComponents(cv2.dilate(other, np.ones((25, 25))))[1]; fingers, shines, bare = set(), set(), {}
+    for n_ in range(1, num):
+        x, y, a, b, _ = st[n_]; part = cv2.erode((lab == n_).astype(np.uint8), np.ones((5, 5))) > 0; part = part if part.any() else lab == n_; bare[n_] = np.median(rough[part]) / light, near[part][0]
+        if min(x - k, y - k, w - k - x - a, h - k - y - b) <= 6 and bare[n_][0] < 5: fingers.add(n_)        # it comes in over the edge, and has no print on it
+        if np.percentile(lift[part], 10) > .05 and np.percentile(rest[part], 75) < 9 * light: shines.add(n_)       # every colour moved the same way towards white
+    reach = {bare[f][1] for f in fingers}; tops = {n_ for n_, (m, g) in bare.items() if g in reach and m < 10}       # the nail, or a tip that the middle of the finger doesn't join because it happens to match
+    covers = fingers | shines | tops; cover = np.isin(lab, list(covers)) if covers else no
+    print_, covers = ([int(st[n_][4]) for n_ in range(1, num) if (n_ in covers) == c] + [0] for c in (False, True))
+    return Held(other > 0, cover, max(print_) / seen, max(covers) / seen, 1 - float((inside & ~blank).sum()) / whole, inside & ~blank)
 
 
 def foil_against(p: Photo, reg: Registration, ref: Ref) -> float:

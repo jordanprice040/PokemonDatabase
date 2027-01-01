@@ -108,14 +108,40 @@ def test_added_print_is_asked_about_and_the_place_is_named(one):
         r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "detail" in of(r)["unresolved"] and "lower" in of(r)["ask"]
 
 
-def finger(im): im = im.copy(); cv2.circle(im, (200, 300), 45, (150, 180, 230), -1); return im
+def finger(im, at=(150, 300), r=45, edge=0):
+    """A fingertip that comes in over the left edge: shaded at the sides, with a nail."""
+    m = np.zeros(im.shape[:2], np.uint8); cv2.line(m, (edge - 60, at[1] - 20), at, 255, 2 * r); d = cv2.distanceTransform(m, cv2.DIST_L2, 5); f = np.float32([140, 170, 225]) * (.72 + .28 * np.clip(d / r, 0, 1) ** .5)[..., None]
+    nail = np.zeros_like(m); cv2.ellipse(nail, at, (r // 2, r // 3), 0, 0, 360, 255, -1); f[nail > 0] = f[nail > 0] * .85 + 45
+    a = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None] / 255.; return (im * (1 - a) + f * a).astype(np.uint8)
 
 
-def test_a_second_photo_clears_what_only_covered_the_card(one):
-    r = one().identify([photo(finger(art(1)))]); assert r["outcome"]["verdict"] == "insufficient" and "detail" in of(r)["unresolved"]
-    a, b, same = photo(finger(art(1))), photo(art(1), .7, 40), photo(art(1), .7)
-    for shots in ([a, b], [b, a]): r = one().identify(shots); assert r["outcome"]["verdict"] == "probable" and any("another photo doesn't" in f for f in of(r)["flags"])
-    for shots in ([a, same], [same, a]): r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "another angle" in of(r)["ask"]
+@pytest.mark.parametrize("r", [45, 70])
+def test_a_second_photo_clears_a_finger_of_any_size(one, r):
+    """The larger one used to be answered with "one card at a time"."""
+    a, b, same = photo(finger(art(1), r=r)), photo(art(1), .7, 40), photo(art(1), .7)
+    x = one().identify([a]); assert x["outcome"]["verdict"] == "insufficient" and "detail" in of(x)["unresolved"] and "nothing over the upper left" in of(x)["ask"]
+    for shots in ([a, b], [b, a]): x = one().identify(shots); assert x["outcome"]["verdict"] == "probable" and any("Something covers" in f for f in of(x)["flags"])
+    for shots in ([a, same], [same, a]): x = one().identify(shots); assert x["outcome"]["verdict"] == "insufficient" and "another angle" in of(x)["ask"]
+
+
+def test_a_clean_photo_of_another_card_does_not_clear_a_real_difference(one):
+    """Until 2027-01-01 the clean photo won, in either order."""
+    other = swapped(art(1), art(41), 300, 400, 100); said = art(1); cv2.putText(said, "No.25", (400, 740), 2, 1.8, (20, 20, 160), 5, cv2.LINE_AA)
+    for im in (other, said):
+        for shots in ([photo(im), photo(art(1), .7, 40)], [photo(art(1)), photo(im, .7, 40)]):
+            r = one().identify(shots); assert r["outcome"]["verdict"] == "insufficient" and "mixed" in of(r)["unresolved"] and "one card at a time" in of(r)["ask"]
+
+
+def test_a_photo_too_blurred_to_judge_names_the_card_and_asks_for_a_sharper_one(one):
+    """A sharp reference doesn't fit it, one as soft does. That is no proof, because a changed card would pass too."""
+    for im in (art(1), swapped(art(1), art(41), 300, 400, 100)):
+        r = one().identify([photo(cv2.GaussianBlur(im, (0, 0), 15))]); assert r["outcome"]["verdict"] == "insufficient" and "sharp" in of(r)["unresolved"] and "sharper" in of(r)["ask"]
+
+
+@pytest.mark.parametrize("blur", [5, 7])
+def test_a_small_change_shows_in_a_blurred_photo_too(one, blur):
+    for s, x, y in ((41, 300, 400), (43, 480, 250), (44, 220, 300)):
+        r = one().identify([photo(cv2.GaussianBlur(swapped(art(1), art(s), x, y, 130), (0, 0), blur))]); assert r["outcome"]["verdict"] == "insufficient"
 
 
 def test_a_shadow_across_most_of_the_right_card_is_no_difference(one):
