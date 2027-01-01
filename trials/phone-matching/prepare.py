@@ -37,7 +37,7 @@ def rules(cat, at=ROOT):
     fields = {*E.ASK, "character", "artwork"}; item = lambda c: dict(id=c.id, title=c.title, family=c.family, who=sorted(eng.who[c.id]), facts={f: [c.get(f), c.facts[f].status] for f in sorted(fields) if c.get(f)})
     near = [s for s in eng.unpictured if any(s.family == c.family and eng.who[s.id] & eng.who[c.id] for c in eng.pictured)]
     blank = lambda c: [r for r in V.regions(c.layout, "front") if r not in ("border", "art") and V.is_blank(eng.refs[c.id, "front"], c.layout, r)] if (c.id, "front") in eng.refs else []
-    return eng, dict(vision=num(V) | dict(INK=V.INK), engine=num(E) | dict(PLAIN=E.PLAIN, ASK=E.ASK), layouts=dict(FRONT=L.FRONT, BACK=L.BACK, PATTERN_BACK=sorted(L.PATTERN_BACK), RIM=L.RIM, LABEL=L.LABEL, REGION_FIELD=L.REGION_FIELD),
+    return eng, dict(vision=num(V) | dict(INK=V.INK), engine=num(E) | dict(PLAIN=E.PLAIN, ASK=E.ASK, SOFT=E.SOFT, FITS=sorted(E.FITS)), layouts=dict(FRONT=L.FRONT, BACK=L.BACK, PATTERN_BACK=sorted(L.PATTERN_BACK), RIM=L.RIM, LABEL=L.LABEL, REGION_FIELD=L.REGION_FIELD),
                      claims=dict(RULES=C.RULES, FAMILY=C.FAMILY, ALSO={k: sorted(v) for k, v in C.ALSO.items()}, TRAITS=C.TRAITS, NAMES=N._TO, NAME_RX=N._RX.pattern),
                      items=[item(c) | dict(layout=c.layout, faces=list(c.images), blank=blank(c)) for c in eng.pictured], unpictured=[item(c) for c in near])
 
@@ -61,13 +61,21 @@ def more(drawn):
 
 def frame():
     """A card whose lettering nobody has measured, and other cards in its frame: the drawings of tests/test_same_frame.py."""
-    sys.path.insert(0, str(ROOT / "tests")); import test_same_frame as T; L.FRONT["unmeasured"] = {"border": "rim", "art": (.06, .06, .94, .94)}; a, b = T.art(1), T.art(2); RAW.mkdir(exist_ok=True); cv2.imwrite(str(RAW / "frame.png"), a)
-    facts = dict(character="Xerneas", card_number="01"); make = lambda i, **f: Collectible(i, f"Seal 01 {i}", "seal", {k: Fact(v, "hand_checked", "t") for k, v in (facts | f).items()}, {"front": "raw/frame.png"}, "unmeasured")
+    sys.path.insert(0, str(ROOT / "tests")); import test_same_frame as T; L.FRONT["unmeasured"] = {"border": "rim", "art": (.06, .06, .94, .94)}; a, b = T.art(1), T.art(2); RAW.mkdir(exist_ok=True)
+    green, violet = a.copy(), a.copy(); green[160:790, :480] = (120, 200, 140); violet[200:460, 180:440] = (200, 140, 150); brown = violet.copy(); brown[250:410, 230:390] = (120, 150, 180)       # plain parts, where only the colour can tell
+    for k, im in dict(frame=a, green=green, violet=violet).items(): cv2.imwrite(str(RAW / f"{k}.png"), im)
+    facts = dict(character="Xerneas", card_number="01"); make = lambda i, pic="frame", **f: Collectible(i, f"Seal 01 {i}", "seal", {k: Fact(v, "hand_checked", "t") for k, v in (facts | f).items()}, {"front": f"raw/{pic}.png"}, "unmeasured")
     shots = dict(right=[a], twice=[a, a], other=[b], both=[a, b], swapped=[T.swapped(a, b, 120, 200, 400)], glare=[T.spot(a, 360, 480, 300)], spot=[T.spot(a, 360, 480, 100)], glare2=[T.spot(a, 360, 480, 300), a], dark=[T.shade(a, .3)], shade=[T.shade(a, .6)], blurred=[cv2.GaussianBlur(a, (0, 0), 11)])
-    num = a.copy(); cv2.putText(num, "No.25", (400, 740), 2, 1.8, (20, 20, 160), 5, cv2.LINE_AA); fin = T.finger(a); p = lambda *x: ("photo", *x)          # small differences; p names the light and the angle
+    num = a.copy(); cv2.putText(num, "No.25", (400, 740), 2, 1.8, (20, 20, 160), 5, cv2.LINE_AA); p = lambda *x, **k: T.photo(*x, **k); over = lambda im, *at: p(im, over=T.finger(*at)); fin, big = over(a), over(a, (150, 300), 70); soft = lambda im, s: cv2.GaussianBlur(im, (0, 0), s)          # small differences; p takes the light and the angle
     shots |= dict(small1=[T.swapped(a, T.art(41), 300, 400, 100)], small2=[p(T.swapped(a, T.art(42), 150, 620, 100), .45)], small3=[T.swapped(a, T.art(43), 480, 250, 130)], small4=[p(T.swapped(a, T.art(44), 220, 300, 130), .45)], **{"print": [num]}, print2=[num, p(num, .6, 40)],
                   finger=[fin], finger2=[fin, p(a, .7, 40)], finger3=[p(a, .7, 40), fin], finger4=[fin, p(a, .7)], halfdark=[T.shade(a, .45)])
-    return {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[T.photo(*x[1:]) if isinstance(x, tuple) else T.photo(x) for x in v], text="", truth=None, expect=None) for n in ("frame", "frame-foil") for k, v in shots.items()]
+    swap = T.swapped(a, T.art(41), 300, 400, 100); diagonal = a.astype(float); m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([[0, 300], [720, 650], [720, 1000], [0, 1000]])], 255); diagonal[m > 0] *= .45
+    shots |= dict(big=[big], big2=[big, p(a, .7, 40)], right2=[over(a, (560, 500), 45, (900, 480)), p(a, .7, 40)], bottom2=[p(a, .7, 40), over(a, (360, 860), 45, (340, 1180))], apart=[swap, p(a, .7, 40)], apart2=[a, p(num, .7, 40)], soft=[soft(a, 15)], soft2=[soft(swap, 15)], soft3=[soft(a, 15), a], softother=[soft(b, 15)], diagonal=[diagonal.astype(np.uint8)])
+    for i, s in enumerate((5, 7)): shots[f"blurchange{i}"] = [soft(T.swapped(a, T.art(43), 480, 250, 130), s)]
+    for i, (x, col) in enumerate((((0, 370, 170, 460), (40, 85, 160)), ((0, 370, 170, 460), (160, 85, 40)), ((300, 860, 460, 1000), (140, 170, 225)), ((0, 500, 80, 570), (90, 120, 180)))):       # printed stripes that end where the card does
+        im = a.copy(); cv2.rectangle(im, x[:2], x[2:], col, -1); shots |= {f"stripe{i}": [im], f"stripe{i}b": [im, p(a, turn=18)], f"stripe{i}c": [soft(im, 11), p(a, turn=18)]}
+    plain = {"frame-green": dict(right=[green], finger=[over(green, (150, 300), 45)], finger2=[over(green, (150, 300), 45), p(green, .7, 40)], finger3=[over(green, (130, 500), 60), p(green, .7, 40)], change=[a]), "frame-violet": dict(right=[violet], patch=[brown], patch2=[brown, p(violet, .7, 40)], spot=[T.spot(violet, 300, 330, 60), p(violet, .7, 40)])}
+    return {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")], "frame-green": [make("green", "green")], "frame-violet": [make("violet", "violet")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[x if isinstance(x, bytes) else T.photo(x) for x in v], text="", truth=None, expect=None) for n, s in (("frame", shots), ("frame-foil", shots), *plain.items()) for k, v in s.items()]
 
 
 def shortlist(eng, per=60):

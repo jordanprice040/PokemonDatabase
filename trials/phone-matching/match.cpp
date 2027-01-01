@@ -15,7 +15,7 @@ struct Pic{ Mat img; vector<KeyPoint> k; Mat d; };
 struct Reg{ int photo=0,n=0; Mat M; Mat flat; Mat seen; double zoom=0; };
 static std::map<int,Pic> P; static std::map<int,Reg> G; static int nextId=1;
 // numbers that finder/vision.py names, filled from rules.json so a change there needs no new build
-static double MIN_ART=12,WINDOW=11,PAT_POINTS=120,PAT_SHARE=.65,RIM=.045,INK[4]={185,260,90,170};
+static double MIN_ART=12,WINDOW=11,PAT_POINTS=120,PAT_SHARE=.65,RIM=.045,INK[4]={185,260,90,170},TINT=36;
 static Rect box(double l,double t,double r,double b){ int x=int(l*W),y=int(t*H); return Rect(x,y,int(r*W)-x,int(b*H)-y); }
 static vector<Point2f> card(){ return {{0,0},{(float)W,0},{(float)W,(float)H},{0,(float)H}}; }
 static void flatten(const Pic&p,const Mat&M,int n,double area,Reg&g){
@@ -23,7 +23,7 @@ static void flatten(const Pic&p,const Mat&M,int n,double area,Reg&g){
   warpPerspective(Mat(p.img.size(),CV_8U,Scalar(255)),s,M,Size(W,H),INTER_NEAREST); erode(s>0,g.seen,Mat::ones(5,5,CV_8U)); g.n=n; M.copyTo(g.M); g.zoom=std::sqrt(area/(W*H));
 }
 extern "C" {
-EMSCRIPTEN_KEEPALIVE void tune(double*v){ MIN_ART=v[0]; WINDOW=v[1]; PAT_POINTS=v[2]; PAT_SHARE=v[3]; RIM=v[4]; for(int i=0;i<4;i++) INK[i]=v[5+i]; }
+EMSCRIPTEN_KEEPALIVE void tune(double*v){ MIN_ART=v[0]; WINDOW=v[1]; PAT_POINTS=v[2]; PAT_SHARE=v[3]; RIM=v[4]; for(int i=0;i<4;i++) INK[i]=v[5+i]; TINT=v[9]; }
 EMSCRIPTEN_KEEPALIVE uint8_t* buf(int n){ return (uint8_t*)malloc(n); }
 EMSCRIPTEN_KEEPALIVE void unbuf(uint8_t*p){ free(p); }
 // pixels as the canvas gives them (RGBA). kind 0 = SIFT, 1 = ORB, 2 = the picture only, no points. asCard resizes to the reference frame.
@@ -33,7 +33,8 @@ EMSCRIPTEN_KEEPALIVE int load(uint8_t*px,int w,int h,int features,double contras
   if(kind==2){} else if(kind==0) SIFT::create(features,3,contrast)->detectAndCompute(g,noArray(),p.k,p.d); else ORB::create(features,1.2f,10,31,0,2,ORB::HARRIS_SCORE,31,8)->detectAndCompute(g,noArray(),p.k,p.d);
   P[nextId]=p; return nextId++; }
 EMSCRIPTEN_KEEPALIVE int descriptors(int id,uint8_t*o,int most){ Mat&d=P[id].d; int n=std::min(most,d.rows); memcpy(o,d.data,n*d.step[0]); return n; }       // OpenCV can find a few more than asked for when points tie
-EMSCRIPTEN_KEEPALIVE int points(int id){ return (int)P[id].k.size(); }
+EMSCRIPTEN_KEEPALIVE double point_size(int id){ vector<float> v; for(auto&x:P[id].k) v.push_back(x.size); if(v.empty()) return 0; std::sort(v.begin(),v.end()); size_t h=v.size()/2; return v.size()%2?v[h]:(v[h-1]+v[h])/2; }       // the median one
+EMSCRIPTEN_KEEPALIVE int out_of_focus(int ref,double by){ Pic p; GaussianBlur(P[ref].img,p.img,Size(),by); Mat g; cvtColor(p.img,g,COLOR_BGR2GRAY); SIFT::create(2500,3,.02)->detectAndCompute(g,noArray(),p.k,p.d); P[nextId]=p; return nextId++; }
 EMSCRIPTEN_KEEPALIVE void drop(int id){ P.erase(id); G.erase(id); }
 // out: 9 numbers of the homography, zoom, id of this alignment (drop it when done). Returns the matching points, 0 when nothing lines up. l,t,r,b = artwork box.
 EMSCRIPTEN_KEEPALIVE int reg(int photo,int ref,double ratio,double l,double t,double r,double b,double*out){
@@ -93,7 +94,7 @@ struct Light{ double C[3][4]; Light(const M3&q,const M3&ref,const MB&use){
       solve(Mat(A),Mat(B),co,DECOMP_SVD); for(int x=0;x<4;x++) C[c][x]=co.at<double>(x); for(int i=0;i<n;i++){ double e=(at(ref(s[i])[c],c,s[i].y,s[i].x)-q(s[i])[c])/12; w[i]=std::sqrt(1/(1+e*e)); } } } }
   double at(double v,int c,int i,int j)const{ return v*(C[c][0]+C[c][1]*(j/(double)W-.5)+C[c][2]*(i/(double)H-.5))+40*C[c][3]; }
   M3 operator()(const M3&a)const{ M3 o(H,W); EACH for(int c=0;c<3;c++) o(i,j)[c]=(float)std::min(255.,std::max(0.,at(a(i,j)[c],c,i,j))); return o; } };
-struct Held{ MB other,seen; }; static std::map<int,Held> HELD;
+struct Held{ MB other,cover,seen; }; static std::map<int,Held> HELD;
 extern "C" {
 EMSCRIPTEN_KEEPALIVE void hide_glare(int reg,int*refs,int n,double blur){
   Reg&g=G[reg]; M1 most=M1::zeros(H,W),first; for(int r=0;r<n;r++){ M3 a=soft(refs[r],blur); if(!r) first=low(a); most=cv::max(most,top(a)); }
@@ -111,27 +112,44 @@ EMSCRIPTEN_KEEPALIVE void compare(int reg,int a,int b,double blur,double*z,int n
     out[0]=T<.33&&ea<.6*dn?1:T>.67&&eb<.6*dn?2:std::min(ea,eb)>.75*dn?3:4; if(z[4]>0&&lit&&off>40) out[0]=3; out[1]=T; } }
 EMSCRIPTEN_KEEPALIVE double likeness(int reg,int ref,double blur){
   Reg&g=G[reg]; auto d=[&](const Mat&im){ M1 x=gauss(grey(im),std::max(blur,1.2)); return M1(x-gauss(x,12)); }; M1 x=d(g.flat),y=d(real(P[ref].img)); double xy=0,xx=0,yy=0; EACH if(g.seen.at<uchar>(i,j)){ double a=x(i,j),b=y(i,j); xy+=a*b; xx+=a*a; yy+=b*b; } return xy/(std::sqrt(xx*yy)+1e-6); }
-// What held_against saw, at half size: where the photo shows something else, and where there was something to compare. Kept under an id of its own (let_go when done)
+}
+static bool comes_from_outside(const Pic&p,const Mat&M,const MB&part,double light){
+  const int z=24; Mat to=Mat(Matx33d(.5,0,z,0,.5,z,0,0,1))*M,a8,s8; Size S(part.cols+2*z,part.rows+2*z); warpPerspective(p.img,a8,to,S,INTER_AREA); a8=gauss(a8,1.5); warpPerspective(Mat(p.img.size(),CV_8U,Scalar(255)),s8,to,S,INTER_NEAREST); M3 im=real(a8); MB on=s8>0;
+  for(int turn=0;turn<4;turn++){ MB a=part,o=on; M3 i=im; if(turn){ int how[]={0,ROTATE_90_COUNTERCLOCKWISE,ROTATE_180,ROTATE_90_CLOCKWISE}; Mat x,y,v; rotate(part,x,how[turn]); rotate(im,y,how[turn]); rotate(on,v,how[turn]); a=x; i=y; o=v; }       // each edge in turn is the left one
+    int first=0; while(first<a.cols&&!countNonZero(a.col(first))) first++; if(first>36||first>=a.cols) continue; vector<int> all,at,rows; for(int y=0;y<a.rows;y++) if(countNonZero(a(Range(y,y+1),Range(first,std::min(first+8,a.cols))))) all.push_back(y+z); int q=(int)all.size()/4; at.assign(all.begin()+q,all.end()-q); if(at.size()<4) continue;
+    auto tone=[&](const vector<int>&r,int c0,int c1){ Vec3d t; for(int c=0;c<3;c++){ vector<float> v; for(int y:r) for(int x=c0;x<c1;x++) v.push_back(i(y,x)[c]); t[c]=median(v); } return t; }; auto like=[&](const Vec3d&x,const Vec3d&y){ return norm(x-y)<30*light; };
+    double seen=0; for(int y:at) for(int x=z-16;x<z-5;x++) seen+=o(y,x)>0; if(seen/(at.size()*11.)<.9) continue; int wide=at.back()-at[0]+24; for(int y=z;y<std::max(at[0]-wide,z);y++) rows.push_back(y); for(int y=std::min(at.back()+wide,a.rows+z);y<a.rows+z;y++) rows.push_back(y); if(rows.size()<=20) continue;
+    Vec3d skin=tone(at,z+first+2,z+first+12),beside=tone(at,z-16,z-5); bool ok=like(skin,beside)&&!like(beside,tone(rows,z-16,z-5)); for(int x=z+2;ok&&x<z+first;x+=6) ok=like(skin,tone(at,x,x+6)); if(ok) return true; }
+  return false; }
+extern "C" {
+// What held_against saw, at half size: where the photo shows something else, which of that is a finger or shine, and where there was something to compare. Kept under an id of its own (let_go when done)
 EMSCRIPTEN_KEEPALIVE void let_go(int id){ HELD.erase(id); }
-// l,t,r,b = a part to leave out, all 0 for none. out: largest differing part, unseen share. Returns the id
+// l,t,r,b = a part to leave out, all 0 for none. out: largest part that looks like print, unseen share, largest that looks like a cover, share of the front covered. Returns the id
 EMSCRIPTEN_KEEPALIVE int held_against(int reg,int ref,double l,double t,double r_,double b,double*out){
-  Reg&g=G[reg]; const int w=W/2,h=H/2,Z=(int)WINDOW; Size hs(w,h); int id=nextId++; Held&K=HELD[id]; K.other=MB::zeros(h,w); auto bx=[](const Mat&a,int z){ Mat o; boxFilter(a,o,-1,Size(z,z)); return o; }; auto tiny=[&](const Mat&a){ Mat o; resize(a,o,hs,0,0,INTER_AREA); return real(o); };
+  Reg&g=G[reg]; const int w=W/2,h=H/2,Z=(int)WINDOW; Size hs(w,h); int id=nextId++; Held&K=HELD[id]; K.other=MB::zeros(h,w); K.cover=MB::zeros(h,w); auto bx=[](const Mat&a,int z){ Mat o; boxFilter(a,o,-1,Size(z,z)); return o; }; auto tiny=[&](const Mat&a){ Mat o; resize(a,o,hs,0,0,INTER_AREA); return real(o); };
   #define HALF for(int i=0;i<h;i++) for(int j=0;j<w;j++)
   Mat s; warpPerspective(Mat(P[g.photo].img.size(),CV_8U,Scalar(255)),s,g.M,Size(W,H),INTER_NEAREST); resize(s,s,hs,0,0,INTER_NEAREST); MB on=s>0; M1 o; on.convertTo(o,CV_32F,1/255.); M1 n=M1(bx(o,Z)+1e-6);
-  int k=int(RIM*W*.25)+2; MB in=MB::zeros(h,w); in(Rect(k,k,w-2*k,h-2*k))=255; double whole=countNonZero(in); in=in&on&(n>.6); K.seen=in; out[0]=0; out[1]=1; if(countNonZero(in)<1250) return id;
-  M3 q=tiny(g.flat),R; M1 gq=grey(q),x=gq-M1(bx(gq,Z)),xx=bx(x.mul(x),Z); double best=0; bool any=false;
-  for(double sg:{.4,1.2,2.3,4.,5.5,7.5}){ M3 r=tiny(gauss(P[ref].img,sg)); M1 a=grey(r),y=a-M1(bx(a,Z)),yy=bx(y.mul(y),Z),xy=bx(x.mul(y),Z); vector<float> v; HALF if(in(i,j)&&yy(i,j)>25) v.push_back(xy(i,j)/(std::sqrt(std::max(xx(i,j),0.f)*yy(i,j))+1)); double fit=median(v); if(!any||fit>best+.002){ best=fit; R=r; any=true; } }
+  int k=int(RIM*W*.25)+2; MB in=MB::zeros(h,w); in(Rect(k,k,w-2*k,h-2*k))=255; double whole=countNonZero(in); in=in&on&(n>.6); K.seen=in; out[0]=out[2]=out[3]=0; out[1]=1; if(countNonZero(in)<1250) return id;
+  M3 q=tiny(g.flat),R; M1 gq=grey(q),x=gq-M1(bx(gq,Z)),xx=bx(x.mul(x),Z); double best=0,bs=0; bool any=false;
+  for(double sg:{.4,1.2,2.3,4.,5.5,7.5}){ M3 r=tiny(gauss(P[ref].img,sg)); M1 a=grey(r),y=a-M1(bx(a,Z)),yy=bx(y.mul(y),Z),xy=bx(x.mul(y),Z); vector<float> v; HALF if(in(i,j)&&yy(i,j)>25) v.push_back(xy(i,j)/(std::sqrt(std::max(xx(i,j),0.f)*yy(i,j))+1)); double fit=median(v); if(!any||fit>best+.002){ best=fit; R=r; bs=sg; any=true; } }
   q=gauss(q,.6); R=gauss(R,.6); M1 ql=low(q),rl=low(R); MB use=in&(ql<232)&(rl>25); if(countNonZero(use)<=500) use=in; M1 mg=grey(q),mr0=grey(R); vector<float> ra,rc[3]; HALF if(use(i,j)){ float a=mg(i,j)/(mr0(i,j)+1e-3f); ra.push_back(a); for(int c=0;c<3;c++) rc[c].push_back(q(i,j)[c]/(R(i,j)[c]+1e-3f)/(a+1e-3f)); }
   double bright=quantile(ra,.75),light=std::max(median(ra),.05); bright=std::max(light,bright); Vec3f col(median(rc[0]),median(rc[1]),median(rc[2])); HALF for(int c=0;c<3;c++) R(i,j)[c]*=col[c];
   Mat o3,n3; merge(vector<Mat>{o,o,o},o3); merge(vector<Mat>{n,n,n},n3); auto avg=[&](const Mat&a){ Mat d; divide(bx(a.mul(o3),Z),n3,d); return M3(d); };
-  M3 mq=avg(q),q2=avg(q.mul(q)); M1 vq(h,w),ms=grey(mq),off(h,w,1e9f); HALF{ float v=0; for(int c=0;c<3;c++) v+=std::max(q2(i,j)[c]-mq(i,j)[c]*mq(i,j)[c],0.f); vq(i,j)=v/3; }
+  M3 mq=avg(q),q2=avg(q.mul(q)); M1 vq(h,w),ms=grey(mq),off(h,w,1e9f),tint(h,w,1e9f); HALF{ float v=0; for(int c=0;c<3;c++) v+=std::max(q2(i,j)[c]-mq(i,j)[c]*mq(i,j)[c],0.f); vq(i,j)=v/3; }
   static const int go[13][2]={{0,0},{1,0},{-1,0},{0,1},{0,-1},{-2,-2},{-2,0},{-2,2},{0,-2},{0,2},{2,-2},{2,0},{2,2}};
   for(auto&d:go){ M3 T(h,w); HALF T(i,j)=R((i-d[1]+h)%h,(j-d[0]+w)%w); M3 mr=avg(T),r2=avg(T.mul(T)),qr=avg(q.mul(T)); HALF{ auto&A=mq(i,j),&B=mr(i,j); double rs=(B[0]+B[1]+B[2])/3.,m=ms(i,j),vr=0,cv=0,ab=0,bb=0; for(int c=0;c<3;c++){ vr+=std::max((double)r2(i,j)[c]-(double)B[c]*B[c],0.); cv+=qr(i,j)[c]-(double)A[c]*B[c]; ab+=(double)A[c]*B[c]; bb+=(double)B[c]*B[c]; } vr/=3; cv/=3; ab/=3; bb/=3;
-      double mean=(m+4)/(rs+4),a=std::min(1.3*mean,std::max(.3*mean,(cv+ab-m*rs+30*mean)/(vr+bb-rs*rs+30))),e[3],em=0,dd=0; for(int c=0;c<3;c++){ e[c]=A[c]-a*B[c]; em+=e[c]/3; } for(int c=0;c<3;c++){ double f=std::max(std::abs(e[c]-em)-14*light,0.); dd+=f*f/3; } off(i,j)=std::min(off(i,j),(float)(std::max(vq(i,j)-2*a*cv+a*a*vr,0.)+dd)); } }
+      double mean=(m+4)/(rs+4),a=std::min(1.3*mean,std::max(.3*mean,(cv+ab-m*rs+30*mean)/(vr+bb-rs*rs+30))),e[3],em=0,dd=0; for(int c=0;c<3;c++){ e[c]=A[c]-a*B[c]; em+=e[c]/3; } for(int c=0;c<3;c++){ double f=std::max(std::abs(e[c]-em)-14*light,0.); dd+=f*f/3; } off(i,j)=std::min(off(i,j),(float)(std::max(vq(i,j)-2*a*cv+a*a*vr,0.)+dd));
+      double pq=0,pp=0,tt=0; for(int c=0;c<3;c++){ pq+=(A[c]-m)*(B[c]-rs); pp+=(B[c]-rs)*(B[c]-rs); } a=std::min(1.3*mean,std::max(.3*mean,pq/(pp+30))); for(int c=0;c<3;c++){ double f=(A[c]-m)-a*(B[c]-rs); tt+=f*f; } tint(i,j)=std::min(tint(i,j),(float)std::sqrt(tt)); } }
   M1 rm=grey(R),wide=bx(top(q)-low(q),Z),lo,rb=bx(rm,Z); ql=low(q); rl=low(R); lo=bx(ql,Z); MB g1=MB::zeros(h,w),g2=MB::zeros(h,w),skip=MB::zeros(h,w); HALF{ auto&A=mq(i,j); double m=ms(i,j),va=0; for(int c=0;c<3;c++) va+=(A[c]-m)*(A[c]-m)/3; g1(i,j)=ql(i,j)>232&&rl(i,j)*bright<215?255:0; g2(i,j)=vq(i,j)+va<80&&wide(i,j)<22&&lo(i,j)>120&&lo(i,j)>1.25*bright*rb(i,j)?255:0; }
   dilate(g1,g1,Mat::ones(Z,Z,CV_8U)); dilate(g2,g2,Mat::ones(Z+4,Z+4,CV_8U)); in=in&~(g1|g2); if(r_>l){ double z[5]={l,t,r_,b,0}; MB f=area(z); HALF skip(i,j)=f(2*i,2*j); dilate(skip,skip,Mat::ones(Z,Z,CV_8U)); }
-  MB ot=MB::zeros(h,w); HALF ot(i,j)=std::sqrt(off(i,j))>20*light&&in(i,j)&&!skip(i,j)?255:0; morphologyEx(ot,ot,MORPH_OPEN,Mat::ones(Z+2,Z+2,CV_8U)); auto spread=[&](const M1&a){ M1 m=bx(a,2*Z-7); Mat v=cv::max(Mat(bx(a.mul(a),2*Z-7)-m.mul(m)),0.); cv::sqrt(v,v); return M1(v); }; M1 sr=spread(rm),sq=spread(gq); MB clear=in.clone(); HALF if(sr(i,j)>9&&sq(i,j)<=.25f*sr(i,j)&&!ot(i,j)) clear(i,j)=0;
-  Mat la,st,ce; int m=connectedComponentsWithStats(ot,la,st,ce),big=0; for(int i=1;i<m;i++) big=std::max(big,st.at<int>(i,CC_STAT_AREA)); out[0]=big/std::max(1.,(double)countNonZero(in)); out[1]=1-countNonZero(clear)/whole; K.other=ot; K.seen=clear; return id; }
+  MB ot=MB::zeros(h,w); double limit=bs<3?20:12; HALF ot(i,j)=(std::sqrt(off(i,j))>limit*light||(i>=28&&i<h-28&&j>=28&&j<w-28&&tint(i,j)>TINT*light))&&in(i,j)&&!skip(i,j)?255:0; morphologyEx(ot,ot,MORPH_OPEN,Mat::ones(Z+2,Z+2,CV_8U)); auto spread=[&](const M1&a){ M1 m=bx(a,2*Z-7); Mat v=cv::max(Mat(bx(a.mul(a),2*Z-7)-m.mul(m)),0.); cv::sqrt(v,v); return M1(v); }; M1 sr=spread(rm),sq=spread(gq); MB clear=in.clone(); HALF if(sr(i,j)>9&&sq(i,j)<=.25f*sr(i,j)&&!ot(i,j)) clear(i,j)=0;
+  Mat la,st,ce,near; int m=connectedComponentsWithStats(ot,la,st,ce),big[2]={0,0}; M1 b5=bx(gq,5),ro=cv::max(Mat(bx(gq.mul(gq),5)-b5.mul(b5)),0.),lift(h,w),rest(h,w); cv::sqrt(ro,ro); { Mat d; dilate(ot,d,Mat::ones(25,25,CV_8U)); connectedComponents(d,near); }
+  HALF{ double og=0,gg=0,e=0; for(int c=0;c<3;c++){ double G_=255-R(i,j)[c]*bright,O=q(i,j)[c]-R(i,j)[c]*bright; og+=O*G_; gg+=G_*G_; } double a=std::min(1.,std::max(0.,og/(gg+1))); for(int c=0;c<3;c++) e+=std::abs(q(i,j)[c]-R(i,j)[c]*bright-a*(255-R(i,j)[c]*bright))/3; lift(i,j)=a; rest(i,j)=e; }
+  vector<double> bare(m); vector<int> group(m); vector<char> cover(m,0); std::set<int> beside;
+  for(int n_=1;n_<m;n_++){ MB all=la==n_,part; erode(all,part,Mat::ones(5,5,CV_8U)); if(!countNonZero(part)) part=all; vector<float> a,b_,c; HALF if(part(i,j)){ if(a.empty()) group[n_]=near.at<int>(i,j); a.push_back(ro(i,j)); b_.push_back(lift(i,j)); c.push_back(rest(i,j)); } bare[n_]=median(a)/light;
+    if(bare[n_]<5&&comes_from_outside(P[g.photo],g.M,all,light)){ cover[n_]=1; beside.insert(group[n_]); } if(quantile(b_,.1)>.05&&quantile(c,.75)<9*light) cover[n_]=1; }       // every colour moved the same way towards white
+  for(int n_=1;n_<m;n_++){ if(beside.count(group[n_])&&bare[n_]<10) cover[n_]=1; int&x=big[(int)cover[n_]]; x=std::max(x,st.at<int>(n_,CC_STAT_AREA)); } HALF if(cover[la.at<int>(i,j)]) K.cover(i,j)=255;       // the nail, or a tip that the middle of the finger doesn't join
+  double sum=std::max(1.,(double)countNonZero(in)); out[0]=big[0]/sum; out[1]=1-countNonZero(clear)/whole; out[2]=big[1]/sum; out[3]=countNonZero(K.cover)/(double)(w*h); K.other=ot; K.seen=clear; return id; }
 EMSCRIPTEN_KEEPALIVE double foil_against(int reg,int ref){
   Reg&g=G[reg]; int k=int(RIM*W*.5); Mat s; warpPerspective(Mat(P[g.photo].img.size(),CV_8U,Scalar(255)),s,g.M,Size(W,H),INTER_NEAREST); M1 on; Mat(s>0).convertTo(on,CV_32F,1/255.);
   auto bx=[&](const Mat&a){ Mat o; boxFilter(a,o,-1,Size(31,31)); return M1(o); }; M1 n=M1(bx(on)+1e-6); auto spread=[&](const M1&a,M1&m,M1&d){ divide(bx(a.mul(on)),n,m); Mat q; divide(bx(a.mul(a).mul(on)),n,q); q=cv::max(Mat(q-m.mul(m)),0.); cv::sqrt(q,d); };
@@ -142,11 +160,11 @@ EMSCRIPTEN_KEEPALIVE double foil_against(int reg,int ref){
   MB blank=MB::zeros(H,W),other=MB::zeros(H,W),near; EACH if(in(i,j)){ blank(i,j)=SR(i,j)>9&&sq(i,j)<=.25f*SR(i,j)?255:0; other(i,j)=sq(i,j)>7&&C(i,j)<.5f?255:0; } dilate(blank,near,Mat::ones(31,31,CV_8U)); other=other&~near; morphologyEx(other,other,MORPH_OPEN,Mat::ones(41,41,CV_8U));
   Mat l,st,ce; int m=connectedComponentsWithStats(other,l,st,ce),big=0; for(int i=1;i<m;i++) big=std::max(big,st.at<int>(i,CC_STAT_AREA)); return big/inside; }
 // The engine's _details. held: n ids; apart: n by n, 1 where two photos are from different angles; least: smallest share that counts.
-// out: how many parts every photo shows, how many another photo clears, then the middle of each as shares of the front, largest first
+// out: how many parts no other photo clears, how many covers one does, how many parts that look like print one does, then the middle of each as shares of the front, largest first
 EMSCRIPTEN_KEEPALIVE void details(int*held,int*apart,int n,double least,double*out,int room){
-  MB set[2]; for(int v=0;v<n;v++){ MB&mask=HELD[held[v]].other,clear=MB::zeros(mask.size()); for(int w=0;w<n;w++) if(apart[v*n+w]){ MB o; dilate(HELD[held[w]].other,o,Mat::ones((int)WINDOW,(int)WINDOW,CV_8U)); clear=clear|(HELD[held[w]].seen&~o); }
-    Mat lab; int m=connectedComponents(mask,lab); for(int i=1;i<m;i++){ MB part=lab==i; double a=countNonZero(part); if(a/mask.total()<least) continue; MB&to=set[countNonZero(clear&part)/a>.8]; to=to.empty()?part:MB(to|part); } }
-  double*p=out+2; for(int s=0;s<2;s++){ out[s]=0; if(set[s].empty()) continue; Mat l,st,ce; int m=connectedComponentsWithStats(set[s],l,st,ce); vector<int> o; for(int i=1;i<m;i++) o.push_back(i); std::stable_sort(o.begin(),o.end(),[&](int a,int b){ return st.at<int>(a,CC_STAT_AREA)>st.at<int>(b,CC_STAT_AREA); }); for(int i:o) if(out[s]<room){ *p++=ce.at<double>(i,0)/set[s].cols; *p++=ce.at<double>(i,1)/set[s].rows; out[s]++; } } }
+  MB set[3]; for(int v=0;v<n;v++){ MB&mask=HELD[held[v]].other,clear=MB::zeros(mask.size()); for(int w=0;w<n;w++) if(apart[v*n+w]){ MB o; dilate(HELD[held[w]].other,o,Mat::ones((int)WINDOW,(int)WINDOW,CV_8U)); clear=clear|(HELD[held[w]].seen&~o); }
+    Mat lab; int m=connectedComponents(mask,lab); for(int i=1;i<m;i++){ MB part=lab==i; double a=countNonZero(part); if(a/mask.total()<least) continue; MB&to=set[countNonZero(clear&part)/a<=.8?0:countNonZero(HELD[held[v]].cover&part)==a?1:2]; to=to.empty()?part:MB(to|part); } }
+  double*p=out+3; for(int s=0;s<3;s++){ out[s]=0; if(set[s].empty()) continue; Mat l,st,ce; int m=connectedComponentsWithStats(set[s],l,st,ce); vector<int> o; for(int i=1;i<m;i++) o.push_back(i); std::stable_sort(o.begin(),o.end(),[&](int a,int b){ return st.at<int>(a,CC_STAT_AREA)>st.at<int>(b,CC_STAT_AREA); }); for(int i:o) if(out[s]<room){ *p++=ce.at<double>(i,0)/set[s].cols; *p++=ce.at<double>(i,1)/set[s].rows; out[s]++; } } }
 // _strange and unexplained in one. l,t,r,b = a part to leave out, all 0 for none. out: the middle of each patch as shares of the front. Returns how many patches, -1 when too little is visible
 EMSCRIPTEN_KEEPALIVE int strange(int reg,int ref,double blur,double l,double t,double r,double b,double*out,int room){
   Reg&g=G[reg]; M3 f=g.flat,A=soft(ref,blur); M1 hi=top(f); if(countNonZero(g.seen&(hi<250))<4000) return -1; M3 L=Light(f,A,g.seen)(A),d=f-L; M1 e(H,W); int k=int(RIM*W*.5);

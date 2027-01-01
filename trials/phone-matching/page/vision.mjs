@@ -6,13 +6,16 @@ const round = (x, n) => Math.round(x * 10 ** n) / 10 ** n;
 export class Vision {
   constructor(wasm, rules) {
     this.m = wasm; this.K = rules.vision; this.L = rules.layouts; this.N = 64; this.out = wasm._malloc(8 * this.N * 2); this.in = wasm._malloc(8 * this.N * 2);
-    const k = this.K; this.f64(this.in, [k.MIN_ART_INLIERS, k.WINDOW, k.PATTERN_POINTS, k.PATTERN_SHARE, this.L.RIM, ...k.INK.blue, ...k.INK.green]); wasm._tune(this.in);
+    const k = this.K; this.f64(this.in, [k.MIN_ART_INLIERS, k.WINDOW, k.PATTERN_POINTS, k.PATTERN_SHARE, this.L.RIM, ...k.INK.blue, ...k.INK.green, k.TINT]); wasm._tune(this.in);
   }
   f64(at, a) { this.m.HEAPF64.set(a, at / 8); return at; }
   got(n) { return [...this.m.HEAPF64.subarray(this.out / 8, this.out / 8 + n)]; }
   drop(id) { this.m._drop(id); }
   // px = {d: RGBA bytes, w, h}. kind 0 SIFT, 1 ORB, 2 the picture only
   load(px, points = 2500, contrast = .02, kind = 0) { const a = this.m._malloc(px.d.length); this.m.HEAPU8.set(px.d, a); const id = this.m._load(a, px.w, px.h, points, contrast, kind, 0); this.m._free(a); return id; }
+
+  point_size(photo) { return this.m._point_size(photo.id); }
+  out_of_focus(ref, by) { return this.m._out_of_focus(ref, by); }       // the same picture with its points as a photo that far out of focus has them
 
   regions(layout, face) { return face === 'back' ? this.L.BACK : this.L.FRONT[layout]; }
   // the regions as match.cpp takes them, with the ones in skip marked
@@ -31,14 +34,14 @@ export class Vision {
   }
   likeness(reg, ref, blur) { return this.m._likeness(reg.id, ref, blur); }
   box(layout, skip) { return skip.length ? this.regions(layout, 'front')[skip[0]] : [0, 0, 0, 0]; }
-  held_against(reg, ref, layout = null, skip = []) { const id = this.m._held_against(reg.id, ref, ...this.box(layout, skip), this.out), [differs, unseen] = this.got(2); return { id, differs, unseen }; }       // the two masks stay in match.cpp under id, until let_go
+  held_against(reg, ref, layout = null, skip = []) { const id = this.m._held_against(reg.id, ref, ...this.box(layout, skip), this.out), [differs, unseen, covered, cover] = this.got(4); return { id, differs, unseen, covered, cover }; }       // the masks stay in match.cpp under id, until let_go
   let_go(id) { this.m._let_go(id); }
   foil_against(reg, ref) { return this.m._foil_against(reg.id, ref); }
   _where(x, y) { return `${y < 1 / 3 ? 'upper' : y > 2 / 3 ? 'lower' : 'middle'} ${x < 1 / 3 ? 'left' : x > 2 / 3 ? 'right' : 'centre'}`; }
   spots(at) { const o = []; for (let i = 0; i < at.length; i += 2) o.push(this._where(at[i], at[i + 1])); return o; }
-  details(held, apart, least) {       // with parts and widened: the places every photo shows, and those another photo clears
+  details(held, apart, least) {       // with parts and widened: the places no other photo clears, the covers one does, and the print one does
     const n = held.length, i32 = new Int32Array(this.m.HEAPU8.buffer, this.in, n + n * n); i32.set([...held, ...apart]); this.m._details(this.in, this.in + 4 * n, n, least, this.out, 20);
-    const [l, g] = this.got(2), at = this.got(2 + 2 * (l + g)).slice(2); return [at.slice(0, 2 * l), at.slice(2 * l)].map(a => [...new Set(this.spots(a))]);
+    const [l, g, p] = this.got(3), at = this.got(3 + 2 * (l + g + p)).slice(3); return [at.slice(0, 2 * l), at.slice(2 * l, 2 * (l + g)), at.slice(2 * (l + g))].map(a => [...new Set(this.spots(a))]);
   }
   unexplained(reg, ref, layout, blur, skip = []) { const n = this.m._strange(reg.id, ref, blur, ...this.box(layout, skip), this.out, 30); return n > 0 ? this.spots(this.got(2 * n)) : []; }
   check_regions(reg, ref, layout, blur, skip = ['art', 'border']) {
