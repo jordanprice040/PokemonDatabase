@@ -26,7 +26,7 @@ def dist(tmp_path_factory): d = tmp_path_factory.mktemp("site") / "dist"; site.b
 STEPS = [
     ("mark", dict(item=A, owned={})), ("mark", dict(item=A, owned=dict(qty="3", condition="  Near mint ", paid="1500.5", currency="USD", acquired="2024-02-29", note="n" * 1200))), ("mark", dict(item=B, wanted=dict(priority="high", most=5000))),
     *[("mark", dict(item=A, owned=x)) for x in (dict(qty=0), dict(qty="x"), dict(paid="-1"), dict(paid="lots"), dict(currency="XXX"), dict(acquired="2999-01-01"), dict(acquired="soon"), dict(acquired="2023-02-29"), dict(photo="../x.jpg"), dict(added="2020-01-02"))],
-    ("mark", dict(item="nope", owned={})), ("mark", dict(item="nope")), ("mark", dict(item=B, owned=dict(note="moved"), wanted=None)),
+    ("mark", dict(item=B, wanted=dict(photo="a" * 32 + ".jpg", note="no such photo"))), ("mark", dict(item="nope", owned={})), ("mark", dict(item="nope")), ("mark", dict(item=B, owned=dict(note="moved"), wanted=None)),
     ("marks", dict(custom={OWN: dict(title="Shop display Pikachu", dex=[25], kind="Other items", year="1999")}, marks=[dict(item=OWN, owned=dict(qty=2)), dict(item=A, wanted={})])),
     *[("marks", dict(marks=[dict(item=B)], custom=x)) for x in ({OWN: dict(title="")}, {"../x": dict(title="x")}, {OWN: dict(title="x", dex=[9999])}, {OWN: dict(title="x", kind="Boats")}, {OWN: dict(title="x", year=1901)})],
     ("binder", dict(binder=dict(id="00000000aa", name="One", slots=[A, None, B, None, None]))), ("binder", dict(binder=dict(id="00000000aa", name="Two", pockets=4, sort="year", desc=True, rule=dict(kind="Cards", dex="25", year_from="1997")))),

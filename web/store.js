@@ -33,8 +33,10 @@ const Store = (() => {
   }
 
   // ctx: title(id) of a catalogue entry or undefined, moved (merged entries, old id to new), kinds, dexes, hasPhoto(name)
-  const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, keep: int(d.keep, 1, 9999, 'number of copies to keep') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), value: money(d, 'value', 'estimate'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null })
-  const wanted = d => ({ ...extra(d, ['title', 'added', 'item']), priority: pick(d.priority || 'normal', ['high', 'normal', 'low'], 'priority'), most: money(d, 'most', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), note: text(d, 'note', 1000) })
+  const pictured = (d, ctx) => PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null, withPhoto = p => [p.owned, p.wanted].flatMap(r => Object.values(r || {}))       // every record that can have a photo
+  const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, keep: int(d.keep, 1, 9999, 'number of copies to keep') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), value: money(d, 'value', 'estimate'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: pictured(d, ctx) })
+  // photo is only there when there is one, so a wish saved before wishes could have photos still equals its own backup.
+  const wanted = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item', 'photo']), ...(pictured(d, ctx) ? { photo: d.photo } : {}), priority: pick(d.priority || 'normal', ['high', 'normal', 'low'], 'priority'), most: money(d, 'most', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), note: text(d, 'note', 1000) })
   function custom(d, ctx) {
     d = obj(d); const r = { ...extra(d, []), title: text(d, 'title', 300), kind: pick(d.kind || 'Other items', ctx.kinds, 'product type'), line: text(d, 'line', 60), set: text(d, 'set', 200), number: text(d, 'number', 60), year: int(d.year, 1990, new Date().getFullYear() + 1, 'year'), lang: text(d, 'lang', 40), note: text(d, 'note', 1000), dex: [...(Array.isArray(d.dex) ? d.dex : [])].slice(0, 20).map(x => int(x, 1, ctx.dexes, 'Pokédex number')) }
     return r.title ? r : fail('Give the item a name.')
@@ -136,7 +138,7 @@ const Store = (() => {
     let f; try { f = JSON.parse(raw) } catch { fail('That file is not a backup from this app.') }
     if (obj(f).format !== FORMAT || !Array.isArray(f.profiles)) fail('That file is not a backup from this app.'); if (f.version !== 1) fail('That backup is from a newer version. Update the app and try again.')
     const photos = new Map; for (const [n, b] of Object.entries(obj(f.photos))) { if (b === '' && got?.has(n)) { photos.set(n, got.get(n)); continue } let s; try { s = bytes(atob(b)) } catch { s = [] } if (!PHOTO.test(n) || !whole(s)) fail(BROKEN); photos.set(n, s) }
-    const gone = f.profiles.flatMap(x => Object.entries(obj(obj(x).owned)).filter(([, r]) => obj(r).photo && !(typeof r.photo === 'string' && photos.has(r.photo))).map(([id, r]) => [text(obj(x), 'name', 60), text(r, 'title', 300) || id.slice(0, 200)]))
+    const gone = f.profiles.flatMap(x => ['owned', 'wanted'].flatMap(k => Object.entries(obj(obj(x)[k]))).filter(([, r]) => obj(r).photo && !(typeof r.photo === 'string' && photos.has(r.photo))).map(([id, r]) => [text(obj(x), 'name', 60), text(r, 'title', 300) || id.slice(0, 200)]))
     if (gone.length && !without) throw Object.assign(Error(`That backup is incomplete: the photo of "${gone[0][1]}" in "${gone[0][0]}"${gone.length > 1 ? ` and ${gone.length - 1} more ${gone.length === 2 ? 'photo is' : 'photos are'}` : ' is'} not in the file. Nothing was brought in. If you still have the collection it was made from, make a new backup there.`), { code: 'missing-photos' })
     const c = { ...ctx, hasPhoto: n => photos.has(n) }, lost = gone.length + (Array.isArray(f.lost) ? f.lost.length : 0)
     const profiles = f.profiles.map(x => {
@@ -168,7 +170,7 @@ const Store = (() => {
       while ((there = await taken(name)) && !alike(there, b)) { const salted = new Uint8Array(b.length + k); salted.set(b); salted.fill(46, b.length); name = [...new Uint8Array(await crypto.subtle.digest('SHA-256', salted))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 32) + '.jpg'; k++ }
       out.set(name, p); if (name !== n) renamed[n] = name
     }
-    for (const p of profiles) for (const r of Object.values(p.owned)) if (r.photo && Object.hasOwn(renamed, r.photo)) r.photo = renamed[r.photo]
+    for (const p of profiles) for (const r of withPhoto(p)) if (r.photo && Object.hasOwn(renamed, r.photo)) r.photo = renamed[r.photo]
     return { profiles, photos: out }
   }
   const blank = p => ![p.owned, p.wanted, p.custom || {}, p.reviews || {}].some(x => Object.keys(x).length) && !p.binders.length
@@ -213,7 +215,7 @@ const Store = (() => {
     const show = (n, b) => { if (!urls.has(n)) urls.set(n, URL.createObjectURL(asBlob(b))) }
     // Safari's private windows can't store a photo as a file, only as plain bytes. Files are used wherever they work, because bytes are all read into memory at the start.
     const asBlob = b => b instanceof Blob ? b : new Blob([b], { type: 'image/jpeg' }), files = await new Promise(y => { const t = db.transaction('meta', 'readwrite'), s = t.objectStore('meta'); t.oncomplete = () => y(true); t.onabort = () => y(false); s.put(new Blob(['x']), 'try').onsuccess = () => s.delete('try') }), pack = async b => files ? b : b.arrayBuffer()
-    const inUse = ps => new Set(ps.flatMap(p => Object.values(p.owned).map(r => r.photo)).filter(Boolean))
+    const inUse = ps => new Set(ps.flatMap(p => withPhoto(p).map(r => r.photo)).filter(Boolean))
     // A photo no item uses is kept for a day before it is deleted, because another window may still offer to undo the change that let it go.
     await tx(async s => {
       if (!(await req(s('profiles').count()))) s('profiles').put(fresh({ name: 'My collection' }))
@@ -249,16 +251,16 @@ const Store = (() => {
       else if (path === '/api/profile' && !d.id) r = await tx(async s => { const p = fresh(d); s('profiles').put(p); await count(s); return p })
       else r = await tx(async s => {
         const had = await req(s('profiles').get(d.profile || d.id || '')); if (!had) fail('That profile no longer exists.'); const was = follow(had, ctx); let p
-        if (path === '/api/photo') { p = structuredClone(was); const o = at(p.owned, d.item); if (!o) fail('Add the item to the collection first.'); await swapPhoto(s, p, d, o, img && kept) }
+        if (path === '/api/photo') { p = structuredClone(was); const mine = at(p.owned, d.item), o = mine || at(p.wanted, d.item); if (!o) fail('Add the item to your collection or wishlist first.'); await swapPhoto(s, p, d, o, img && kept); if (!mine && !o.photo) delete o.photo }
         else { const have = new Set(await req(s('photos').getAllKeys())); p = change(was, path, d, { ...ctx, hasPhoto: n => have.has(n) }) }
         s('profiles').put(p); await count(s); return p
       })
-      await after(async () => { if (img) show(r.owned[d.item].photo, img); await catchUp([].concat(r)); await saved() }); return r
+      await after(async () => { if (img) show((at(r.owned, d.item) || r.wanted[d.item]).photo, img); await catchUp([].concat(r)); await saved() }); return r
     }
     async function backup() {
       const { profiles, names, blobs, changes } = await tx(async s => ({ profiles: await all(s), names: await req(s('photos').getAllKeys()), blobs: await req(s('photos').getAll()), changes: await req(s('meta').get('changes')) || 0 }), false)
-      const used = new Set(profiles.flatMap(p => Object.values(p.owned).map(r => r.photo))), have = new Set(names), lost = []
-      for (const p of profiles) for (const r of Object.values(p.owned)) if (r.photo && !have.has(r.photo)) { lost.push({ profile: p.name, item: r.title, photo: r.photo }); r.photo = null }          // left out of the item, so the file can be read, and listed, so nobody takes it for complete
+      const used = inUse(profiles), have = new Set(names), lost = []
+      for (const p of profiles) for (const r of withPhoto(p)) if (r.photo && !have.has(r.photo)) { lost.push({ profile: p.name, item: r.title, photo: r.photo }); r.photo = null }          // left out of the item, so the file can be read, and listed, so nobody takes it for complete
       const parts = [JSON.stringify({ format: FORMAT, version: 1, made: today(), profiles, ...(lost.length ? { lost } : {}) }).slice(0, -1), ',"photos":{']; let first = true
       for (const [i, n] of names.entries()) if (used.has(n)) { const b = new Uint8Array(await asBlob(blobs[i]).arrayBuffer()); let t = ''; for (let k = 0; k < b.length; k += 8192) t += String.fromCharCode(...b.subarray(k, k + 8192)); parts.push(new Blob([`${first ? '' : ','}"${n}":"${btoa(t)}"`])); first = false }
       parts.push('}}')
