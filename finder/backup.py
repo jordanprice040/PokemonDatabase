@@ -20,12 +20,17 @@ class MissingPhotos(ValueError):
 def filename() -> str: return f"collection-backup-{date.today().isoformat()}.json"
 
 
+def _pictured(p):
+    """Every record that can have a photo."""
+    return [*p["owned"].values(), *p["wanted"].values()]
+
+
 def make(profiles: Profiles) -> bytes:
     """Photos a profile no longer uses are left out. One whose file has gone missing is dropped from the item, so the backup can still be read,
     and listed under "lost", so nobody takes the file for a complete one."""
     everyone, photos, lost = profiles.all(), {}, []
     for p in everyone:
-        for r in p["owned"].values():
+        for r in _pictured(p):
             n = r.get("photo")
             if not n: continue
             f = profiles.photos / n
@@ -53,7 +58,7 @@ def _id(i: str) -> str:
 
 def _absent(profiles, photos) -> list[tuple[str, str]]:
     """Items whose photo is not in the backup itself, as (profile, title). A file here with the same name proves nothing: it can be another picture."""
-    return [(_text(_obj(x), "name", 60), _text(_obj(r), "title", 300) or str(i)[:200]) for x in profiles for i, r in _obj(_obj(x).get("owned")).items() if _obj(r).get("photo") and not (isinstance(r["photo"], str) and r["photo"] in photos)]
+    return [(_text(_obj(x), "name", 60), _text(_obj(r), "title", 300) or str(i)[:200]) for x in profiles for k in ("owned", "wanted") for i, r in _obj(_obj(x).get(k)).items() if _obj(r).get("photo") and not (isinstance(r["photo"], str) and r["photo"] in photos)]
 
 
 def _incomplete(gone) -> str:
@@ -73,9 +78,9 @@ def _profile(ps: Profiles, x, photos) -> dict:
     def kept(k, clean):
         out = {}
         for i, d in _obj(x.get(k)).items():
-            d = _obj(d); r = clean(d | dict(photo=None) if k == "owned" else d)          # which photo is decided by the backup alone, never by the files here
-            if k == "owned" and isinstance(d.get("photo"), str) and d["photo"] in photos: r["photo"] = d["photo"]
-            out[_id(i)] = _plus(d, dict(title=ps.items[i].title if i in ps.items else _text(d, "title", 300) or i, added=_day(d, "added") or today) | r, "item")
+            d = _obj(d); r = clean(d | dict(photo=None))          # which photo is decided by the backup alone, never by the files here
+            if isinstance(d.get("photo"), str) and d["photo"] in photos: r["photo"] = d["photo"]
+            out[_id(i)] = _plus(d, dict(title=ps.items[i].title if i in ps.items else _text(d, "title", 300) or i, added=_day(d, "added") or today) | r, "item", "photo")
         return out
     for b in x["binders"] if isinstance(x.get("binders"), list) else []:
         b = _obj(b) | dict(rule=_obj(_obj(b).get("rule")), picks=_obj(_obj(b).get("picks")), slots=[s or None for s in b["slots"]] if isinstance(_obj(b).get("slots"), list) else []); c = ps._binder(b)
@@ -142,7 +147,8 @@ def restore(ps: Profiles, d, without_missing=False) -> dict:
     except (TypeError, AttributeError, RecursionError, UnicodeError): raise ValueError(DAMAGED) from None
     renamed = _settle(ps, photos)
     for p in coming:
-        for r in p["owned"].values(): r["photo"] = renamed.get(r["photo"], r["photo"])
+        for r in _pictured(p):
+            if r.get("photo") in renamed: r["photo"] = renamed[r["photo"]]
     photos = {renamed.get(n, n): b for n, b in photos.items()}
     here = ps.all(); add, already = [], 0
     for p in coming:
@@ -151,7 +157,7 @@ def restore(ps: Profiles, d, without_missing=False) -> dict:
         elif same: add.append(p | dict(id=uuid.uuid4().hex[:10], name=beside))
         elif ps.has(p["id"]): add.append(p | dict(id=uuid.uuid4().hex[:10]))              # a file here under that id can't be read. It is left as it is
         else: add.append(p)
-    used = {r["photo"] for p in coming for r in p["owned"].values()}; new = sorted(n for n in used & set(photos) if not (ps.photos / n).exists())        # also puts back a photo that has gone missing here
+    used = {r.get("photo") for p in coming for r in _pictured(p)}; new = sorted(n for n in used & set(photos) if not (ps.photos / n).exists())        # also puts back a photo that has gone missing here
     if add or new:
         note = ps.dir / "import.unfinished"; files.write(note, json.dumps(dict(profiles=[p["id"] for p in add], photos=new)))
         try:

@@ -156,7 +156,7 @@ class Profiles:
         if iid not in self.items and not own and not old and (d.get("owned") is not None or d.get("wanted") is not None): raise ValueError("Unknown item.")
         base = dict(title=self.items[iid].title if iid in self.items else own["title"] if own else str(old.get("title", iid))[:300])       # still readable if the entry ever leaves the catalogue
         for k, clean in (("owned", self._owned), ("wanted", self._wanted)):
-            if d.get(k) is not None: p[k][iid] = base | dict(added=_day(d[k], "added") or date.today().isoformat()) | (clean(d[k], old.get("photo")) if k == "owned" else clean(d[k]))
+            if d.get(k) is not None: p[k][iid] = base | dict(added=_day(d[k], "added") or date.today().isoformat()) | clean(d[k], old.get("photo"))
             else: p[k].pop(iid, None)
 
     def _custom(self, d):
@@ -168,14 +168,16 @@ class Profiles:
 
     def _owned(self, d, had=None):
         """had: the photo this item already has. Its file can be away for a moment, while a folder syncs, and an edited note is no reason to forget it."""
-        ph = d.get("photo")
-        if ph and ph != had and not (re.fullmatch(r"[0-9a-f]{32}\.jpg", str(ph)) and (self.photos / ph).is_file()): ph = None
         r = dict(qty=_int(d.get("qty"), 1, 9999, "number of copies") or 1, keep=_int(d.get("keep"), 1, 9999, "number of copies to keep") or 1, condition=_text(d, "condition", 60), paid=_money(d, "paid", "price"), value=_money(d, "value", "estimate"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"),
-                 acquired=_day(d, "acquired"), note=_text(d, "note", 1000), photo=ph)
+                 acquired=_day(d, "acquired"), note=_text(d, "note", 1000), photo=self._pictured(d, had))
         return r
 
-    def _wanted(self, d):
-        return dict(priority=_pick(d.get("priority") or "normal", ["high", "normal", "low"], "priority"), most=_money(d, "most", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"), note=_text(d, "note", 1000))
+    def _pictured(self, d, had):
+        ph = d.get("photo"); return ph if ph and (ph == had or re.fullmatch(r"[0-9a-f]{32}\.jpg", str(ph)) and (self.photos / ph).is_file()) else None
+
+    def _wanted(self, d, had=None):
+        """photo is only there when there is one, so a wish saved before wishes could have photos still equals its own backup."""
+        ph = self._pictured(d, had); return (dict(photo=ph) if ph else {}) | dict(priority=_pick(d.get("priority") or "normal", ["high", "normal", "low"], "priority"), most=_money(d, "most", "price"), currency=_pick(d.get("currency") or "JPY", CURRENCIES, "currency"), note=_text(d, "note", 1000))
 
     def review(self, d: dict) -> dict:
         """Someone's answer to one question under "For your review". It is only kept here: the catalogue never reads it."""
@@ -191,19 +193,20 @@ class Profiles:
 
     def photo(self, d: dict, images: list[bytes]) -> dict:
         """Adds, replaces or removes the owner's photo. It is saved again as a plain JPEG, which drops the location and camera details."""
-        p = self.get(d["profile"]); r = p["owned"].get(d["item"])
-        if not r: raise ValueError("Add the item to the collection first.")
+        p = self.get(d["profile"]); r = p["owned"].get(d["item"]) or p["wanted"].get(d["item"])
+        if not r: raise ValueError("Add the item to your collection or wishlist first.")
         old, r["photo"] = r.get("photo"), None
         if d.get("back"):
             r["photo"] = self.store.earlier(p["id"], d["item"])
             if not r["photo"]: raise ValueError("The earlier photo is no longer kept.")
         elif images:
             r["photo"] = uuid.uuid4().hex + ".jpg"; b = io.BytesIO(); Image.fromarray(decode(images[0], 1000)[..., ::-1]).save(b, "JPEG", quality=88); self.store.add(b.getvalue(), r["photo"])
+        if not r["photo"] and d["item"] not in p["owned"]: del r["photo"]
         self._write(p)
-        if not r["photo"]:
+        if not r.get("photo"):
             if first := self.store.earlier(p["id"], d["item"]): self._forget(p["id"], d["item"], first)
             if old: self._forget(p["id"], d["item"], old)
-        self.store.remember(p["id"], d["item"], old if r["photo"] else None)
+        self.store.remember(p["id"], d["item"], old if r.get("photo") else None)
         return p          # a photo that was replaced stays until the version that shows it is no longer the one before, and at least a day
 
     def earlier(self, d: dict) -> dict: return dict(photo=self.store.earlier(self.get(d["profile"])["id"], str(d["item"])))
@@ -212,8 +215,9 @@ class Profiles:
         """Taking a photo out means it should be gone, so the version kept for recovery loses it too. Replacing one keeps the old picture for that version."""
         f = self._path(pid).with_suffix(".bak")
         try:
-            was = json.loads(f.read_text(encoding="utf-8")); r = was["owned"].get(item) or next((r for i, r in was["owned"].items() if self.moved.get(i) == item), None)
-            if r and r.get("photo") == photo: r["photo"] = None; files.write(f, json.dumps(was, ensure_ascii=False, indent=1))
+            was = json.loads(f.read_text(encoding="utf-8")); rs = [r for k in ("owned", "wanted") for i, r in was[k].items() if self.moved.get(i, i) == item and r.get("photo") == photo]
+            for r in rs: r["photo"] = None
+            if rs: files.write(f, json.dumps(was, ensure_ascii=False, indent=1))
         except (OSError, ValueError, KeyError, AttributeError): pass
         self.store.erase(photo)
 
