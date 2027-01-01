@@ -17,6 +17,12 @@ assert.equal(S({ dex_from: 100, dex_to: 151 }), 'de')
 assert.equal(S({ dex_from: 6 }), 'b')
 assert.equal(S({ number: '25' }), 'ab')
 assert.equal(S({ year_to: 1999 }), 'ade')                                  // unknown years never pass a year filter
+{ // a random item: cards at most one time in four beside other items, by their share when that is smaller, and never the item just shown
+  const mk = (n, kind) => Array.from({ length: n }, (_, i) => ({ id: kind + i, kind })), T = mk(90, 'TCG cards'), O = mk(10, 'Plush'), rolls = (...r) => () => r.shift()
+  assert.equal(C.random([...T, ...O], null, rolls(.24, 0)).id, 'TCG cards0'); assert.equal(C.random([...T, ...O], null, rolls(.26, .999)).id, 'Plush9')
+  assert.equal(C.random([T[0], ...O], null, rolls(.1, 0)).id, 'Plush0'); assert.equal(C.random(T, null, rolls(.99, .999)).id, 'TCG cards89'); assert.equal(C.random(O, null, rolls(0, 0)).id, 'Plush0')
+  assert.equal(C.random(O.slice(0, 2), 'Plush0', rolls(.5, 0)).id, 'Plush1'); assert.equal(C.random([O[0]], 'Plush0'), undefined); assert.equal(C.random([]), undefined)
+}
 assert.deepEqual(C.az(['No. 10', 'no. 9', 'Éclair', 'eclipse', 'No. 009b']), ['Éclair', 'eclipse', 'no. 9', 'No. 009b', 'No. 10'])
 assert.equal(S({ sort: 'year' }), 'adefcb'); assert.equal(S({ sort: 'year', desc: true }), 'cfdeab')     // unknown last both ways
 assert.equal(S({ sort: 'dex' }), 'bcadef'); assert.equal(S({ sort: 'number' }), 'fcebad')
@@ -68,6 +74,10 @@ const v = rec('Item,Qty,Price,Date,Status\nx,2,"¥1,500",25/12/2024,want\ny,two,
 assert.deepEqual([v[0].qty, v[0].paid, v[0].currency, v[0].acquired, v[0].list], [2, 1500, 'JPY', '2024-12-25', 'wanted']); assert.deepEqual([v[1].qty, v[1].paid, v[1].acquired, v[1].note], [null, 12.5, '2024-04-03', 'Copies: two'])
 assert.deepEqual([v[2].currency, v[2].acquired, v[2].bad.length], ['USD', null, 1])
 assert.equal(C.records([['45000']], ['acquired'])[0].acquired, '2023-03-15')
+// Copies to keep and priority survive a trip through a file, an id from before a merge finds the entry that took its place, and a condition too long for its field is kept in the notes.
+{ const t = C.table([{ item: I[0], list: 'owned', rec: { qty: 3, keep: 2 } }, { item: I[1], list: 'wanted', rec: { priority: 'high' } }, { item: I[2], list: 'wanted', rec: { priority: 'normal' } }], names), c = C.columns(t), r = C.records(t.slice(1).map(x => x.map(String)), c.map); assert.deepEqual(r.map(x => [x.list, x.qty, x.keep, x.priority]), [['owned', 3, 2, null], ['wanted', null, null, 'high'], ['wanted', null, null, null]])
+  const m = C.matcher(I, names, { gone: I[0].id })({ ...r[0], id: 'gone', name: 'something else' }); assert.deepEqual([m.state, m.options[0].id], ['sure', I[0].id])
+  const long = C.records([['x', 'worn '.repeat(20)]], ['name', 'condition'])[0]; assert.equal(long.condition, ''); assert.match(long.note, /worn worn/); assert.equal(long.bad.length, 1) }
 assert.deepEqual(C.dexIn('Mewtwo and Mew with Pikachu', names), [150, 151, 25])
 const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other items', own: true }, cat); assert.equal(S({ mine: 'own' }), ''); assert.equal(C.search([...I, mineOwn], { mine: 'own' })[0].id, 'own-1'); C.sort([...I, mineOwn], 'set')
 { // stats keep currencies apart, and an exported list can be read back in
@@ -94,6 +104,9 @@ const mineOwn = C.make({ id: 'own-1', title: 'Odd Mew', dex: [151], kind: 'Other
   const co = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }), K = { dex: i => i.dex[0] ?? null, set: i => i.set, number: i => i.number, name: i => i.title, year: i => i.year }, cmp = (a, b) => typeof a === 'number' ? a - b : co.compare(a, b)
   const plain = (x, by, desc) => [...x].sort((a, b) => { for (const k of [by, ...(by === 'set' ? ['number', 'dex', 'name'] : ['dex', 'set', 'number', 'name'])]) { const p = K[k](a), q = K[k](b), r = p == null ? (q == null ? 0 : 1) : q == null ? -1 : (k === by && desc ? -1 : 1) * cmp(p, q); if (r) return r } return 0 })
   for (const x of [big.slice(0, 700), big, big.slice(300)]) for (const by of Object.keys(K)) for (const desc of [false, true]) assert.deepEqual(C.sort(x, by, desc).map(i => i.id), plain(x, by, desc).map(i => i.id), by)
+  // Names that differ only in capitals, accents or leading zeros share a place, and working the places out early changes nothing.
+  const odd = big.map((it, i) => ({ ...it, title: [it.title.toUpperCase(), it.title + ' é', it.title + ' E', it.title + ' 7', it.title + ' 007'][i % 5] })), names = x => C.sort(x, 'name').map(i => i.id)
+  assert.deepEqual(names(odd), plain(odd, 'name', false).map(i => i.id)); C.ready([...big, ...odd], 'name'); C.ready(odd.slice(0, 9), 'name'); assert.deepEqual(names(odd), plain(odd, 'name', false).map(i => i.id))
 }
 { // a trade list says what the item is and nothing private
   const it = (id, title, o = {}) => ({ id, title, dex: [], set: 'S', number: null, ...o }), priv = { paid: 11111, value: 22222, most: 33333, currency: 'JPY', note: 'SECRET', acquired: '2024-02-03', photo: 'x.jpg' }

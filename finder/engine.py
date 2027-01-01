@@ -20,7 +20,9 @@ FIRM = .2        # how near one version a patch must sit (0 = this one, 1 = the 
 ALIKE = .5       # below this, a front shares points with the reference but not its picture, or is too blurred to tell
 DIFFERS = .015   # with one part this large showing something else, it is another picture
 DETAIL = .003    # and with one this small, something is different or in the way. Drawn photos of the right card gave 0 in shade, shine and blur, and real ones at most .002
+SOFT = 5, 9      # blur, in reference pixels, of the references for photos that no sharp one fits
 UNSEEN = .2      # with more of the front than this under glare, in the dark or out of the photo, what is left can't speak for it
+FITS = {"same", "detail", "covered"}      # what a photo of the right card may say
 PLAIN = ("not holo", "no foil", "embossed", "flocked")        # finishes that don't shine. Any other finish on file is taken for foil
 BORDER_OFF = 60  # a border this far from the reference colour (0 to 255) is another colour, not another light
 SHOWN = 40       # unpictured entries listed at once for a text search
@@ -70,6 +72,9 @@ class Engine:
             p = V.Photo(data, features=6000)
             regs = {key: r for key, ref in plain.items() if (r := V.register(p, ref, ratio=.85))}
             if not regs and (back := self._pattern_back(p)): return back
+        soft = not regs and len(p.shape) > 0 and float(np.median(p.shape[:, 0])) > 8       # only large points: 39 photos of real cards had 2 to 4, sharp drawn ones 5, blurred ones 10 and more
+        for by in SOFT if soft else ():         # a photo out of focus has lost the points a sharp reference has, so compare it with one as soft. That names the card to photograph again, but is no proof of it
+            if not regs: regs = {k: r for k, ref in plain.items() if k[1] == "front" and (r := V.register(p, V.out_of_focus(ref, by, self.items[k[0]].layout, k[1]), ratio=.85))}
         if not regs: return dict(photo=p, face=None, regs={})
         best = max(regs, key=lambda k: regs[k].inliers); face = best[1]
         # only references that explain the picture about as well as the best one share its artwork
@@ -82,7 +87,7 @@ class Engine:
         V.hide_glare(flat, [self.refs[k, face] for k in kin], blur)
         for k in kin:       # versions of one card share a layout, so they share one alignment
             regs[k] = V.Registration(regs[k].inliers if k in regs else V.MIN_ART_INLIERS, flat.M, flat.flat, flat.seen, flat.zoom)
-        out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, shift=None)
+        out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, shift=None, soft=soft)
         if face == "front":
             out["number"] = V.read_number(regs[best[0]], c.layout, p) if blur < 3 else None
             out["shift"] = V.cut_shift(p, regs[best[0]])
@@ -296,7 +301,7 @@ class Engine:
         for ink in sorted({v["ink"] for v in seen if "ink" in v} - {"unclear", c.get("back")}):
             contra.append(dict(field="back", text="The photo shows a back colour that matches none of the known versions." if ink == "neither" else f"The photo shows a {ink} back. This item has {self._val(c, 'back')}.", source="photo"))
         looks = [(v, self._looks(c, v)) for v in seen if v["face"] == "front"]; how = {x for _, x in looks}
-        pics = self._distinct([v for v, x in looks if x in ("same", "detail") or not how & {"same", "detail"}], c.id)
+        pics = self._distinct([v for v, x in looks if x in FITS or not how & FITS], c.id)
         for s in self.pictured:
             if s.id == c.id or s.family != c.family or not any(s.id in v["regs"] for v in seen): continue
             if fronts and not any(s.id in v["regs"] for v in fronts): continue       # a shared back does not make another character a rival
@@ -337,21 +342,24 @@ class Engine:
             if c.get(f) and self._differs(f, c.get(f), v):
                 if any(k["field"] == f and k["source"] == "photo" for k in sig): flags.append(f"The text says {name(f)} is {v}, but the photo shows {c.get(f)}.")
                 else: contra.append(dict(field=f, text=f"The text says {v}; this item is {c.get(f)}.", source="text"))
-        if "other" in how and how & {"same", "detail"}: need["mixed"] = dict(item="", fields=["artwork"], ask="photos of one card at a time")       # before anything a second card could contradict
+        if "other" in how and how & FITS: need["mixed"] = dict(item="", fields=["artwork"], ask="photos of one card at a time")       # before anything a second card could contradict
         elif not contra: self._check_front(c, pics, contra, flags, need)
         for v in seen:
             if v["face"] == "front":
                 odd = V.unexplained(v["regs"][c.id], self.refs[c.id, "front"], c.layout, v["blur"], skip=("art",) if shines(c) else ())
                 if odd: flags.append("Something in the " + " and ".join(sorted(set(odd))) + " is not on the reference: possibly an unlisted stamp or version, or something covering the card.")
         if not contra and "mixed" not in need and looks:
-            if "other" in how or how == {"weak"}:
+            if "other" not in how and "soft" in how and how <= {"soft", "weak", "hidden"}:
+                need["sharp"] = dict(item="", fields=["artwork"], ask="a sharper photo of the front"); flags.append("The photo is too blurred to tell this item from one that looks like it.")
+            elif "other" in how or how == {"weak"}:
                 need["unlike"] = dict(item="", fields=["artwork"], ask="a sharp, straight photo of the front without glare or shadow"); flags.append("Some points line up, but part of the front doesn't look like the reference. It may be another item with the same frame or logo.")
             elif how <= {"hidden", "weak"}:
                 need["hidden"] = dict(item="", fields=["artwork"], ask="a photo of the whole front without glare or shadow"); flags.append("Too much of the front is hidden by glare or shadow, or is outside the photo.")
-            elif "detail" in how:
-                left, gone = self._details(c, [v for v, x in looks if x in ("same", "detail")])
-                if left: need["detail"] = dict(item="", fields=["artwork"], ask=f"a second photo of the front from another angle, with the {left[0]} sharp"); flags.append(f"The {' and '.join(left)} doesn't look like the reference. It may be another version, or something covering the card.")
-                elif gone: flags.append(f"One photo shows something in the {' and '.join(gone)} that another photo doesn't.")
+            elif how & {"detail", "covered"}:
+                left, gone, apart = self._details(c, [v for v, x in looks if x in FITS])
+                if apart: need["mixed"] = dict(item="", fields=["artwork"], ask=f"photos of one card at a time, with nothing over the {apart[0]}"); flags.append(f"The photos disagree about the {' and '.join(apart)}. They may show two different cards.")
+                elif left: need["detail"] = dict(item="", fields=["artwork"], ask=f"a second photo of the front from another angle, with nothing over the {left[0]}"); flags.append(f"The {' and '.join(left)} doesn't look like the reference. It may be another version, or something covering the card.")
+                elif gone: flags.append(f"Something covers the {' and '.join(gone)} in one photo. Another photo shows that part as it should be.")
         if pics and not set(V.regions(c.layout, "front")) - {"border", "art"}:       # a kind of card nobody has measured
             if shines(c): need["unchecked"] = dict(item="", fields=["printing"], ask="close-ups of the lettering and small print, and compare them with the reference yourself"); flags.append("On this foil, only the outline of the picture was compared. Another version may look the same here.")
             else: flags.append("The number and small print were not checked, because nobody has measured where they are on this kind of card.")
@@ -368,35 +376,35 @@ class Engine:
         if not front and not contra: need.setdefault("front", dict(item="", fields=["artwork"], ask="a photo of the front"))
         return self._row(c, verdict, strength, sig, contra, need, flags)
 
-    def _held(self, c, v):
+    def _held(self, c, v) -> V.Held:
         memo = v.setdefault("held", {})
         if c.id not in memo:
             at = v["photo"], v["regs"][c.id], self.refs[c.id, "front"]
             if not shines(c): memo[c.id] = V.held_against(*at)
-            else: mask, differs, unseen, seen = V.held_against(*at, c.layout, ("art",)); memo[c.id] = mask, max(differs, V.foil_against(*at)), unseen, seen
+            else: memo[c.id] = h = V.held_against(*at, c.layout, ("art",)); h.differs = max(h.differs, V.foil_against(*at))
         return memo[c.id]
 
     def _looks(self, c, v) -> str:
-        """What one photo of the front says: "same"; "detail", a small part shows something else; "other", a large part does; "weak", too blurred to tell; "hidden", too little to see."""
-        _, differs, unseen, _ = self._held(c, v)
-        if differs > DIFFERS: return "other"
+        """What one photo of the front says: "same"; "detail", a small part shows something else; "covered", a finger or shine lies over a part; "other", a large part shows something else; "weak", too blurred to tell; "soft", so blurred that no sharp reference fits; "hidden", too little to see."""
+        h = self._held(c, v)
+        if h.differs > DIFFERS: return "other"
+        if v.get("soft"): return "soft"
         if V.likeness(v["regs"][c.id], self.refs[c.id, "front"], v["blur"]) < ALIKE: return "weak"
-        return "hidden" if unseen > UNSEEN else "detail" if differs > DETAIL else "same"
+        return "hidden" if h.unseen + h.cover.mean() > UNSEEN else "detail" if h.differs > DETAIL else "covered" if h.covered > DETAIL else "same"
 
-    def _details(self, c, views) -> tuple[list, list]:
-        """Small differences that every photo of the spot shows, and those that a photo from another angle clears: glare and fingers move, print doesn't."""
-        held = [(v, *self._held(c, v)) for v in views]; left, gone = None, None
-        for v, mask, *_ in held:
-            clear = np.zeros_like(mask)
-            for w, other, _, _, seen in held:
-                if len(self._distinct([v, w], c.id)) > 1: clear |= seen & ~V.widened(other)
-            n, lab = V.parts(mask)
+    def _details(self, c, views) -> tuple[list, list, list]:
+        """Small differences, by what the other photos say. Left: no photo from another angle shows the spot as it should be. Gone: one does, and what lay there was a finger or shine.
+        Apart: one does, but what was there looks like print. Print doesn't move, so that is another card."""
+        held = [(v, self._held(c, v)) for v in views]; out = [[], [], []]
+        for v, h in held:
+            clear = np.zeros_like(h.other)
+            for w, g in held:
+                if len(self._distinct([v, w], c.id)) > 1: clear |= g.seen & ~V.widened(g.other)
+            n, lab = V.parts(h.other)
             for i in range(1, n):
                 part = lab == i
-                if part.sum() / mask.size < DETAIL / 2: continue
-                if clear[part].mean() > .8: gone = part if gone is None else gone | part
-                else: left = part if left is None else left | part
-        return [V.spots(m) if m is not None else [] for m in (left, gone)]
+                if part.sum() / part.size >= DETAIL / 2: out[0 if clear[part].mean() <= .8 else 1 if h.cover[part].all() else 2].append(part)
+        return tuple(V.spots(np.any(x, axis=0)) if x else [] for x in out)
 
     def _check_front(self, c, pics, contra, flags, need):
         """Hold every named part of the front against this item's own reference, whether or not a lookalike is on file."""

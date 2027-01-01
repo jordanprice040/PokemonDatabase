@@ -1,6 +1,34 @@
 {
  "about": "Histories, lookalike tips and question wording for the set pages and the version guide. Written in our own words. Every text names the sources that were read for it (by), so nothing here rests on memory. 'on' says which product a text is about. 'disputed' means sources disagree or that only collectors say so. Nothing here may rest on Bulbapedia alone.",
  "sources": {
+  "draco-tazo1": ["Draco Collectors: Tazo 1, Spanish and Greek (Spanish)", "https://draco-collectors.blogspot.com/2020/08/coleccion-tazos-matutano-pokemon-tazo_12.html"],
+  "draco-tazo2": ["Draco Collectors: Tazo 2, 2001 version (Spanish)", "https://draco-collectors.blogspot.com/2020/08/coleccion-tazos-matutano-pokemon-tazo-2_14.html"],
+  "draco-tazo3d2": ["Draco Collectors: Tazo 2 3D (Spanish)", "https://draco-collectors.blogspot.com/2020/08/coleccion-tazos-matutano-pokemon-tazo-2_15.html"],
+  "draco-tazo3d3": ["Draco Collectors: Tazo 3 3D (Spanish)", "https://draco-collectors.blogspot.com/2020/08/coleccion-tazos-matutano-pokemon-tazo-3_17.html"],
+  "draco-volador": ["Draco Collectors: Chipicao flying Tazos (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-chipicao-pokemon-tazo.html"],
+  "draco-roks": ["Draco Collectors: Cheetos Roks (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-cheetos-pokemon-roks.html"],
+  "draco-roks-chipicao": ["Draco Collectors: Chipicao Roks (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-chipicao-pokemon-roks.html"],
+  "draco-master": ["Draco Collectors: Matutano Master Tazos (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-matutano-pokemon-master.html"],
+  "draco-master-metal": ["Draco Collectors: Chipicao Master Tazos (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-chipicao-pokemon-master.html"],
+  "draco-sticker": ["Draco Collectors: Sticker Tazos (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-sticker-tazos.html"],
+  "draco-league2": ["Draco Collectors: Tazos League 2 (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-pokemon-tazos-league-2.html"],
+  "draco-gigan": ["Draco Collectors: Gigan Tazo (Spanish)", "https://draco-collectors.blogspot.com/2021/07/coleccion-tazos-matutano-pokemon-gigan.html"],
+  "draco-plata": ["Draco Collectors: Gigan Tazo 4 with the PLATA logo (Spanish)", "https://draco-collectors.blogspot.com/2021/08/coleccion-tazos-pokemon-gigan-tazo-4_0984029217.html"],
+  "draco-caps": ["Draco Collectors: Panini Caps (Spanish)", "https://draco-collectors.blogspot.com/2020/10/coleccion-tazos-panini-pokemon-caps.html"],
+  "draco-slammers": ["Draco Collectors: Panini slammers (Spanish)", "https://draco-collectors.blogspot.com/2023/06/coleccion-tazos-panini-pokemon-caps.html"],
+  "draco-pickers": ["Draco Collectors: Pickers (Spanish)", "https://draco-collectors.blogspot.com/2021/11/coleccion-tazos-magic-box-int-pokemon.html"],
+  "draco-staks": ["Draco Collectors: Staks (Spanish)", "https://draco-collectors.blogspot.com/2025/10/coleccion-staks-panini-pokemon-johto_28.html"],
+  "yahoo-tazos": ["Yahoo Finanzas: Tazos in Spain (Spanish)", "https://es.finance.yahoo.com/noticias/genialidad-tazos-simple-trozo-plastico-hizo-matutano-forrase-150233566.html"],
+  "pokepolis-tazo": ["PokePolis: Polish Tazos (Polish)", "https://pokepolis.com/pokemon-tazo/"],
+  "milkcap-battle": ["Milkcapmania: Battle Ace caps", "https://www.milkcapmania.co.uk/376-Pok%C3%A9mon-Pokeball-back.html"],
+  "daiichi-213": ["Daiichi Pan: sticker series 213 (Japanese)", "https://www.daiichipan.co.jp/decochar/series/213/"],
+  "daiichi-peace": ["Daiichi Pan: Poképeace bread, 2026 (Japanese)", "https://www.daiichipan.co.jp/news/9700/"],
+  "asami-72": ["Asami’s diary: series 72, 73 and 76 (Japanese)", "https://asami-1120.hatenablog.com/entry/20100530/p1"],
+  "inside-222": ["Inside Games: sticker series 222 (Japanese)", "https://www.inside-games.jp/article/2026/12/22/193133.html"],
+  "arts-zukan9": ["Takara Tomy Arts: Zukan set 9 (Japanese)", "https://www.takaratomy-arts.co.jp/items/item.html?n=Y934759"],
+  "arts-zukandp1": ["Takara Tomy Arts: Zukan DP I (Japanese)", "https://www.takaratomy-arts.co.jp/items/item.html?n=Y958458"],
+  "lj-plush": ["Pkmncollectors: bootleg plush guide", "https://pkmncollectors.livejournal.com/20285101.html"],
+  "abitof-relaxing": ["A Bit Of: Relaxing Plush", "https://abitof.jennystroom.nl/2025/04/01/pokemon-relaxing-plush-pokemon-center/"],
   "pokepolis-m1": ["PokePolis: Merlin series 1", "https://pokepolis.com/en/pokemon-merlin-stickers-series-1/"],
   "pokepolis-m2": ["PokePolis: Merlin series 2", "https://pokepolis.com/en/pokemon-merlin-stickers-series2/"],
   "psa-merlin-pikachu": ["PSA Set Registry: Pikachu", "https://www.psacard.com/psasetregistry/tcg/famous-figures/pokemon-pikachu-master-set/composition/21958"],
@@ -219,11 +247,14 @@
   },
   "Panini": {
    "history": [
-    {"text": "The Advanced Action Cards came out in 2004 from Cards Inc. and Panini. They are close in style to Artbox's Action Flipz and measure about 2 × 3 inches.", "by": ["ns-adv"]}
+    {"text": "The Advanced Action Cards came out in 2004 from Cards Inc. and Panini. They are close in style to Artbox's Action Flipz and measure about 2 × 3 inches.", "by": ["ns-adv"]},
+    {"on": "Staks", "text": "Staks are small square magnets that Panini sold in 2002. The Johto League Champions set has 260, each 4 by 4 cm: numbers 1 to 250 and the letters A to J.", "by": ["draco-staks"]}
    ],
    "tips": [
-    {"title": "Two kinds in one set", "text": "Cards 1 to 69 show a Pokémon's evolutions on a solid background. Cards 70 to 108 are see-through and show one Pokémon in two scenes.", "by": ["ns-adv"]}
-   ]
+    {"title": "Two kinds in one set", "text": "Cards 1 to 69 show a Pokémon's evolutions on a solid background. Cards 70 to 108 are see-through and show one Pokémon in two scenes.", "by": ["ns-adv"]},
+    {"on": "Staks", "title": "Normal or Mega", "text": "A Mega Stak is shiny. There are 80: the ten with a letter, and 70 among the numbered ones.", "by": ["draco-staks"]}
+   ],
+   "unknown": ["Which 70 of the numbered Staks are Mega. The source gives the total, not the numbers."]
   },
   "Burger King": {
    "history": [
@@ -252,12 +283,34 @@
   },
   "Tazos": {
    "history": [
-    {"on": "3D Flippos", "text": "Smith's put these plastic discs in crisp packets in the Netherlands in 2001, in three groups: March, June and August. Similar ones were sold in Turkey and the United Kingdom.", "by": ["ns-flippo"]}
+    {"on": "3D Flippos", "text": "Smith's put these plastic discs in crisp packets in the Netherlands in 2001, in three groups: March, June and August. Similar ones were sold in Turkey and the United Kingdom.", "by": ["ns-flippo"]},
+    {"on": "Spanish Tazos", "text": "Tazos reached Spain in 1994, in Matutano’s crisps and snacks. The first Pokémon set has 51. Tazo 2 followed in 2000 with numbers 52 to 151, and sets with 3D pictures, stickers and larger discs came in 2001 and 2002. Many were also sold in Greece or Portugal.", "by": ["yahoo-tazos", "draco-tazo1", "draco-tazo2", "draco-tazo3d2", "draco-league2"]},
+    {"on": "Polish Tazos", "text": "In Poland the discs came in Lay’s, Cheetos and Twistos in the early 2000s. There were more than 400 kinds, first in plastic and then in metal. The Trio set is the only one with three corners.", "by": ["pokepolis-tazo"]},
+    {"on": "Panini Caps", "text": "Panini sold these cardboard caps in packets in 2001. The set has 189. The packets could also hold a slammer, a thick disc of hard plastic.", "by": ["draco-caps", "draco-slammers"]},
+    {"on": "Pickers", "text": "Magic Box sold these in packets in 2005. They are cardboard discs with a piece of Velcro, so they stick to clothes.", "by": ["draco-pickers"]}
    ],
    "tips": [
-    {"title": "3D Flippo numbers", "text": "Numbers 1 to 25 are the first group, 26 to 45 Evolutions and 46 to 70 PowerPlay. The four slammers have letters, A to D.", "by": ["ns-flippo"]}
+    {"title": "3D Flippo numbers", "text": "Numbers 1 to 25 are the first group, 26 to 45 Evolutions and 46 to 70 PowerPlay. The four slammers have letters, A to D.", "by": ["ns-flippo"]},
+    {"on": "Spanish Tazo 1", "title": "Spanish, or Spanish and Greek", "text": "Both versions have the same 51 pictures. The Spanish one says “¡Hazte con todos!” with the Pokémon logo. The other has no slogan, and gives the type in Spanish and in Greek.", "by": ["draco-tazo1"]},
+    {"on": "Spanish Tazo 2", "title": "2000 or 2001", "text": "Read the year on the tazo, then feel it. The 2000 version is smooth. The 2001 version is rough and has no “¡Hazte con todos!” slogan.", "by": ["draco-tazo2"]},
+    {"on": "Spanish Tazos", "title": "Two numbers on one disc", "text": "The number with a # is the Pokédex number. On the numbered sets, the tazo’s own number is on the back, after “Tazo Nº”. Use that one to find it in a set.", "by": ["draco-tazo1"]},
+    {"on": "Chipicao", "title": "Flying Tazos", "text": "Chipicao’s 2001 set looks like the Matutano ones. Look for a spiral background, the Chipicao logo on the back, and text in Spanish and Portuguese.", "by": ["draco-volador"]},
+    {"on": "Spanish Tazo 2 3D and Tazo 3 3D", "title": "Which 3D set", "text": "These have no set number. Turn the disc over: the logo on the back says Tazo 2 or Tazo 3.", "by": ["draco-tazo3d2", "draco-tazo3d3"]},
+    {"on": "Spanish Roks", "title": "Cheetos or Chipicao", "text": "Look at the circle behind the number. It is white on the Cheetos version and yellow on the Chipicao version, and the Pokémon is in another pose. Numbers 41 to 50, in gold or silver, are the same in both.", "by": ["draco-roks", "draco-roks-chipicao"]},
+    {"on": "Spanish Master Tazos", "title": "Two sets with one name", "text": "Matutano’s are hard plastic with a sticker. They show mostly people, and each of the 10 comes in black, red, blue and yellow. Chipicao’s, from 2006, are metal and numbered 121 to 170.", "by": ["draco-master", "draco-master-metal"]},
+    {"on": "Sticker Tazos and Tazos League", "title": "With or without the sticker", "text": "These were sold with a sticker on top that says “Despega”, which means “peel off”. There is another picture underneath. Our list has the disc with its sticker and the bare disc as two entries.", "by": ["draco-sticker", "draco-league2"]},
+    {"on": "Gigan Tazos", "title": "Four things to check", "text": "These are larger than a normal tazo. The first set comes with a rough or a smooth surface. Gigan Tazo 4 comes in gold or silver, each laminated or matte. One more silver set says PLATA on a silver rim, and is only known laminated.", "by": ["draco-gigan", "draco-plata"]},
+    {"on": "Panini slammers", "title": "Colours and outlines", "text": "There are five designs, each in red, blue, green, copper, silver and gold. Some also exist with a thicker outline around the character and the licence text.", "by": ["draco-slammers"]},
+    {"on": "Pickers", "title": "The last 38", "text": "Numbers 203 to 240 repeat Pokémon from earlier in the set, on a shiny background. Each comes in silver, gold and green, so the number alone doesn’t tell you which one you have.", "by": ["draco-pickers"]},
+    {"on": "Polish metal Tazos", "title": "Use the number", "text": "The numbers run on through the four Advanced sets: 1 to 50 in the first, 51 to 60 in the second, 61 to 110 in the third and 111 to 120 in the fourth. The second and fourth are the larger discs.", "by": ["pokepolis-tazo"]},
+    {"on": "Polish Tazos", "title": "Real or a copy", "text": "A real plastic one is fairly stiff and slightly matte, with a sharp, centred print. A real metal one is heavy and the picture is raised. Blurred edges, odd colours or a flat picture on metal are warning signs.", "by": ["pokepolis-tazo"]},
+    {"on": "Polish Tazos", "title": "Flareon with an empty box", "text": "On some Flareon in the second set the attack text is missing, and the box is empty. That is a known printing fault, not a sign of a copy.", "by": ["pokepolis-tazo"]},
+    {"on": "Battle Ace caps from Taiwan", "title": "Same front, other back", "text": "The same cap comes with backs in different colours, and the ring around the front can change colour too. Check both sides before you call it a duplicate.", "by": ["milkcap-battle"]}
    ],
-   "unknown": ["The years of the Indonesian tazos.", "Which country our Flippos are from. This source says the Netherlands, and the catalogue's checklist says France."]
+   "unknown": ["When the first Spanish set came out. One source says 1998 and another says 2000.", "Which two pictures differ between the 2000 and 2001 versions of the Spanish Tazo 2.", "The maker and year of most caps from Taiwan and the United Kingdom.", "The years of the Indonesian tazos.", "Which country our Flippos are from. This source says the Netherlands, and the catalogue's checklist says France."],
+   "ask": {
+    "marks": {"q": "Do you see one of these on it?", "help": "Look at the Pokémon logo, the circle behind the number and the rim. “Despega” on a sticker means it still has its sticker.", "labels": {"no slogan": "No “¡Hazte con todos!” slogan", "sticker on top": "It still has its sticker", "sticker removed": "The sticker has been peeled off"}, "by": ["draco-tazo1", "draco-roks-chipicao", "draco-sticker"]}
+   }
   },
   "Arcade games": {
    "history": [
@@ -281,7 +334,8 @@
   },
   "Figures and models": {
    "history": [
-    {"on": "Monster Collection", "text": "The Moncolle figures have been on sale since 1997. By 2013 there were about 500 kinds, and more than 50 million had been sold in Japan and Asia. A new series began in Japan and the United States on the same day, October 12, 2013.", "by": ["tomy-2013"]}
+    {"on": "Monster Collection", "text": "The Moncolle figures have been on sale since 1997. By 2013 there were about 500 kinds, and more than 50 million had been sold in Japan and Asia. A new series began in Japan and the United States on the same day, October 12, 2013.", "by": ["tomy-2013"]},
+    {"on": "Zukan", "text": "These capsule figures first covered the Pokémon of Hoenn. That run ended with set 9 in late December 2004. A new run for Diamond and Pearl began in September 2006, at 200 yen a capsule.", "by": ["arts-zukan9", "arts-zukandp1"]}
    ],
    "tips": [
     {"on": "Monster Collection", "title": "Real Tomy or a copy", "text": "Many real figures are made of two halves, with a seam along the body. On a copy the seam is often faint or gone, the TOMY logo is shallow and blurred, and the paint is worse. No single sign is proof, and some real figures have no seam.", "by": ["lj-bootleg", "atlantic-info"]},
@@ -304,7 +358,10 @@
    "tips": [
     {"title": "Signs of a fake", "text": "Look at the tag sewn into the bottom. Faded or crooked text and spelling mistakes are warning signs. A tag that says “Pokémon Center” proves nothing by itself.", "by": ["huffpost-plush"]},
     {"on": "Pokédoll", "title": "The Pokédoll tag", "text": "The pennant-shaped Pokédoll tag is the one copied most often. It hasn’t been used since 2007. On a real old red tag, the word PokéDoll has a black shadow under the letters.", "by": ["huffpost-plush", "pokevault-plush"]},
-    {"title": "Factory rejects", "text": "Some plush sold cheaply are real ones that failed inspection. They can lack a paper tag, an ear or a tail, or have bad stitching.", "by": ["huffpost-plush", "pokevault-plush"]}
+    {"title": "Factory rejects", "text": "Some plush sold cheaply are real ones that failed inspection. They can lack a paper tag, an ear or a tail, or have bad stitching.", "by": ["huffpost-plush", "pokevault-plush"]},
+    {"on": "Pokémon Center plush", "title": "The print on the sewn-in tag", "text": "On real ones made after 2002 the text is a deep, dark brown, and on 2002 tags it is black. The Poké Ball beside the name is filled in. On copies the text is a lighter orange-brown and the ball is only lines.", "by": ["lj-plush"]},
+    {"on": "Pokémon Center plush", "title": "Do the two tags agree?", "text": "Compare the year on the paper tag with the year on the sewn-in tag. If they differ, it may be a copy.", "by": ["lj-plush"]},
+    {"on": "Pokémon Center plush", "title": "The year on the tag is not the sale date", "text": "The Relaxing Pikachu came out in June 2021 in Japan and the United States and in March 2025 in the United Kingdom. One bought there in 2025 still says 2021.", "by": ["abitof-relaxing"]}
    ]
   },
   "PokéPark": {
@@ -396,13 +453,17 @@
   "Food and snack extras": {
    "history": [
     {"on": "Daiichi Pan bread stickers", "text": "The Japanese bakery Daiichi Pan put Pokémon bread on sale on June 1, 1998. Each bag hides one vinyl sticker, and a few products have two.", "by": ["daiichi-25", "wiki-pan"]},
-    {"on": "Daiichi Pan bread stickers", "text": "A series has about 20 designs and is replaced after a month and a half to two months. The 100th series arrived in April 2009.", "by": ["wiki-pan"]}
+    {"on": "Daiichi Pan bread stickers", "text": "A series has about 20 designs and is replaced after a month and a half to two months. The 100th series arrived in April 2009.", "by": ["wiki-pan"]},
+    {"on": "Daiichi Pan bread stickers", "text": "Besides the numbered series there are special ones. Bread with the Poképeace design came out in June and August 2024, December 2025 and March and May 2026. The 2026 bread has its own 25 sparkling stickers.", "by": ["daiichi-peace"]}
    ],
    "tips": [
     {"on": "Top Seika Advanced Generation, Skitty 061", "title": "Pink border or silver border", "text": "Both cards show Skitty and Zigzagoon and have the same number. The one with the pink border has a purple back. The one with the silver border is a 3D picture made for 3D glasses, and its back shows a logo on a landscape. The picture doesn’t move when you tilt it.", "by": ["owner"]},
-    {"on": "Bread stickers", "title": "Japanese or Korean", "text": "Pokémon bread was also sold in South Korea, made by another company, SPC Samlip. It returned there in February 2022. Check which country a sticker came from before you match it with this list, which covers only the Japanese ones.", "by": ["wiki-pan"]}
+    {"on": "Bread stickers", "title": "Japanese or Korean", "text": "Pokémon bread was also sold in South Korea, made by another company, SPC Samlip. It returned there in February 2022. Check which country a sticker came from before you match it with this list, which covers only the Japanese ones.", "by": ["wiki-pan"]},
+    {"on": "Bread stickers", "title": "The same Pokémon in many series", "text": "Popular Pokémon return again and again, so the name isn’t enough. Compare the whole picture. The bag helps only a little, because a new series reaches shops at different times and a bag can still hold the one before.", "by": ["inside-222"]},
+    {"on": "Bread stickers", "title": "Glow in the dark", "text": "On series 213 the outline of the Pokémon glows. Hold the sticker under a light, then look at it in the dark.", "by": ["daiichi-213"]},
+    {"on": "Bread stickers", "title": "Pokémon using a move", "text": "One collector found pictures of Pokémon using a move only in series 72, 73 and 76, all from 2006. In 72 and 73 it is half of the stickers, in 76 all of them. That was written in 2010, so later series aren’t covered.", "by": ["asami-72"]}
    ],
-   "unknown": ["When the Top Seika cards for 3D glasses came out, and whether every card in that set has a 3D version. So far we have read this from one pair of real cards.", "The year of most Japanese bread stickers. The maker lists them by series, without dates."],
+   "unknown": ["When the Top Seika cards for 3D glasses came out, and whether every card in that set has a 3D version. So far we have read this from one pair of real cards.", "The year of many Japanese bread stickers, most of them from the first 100 series. The maker lists them by series, without dates."],
    "ask": {
     "finish": {"q": "What does the surface look like?", "help": "Tilt it under a light. A picture made for 3D glasses stays still when you tilt it.", "labels": {"3D for 3D glasses": "3D picture, made for 3D glasses"}, "by": ["owner"]}
    }
