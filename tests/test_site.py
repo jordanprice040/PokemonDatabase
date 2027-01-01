@@ -39,6 +39,12 @@ STEPS = [
     ("profile", dict(name="Renamed 漢字", colour="red")), ("profile", dict(name=" ")), ("profile", dict(name="x", colour="beige")), ("binder/remove", dict(id="00000000aa")), ("marks", dict(custom={OWN: None})),
     ("review", dict(id="meiji-vs-cards", name="Meiji VS cards", answer="own", note="  two of them ")), ("review", dict(id="nissui", name="Nissui", answer="skip", on="2026-01-02")), ("review", dict(id="karuta", note="n" * 1200)), ("review", dict(id="nissui", answer="", note=" ")),
     *[("review", x) for x in (dict(id="../x", answer="own"), dict(answer="own"), dict(id="x", answer="maybe"), dict(id="x", answer="own", on="2999-01-01"))], ("review", dict(id="meiji-vs-cards")), ("review", dict(id="karuta")),
+    # A window that was behind: only what it changed is saved, and a clash saves nothing.
+    ("mark", dict(item=A, owned=dict(qty=1, note="saved elsewhere", added="2026-01-02"))), ("mark", dict(item=A, owned=dict(qty="3", note="", added="2026-01-02"), was=dict(owned=dict(qty=1, note="", added="2026-01-02"), wanted=None), over=True)),
+    ("mark", dict(item=A, owned=dict(qty=1, note=""), wanted=dict(priority="high"), was=dict(owned=dict(qty=1, note=""), wanted=None))), ("mark", dict(item=A, owned=dict(qty=2), was=dict(owned=dict(qty=1)))), ("mark", dict(item=A, owned=dict(qty=2), was=dict(owned=dict(qty=1)), over=True)),
+    ("mark", dict(item=A, was=dict(owned=dict(qty=1)))), ("mark", dict(item=A, owned=dict(qty=3, note="x"), was=dict(owned=dict(qty=2)), exact=True)), ("marks", dict(marks=[dict(item=B, owned=dict(qty=9), was=dict(owned=None, wanted=None)), dict(item=A, was=dict(owned=None, wanted=None), wanted={})])),
+    ("binder", dict(binder=dict(id="00000000ee", name="Both", slots=[A, None, B]))), ("binder", dict(binder=dict(id="00000000ee", name="Renamed", slots=[A]), was=dict(id="00000000ee", name="Both", slots=[A]))), ("binder", dict(binder=dict(id="00000000ee", name="Renamed", slots=[B]), was=dict(id="00000000ee", name="Renamed", slots=[A]))), ("binder", dict(binder=dict(id="00000000ef", name="Gone", slots=[B]), was=dict(id="00000000ef", name="Gone", slots=[A]))),
+    ("review", dict(id="nissui", name="Nissui", answer="own", note="both")), ("review", dict(id="nissui", name="Nissui", answer="skip", note="", was=dict(name="Nissui", answer="own", note=""))),
 ]
 
 
@@ -155,6 +161,6 @@ def test_in_a_real_browser(dist, tmp_path):
         z.writestr("xl/_rels/workbook.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Target="worksheets/sheet1.xml"/></Relationships>')
         z.writestr("xl/sharedStrings.xml", f"<sst {ns}><si><t>Name</t></si><si><t>Topsun Charizard #6, blue back</t></si><si><r><t>漢</t></r><r><t>字</t></r><rPh><t>かんじ</t></rPh></si></sst>")
         z.writestr("xl/worksheets/sheet1.xml", f'<worksheet {ns}><sheetData><row><c r="A1" t="s"><v>0</v></c><c r="C1" t="inlineStr"><is><t>Qty</t></is></c></row><row><c r="A2" t="s"><v>1</v></c><c r="C2"><v>2</v></c></row><row><c r="A3" t="s"><v>2</v></c></row></sheetData></worksheet>')
-    r = subprocess.run(["node", str(ROOT / "tests/site_browser.js"), str(dist), str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=180); assert r.returncode == 0, r.stdout + r.stderr
+    r = subprocess.run(["node", str(ROOT / "tests/site_browser.js"), str(dist), str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=300); assert r.returncode == 0, r.stdout + r.stderr
     made = json.loads(next(tmp_path.glob("collection-backup-*.json")).read_text(encoding="utf-8")); pc = Profiles(tmp_path / "pc", ITEMS); pc.all(); got = backup.restore(pc, made)["add"]          # a file the website really made
     assert [p["id"] for p in got] == [p["id"] for p in made["profiles"]] and pc.all() == made["profiles"] and any((pc.photos / n).read_bytes()[:2] == b"\xff\xd8" for n in made["photos"])

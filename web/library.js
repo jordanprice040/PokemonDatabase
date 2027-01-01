@@ -63,32 +63,35 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     return p
   }
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
-  const call = async (path, b) => live ? api(path, b) : fake(path, b)
+  const call = async (path, b) => { if (!live) return fake(path, b); try { return await api(path, b) } catch (e) { if (/^That was changed in the meantime/.test(e.message)) setTimeout(() => sync()); throw e } }       // refused because this window was behind, so it catches up
   // Changes are made one after another, each from what the one before it left. Otherwise a note typed while a photo is still being saved would put the old photo back.
   let turn = Promise.resolve(); const inTurn = f => { const r = turn.then(f); turn = r.catch(() => { }); return r }
   const guard = async f => { try { return await f() } catch (e) { toast(e.message) } }
   // A modal dialog makes the rest of the page unclickable, so the message moves into the open one.
   const T = $('toast'), quiet = () => { up = false; if (T.matches(':popover-open')) T.hidePopover() }; let hush, up = false; function toast(text, back) { const t = T; up = true; (document.querySelector('dialog[open]') || document.body).append(t); undo = back || null; t.innerHTML = `<span>${esc(text)}</span>${back ? '<button data-a="undo">Undo</button>' : '<button data-a="hush">Close</button>'}`; if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); clearTimeout(hush); const later = () => { hush = setTimeout(() => t.matches(':hover,:focus-within') ? later() : quiet(), 9000) }; later() }
   const plain = r => JSON.parse(JSON.stringify(r ?? null)), inPlay = id => profs.find(x => x.id === id) || (() => { throw Error('That profile no longer exists.') })()
-  // The way back from a change: was is how each item stood before it. A half the change left alone stays as it is now, because it may have been edited since.
-  function wayBack(profile, was, custom = {}) {
-    const bare = ({ title, ...x }) => JSON.stringify(x), same = (a, b) => a && b ? bare(a) === bare(b) : !a && !b, then = inPlay(profile), left = new Map(was.map(m => [m, { owned: same(m.owned, then.owned[m.item]), wanted: same(m.wanted, then.wanted[m.item]) }]))
-    return () => inTurn(async () => { const p = inPlay(profile), half = (m, k) => left.get(m)[k] ? plain(p[k][m.item]) : m[k]; take(await call('/api/marks', { profile, marks: was.map(m => ({ item: m.item, owned: half(m, 'owned'), wanted: half(m, 'wanted') })), custom })); draw() })
+  // Records kept under a retired id belong with the entry that took its place: taking one of them out can move the other, so they are remembered and put back together.
+  const kinOf = (p, ids) => { const m = C.merged || {}, to = i => m[i] || i, main = new Set(ids.map(to)), had = new Set(ids); return Object.keys({ ...p.owned, ...p.wanted }).filter(i => !had.has(i) && main.has(to(i))) }
+  // Saves a list of items and returns the way back. Each goes with how it stood in this window, so what another window saved since is kept, or nothing is saved and the person is told.
+  async function change(profile, list, custom = {}, then = null) {
+    const p = inPlay(profile), ids = list.map(m => m.item), kin = kinOf(p, ids), m = C.merged || {}, twins = new Set(kin.map(i => m[i] || i)), had = [...ids, ...kin].map(item => ({ item, owned: plain(p.owned[item]), wanted: plain(p.wanted[item]) })), old = Object.fromEntries(Object.keys(custom).map(k => [k, plain(p.custom?.[k])])), shelves = new Map(p.binders.map(b => [b.id, plain(b)]))
+    const halves = ({ owned = null, wanted = null }) => ({ owned, wanted }); let q = take(await call('/api/marks', { profile, marks: list.map((x, i) => ({ ...x, was: halves(had[i]) })), custom })); if (then) q = await then(q)
+    const marks = had.map(x => ({ ...x, was: { owned: plain(q.owned[x.item]), wanted: plain(q.wanted[x.item]) }, exact: twins.has(m[x.item] || x.item) })), binders = q.binders.filter(b => shelves.has(b.id) && JSON.stringify(b) !== JSON.stringify(shelves.get(b.id))).map(b => ({ binder: shelves.get(b.id), was: plain(b) }))
+    return () => inTurn(async () => { take(await call('/api/marks', { profile, marks, binders, custom: old })); draw() })
   }
   // Sets owned and wanted together, and offers the way back. Either can be a function of the record as it is when its turn comes: a note or photo may still be on its way to being saved.
   const asIs = x => x
   const mark = (id, owned, wanted, say) => { const profile = P.id; return guard(() => inTurn(async () => {
-    const p = inPlay(profile), was = { item: id, owned: plain(p.owned[id]), wanted: plain(p.wanted[id]) }, now = (v, x) => typeof v === 'function' ? v(x) : v
-    take(await call('/api/mark', { profile, item: id, owned: now(owned, was.owned), wanted: now(wanted, was.wanted) })); draw(); if (say) toast(say, wayBack(profile, [was]))
+    const p = inPlay(profile), now = (v, x) => typeof v === 'function' ? v(plain(x)) : v, back = await change(profile, [{ item: id, owned: now(owned, p.owned[id]), wanted: now(wanted, p.wanted[id]) }]); draw(); if (say) toast(say, back)
   })) }
   const breath = () => new Promise(y => setTimeout(y))
   // Makes items of the catalogue's rows a few thousand at a time, so taps and typing still get through.
   const steps = async (c, from) => { const out = []; for (let at = from; at < c.items.length; at += 2000) { out.push(...Core.unpack({ ...c, items: c.items.slice(at, at + 2000) })); await breath() } return out }
   // Many items, and any the owner describes, saved together with one way back. make gets the profile as it is when its turn comes, and lists the items.
-  async function marks(make, say, custom = {}) {
+  // photo: a picture for the first of them.
+  async function marks(make, say, custom = {}, photo = null) {
     const profile = P.id; await inTurn(async () => {
-      const p = inPlay(profile), list = make(p), was = list.map(m => ({ item: m.item, owned: plain(p.owned[m.item]), wanted: plain(p.wanted[m.item]) })), old = Object.fromEntries(Object.keys(custom).map(k => [k, plain(p.custom?.[k])]))
-      take(await call('/api/marks', { profile, marks: list, custom })); draw(); toast(say, wayBack(profile, was, old))
+      const list = make(inPlay(profile)), back = await change(profile, list, custom, photo && (async q => { try { return take(await call('/api/photo', { profile, item: list[0].item, images: [photo] })) } catch (e) { say += `. Its photo was not saved: ${e.message}`; return q } })); draw(); toast(say, back)
     })
   }
   const addPhoto = (id, img) => { const profile = P.id; return inTurn(async () => { take(await call('/api/photo', { profile, item: id, images: [img] })); draw() }) }
@@ -259,10 +262,17 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   let sheetFacts = ''
   // What is being typed when the sheet is drawn again, such as when a photo has been saved, is put back and saved too. The message with the way back stays as well.
   function sheetDraw(fresh) {
-    const f = !fresh && $('sheet').querySelector('form'), key = f && f.dataset.of, draft = f ? changed(f).map(x => [x.dataset.f, x.value]) : [], a = document.activeElement, on = f && f.contains(a) && a.dataset.f, at = on && a.selectionStart, told = up && $('sheet').contains(T)
-    sheetHtml(); if (told) { $('sheet').append(T); T.showPopover() }
-    const g = $('sheet').querySelector('form'); if (!key || g?.dataset.of !== key) return
-    const field = k => g.querySelector(`[data-f="${k}"]`); for (const [k, v] of draft) field(k).value = v
+    const f = !fresh && $('sheet').querySelector('form'), key = f && f.dataset.of, draft = f ? changed(f).map(x => [x.dataset.f, x.value]) : [], a = document.activeElement, on = f && f.contains(a) && a.dataset.f, at = on && a.selectionStart, told = up && $('sheet').contains(T), file = key && $('own-photo')
+    sheetHtml(); if (file && $('own-photo') && $('sheet').querySelector('form').dataset.of === key) $('own-photo').replaceWith(file)        // a photo may be being chosen for it right now
+    if (told) { $('sheet').append(T); T.showPopover() }
+    const g = $('sheet').querySelector('form'), field = k => g.querySelector(`[data-f="${k}"]`)
+    if (fresh && g && live) {
+      const [k] = g.dataset.of.split(' '), r = P[k][sheetId], d = jotted(g.dataset.of, r); if (!d) return; for (const [f, v] of d.put) if (field(f)) field(f).value = v
+      if (d.clash.length) $('sheet-err').textContent = `You typed this before, and it isn’t saved, because it was changed somewhere else since. Saved now: ${d.clash.map(f => `“${stands(r, f)}”`).join(', ')}. Change anything here to save what you typed instead.`
+      else keep(g, sheetId).catch(e => { if ($('sheet-err')) $('sheet-err').textContent = e.message }); return
+    }
+    if (!key || g?.dataset.of !== key) return
+    for (const [k, v] of draft) field(k).value = v
     if (on) { field(on).focus({ preventScroll: true }); if (at != null) try { field(on).setSelectionRange(at, at) } catch { } }
     if (draft.length) keep(g, sheetId).catch(e => { if ($('sheet-err')) $('sheet-err').textContent = e.message })
   }
@@ -280,23 +290,47 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   // A replaced photo is kept for a day, and only offered while it is really still there.
   async function offerBack(id) { if (!live || !P.owned[id]) return; const pid = P.id, r = await call('/api/photo/earlier', { profile: pid, item: id }).catch(() => ({})); const b = $('sheet').querySelector('[data-a=photoback]'); if (b && r.photo && sheetId === id && P.id === pid) b.hidden = false }
   async function sheetSave(e) {
-    const t = e.target, id = sheetId; $('sheet-err').textContent = ''
+    const t = e.target, id = sheetId, pid = P.id, here = () => sheetId === id && P.id === pid && $('sheet').open; $('sheet-err').textContent = ''       // the person can close this, or change profile, before a large photo has been read
     try {
-      if (t.id === 'own-photo') { if (!t.files[0]) return; const img = await new Promise((y, x) => { const r = new FileReader; r.onload = () => y(r.result); r.onerror = x; r.readAsDataURL(t.files[0]) }); const pid = P.id; return await inTurn(async () => { const had = P.owned[id]?.photo; take(await call('/api/photo', { profile: pid, item: id, images: [img] })); if (sheetId === id) sheetDraw(); draw(); if (had && live) toast('Photo replaced', () => photoBack(pid, id)) }) }
-      if (t.dataset.binder) { const on = t.checked, bid = t.dataset.binder; return await inTurn(async () => { const b = P.binders.find(x => x.id === bid); if (!b) return; const slots = on ? [...b.slots.filter(x => x !== id), id] : b.slots.map(x => x === id ? null : x); take(await call('/api/binder', { profile: P.id, binder: { ...b, slots } })); draw() }) }
+      if (t.id === 'own-photo') { if (!t.files[0]) return; const img = await new Promise((y, x) => { const r = new FileReader; r.onload = () => y(r.result); r.onerror = () => x(Error('That photo could not be read.')); r.readAsDataURL(t.files[0]) }); t.value = ''; return await inTurn(async () => { const had = inPlay(pid).owned[id]?.photo; take(await call('/api/photo', { profile: pid, item: id, images: [img] })); if (here()) sheetDraw(); draw(); if (had && live) toast('Photo replaced', () => photoBack(pid, id)) }) }
+      if (t.dataset.binder) { const on = t.checked, bid = t.dataset.binder; return await inTurn(async () => { const b = inPlay(pid).binders.find(x => x.id === bid); if (!b) return; const slots = on ? [...b.slots.filter(x => x !== id), id] : b.slots.map(x => x === id ? null : x); take(await call('/api/binder', { profile: pid, binder: { ...b, slots }, was: b })); draw() }) }
       const form = t.closest('form'); if (form) await keep(form, id)
-    } catch (x) { if ($('sheet-err')) $('sheet-err').textContent = x.message }
+    } catch (x) { if (here()) $('sheet-err').textContent = x.message; else toast(x.message) }
   }
   // Saves the fields that were changed here and leaves the others as they are now, in case another window changed them.
   const first = x => x.tagName === 'SELECT' ? ([...x.options].find(o => o.defaultSelected) || x.options[0]).value : x.defaultValue
   const typed = v => { const p = /[a-z]/i.test(v) ? null : Core.price(v); return p ? String(p[0]) : v }       // "1,200" and "¥500" are numbers too
   function changed(form) { return [...form.querySelectorAll('[data-f]')].filter(x => x.value !== (x.kept ?? first(x))) }
+  const tidy = (f, v) => ['paid', 'value', 'most'].includes(f) ? typed(v.trim()) : v.trim()
   async function keep(form, id) {
-    const k = form.dataset.k, pid = P.id, put = changed(form).map(x => [x, x.value]); if (!put.length) return
+    const [k, pid] = form.dataset.of.split(' '), put = changed(form).map(x => [x, x.value]); if (!put.length) return jot(form)
     await inTurn(async () => {
-      if (P.id !== pid || !P[k][id]) return; const r = { ...P[k][id] }; for (const [x, v] of put) r[x.dataset.f] = ['paid', 'value', 'most'].includes(x.dataset.f) ? typed(v.trim()) : v.trim()
-      take(await call('/api/mark', { profile: pid, item: id, owned: P.owned[id] || null, wanted: P.wanted[id] || null, [k]: r })); for (const [x, v] of put) x.kept = v; draw()
+      const p = inPlay(pid), was = plain(p[k][id]); if (!was) return; const r = { ...was }; for (const [x, v] of put) r[x.dataset.f] = tidy(x.dataset.f, v)
+      await typedIn(p, k, id, r); for (const [x, v] of put) x.kept = v; const g = $('sheet').querySelector('form'); jot(g?.dataset.of === form.dataset.of ? g : form); draw()
     })
+  }
+  const typedIn = async (p, k, id, r) => { const both = { owned: plain(p.owned[id]), wanted: plain(p.wanted[id]) }; take(await call('/api/mark', { profile: p.id, item: id, ...both, [k]: r, was: both, over: true })) }
+  // Saving takes a moment, and a page that is reloaded or closed doesn't wait for it. So what is being typed is also written down at once, next to what was there before, until it has been saved.
+  const JOT = 'typed ', lineEnds = v => String(v).replace(/\r\n?/g, '\n'), stands = (r, f) => lineEnds(r[f] ?? { qty: 1, keep: 1, currency: 'JPY', priority: 'normal' }[f] ?? '')
+  function jot(form) {
+    if (!live) return; const d = Object.fromEntries(changed(form).map(x => [x.dataset.f, [x.kept == null ? first(x) : tidy(x.dataset.f, x.kept), x.value]]))
+    try { Object.keys(d).length ? localStorage.setItem(JOT + form.dataset.of, JSON.stringify(d)) : localStorage.removeItem(JOT + form.dataset.of) } catch { }
+  }
+  // What was written down and isn't saved yet: field to text. clash: it was changed somewhere else since.
+  function jotted(of, r) {
+    let d; try { d = JSON.parse(localStorage.getItem(JOT + of)) } catch { } if (!d) return null
+    const left = Object.entries(d).filter(([f, [, v]]) => stands(r, f) !== lineEnds(tidy(f, v))); if (!left.length) { try { localStorage.removeItem(JOT + of) } catch { } return null }
+    return { put: left.map(([f, [, v]]) => [f, v]), clash: left.filter(([f, [was]]) => stands(r, f) !== lineEnds(was)).map(([f]) => f) }
+  }
+  // When the page opens, saves what was being typed when it closed. Anything that can't be saved as it is waits in its item.
+  async function recover() {
+    let keys = [], n = 0; try { keys = Object.keys(localStorage).filter(k => k.startsWith(JOT)) } catch { }
+    for (const key of keys) {
+      const of = key.slice(JOT.length), [k, pid, id] = of.split(' '), p = profs.find(x => x.id === pid), r = p?.[k]?.[id]; if (!r) { localStorage.removeItem(key); continue }
+      const d = jotted(of, r); if (!d || d.clash.length) continue
+      try { await typedIn(p, k, id, { ...r, ...Object.fromEntries(d.put.map(([f, v]) => [f, tidy(f, v)])) }); localStorage.removeItem(key); n++ } catch { }
+    }
+    return n
   }
   // A phone can close a page in the background without warning, so whatever is being typed is saved as soon as the page is left.
   const leaving = () => { const f = $('sheet').open && document.activeElement?.closest?.('#sheet form'); if (f) keep(f, sheetId).catch(() => { }) }
@@ -327,7 +361,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     const f = $('lform'), g = k => f.elements[k].value, read = () => ({ ...b, colour: g('colour'), look: { ...l, pattern: g('pattern'), cover: g('cover'), paper: g('paper'), pocket: g('pocket'), names: f.elements.names.checked, note: g('note').trim() } })
     const show = () => { const d = editLook.draft = read(), k = cols(d), some = Array.from({ length: k * Math.min(2, d.pockets / k) }, (_, n) => x[n]); $('frontbox').hidden = d.look.cover !== 'one' || !x.length; $('frontname').textContent = front(d, x)?.title || ''
       $('lookcover').innerHTML = `<div class="${coverClass(d)}">${coverIn(d, x, many(x.filter(i => !i.ghost).length, 'item'))}</div>`; $('lookpage').innerHTML = `<div class="${pageClass(d)}" style="--n:1"><div class="leaf"><div class="pk" style="--cols:${+k}">${some.map(i => i ? `<div class="pocket">${tile(i, { mini: 1 })}${named(d, i)}</div>` : '<div class="pocket none"></div>').join('')}</div></div></div>` }
-    f.oninput = show; show(); f.onsubmit = async e => { e.preventDefault(); try { const { colour, look } = read(), profile = P.id; await inTurn(async () => { take(await call('/api/binder', { profile, binder: { ...inPlay(profile).binders.find(y => y.id === b.id) || b, colour, look } })) }); $('dlg').close(); draw() } catch (y) { $('l-err').textContent = y.message } }
+    f.oninput = show; show(); f.onsubmit = async e => { e.preventDefault(); try { const { colour, look } = read(), profile = P.id; await inTurn(async () => { const now = inPlay(profile).binders.find(y => y.id === b.id); take(await call('/api/binder', { profile, binder: { ...now || b, colour, look }, was: now })) }); $('dlg').close(); draw() } catch (y) { $('l-err').textContent = y.message } }
     if (!$('dlg').open) $('dlg').showModal()
   }
   // ---- first use: what do you collect? Each answer becomes a binder. Shown above the search until there is something to show, or it is skipped.
@@ -364,7 +398,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   }
   const cur = () => P.binders.find(b => b.id === open)
   // Changes the open binder. make gets it as it is when its turn comes, so two quick taps both count.
-  const put = (make, say, was) => { const profile = P.id, id = open; return guard(() => inTurn(async () => { const old = inPlay(profile).binders.find(b => b.id === id), b = old && make(old); if (!b) return; take(await call('/api/binder', { profile, binder: b })); draw(); if (say) toast(say, () => inTurn(async () => { take(await call('/api/binder', { profile, binder: was })); draw() })) })) }
+  const put = (make, say) => { const profile = P.id, id = open; return guard(() => inTurn(async () => { const old = inPlay(profile).binders.find(b => b.id === id), b = old && make(old); if (!b) return; const q = take(await call('/api/binder', { profile, binder: b, was: old })), now = q.binders.find(x => x.id === id); draw(); if (say) toast(say, () => inTurn(async () => { take(await call('/api/binder', { profile, binder: old, was: now })); draw() })) })) }
   const swap = (a, z) => { picked = null; return a === z ? draw() : put(b => ({ ...b, slots: Core.swap(ids(lay(b)), a, z) })) }
   // Placing in an item's slot list must start from what is on screen, or a pocket that only looks empty could be overwritten.
   function choose(at, q = '') {
@@ -394,7 +428,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     const peek = () => { const fill = f.elements.fill.value; $('rules').hidden = $('morerules').hidden = $('sparebox').hidden = fill === 'hand'; $('orderbox').hidden = fill === 'dex'; $('missbox').hidden = fill !== 'auto' || f.elements.spare.checked; f.querySelectorAll('[data-own]').forEach(e => { e.hidden = f.elements.size.value !== 'own' }); try { const x = read(), l = lay(x); $('b-err').textContent = ''; $('bcount').textContent = x.fill === 'hand' ? 'You add the items after you create it.' : x.missing && !l.length ? 'The catalogue has nothing that fits yet. Items you add yourself will show up here.' : x.fill === 'dex' || x.missing ? `You have ${n(l.filter(i => i && !i.ghost).length)} of ${n(l.filter(Boolean).length)}, on ${many(Math.ceil(l.length / x.pockets), 'page')}.` : `${many(l.filter(Boolean).length, 'item')} on ${many(Math.ceil(l.length / x.pockets), 'page')} right now. New items that fit are added by themselves.` } catch (e) { $('bcount').textContent = ''; $('b-err').textContent = e.message } }
     const boxes = () => f.querySelectorAll('[data-box]').forEach(e => { const k = e.dataset.box; e.innerHTML = multi(k, { line: 'Brand or line', kind: 'Product type', set: 'Set' }[k]) }), again = k => { boxes(); peek(); f.querySelector(`[data-multi=${k}]`).focus() }
     f.addEventListener('change', e => { const k = e.target.dataset.multi; if (k && e.target.value) { M[k].push(e.target.value); again(k) } }); f.addEventListener('click', e => { const d = e.target.closest('[data-drop]')?.dataset; if (d) { M[d.drop] = M[d.drop].filter(v => v !== d.v); again(d.drop) } })
-    boxes(); f.oninput = peek; peek(); f.onsubmit = async e => { e.preventDefault(); try { const x = read(), profile = P.id; let old; await inTurn(async () => { const p = inPlay(profile), now = b.id && p.binders.find(y => y.id === b.id); if (now) Object.assign(x, { slots: now.slots, picks: now.picks, look: now.look }); if (x.sort === 'hand' && b.sort !== 'hand' && b.id) x.slots = ids(lay({ ...x, sort: b.sort })); old = new Set(p.binders.map(y => y.id)); take(await call('/api/binder', { profile, binder: x })) }); open = x.id || P.binders.find(y => !old.has(y.id)).id; if (!x.id) page = 0; $('dlg').close(); draw() } catch (y) { $('b-err').textContent = y.message } }
+    boxes(); f.oninput = peek; peek(); f.onsubmit = async e => { e.preventDefault(); try { const x = read(), profile = P.id; let old; await inTurn(async () => { const p = inPlay(profile), now = b.id && p.binders.find(y => y.id === b.id); if (now) Object.assign(x, { slots: now.slots, picks: now.picks, look: now.look }); if (x.sort === 'hand' && b.sort !== 'hand' && b.id) x.slots = ids(lay({ ...x, sort: b.sort })); old = new Set(p.binders.map(y => y.id)); take(await call('/api/binder', { profile, binder: x, was: now || undefined })) }); open = x.id || P.binders.find(y => !old.has(y.id)).id; if (!x.id) page = 0; $('dlg').close(); draw() } catch (y) { $('b-err').textContent = y.message } }
     if (!$('dlg').open) $('dlg').showModal()
   }
 
@@ -413,7 +447,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       e.preventDefault(); const b = f.querySelector('.main'); b.disabled = true; try {
         const key = id || 'own-' + newId(), def = { title: g('title'), dex: dexes(g('poke')), note: g('note') }; for (const k of ['kind', 'line', 'set', 'number', 'year', 'lang']) def[k] = g(k)
         if (id) { await marks(p => [{ item: id, owned: plain(p.owned[id]), wanted: plain(p.wanted[id]) }], 'Item saved.', { [id]: def }) }
-        else { const to = g('to'), pic = f.elements.photo?.checked && to === 'owned'; await marks(() => [{ item: key, owned: to === 'owned' ? {} : null, wanted: to === 'wanted' ? {} : null }], `Added to your ${to === 'owned' ? 'collection' : 'wishlist'}: ${def.title}`, { [key]: def }); if (pic) await addPhoto(key, photo) }
+        else { const to = g('to'), pic = f.elements.photo?.checked && to === 'owned'; await marks(() => [{ item: key, owned: to === 'owned' ? {} : null, wanted: to === 'wanted' ? {} : null }], `Added to your ${to === 'owned' ? 'collection' : 'wishlist'}: ${def.title}`, { [key]: def }, pic ? photo : null) }
         $('dlg').close(); if ($('sheet').open) sheetDraw()
       } catch (x) { if ($('o-err')) $('o-err').textContent = x.message } finally { b.disabled = false }
     }
@@ -471,7 +505,12 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
         if (!id) { own.set(key, id = 'own-' + newId()); const p = [...new Set((r.pokemon || r.dex).split(/[,/]/).map(pokemon).filter(Boolean))].slice(0, 20); custom[id] = { title: t, dex: p.length ? p : Core.dexIn(t, names).slice(0, 20), kind: kinds.find(k => r.kind && Core.norm(k).startsWith(Core.norm(r.kind).replace(/s$/, ''))) || 'Other items', line: r.line.slice(0, 60), set: r.set.slice(0, 200), number: r.number.slice(0, 60), year: r.year >= 1990 && r.year <= new Date().getFullYear() + 1 ? r.year : null, lang: r.lang.slice(0, 40) } }
       }
       if (!by.has(id)) by.set(id, {}); const both = by.get(id), was = both[r.list]; if (!was) { both[r.list] = { ...r }; continue }        // one item can be both had and wanted
-      was.qty = (was.qty || 1) + (r.qty || 1); was.paid = was.paid == null && r.paid == null ? null : (was.paid || 0) + (r.paid || 0); was.value = was.value == null && r.value == null ? null : (was.value || 0) + (r.value || 0); if (was.currency && r.currency && was.currency !== r.currency) throw Error(`Two rows for the same item use different currencies: ${r.text}`); was.currency ||= r.currency; was.note = [was.note, r.note].filter(Boolean).join('\n'); if (r.condition && r.condition !== was.condition) was.condition = [was.condition, r.condition].filter(Boolean).join(', ');
+      const two = [], safe = x => Math.min(x.qty || 1, x.keep || 1); if (was.keep || r.keep) was.keep = safe(was) + safe(r)          // as when two saved records become one, see Store
+      if (r.priority && (!was.priority || PRI[r.priority] < PRI[was.priority])) was.priority = r.priority
+      if (r.most != null) { if (was.most != null && was.most !== r.most) two.push(`Another row said the most you’d pay is ${Math.min(was.most, r.most)}.`); was.most = Math.max(was.most ?? 0, r.most) }
+      if (r.acquired) { if (was.acquired && was.acquired !== r.acquired) two.push(`Another copy: got on ${r.acquired}.`); was.acquired ||= r.acquired }
+      was.qty = (was.qty || 1) + (r.qty || 1); was.paid = was.paid == null && r.paid == null ? null : (was.paid || 0) + (r.paid || 0); was.value = was.value == null && r.value == null ? null : (was.value || 0) + (r.value || 0); if (was.currency && r.currency && was.currency !== r.currency) throw Error(`Two rows for the same item use different currencies: ${r.text}`); was.currency ||= r.currency; if (r.condition && r.condition !== was.condition) { const c = [was.condition, r.condition].filter(Boolean).join(', '); if (c.length > 60) two.push(`Another copy: ${r.condition}.`); else was.condition = c }
+      was.note = [was.note, r.note, ...two].filter(Boolean).join('\n'); if (was.note.length > 1000 && r.note.length <= 1000) throw Error(`Several rows are the same item, and their notes together are longer than 1,000 characters: ${r.text}. Shorten them, or skip one of the rows.`)
     }
     const only = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && v !== false)), list = p => [...by].map(([item, { owned: h, wanted: r }]) => {
       const c = p.owned[item], w = p.wanted[item]
@@ -525,7 +564,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     mtab: d => { V.mine.stats = !!d.id; draw() }, export: d => exportBox(d.id), trade: () => tradeBox(), paperclose: paperClose, printnow: () => guard(async () => { if (!live && window.claude?.use) throw Error('This sample page can’t print. The app can.'); await Promise.all([...papers.querySelectorAll('img')].map(i => i.decode().catch(() => { }))); print() }),
     design: () => editLook(cur()), plainlook: () => editLook({ ...editLook.draft, look: {} }), pickfront: () => { const b = editLook.draft; pickFrom('Choose the cover item', 'Search this binder', lay(b).filter(i => i?.id && !i.ghost), '', '', 'front', 0, 'This binder has none of your items yet.') }, front: d => { const b = editLook.draft; editLook({ ...b, look: { ...b.look, front: d.id } }) },
     kind: d => { V[d.v].kind = d.id; draw() }, flip: d => { V[d.v].desc = !V[d.v].desc; draw() }, allsets: () => { V.all = true; draw() }, missing: d => { go('search'); reset({ set: d.id, mine: 'missing', sort: 'number' }) },
-    close: (d, b) => b.closest('dialog').close(), hush: quiet, undo: () => { quiet(); const f = undo; undo = null; if (f) guard(f) }, photoback: () => guard(() => photoBack(P.id, sheetId)), nophoto: () => guard(() => inTurn(async () => { take(await call('/api/photo', { profile: P.id, item: sheetId, images: [] })); sheetDraw(); draw() })),
+    close: (d, b) => b.closest('dialog').close(), hush: quiet, undo: () => { quiet(); const f = undo; undo = null; if (f) guard(f) }, photoback: () => guard(() => photoBack(P.id, sheetId)), nophoto: () => { const profile = P.id, item = sheetId; guard(() => inTurn(async () => { take(await call('/api/photo', { profile, item, images: [] })); if (sheetId === item) sheetDraw(); draw() })) },
     who: d => who(d.id), be: d => { be(d.id); $('dlg').close() }, askremove: () => { const x = profs.find(p => p.id === P.id); $('sure').innerHTML = `<p style="margin-top:14px">Remove ${esc(x.name)}, with ${many(Object.keys(x.owned).length, 'item')}, ${n(Object.keys(x.wanted).length)} wanted and ${many(x.binders.length, 'binder')}?${live ? esc(host.removed == null ? ' The file is kept in private/profiles/removed.' : host.removed && ' ' + host.removed) : ''}</p><button type="button" data-a="remove">Yes, remove it</button>` },
     remove: () => guard(async () => { profs = await call('/api/profile/remove', { id: P.id }); be(profs[0].id); $('dlg').close() }),
     wpick: (d, b) => { const on = !W.picks.has(d.id); W.picks[on ? 'add' : 'delete'](d.id); b.setAttribute('aria-pressed', on) }, wgo: () => guard(setUp), wskip: () => { welcomed(); welcome(); $('f-q').focus() },
@@ -533,8 +572,8 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
     turn: d => { page += +d.id; draw() }, bdesc: () => put(b => ({ ...b, desc: !b.desc })), move: () => { moving = moving === null ? 1 : null; picked = null; draw() }, fill: () => choose(-1),
     delbinder: () => { const b = cur(), pid = P.id; $('dlg').close(); open = null; guard(async () => { take(await call('/api/binder/remove', { profile: pid, id: b.id })); draw(); toast(`Deleted the binder ${b.name}. Your items are still in your collection.`, async () => { take(await call('/api/binder', { profile: pid, binder: b })); draw() }) }) },
     place: async d => { const at = +d.at; await put(b => { const s = b.sort === 'hand' ? ids(lay(b)) : [...b.slots]; if (b.slots.includes(d.id)) return; if (at >= 0) { while (s.length <= at) s.push(null); s[at] = d.id } else s.push(d.id); return { ...b, slots: s } }); at >= 0 ? $('dlg').close() : choose(-1, $('pickq').value) },
-    placeall: async () => { const b = cur(), add = found.pick.map(i => i.id); $('dlg').close(); await put(b => { const s = b.sort === 'hand' ? ids(lay(b)) : b.slots, there = new Set(s); return { ...b, slots: [...s, ...add.filter(i => !there.has(i))] } }, `Added ${many(add.length, 'item')} to ${b.name}.`, b) },
-    other: d => { const b = cur(), s = +d.id; $('sheet').close(); pickFrom(`Choose a ${names[s - 1]}`, 'Search your collection', fits(b, s), '', 'added', 'pickdex', s, '') }, pickdex: d => { const b = cur(); $('dlg').close(); put(b => ({ ...b, picks: { ...b.picks, [d.at]: d.id } }), `${title(d.id)} now shows in ${b.name}.`, b) },
+    placeall: async () => { const b = cur(), add = found.pick.map(i => i.id); $('dlg').close(); await put(b => { const s = b.sort === 'hand' ? ids(lay(b)) : b.slots, there = new Set(s); return { ...b, slots: [...s, ...add.filter(i => !there.has(i))] } }, `Added ${many(add.length, 'item')} to ${b.name}.`) },
+    other: d => { const b = cur(), s = +d.id; $('sheet').close(); pickFrom(`Choose a ${names[s - 1]}`, 'Search your collection', fits(b, s), '', 'added', 'pickdex', s, '') }, pickdex: d => { const b = cur(); $('dlg').close(); put(b => ({ ...b, picks: { ...b.picks, [d.at]: d.id } }), `${title(d.id)} now shows in ${b.name}.`) },
     share: d => guard(async () => { const t = await host.share(d.id); if (t) toast(t) }),
     dups: () => { V.mine.spare = !V.mine.spare; draw() },
     pocket: d => { const at = +d.at; if (moving !== null) { if (picked === null) { if (d.id) { picked = at; draw() } } else swap(picked, at) } else if (d.slot && !d.id) { go('search'); reset({ poke: names[d.slot - 1] }) } else d.id ? sheet(d.id, +d.slot) : choose(at) }
@@ -552,7 +591,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
   $('search').addEventListener('change', e => { const id = e.target.dataset.pick; if (id) { e.target.checked ? chosen.add(id) : chosen.delete(id); picks() } })
   $('import').addEventListener('change', e => { const t = e.target; if (t.id === 'i-file' && t.files[0]) tell(() => readFile(t.files[0])).finally(() => { t.value = '' })        // so the same file can be chosen again once it is mended
     ; if (t.dataset.row) { imp.recs[t.dataset.row].pick = t.value; const y = scrollY; draw(); scrollTo(0, y); $('import').querySelector(`[data-row="${t.dataset.row}"]`)?.focus({ preventScroll: true }) } if (t.dataset.col) { imp.map = imp.map.map((m, i) => i === +t.dataset.col ? t.value : t.value && m === t.value ? '' : m); const m = { ...imp }; tell(async () => { if (await judge(m)) { imp = m; draw() } }) } })
-  $('sheet').addEventListener('change', sheetSave); $('sheet').addEventListener('submit', e => e.preventDefault())
+  $('sheet').addEventListener('input', e => { const f = e.target.closest('form'); if (f) jot(f) }); $('sheet').addEventListener('change', sheetSave); $('sheet').addEventListener('submit', e => e.preventDefault())
   for (const v of ['mine', 'wish']) $(v).addEventListener('input', e => { if (e.target.id === v + '-q') { V[v].q = e.target.value; v === 'mine' ? mineOut() : wishOut() } if (e.target.id === v + '-sort') { V[v].sort = e.target.value; V[v].desc = e.target.value === 'added'; draw() } })
   $('binders').addEventListener('change', e => { if (e.target.id !== 'b-sort') return; const to = e.target.value; moving = picked = null; page = 0; put(b => ({ ...b, sort: to, desc: false, slots: to === 'hand' ? ids(lay(b)) : b.slots })) })
   let from = null; const bd = $('binders'), pk = e => e.target.closest?.('.pocket')
@@ -575,7 +614,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       for (const [id, info] of Object.entries(c.display || {})) if (byId.has(id)) byId.get(id).display = info
       if ((c.private.length || c.display) && !F.includes('pictures')) F.push('pictures')
       profs = live ? await api('/api/profiles') : structuredClone(demo.profiles)
-      let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; try { S.scope = ['tcg', 'non'].find(x => x === localStorage.getItem('scope')) || '' } catch { } searchPage(); return items
+      let last; try { last = localStorage.getItem('profile') } catch { } P = profs.find(p => p.id === last) || profs[0]; if (live && await recover()) toast('What you were typing when the page closed is saved.'); try { S.scope = ['tcg', 'non'].find(x => x === localStorage.getItem('scope')) || '' } catch { } searchPage(); return items
     },
     show(v) { paperClose(); const moved = v !== view; if (moved && open) spots.binders = shelfAt; view = v; if (v !== 'binders') { open = null; moving = picked = null } draw(); if (moved) scrollTo(0, spots[v] || 0) },
     sync, also: (v, f) => { also[v] = f }, items: () => items, names: () => names, pokemon, has, tile, meta, acts, filter: reset,
@@ -586,7 +625,7 @@ const Library = ({ $, esc, api, live, demo, factsHtml, go, shot, host = {} }) =>
       sets = c.sets; C = c; items = items.concat(more); for (const i of more) { byId.set(i.id, i); if (c.display?.[i.id]) i.display = c.display[i.id] } match = lines.all = PRESETS.all = null
       const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName); if (view === 'search') results(); else if (document.querySelector('dialog[open]')) { behind = true; if ($('sheet').open && !typing && more.some(i => i.id === sheetId)) sheetDraw() } else if (view === 'import' && !imp) { /* left as it is: a file may be being picked, or a list just pasted */ } else if (!typing) draw(); else if ($(view + '-out')) view === 'mine' ? mineOut() : wishOut()
     },
-    review: (profile, id, make) => inTurn(async () => take(await call('/api/review', { ...make(profs.find(x => x.id === profile)?.reviews?.[id]), profile, id }))), save, toast,
+    review: (profile, id, make) => inTurn(async () => take(await call('/api/review', { ...make(profs.find(x => x.id === profile)?.reviews?.[id]), profile, id, was: profs.find(x => x.id === profile)?.reviews?.[id] }))), save, toast,
     reload
   }
 }

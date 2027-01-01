@@ -16,6 +16,22 @@ const Store = (() => {
   // A field this version doesn't know may come from a newer one, so it is kept as it is. It has to be small, and it never replaces a checked field.
   const extra = (d, known) => Object.fromEntries(Object.entries(d).filter(([k, v]) => !known.includes(k) && /^[a-z][a-z0-9_]{0,39}$/i.test(k) && !(k in Object.prototype) && v !== undefined && JSON.stringify(v).length <= 100000))
 
+  // What to save when a window that last saw was wants next, and now is what is saved, as _merge in finder/profiles.py does. What that window left alone stays as it is now.
+  // When both changed the same thing nothing is saved, unless over says the new one was typed in just now. exact: now must be just what the window saw.
+  const CHANGED = 'That was changed in the meantime, so nothing was saved here. Check it and try again.'
+  const alike = (a, b) => a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b) ? [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => k === 'title' || alike(at(a, k), at(b, k))) : none(a) && none(b) || same(a, b)
+  function merge(now, was, next, over = false, exact = false) {
+    if (alike(was, next)) return now
+    if (!(now && was && next)) return alike(now, was) ? next : fail(CHANGED)
+    if (exact && !alike(now, was)) fail(CHANGED)
+    const out = { ...now }
+    for (const k of new Set([now, was, next].flatMap(Object.keys))) {
+      const [a, b, c] = [now, was, next].map(r => at(r, k)); if (k === 'title' || alike(c, b)) continue
+      if (!over && !alike(a, b) && !alike(a, c)) fail(CHANGED); out[k] = c
+    }
+    return out
+  }
+
   // ctx: title(id) of a catalogue entry or undefined, moved (merged entries, old id to new), kinds, dexes, hasPhoto(name)
   const owned = (d, ctx) => ({ ...extra(d, ['title', 'added', 'item']), qty: int(d.qty, 1, 9999, 'number of copies') || 1, keep: int(d.keep, 1, 9999, 'number of copies to keep') || 1, condition: text(d, 'condition', 60), paid: money(d, 'paid', 'price'), value: money(d, 'value', 'estimate'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), acquired: day(d, 'acquired'), note: text(d, 'note', 1000), photo: PHOTO.test(d.photo || '') && ctx.hasPhoto(d.photo) ? d.photo : null })
   const wanted = d => ({ ...extra(d, ['title', 'added', 'item']), priority: pick(d.priority || 'normal', ['high', 'normal', 'low'], 'priority'), most: money(d, 'most', 'price'), currency: pick(d.currency || 'JPY', CURRENCIES, 'currency'), note: text(d, 'note', 1000) })
@@ -26,8 +42,8 @@ const Store = (() => {
   // Follows entries that were merged into another, as finder/merged.py does. Nothing is ever dropped: when both are saved and their details differ, both records stay, the old one under its old id.
   function join(k, a, b) {
     const rest = ({ title, added, qty, keep, priority, ...r }) => Object.fromEntries(Object.entries(r).filter(([, v]) => !none(v))); if (!same(rest(a), rest(b)) || k === 'owned' && ['photo', 'paid', 'value'].some(x => !none(a[x]))) return null
-    const first = a.added < b.added ? a.added : b.added, P = ['high', 'normal', 'low'], qty = (a.qty || 1) + (b.qty || 1)
-    return k === 'wanted' ? { ...a, added: first, priority: P[Math.min(P.indexOf(a.priority), P.indexOf(b.priority))] } : qty > 9999 ? null : { ...a, added: first, qty, keep: Math.max(a.keep || 1, b.keep || 1) }
+    const safe = r => Math.min(r.qty || 1, r.keep || 1), first = a.added < b.added ? a.added : b.added, P = ['high', 'normal', 'low'], qty = (a.qty || 1) + (b.qty || 1)
+    return k === 'wanted' ? { ...a, added: first, priority: P[Math.min(P.indexOf(a.priority), P.indexOf(b.priority))] } : qty > 9999 ? null : { ...a, added: first, qty, keep: safe(a) + safe(b) }        // the copies that were spare before are the ones that are spare now
   }
   function follow(p, { moved, title }) {
     if (!moved || !Object.keys(moved).length) return p; p = { ...p }
@@ -50,7 +66,8 @@ const Store = (() => {
   }
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k), at = (o, k) => has(o, k) ? o[k] : undefined
   function mark(p, d, ctx) {
-    const id = String(d.item), old = { ...at(p.wanted, id), ...at(p.owned, id) }; if (at(ctx.moved || {}, id) && !Object.keys(old).length) old.title = text(obj(d.owned || d.wanted), 'title', 300) || id       // undoing the removal of a record that had stayed under its old id
+    const id = String(d.item); if (d.was) d = { ...d, ...Object.fromEntries(['owned', 'wanted'].map(k => [k, merge(at(p[k], id), d.was[k], d[k], !!d.over, !!d.exact)])) }
+    const old = { ...at(p.wanted, id), ...at(p.owned, id) }; if (at(ctx.moved || {}, id) && !Object.keys(old).length) old.title = text(obj(d.owned || d.wanted), 'title', 300) || id       // undoing the removal of a record that had stayed under its old id
     const own = at(p.custom, id), known = ctx.title(id), set = k => d[k] !== null && d[k] !== undefined
     if (known === undefined && !own && !Object.keys(old).length && (set('owned') || set('wanted')) || id in Object.prototype) fail('Unknown item.')
     const title = known ?? (own ? own.title : [...String(old.title ?? id)].slice(0, 300).join(''))
@@ -70,6 +87,7 @@ const Store = (() => {
       picks: Object.fromEntries(Object.entries(obj(b.picks)).filter(([, v]) => v).map(([k, v]) => [dex(k), [...String(v)].slice(0, 200).join('')])),
       rule: { ...extra(r, []), kind: list(r, 'kind', 60), line: list(r, 'line', 60), set: list(r, 'set', 300), lang: list(r, 'lang', 40), q: text(r, 'q', 200), spare: !!r.spare, dex: list(r, 'dex', 5, dexes).map(dex), dex_from: dex(r.dex_from), dex_to: dex(r.dex_to), year_from: int(r.year_from, 1990, 2100, 'year'), year_to: int(r.year_to, 1990, 2100, 'year') }, look: look(b.look), slots }
   }
+  const putBinder = (p, d, ctx) => { const i = p.binders.findIndex(x => x.id === obj(d.binder).id), b = binder(d.was ? merge(p.binders[i], d.was, d.binder) : d.binder, ctx.dexes); i < 0 ? p.binders.push(b) : p.binders[i] = b }
   const named = d => { const colour = pick(d.colour || COLOURS[0], COLOURS, 'colour'), name = text(d, 'name', 60); return name ? { name, colour } : fail('Give the profile a name.') }
   const fresh = d => ({ id: hex(10), created: today(), ...named(d), owned: {}, wanted: {}, custom: {}, binders: [] })
 
@@ -81,11 +99,12 @@ const Store = (() => {
       const marks = d.marks || [], own = Object.entries(d.custom || {}); if (marks.length > MAX || Object.keys(p.custom).length + own.length > MAX) fail('Add up to 10,000 items at a time.')
       for (const [id, c] of own) { if (!OWN.test(id)) fail('Unknown item.'); if (c !== null) p.custom[id] = custom(c, ctx) }
       for (const m of marks) mark(p, m, ctx)
+      for (const b of d.binders || []) putBinder(p, b, ctx)
       for (const [id, c] of own) if (c === null) for (const k of ['custom', 'owned', 'wanted']) delete p[k][id]
       return follow(p, ctx)
-    } else if (path === '/api/binder') { const b = binder(d.binder, ctx.dexes), i = p.binders.findIndex(x => x.id === b.id); i < 0 ? p.binders.push(b) : p.binders[i] = b }
+    } else if (path === '/api/binder') putBinder(p, d, ctx)
     else if (path === '/api/binder/remove') p.binders = p.binders.filter(b => b.id !== d.id)
-    else if (path === '/api/review') { const { [d.id]: _, ...rest } = p.reviews || {}, r = review(d.id, d); answers(p, r.answer || r.note ? { ...rest, [d.id]: r } : rest) }
+    else if (path === '/api/review') { const { [d.id]: _, ...rest } = p.reviews || {}, had = at(p.reviews || {}, d.id), r = review(d.id, d.was && had ? { ...merge(had, d.was, { name: d.name, answer: d.answer, note: d.note }, true), on: d.on } : d); answers(p, r.answer || r.note ? { ...rest, [d.id]: r } : rest) }
     else if (path === '/api/profile') Object.assign(p, named(d))
     else fail('Unknown request')
     return p
