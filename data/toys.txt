@@ -9006,7 +9006,7 @@ list order
 @ gachasuwaru2 | capsule | https://www.toy-people.com/jp/?p=78115 | Bandai capsule toy, Sitting Pokémon 2,
 = product Bandai capsule toy; set_name Sitting Pokémon 2; year 2023; language Japanese; maker Bandai
 list order
-1: Psyduck, Xatu, Kirlia, Piplup, Toxicroak, Spectrier
+1: Psyduck, Natu, Kirlia, Piplup, Croagunk, Calyrex
 
 @ gachashabon | capsule | https://www.toy-people.com/jp/?p=113880 | Takara Tomy Arts capsule toy, Soap Bubble Time Mascot,
 = product Takara Tomy Arts capsule toy; set_name Soap Bubble Time Mascot; year 2026; language Japanese; maker Takara Tomy Arts
@@ -9158,6 +9158,7 @@ list order
 
 @ gachakata3 | capsule | https://www.toy-people.com/jp/?p=79953 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 3,
 = product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 3; year 2023; language Japanese; maker Takara Tomy Arts
+& https://www.famitsu.com/news/202304/29298550.html | name; set_name; year; maker | 1-5
 list order
 1: Cleffa, Togepi, Psyduck, Slowpoke, Quagsire
 
@@ -9297,4 +9298,104 @@ list order
 = product Bandai capsule toy; set_name Tsumande Tsunagete Mascot 14; year 2025; language Japanese; maker Bandai
 list order
 1: Pichu (ball chain), Pikachu (ball chain), Raichu (ball chain), Riolu (ball chain), Lucario (ball chain), Pichu (clasp), Pikachu (clasp), Raichu (clasp), Riolu (clasp), Lucario (clasp)
+
+@ gachashippo1 | capsule | https://www.inside-games.jp/article/2025/09/30/172310.html | Bandai capsule toy, Shippo Mite Mite (look at my tail) Figure 1,
+= product Bandai capsule toy; set_name Shippo Mite Mite (look at my tail) Figure 1; year 2025; language Japanese; maker Bandai
+list order
+1: Shinx, Sylveon, Pikachu, Minccino, Pachirisu
+
+@ gachashippo4 | capsule | https://www.inside-games.jp/article/2026/12/20/193015.html | Bandai capsule toy, Shippo Mite Mite (look at my tail) Figure 4,
+= product Bandai capsule toy; set_name Shippo Mite Mite (look at my tail) Figure 4; year 2026; language Japanese; maker Bandai
+list order
+1: Squirtle, Magikarp, Pichu, Espeon, Umbreon
+
+@ gachaswingdragon | capsule | https://www.inside-games.jp/article/2026/02/09/177131.html | Bandai capsule toy, Swing Collection Type:Dragon,
+= product Bandai capsule toy; set_name Swing Collection Type:Dragon; year 2026; language Japanese; maker Bandai
+list order
+1: Altaria, Dragonite, Garchomp, Latias, Latios
+
+@ gachaswingwater | capsule | https://www.inside-games.jp/article/2026/11/06/190461.html | Bandai capsule toy, Swing Collection Type:Water,
+= product Bandai capsule toy; set_name Swing Collection Type:Water; year 2026; language Japanese; maker Bandai
+list order
+1: Vaporeon, Poliwhirl, Suicune, Luvdisc, Piplup
+
+@ gachaswing10 | capsule | https://www.inside-games.jp/article/2024/11/18/161521.html | Bandai capsule toy, Swing Collection 10,
+= product Bandai capsule toy; set_name Swing Collection 10; year 2024; language Japanese; maker Bandai
+list order
+1: Captain Pikachu, Dot's Tinkatink, Quagsire, Metagross, Alcremie (Ruby Swirl)
+
+@ gachagem9 | capsule | https://www.inside-games.jp/article/2025/01/15/163283.html | Bandai capsule toy, Gemries 9,
+= product Bandai capsule toy; set_name Gemries 9; year 2025; language Japanese; maker Bandai
+list order
+1: Pikachu, Mimikyu, Scream Tail, Flutter Mane
+
+@ gachagem10 | capsule | https://www.inside-games.jp/article/2025/05/27/167700.html | Bandai capsule toy, Gemries 10 Spring,
+= product Bandai capsule toy; set_name Gemries 10 Spring; year 2025; language Japanese; maker Bandai
+list order
+1: Sylveon, Buneary, Happiny, Shaymin (Land Forme)
+
+@ gachagem12 | capsule | https://www.inside-games.jp/article/2026/01/13/176066.html | Bandai capsule toy, Gemries 12 Winter,
+= product Bandai capsule toy; set_name Gemries 12 Winter; year 2026; language Japanese; maker Bandai
+list order
+1: Piplup, Vanillite, Alolan Vulpix, Glaceon
+
+@ gachatsuma10 | capsule | https://www.inside-games.jp/article/2024/07/03/157041.html | Bandai capsule toy, Tsumande Tsunagete Mascot 10,
+= product Bandai capsule toy; set_name Tsumande Tsunagete Mascot 10; year 2024; language Japanese; maker Bandai
+list order
+1: Pikachu (ball chain), Tatsugiri (Curly Form) (ball chain), Tatsugiri (Droopy Form) (ball chain), Tatsugiri (Stretchy Form) (ball chain), Dondozo (ball chain), Pikachu (clasp), Tatsugiri (Curly Form) (clasp), Tatsugiri (Droopy Form) (clasp), Tatsugiri (Stretchy Form) (clasp), Dondozo (clasp)
+
+@ gachadefensecurl | capsule | https://www.inside-games.jp/article/2025/12/05/174768.html | Pokémon Center capsule toy, Defense Curl,
+= product Pokémon Center capsule toy; set_name Defense Curl; year 2025; language Japanese; maker The Pokémon Company
+list order
+1: Sandshrew, Jigglypuff, Cyndaquil, Spheal, Togedemaru
+
+@ gachawontobey | capsule | https://game.watch.impress.co.jp/docs/news/1648560.html | Pokémon Center capsule toy, Won't Obey!,
+= product Pokémon Center capsule toy; set_name Won't Obey!; year 2024; language Japanese; maker The Pokémon Company
+list order
+1: Charizard, Mewtwo, Umbreon, Larvitar, Starmie
+
+@ gachaclear | capsule | https://www.inside-games.jp/article/2026/11/11/190750.html | Takara Tomy Arts capsule toy, Texture Selection, Clear,
+= product Takara Tomy Arts capsule toy; set_name Texture Selection, Clear; year 2026; language Japanese; maker Takara Tomy Arts
+list order
+1: Galarian Corsola, Reuniclus, Chandelure, Snom
+
+@ gachasurisuri | capsule | https://www.inside-games.jp/article/2024/04/26/154961.html | Takara Tomy Arts capsule toy, Surisuri (cheek rubbing) Mascot,
+= product Takara Tomy Arts capsule toy; set_name Surisuri (cheek rubbing) Mascot; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Emolga, Pachirisu, Pawmo
+
+@ gachanetsukelegendb | capsule | https://www.famitsu.com/news/202301/23286117.html | Takara Tomy Arts capsule toy, Netsuke Mascot, Legend Battle Side B,
+= product Takara Tomy Arts capsule toy; set_name Netsuke Mascot, Legend Battle Side B; year 2022; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Mega Lucario, Charizard (Gigantamax Form), Garchomp, Gardevoir
+
+@ gachapicnic | capsule | https://www.famitsu.com/news/202307/25308975.html | Takara Tomy Arts capsule toy, Tenohira Moment, Everyone's Picnic Mascot,
+= product Takara Tomy Arts capsule toy; set_name Tenohira Moment, Everyone's Picnic Mascot; year 2023; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Dedenne, Morpeko (Full Belly Mode), Munchlax
+
+@ gachataisou | capsule | https://www.famitsu.com/news/202011/23209643.html | Takara Tomy Arts capsule toy, Line Up and Exercise Mascot,
+= product Takara Tomy Arts capsule toy; set_name Line Up and Exercise Mascot; year 2020; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Mr. Mime, Psyduck, Wobbuffet, Togepi
+
+@ gachapetafire | capsule | https://www.famitsu.com/news/202301/21285975.html | Takara Tomy Arts capsule toy, Petanko Mascot Type:Fire,
+= product Takara Tomy Arts capsule toy; set_name Petanko Mascot Type:Fire; year 2022; language Japanese; maker Takara Tomy Arts
+list order
+1: Charmander, Torchic, Litten, Scorbunny, Darumaka
+
+@ gachapetanormal | capsule | https://www.famitsu.com/news/202309/10311924.html | Takara Tomy Arts capsule toy, Petanko Mascot Type:Normal,
+= product Takara Tomy Arts capsule toy; set_name Petanko Mascot Type:Normal; year 2023; language Japanese; maker Takara Tomy Arts
+list order
+1: Eevee, Ditto, Jigglypuff, Munchlax, Lechonk
+
+@ gacharelax3 | capsule | https://www.famitsu.com/news/202401/31332928.html | Takara Tomy Arts capsule toy, Ouchi de! Relaxtion Mascot Part 3,
+= product Takara Tomy Arts capsule toy; set_name Ouchi de! Relaxtion Mascot Part 3; year 2024; language Japanese; maker Takara Tomy Arts
+list order
+1: Piplup, Espurr, Sprigatito, Fidough
+
+@ gachaawaawa | capsule | https://www.famitsu.com/news/202009/06204751.html | Takara Tomy Arts capsule toy, Everyone's Bubbly Mascot,
+= product Takara Tomy Arts capsule toy; set_name Everyone's Bubbly Mascot; year 2020; language Japanese; maker Takara Tomy Arts
+list order
+1: Pikachu, Squirtle, Minccino, Mudkip, Slowbro
 # Gacha end
