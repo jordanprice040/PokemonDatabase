@@ -2089,6 +2089,11 @@ D: Gary
 suffix /PCG-P
 140: Pelipper, Lugia, Meditite, Samiya's Chatot, Sharpedo, Zangoose
 
+@ pcgp | promo | https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/japanese/pcg-promos.json | Japanese promo
+= product Pokémon Card Game promo; set_name PCG-P promo; language Japanese; year 2006
+suffix /PCG-P
+146: Sea's Manaphy, Sea's Manaphy, Mew, δ Rainbow Energy, Sea's Manaphy, Samiya's Buizel, Samiya's Chatot, Pikachu, Sea's Manaphy
+
 # Bandai Sealdass, the sticker line beside Carddass.
 
 # Part 1 is read from the maker's own list card, printed "BANDAI 1997 MADE IN JAPAN" (seen in a photo on 2026-12-29).

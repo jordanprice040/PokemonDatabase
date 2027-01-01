@@ -149,6 +149,17 @@ def test_official_cards_from_other_lists():
     assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")
 
 
+def test_japanese_promos_from_cardcorpus():
+    """cardcorpus.txt: whole number runs, places in a list are never given as card numbers, and no two titles are the same."""
+    from finder.tcg import cardcorpus
+    c = cardcorpus(ROOT / "data/cardcorpus.txt"); by = {x.id: x for x in c}; assert len(by) == len(c) == len({x.title for x in c}) > 2300 and all(x.id.startswith("tcg-ja-") and "CardCorpus (CC BY 4.0)" in x.notes for x in c)
+    for code, last in (("dpt-p", 51), ("l-p", 79), ("bw-p", 236), ("xy-p", 298), ("sm-p", 408), ("p", 47)): assert all(f"tcg-ja-{code}-{n:03}" in by for n in range(1, last + 1)), code
+    assert not [x.id for x in c if (x.get("card_number") or "").startswith("No.")]
+    a = by["tcg-ja-xy-p-215"]; assert (a.get("character"), a.get("card_number"), len(a.facts["character"].also)) == ("Rayquaza", "215/XY-P", 1) and not by["tcg-ja-xy-p-290"].facts["card_number"].also and "finish" in a.unknown_fields()
+    a = by["tcg-ja-miscellaneous-promos-pokemon-illustrator"]; assert (a.get("year"), a.get("card_number")) == ("1998", "none printed") and "card_number" in by["tcg-ja-vending-sheet-1-no-150"].unknown_fields()
+    assert by["tcg-ja-bw-p-025"].notes.count("never handed out") == 1 and by["tcg-ja-pikachu-world-collection-pikachu-de"].get("language") == "German" and "boy's version" in by["tcg-ja-miscellaneous-promos-no-1-trainer-331a8d"].title
+
+
 def test_sealdass_part_1_follows_its_printed_list_card():
     seals = [c for c in LIST if c.id.startswith("sealdass") and c.get("set_name") == "Part 1"]
     assert len(seals) == 48 and sum("mini seals" in c.get("product") for c in seals) == 5                       # 43 seals and 5 sheets
