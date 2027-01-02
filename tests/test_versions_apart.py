@@ -83,3 +83,14 @@ def test_shine_on_one_reference_is_not_missing_print(tmp_path):
     a = sheen(sticker(True), 1); b = a.copy(); cv2.ellipse(b, (230, 440), (170, 70), 0, 0, 360, (255, 255, 255), -1)
     for n, im in (("a", a), ("b", b)): cv2.imwrite(str(tmp_path / f"{n}.png"), im)
     A, B = (V.make_ref(tmp_path / f"{n}.png", "carddass", "front") for n in "ab"); p = V.Photo(photo(sheen(sticker(True), 5))); assert V.print_apart(V.refine(p, V.register(p, A), A), A, B) is None
+
+
+def test_earlier_searches_and_photo_order_change_nothing(known, tmp_path):
+    """The shift between two pictures used to be measured from whichever side came up first, and a close call could tip with it."""
+    def said(r): return r["outcome"]["verdict"], r["outcome"]["id"], sorted((c["id"], c["verdict"], sorted(c["flags"]), sorted(c["unresolved"])) for c in r["candidates"])
+    sp = R.spec_of(R.items()[PIKACHU[1]]); photos = [*shots(PIKACHU[1]), R.photo(R.front(sp, 91), 91, tilt=14)]; seen, moves = [], []
+    for first, order in ((1, photos), (-1, photos[::-1])):
+        e = engine(known, tmp_path, PIKACHU)
+        for a, b in zip(PIKACHU, PIKACHU[1:] + PIKACHU[:1]): e._move(*(a, b)[::first], "front")
+        moves.append([e._move(a, b, "front") for a in PIKACHU for b in PIKACHU if a != b]); seen.append(said(e.identify(order)))
+    assert seen[0] == seen[1] and any(m is not None for m in moves[0]) and all(x is y is None or np.array_equal(x, y) for x, y in zip(*moves))
