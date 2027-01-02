@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Phone matching test</title>
+<meta name="claude:search" content="A speed test for matching photos of cards inside a phone's browser. Press one button; it decides which of thirty drawn cards eight made-up ones are, or what is missing to be sure, times each step, and gives results to copy. Black and white, one column, like a small benchmark tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#111,#f3f3f3);--soft:light-dark(#efefef,#1d1d1d);--mute:light-dark(#555,#b0b0b0);--hot:light-dark(#d9480f,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:auto;padding:28px 16px 64px}h1{font-size:34px;line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:21px;margin:34px 0 8px}p{margin:0 0 14px;max-width:62ch}
+button{font:600 17px/1 inherit;font-family:inherit;min-height:52px;padding:0 24px;border-radius:26px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}button.two{background:none;color:var(--ink)}button:disabled{opacity:.45}button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#say{min-height:1.5em;margin:14px 0;font-weight:600}#say.bad{color:var(--hot)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}figure{margin:0}figure div{aspect-ratio:3/4;background:var(--soft);border-radius:8px;overflow:hidden}img{width:100%;height:100%;object-fit:cover;display:block}figcaption{font-size:14px;color:var(--mute);padding-top:4px;min-height:2.9em}
+dl{display:grid;grid-template-columns:1fr auto;margin:0}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--soft)}dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#out[hidden]{display:none}textarea{width:100%;height:110px;font:14px/1.4 ui-monospace,monospace;background:var(--soft);color:var(--ink);border:0;border-radius:8px;padding:10px;margin-top:14px}
+@media(max-width:480px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>Can this phone match cards by itself?</h1>
+<p>Press the button and keep this page open. It works out which of 30 drawn test cards eight made-up ones are, or what is missing to be sure, then searches a list the size of the bread sticker collection. Everything runs on this device and no photo is sent anywhere.</p>
+<button id="go">Run the test</button><p id="say" role="status"></p>
+<div id="grid"></div>
+<section id="out" hidden><h2>Times on this device</h2><dl id="list"></dl><p style="margin-top:18px">Copy these and paste them into the project thread.</p><button id="copy" class="two">Copy results</button><textarea id="text" readonly aria-label="Results"></textarea></section>
+</main><script type="module">
+{
+const $=i=>document.getElementById(i),say=(t,bad)=>{$('say').textContent=t;$('say').className=bad?'bad':''},pause=()=>new Promise(r=>setTimeout(r,30)),mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1],SHOWN=["dev-01","dev-05","dev-16","held-09","held2-04","held2-11","held3-04","held3-10"];
+const keep=v=>{try{v===null?localStorage.removeItem('step'):localStorage.setItem('step',v)}catch{}}; let before=null;try{before=localStorage.getItem('step')}catch{}
+if(before)say('The last run stopped during: '+before+'. The browser may have run out of memory.',true);
+const json=async u=>(await fetch(u)).json(),all=await json('cards.json'),cases=SHOWN.map(i=>all.find(c=>c.id===i)),files=c=>c.sizes.map((_,i)=>`photo-${c.id}-${i}.jpg`),CLAIM=['exact','probable'];
+$('grid').append(...cases.map((c,i)=>{const f=document.createElement('figure');f.innerHTML='<div><img></div><figcaption></figcaption>';Object.assign(f.querySelector('img'),{src:files(c)[0],alt:'Made-up card photo '+(i+1)});f.id='p'+i;return f}));
+async function pixels(url,long){const b=await createImageBitmap(await(await fetch(url)).blob());const k=Math.min(1,long/Math.max(b.width,b.height)),w=Math.round(b.width*k),h=Math.round(b.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,w,h);b.close();return{d:x.getImageData(0,0,w,h).data,w,h}}
+const score=(c,r)=>{const v=c.kind==='listing'?r.verdict:r.outcome.verdict,got=c.kind==='listing'?CLAIM.includes(v)?c.target:null:r.outcome.id,claim=CLAIM.includes(v),want=c.expect.map(x=>x==='exact'?'probable':x);return{verdict:v,got,ok:want.includes(v)&&(claim&&!c.never_exact?got===c.truth:true)}};
+async function run(list=cases,show=true){
+ const T={},add=(k,t)=>(T[k]??=[]).push(t),time=async(k,f)=>{const t=performance.now(),r=await f();add(k,performance.now()-t);return r};
+ keep('starting the matcher');const{phone,LONG}=await import('./phone.mjs'),{cap}=await import('./engine.mjs'),make=(await import('./match.mjs')).default,m=await time('start',()=>make()),rules=await time('card list',()=>json('rules.json'));
+ const e=phone(m,rules,k=>{const t=performance.now();return pixels(`ref-${k.replace('|','-')}.jpg`,860).then(p=>(add('open card picture',performance.now()-t),p))});
+ const look=e.look.bind(e),judge=e._judge.bind(e);e.look=px=>time('photo',()=>look(px));let rule=0;e._judge=(...a)=>{const t=performance.now(),r=judge(...a);rule+=performance.now()-t;return r};
+ const res=[];for(const[i,c]of list.entries()){keep('card '+(i+1));if(show){say(`Matching card ${i+1} of ${list.length}`);await pause()}const t=performance.now();rule=0;const ph=[];for(const f of files(c))ph.push(await time('open',()=>pixels(f,LONG)));
+  const r=cap(c.kind==='listing'?await e.check_listing(c.target,c.text,ph,c.want):await e.identify(ph,c.text)),ms=performance.now()-t,s=score(c,r);add('rules',rule);add('whole card',ms);add('per photo',ms/ph.length);res.push({id:c.id,...s,ms});
+  if(show)$('p'+i).querySelector('figcaption').textContent=`${s.ok?'As expected':'Not as expected'}: ${{probable:'probably '+(r.title??r.outcome.text),insufficient:'needs another photo',lookalike:'a lookalike'}[s.verdict]??'no match'}. ${(ms/1000).toFixed(1)} s`}
+ const N=4817,per=60,X=m._malloc(N*per*32),Y=m._malloc(N*per*4),B=m._malloc(200),y=new Int32Array(m.HEAPU8.buffer,Y,N*per);for(let i=0;i<N*per;i++)y[i]=i/per|0;for(let i=0;i<N*per*32;i+=65536)crypto.getRandomValues(m.HEAPU8.subarray(X+i,X+Math.min(i+65536,N*per*32)));
+ keep('searching the long list');if(show){say('Searching a list of 4,817');await pause()}const o=e.V.load(await pixels(files(list[0])[0],LONG),400,0,1);for(let i=0;i<3;i++)await time('search 4817',()=>m._vote(o,X,Y,N*per,N,B,B+100));
+ keep(null);return{res,T,mb:Math.round(m.HEAPU8.length/1048576)}}
+window.runTest=run;window.allCases=all;
+$('go').onclick=async()=>{$('go').disabled=true;$('out').hidden=true;try{const r=await run(),ok=r.res.filter(x=>x.ok).length;say(`Finished. ${ok} of ${r.res.length} answered as expected.`);
+ const rows=[['Answered as expected',`${ok} of ${r.res.length}`],['One photo with all checks, middle time',(mid(r.T['per photo'])/1000).toFixed(2)+' s'],['One card, slowest',(Math.max(...r.T['whole card'])/1000).toFixed(2)+' s'],['Search 4,817 pictures',(mid(r.T['search 4817'])/1000).toFixed(2)+' s'],['Ready to match after',(r.T.start[0]/1000+r.T['card list'][0]/1000).toFixed(2)+' s'],['Memory used by the matcher',r.mb+' MB']];
+ $('list').replaceChildren(...rows.flatMap(([a,b])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;return[x,y]}));$('text').value=rows.map(x=>x.join(': ')).join('\n')+'\nSteps (ms): '+Object.entries(r.T).map(([k,v])=>k+' '+Math.round(mid(v))).join(', ')+'\n'+navigator.userAgent;$('out').hidden=false}catch(e){say('The test failed: '+e.message,true);keep(null)}$('go').disabled=false};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='Copied'}catch{$('text').focus();$('text').select();$('copy').textContent='Select and copy the text below'}};
+}
+</script></body></html>
