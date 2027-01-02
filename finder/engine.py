@@ -54,12 +54,18 @@ def name(field): return {"card_number": "card number", "printing": "printing", "
 class Engine:
     def __init__(self, catalog: list[Collectible], root: Path, library=None):
         self.library = library; self._fronts = None         # the owner's private pictures, see library.py, and which entries share a front
-        self.items = {c.id: c for c in catalog}; self.refs = {}
+        self.items = {c.id: c for c in catalog}; self.refs = {}; self._moves = {}
         self.pictured = [c for c in catalog if c.images]; self.unpictured = [c for c in catalog if not c.images]
         self.who = {c.id: set(characters(c.get("character") or c.get("artwork") or "")) for c in catalog}
         self.words = {c.id: set(WORD.findall(" ".join([c.title, *(f.value for f in c.facts.values())]).lower())) for c in catalog}
         for c in catalog:
             for face, p in c.images.items(): self.refs[c.id, face] = V.make_ref(root / p, c.layout, face)
+
+    def _move(self, a, b, face):
+        """What lays b's picture on a's. Pictures of two versions are rarely cropped at the same place."""
+        if a == b: return None
+        if (a, b, face) not in self._moves: T = V.onto(self.refs[a, face], self.refs[b, face]); self._moves[a, b, face] = T; self._moves[b, a, face] = None if T is None else np.linalg.inv(T)
+        return self._moves[a, b, face]
 
     # ---- what each photo shows -------------------------------------------------
     def look(self, data: bytes) -> dict:
@@ -84,9 +90,9 @@ class Engine:
         # every catalogued version of this card must be considered, even one whose own points matched poorly
         same = (lambda o: o.get("artwork") == art) if face == "front" else (lambda o: o.get("character") == c.get("character"))
         kin = [k for k, o in self.items.items() if (k, face) in self.refs and o.family == c.family and (k == best[0] or same(o))]
-        V.hide_glare(flat, [self.refs[k, face] for k in kin], blur)
-        for k in kin:       # versions of one card share a layout, so they share one alignment
-            regs[k] = V.Registration(regs[k].inliers if k in regs else V.MIN_ART_INLIERS, flat.M, flat.flat, flat.seen, flat.zoom)
+        V.hide_glare(flat, [V.moved(self.refs[k, face], self._move(best[0], k, face)) for k in kin], blur)
+        for k in kin:       # versions of one card share a layout, so they share one alignment, moved by as much as their pictures are apart
+            regs[k] = V.shifted(p, flat, self._move(k, best[0], face), regs[k].inliers if k in regs else V.MIN_ART_INLIERS)
         out = dict(photo=p, face=face, regs=regs, best=best[0], blur=blur, layout=c.layout, number=None, shift=None, soft=soft)
         if face == "front":
             out["number"] = V.read_number(regs[best[0]], c.layout, p) if blur < 3 else None
@@ -119,7 +125,7 @@ class Engine:
             if out in ("a", "b"): view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set()).add("back")
             return {"back": "neither" if out not in ("a", "b", "unclear") else out}
         foil = shines(a) or shines(b)
-        res = V.compare(view["regs"][a.id], self.refs[a.id, face], self.refs[b.id, face], a.layout, face, view["blur"], skip=("art",) if foil else ())
+        res = V.compare(view["regs"][a.id], self.refs[a.id, face], V.moved(self.refs[b.id, face], self._move(a.id, b.id, face)), a.layout, face, view["blur"], skip=("art",) if foil else ())
         got: dict[str, set] = {}; firm = view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set())
         for r, v in res.items():
             if r not in REGION_FIELD: continue
@@ -128,6 +134,8 @@ class Engine:
         out = {f: "unclear" if {"a", "b"} <= x else next(k for k in ("a", "b", "neither", "unclear", "not_visible") if k in x) for f, x in got.items()}
         if face == "front" and a.get("finish") and b.get("finish") and a.get("finish") != b.get("finish"):
             out["finish"] = "unclear"       # a check tuned on drawn foil called real square-prism foil cracked ice, so none is used
+        f = next((f for f in ("printing", "marks") if a.get(f) and b.get(f) and a.get(f) != b.get(f) and f not in out), None) if foil and face == "front" and view["blur"] < 3 else None
+        if f and (who := V.print_apart(view["regs"][a.id], self.refs[a.id, face], V.moved(self.refs[b.id, face], self._move(a.id, b.id, face)))): out[f] = who; firm.add(f)
         if face == "front" and view["number"]:       # OCR is a second opinion on the number
             n, conf = view["number"]; na, nb = V.norm_number(a.get("card_number")), V.norm_number(b.get("card_number"))
             if na != nb and conf > .6 and n in (na, nb):
@@ -227,10 +235,15 @@ class Engine:
         if len({(o.family, o.get("character"), o.get("set_name")) for o in items}) > 1: fields = []          # different items, not versions of one
         for f in fields:
             have = " ".join(str(o.get(f)) for o in items).lower()
-            if f == "printing": asks += [t for words, t in PRINTING if any(w in have for w in words)] or ["sharp close-ups of the small print and the edges"]
+            if f == "printing": asks += self._small_print(have)
             elif f == "marks": asks.append("a sharp close-up of the grade or rank" if "grade" in have or "rank" in have else "sharp close-ups of anywhere a stamp or mark could be")
             else: asks.append(ASK.get(f) or MORE.get(f))
         asks = list(dict.fromkeys(a for a in asks if a)); return ", ".join(asks[:-1]) + " and " + asks[-1] if len(asks) > 1 else asks[0] if asks else self._whole(items[0])
+
+    @staticmethod
+    def _small_print(have): return [t for words, t in PRINTING if any(w in have for w in words)] or ["sharp close-ups of the small print and the edges"]
+
+    def _printing_at(self, items): return " and ".join(self._small_print(" ".join(str(o.get("printing")) for o in items).lower()))
 
     @staticmethod
     def _whole(c):
@@ -346,7 +359,8 @@ class Engine:
                 by_text = True; sig.append(dict(field=hint[0], text=f"The text says {name(hint[0])} is {c.get(hint[0])}. Not confirmed by a photo.", source="text"))
             else:
                 knowable = [f for f in diff if f in votes] or [f for f in diff if f == "back"] or diff
-                need[s.id] = dict(item=s.title, fields=knowable, ask=ASK.get(knowable[0], "another photo"))
+                where = knowable[0] == "printing" and "printing" not in V.regions(c.layout, "front")       # nobody has measured where to look, so go by what the versions are called
+                need[s.id] = dict(item=s.title, fields=knowable, ask=self._printing_at([c, s]) if where else ASK.get(knowable[0], "another photo"))
         for f in once: flags.append(f"Only one photo shows that the {dict(printing='rarity symbol').get(f, name(f))} is missing, and glare or a finger can hide it. Add a second photo from another angle.")
         for f, v in said["fields"].items():
             if c.get(f) and self._differs(f, c.get(f), v):
@@ -373,10 +387,13 @@ class Engine:
         if pics and not set(V.regions(c.layout, "front")) - {"border", "art"}:       # a kind of card nobody has measured
             if shines(c): need["unchecked"] = dict(item="", fields=["printing"], ask="close-ups of the lettering and small print, and compare them with the reference yourself"); flags.append("On this foil, only the outline of the picture was compared. Another version may look the same here.")
             else: flags.append("The number and small print were not checked, because nobody has measured where they are on this kind of card.")
+        elif pics and shines(c): need.setdefault("unchecked", dict(item="", fields=["finish"], ask=ASK["finish"])); flags.append("The foil pattern was not checked. Another version may have the same print on another foil.")
         for f in neither - {"border", "back"}: flags.append(f"The {name(f)} matches none of the known versions.")
         soft = [f for f, k in ((k["field"], k) for k in sig) if c.facts.get(f) and c.facts[f].status == "reported" and k.get("rules_out")]
         if soft: flags.append(f"The reference for {', '.join(name(f) for f in soft)} comes from collector reports, not a published checklist.")
         if not c.get("card_number") and not c.get("printing") and not soft: flags.append("The catalogue entry is incomplete, with no number or printing recorded.")
+        if c.layout in PATTERN_BACK and c.get("back") and not contra and pics and not any(v["face"] == "back" for v in seen) and "back" not in said["fields"]:
+            need.setdefault("back", dict(item="", fields=["back"], ask=ASK["back"]))          # every card of these sets comes with more than one back, so a front alone never names the version
         front = bool(pics); other = [v for v in used if v not in seen and (c.id, v["face"]) in self.refs]
         if other and not contra: need["mixed"] = dict(item="", fields=["artwork"], ask="photos of one card at a time")
         if contra: verdict = LOOKALIKE
@@ -443,6 +460,9 @@ class Engine:
         for r, x in seen.items():
             if len(x) > 1 and len(set(x)) == 1 and x[0] in ("extra", "differs"):       # two photos agree that this part is not as it should be
                 need["part"] = dict(item="", fields=[REGION_FIELD.get(r, "artwork")], ask=f"a sharp close-up of the {LABEL[r]}, which doesn't match any version on file")
+            read = r == "card_number" and own and any(v["number"] and v["number"][0] == own for v in pics)
+            if REGION_FIELD[r] in ("card_number", "printing", "marks") and not {"ok", "faint"} & set(x) and not read and ("extra" in x or not self._absent(c, REGION_FIELD[r])):       # no photo shows this spot as it should be: print is missing, or there is some too much. Missing print looks much like print under shine
+                need.setdefault("part", dict(item="", fields=[REGION_FIELD[r]], ask=f"a sharp close-up of the {LABEL[r]}"))
             if "extra" in x: flags.append(f"There is print or a mark in the {LABEL[r]} that this version should not have.")
             elif "differs" in x: flags.append(f"The {LABEL[r]} does not look like the reference.")
             elif "ok" not in x: flags.append(f"The {LABEL[r]} is {'too blurred to check' if 'faint' in x else 'not visible, or missing from the card'}.")
