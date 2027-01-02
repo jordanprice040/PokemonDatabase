@@ -1,13 +1,13 @@
-"""Rebuilds data/cardcorpus.txt from a copy of https://github.com/cardcorpus/pokemon-card-dataset (CC BY 4.0, credit "CardCorpus").
+"""Rebuilds data/cardcorpus.txt (Japanese) and data/cardcorpus_en.txt (English) from a copy of https://github.com/cardcorpus/pokemon-card-dataset (CC BY 4.0, credit "CardCorpus").
 
     git clone --depth 1 https://github.com/cardcorpus/pokemon-card-dataset ../pokemon-card-dataset
     python data/build_cardcorpus.py ../pokemon-card-dataset
 
-Japanese promos, special cards, decks and boxes that the other lists lack. Only names, numbers, sets, years, versions and where a card was given out are taken: no card text and no pictures.
+Japanese promos, special cards, decks and boxes that the other lists lack, and English reprints that tcg.txt lacks: World Championships decks, Prize Packs, kits and trophy cards. Only names, numbers, sets, years, versions and where a card was given out are taken: no card text and no pictures.
 Collections store entry ids, so a rebuild that would lose one is refused.
 """
 from __future__ import annotations
-import json, re, sys
+import json, re, sys, unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -271,10 +271,114 @@ CHECKED |= {k: [(POKEWIKI.format(p), n)] for k, p, n in (
     ("marnie-s-morpeko-grimmsnarl-ex-starter-set-ex", "Starter_Set_ex_Mary_no_Morpeko_%26_Ohlonge_ex", "1-20"),
     ("special-deck-set-mega", "Special_Deck_Set_MEGA_Mega_Ordile_%E2%80%A2_Mega_Kairyu_%E2%80%A2_Mega_Gangar", "1-38"),
 )}
+# English sets that tcg.txt lacks, in the order they appear. Most are reprints that keep the number of the card they copy, so each says what sets it apart.
+# The World Championships decks and whose signature is printed on the cards. The names come from tcg.txt (2004 to 2011) and the decks' pages on Bulbapedia, read on 1 January 2027; the page of one deck couldn't be read.
+WORLDS = """2004: blaziken-tech = Chris Fulop, magma-spirit = Tsuguyoshi Yamato, rocky-beach = Reed Weichler, team-rushdown = Kevin Nguyen
+            2005: bright-aura = Curran Hill, dark-tyranitar = Takashi Yoneda, king-of-the-west = Michael Gonzalez, queendom = Jeremy Maron
+            2006: b-l-s = Hiroki Yano, eeveelutions = Jimmy Ballard, mewtrick = Jason Klaczynski, suns-moons = Miska Saari
+            2007: flyvees = Jun Hasebe, legendary-ascent = Tom Roos, rambolt = Jeremy Scharff-Kim, swift-empoleon = Akira Miyazaki
+            2008: bliss-control = Paul Atanassov, empotech = Dylan Lefavour, intimidation = Tristan Robinson, psychic-lock = Jason Klaczynski
+            2009: crowned-tiger = Tsubasa Nakamura, luxdrill = Stephen Silvestro, queengar = Jason Martinez, stallgon = David Cohen
+            2010: boltevoir = Michael Pramawat, happy-luck = Mychael Bryan, luxchomp-of-the-spirit = Yuta Komatsuda, power-cottonweed = Yuka Furusawa
+            2011: megazone = Gustavo Wada, reshiphlosion = Christopher Kan, the-truth = Ross Cawthon, twinboar = David Cohen
+            2012: terraki-mewtwo = Shuto Itagaki, pesadelo-prism = Igor Costa, eeltwo = Chase Moloney, cmt = Zachary Bokhari
+            2013: american-gothic = Ian Whiton, darkrai = Jason Klaczynski, anguille-sous-roche = Clément Lamberton, ultimate-team-plasma = Yugo Sato
+            2014: plasma-power = Haruto Kobayashi, trevgor = Trent Orndorff, emerald-king = Andrew Estrada, crazy-punch = Michikazu Tsuda
+            2015: primal-groudon = Alejandro Ng-Guzman, the-flying-hammer = Rowan Stavenow, punches-n-bites = Patrick Martinez, honorstoise = Jacob Van Wagner
+            2016: bebe-deck = Jesper Eriksen, magical-symphony = Shintaro Ito, black-dragon = Shunto Sadahiro, ninja-blitz = Cody Walinski
+            2017: infinite-force = Diego Cassiraga, golisodor = Naoto Suzuki, samurai-sniper = Kabu Fukase, ice-path-ftw
+            2018: victory-map = Robin Schulz, dragones-y-sombras = Pedro Eugenio Torres, garbanette = Magnus Pedersen, buzzroc = Naohito Inoue
+            2019: mind-blown = Shintaro Ito, perfection = Henry Brand, fire-box = Kaya Lichtleitner, pikarom-judge = Haruki Miyamoto
+            2022: ice-rider-palkia = Rikuto Ohashi, cheryl-again = Sebastian Lashmet, the-shape-of-mew = André Chiasson, adp = Ondřej Škubal
+            2023: mew-s-revenge = Vance Kelley, colorless-lugia = Gabriel Fernandez, lost-box-kyogre = Shao Tong Yen, psychic-elegance = Tord Reklev
+            2024: ancient-toolbox = Sakuya Ota, crushing-thorn = Fernando Cifuentes, the-don = Jesse Parker, regidrago-vstar = Evan Pavelski
+            2025: flutter-devo-gardevoir = Riley McKay, joltdengo = Liao Fu Guan, jp-raging-bolt = Yuya Okita, pult-bomb = Jose Cruz Galindo-Resendiz"""
+WORLDS = {f"{l[:4]}-world-championships-deck-{d}": who.strip() for l in map(str.strip, WORLDS.splitlines()) for d, _, who in (x.strip().partition(" =") for x in l[5:].split(","))}
+ENGLISH = """miscellaneous-promos sample-set trainer-deck-a trainer-deck-b vs-tropical-mega-battle energize-your-game e-card-box-toppers ex-battle-stadium pikachu-world-collection-2000 pikachu-world-collection
+        first-partner-collector-s-binder first-partner-pack battle-academy-2020 battle-academy-2022 battle-academy-2024 sm-trainer-kit-alolan-ninetales sm-trainer-kit-alolan-sandslash
+        pokemon-tcg-classic-blastoise pokemon-tcg-classic-charizard pokemon-tcg-classic-venusaur holiday-calendar-2022 holiday-calendar-2023 holiday-calendar-2024 holiday-calendar-2025
+        2022-trick-or-trade-booster-bundle 2023-trick-or-trade-booster-bundle 2024-trick-or-trade-booster-bundle gym-series-one gym-series-two gym-series-three
+        2005-energies 2006-energies 2007-energies 2009-energies 2010-energies 2011-energies 2013-energies 2017-energies 2019-energies 2020-energies 2022-energies""".split()
+PRIZES = ["play-pokemon-prize-pack-series-" + x for x in "one two three four five six seven eight nine".split()]
+# Single cards missing from English sets in tcg.txt: its name for the set -> our set name, and its ids for the cards.
+MISSING_EN = {"wizards-black-star-promos": ("Wizards Black Star Promos", "56"), "bw-black-star-promos": ("BW Black Star Promos", "bw004 bw005"), "celebrations": ("Celebrations", "58"),
+              "sv-black-star-promos": ("SVP Black Star Promos", "no-500"), "me-black-star-promos": ("MEP Black Star Promos", "131 no-500"), "team-up": ("Team Up", "darkness- fairy- fighting- fire- grass- lightning- metal- psychic- water-")}
+# What tcg.txt calls the same stamp.
+STAMPS = {"play-pokemon-stamp": {"player-rewards-program"}, "pikachu-jack-o-lantern-stamp": {"trick-or-trade"}, "snowflake-stamp": {"snowflake"}, "gym-stamp": {"gym-challenge"}, "pikachu-tail-stamp": {"pikachu-tail"}, "jumbo-25th-anniversary-stamp": {"25th-celebration"}}
+TONGUE = {"de": "German", "es": "Spanish", "fr": "French", "it": "Italian", "ja": "Japanese", "ko": "Korean", "nl": "Dutch", "pl": "Polish", "pt": "Portuguese", "zh-Hant": "Chinese"}
+
 LANGUAGE = re.compile(r"^An? (?!Japanese)(\w+)-language")
 VERSION = (re.compile(r"[Tt]his is the (boy|girl)'s"), re.compile(r"design(?:, by [^,]+,)? won in (?:Shogakukan's )?(.+?)(?:\s\(|,|\.)"), re.compile(r"card of the magazine (.+?) \("))
 REGION = re.compile(r"^The (\S+(?: and \S+)?) (?:card|version) of")
 GROUP = re.compile(r"\b(Secret Super Battle|Tropical Mega Battle|(?:junior|senior|masters|open|elementary)(?:[ -]school)? (?:division|league|class))\b", re.I)
+
+
+# Second lists for the English sets (1 and 2 January 2027). For the decks of 2011 and later only the names were compared; three decks' pages couldn't be read. Those of 2004 to 2010 agree with the signed cards in TCGdex.
+CHECKED |= {k: [("https://github.com/tcgdex/cards-database/pull/2419", "all")] for k in PRIZES}
+CHECKED |= {k: [(BULBAPEDIA.format(p), "all")] for k, p in (*((f"{y}-trick-or-trade-booster-bundle", f"Trick_or_Trade_{y}") for y in (2022, 2023, 2024)), *((f"battle-academy-{y}", f"Battle_Academy_{y}") for y in (2020, 2022, 2024)))}
+PAGES = {"cmt": "CMT_Deck", "darkrai": "Darkrai_Deck", "the-don": "The_%27Don", "mew-s-revenge": "Mew%27s_Revenge", "punches-n-bites": "Punches_%27N%27_Bites", "honorstoise": "Honorstoise"}
+CHECKED |= {f"english/pokemon-tcg-classic-{k}": [(BULBAPEDIA.format("Pok%C3%A9mon_Trading_Card_Game_Classic"), "all")] for k in ("blastoise", "charizard", "venusaur")}
+CHECKED |= {k: [(BULBAPEDIA.format(PAGES.get(d := k.partition("deck-")[2], "@")), "names")] for k in WORLDS if k[:4] > "2010" and not k.endswith(("ice-path-ftw", "pikarom-judge", "psychic-elegance"))}
+
+
+def plain(name: str) -> str:
+    """A name without its accents, marks and spaces, to compare two lists."""
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", name.lower().replace("δ", "delta")).encode("ascii", "ignore").decode())
+
+
+def listed(path: Path) -> dict[tuple[str, str, str], set[str]]:
+    """What tcg.txt already has: number, cards in the set and name -> the versions."""
+    out: dict[tuple[str, str, str], set[str]] = {}; on = False; count = ""
+    for l in path.read_text(encoding="utf-8").splitlines():
+        if l[:1] == "@": lang, _, _, _, count, _ = l[2:].split(" | "); on = lang == "en"
+        elif on and l and l[0] != "#":
+            num, name, _, codes = (x.strip() for x in l.split("|")); out.setdefault((num.lstrip("0"), count, plain(name)), set()).update(codes.split(", "))
+    return out
+
+
+def sheen(code: str) -> str:
+    """The finish in a version's name, in either list."""
+    return "cosmos" if "cosmos" in code else "reverse" if "reverse" in code else "none" if "non-holo" in code or code.startswith("normal") else "holo" if "holo" in code else ""
+
+
+def english(folder: Path, tcg: Path) -> list[str]:
+    """The English sets. A version that tcg.txt already lists under the card it copies isn't listed again, and a stamped card that came in two series of Prize Packs is listed once."""
+    have, packs, out = listed(tcg), {}, []; only = {k: v[1].split() for k, v in MISSING_EN.items()}
+    for name in [*WORLDS, *ENGLISH, *PRIZES, *MISSING_EN]:
+        d = json.loads((folder / f"v1/sets/english/{name}.json").read_text(encoding="utf-8")); label = d["name"]; rows = []; skipped = 0; who = WORLDS.get(name)
+        tell = (d.get("tell") or {}).get("text", "")
+        for c in d["cards"]:
+            if c["id"] == "ancient-mew": continue        # in tcg.txt already
+            if name in only and not any(c["id"].startswith(x) if x.endswith("-") else c["id"] == x for x in only[name]): continue
+            no = (c.get("number") or {}).get("printed") or ""; no = "" if no.startswith("No. ") else no; a, _, b = no.partition("/"); title = c["name"]; text = (c.get("description") or {}).get("text", "")
+            groups: dict[str, list[dict]] = {}; order: dict[str, list[int]] = {}        # the cards of a teaching deck are numbered in their order of play: one entry, which gives the numbers
+            for v in sorted(c["variants"], key=lambda v: v["id"] != c.get("defaultVariant")):
+                m = re.match(r"(.*)-(\d+)-((?:silhouette|circle)-stamp)$", v["id"]); k = f"{m[1]}-{m[3]}" if m else v["id"]; groups.setdefault(k, []).append(v)
+                if m: order.setdefault(k, []).append(int(m[2]))
+            marks = {w for s, ws in STAMPS.items() if any(k.endswith(s) for k in groups) for w in ws} | ({plain(who)} if who else set())
+            same = [x for (n, count, t), codes in have.items() if (who or no) and t == plain(title) and (not no or n == a.lstrip("0") and (not b or count == b.lstrip("0"))) for x in sorted(codes) if any(w in marks or plain(w) in marks for w in re.findall(r"stamp:([\w-]+)", x)) and (name != "first-partner-pack" or "jumbo" in x)]
+            gone = set()
+            for exact in (True, False):        # the same finish first; what is left over is the same card, and the lists only disagree on its finish
+                for k in groups:
+                    x = next((x for x in same if not exact or sheen(x) == sheen(k)), None) if k not in gone else None
+                    if x: same.remove(x); gone.add(k)
+            skipped += len(gone); default = next(iter(groups))
+            for k, vs in groups.items():
+                if k in gone: continue
+                where = [x["name"] for x in vs[0].get("distributions") or []]
+                if name in PRIZES:
+                    where = [label]; key = (a, b, plain(title), k)
+                    if key in packs: packs[key][7] += "; " + label; continue
+                rows.append([c["id"] + ("" if k == default else "+" + k), no, "", title, ",".join(str(s["id"]) for s in c.get("species") or []), c["released"]["date"][:4], k, "; ".join(where),
+                             f"{who}'s signature" if who else "player's signature" if name in WORLDS else "", "" if no or where else first(text), TONGUE.get(c.get("language"), ""), "", ", ".join(map(str, sorted(order.get(k, []))))])
+                if name in PRIZES: packs[key] = rows[-1]
+        if not rows: continue
+        head = [f"@ {name} | {MISSING_EN[name][0] if name in only else label} | english/{name}", *(f"& {u.replace('@', re.sub('.*: ', '', label).replace(' ', '_'))} | {n}" for u, n in CHECKED.get(f"english/{name}") or CHECKED.get(name, []))]
+        if name in WORLDS: head.append("= border | gray")
+        if tell and name not in only: head.append(f"? {tell}.")
+        if skipped: head.append(f"? {skipped} more card{'s' * (skipped > 1)} of this set {'are' if skipped > 1 else 'is'} listed with the same stamp or signature under the set{'s' * (skipped > 1)} {'they copy' if skipped > 1 else 'it copies'}.")
+        out.append((head, rows))
+    return [x for head, rows in out for x in [*head, *(" | ".join(x.replace("|", "/") for x in r).rstrip(" |") for r in rows), ""]]
 
 
 def first(text: str) -> str:
@@ -327,6 +431,12 @@ def main(folder: Path, out: Path) -> None:
     for name in DECKS: text += lines(folder, name, name, None, set())
     for name, (sid, label) in REST.items(): text += lines(folder, name, sid, label, have[sid])
     for name, (sid, label, only) in MISSING.items(): text += lines(folder, name, sid, label, set(), only)
+    save(out, text)
+    save(out.with_name("cardcorpus_en.txt"), [text[0], "# English sets, in the columns of cardcorpus.txt and one more: the numbers on a teaching deck's cards, which give their order of play.",
+                                              "# = a fact of every card in the set          ? a note for every card in the set", "", *english(folder, out.with_name("tcg.txt"))])
+
+
+def save(out: Path, text: list[str]) -> None:
     old = {c.id for c in cardcorpus(out)} if out.exists() else set(); new = out.with_suffix(".new"); new.write_text("\n".join(text), encoding="utf-8")
     ids = [c.id for c in cardcorpus(new)]; gone = old - set(ids)
     if gone or len(ids) != len(set(ids)): raise SystemExit(f"Refused: {len(gone)} ids would be lost ({sorted(gone)[:5]}), {len(ids) - len(set(ids))} doubled. See {new}.")
