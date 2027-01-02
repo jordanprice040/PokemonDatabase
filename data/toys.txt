@@ -8802,7 +8802,7 @@ list order
 list order
 1: Pikachu/Manaphy, Corsola/Finneon, Wailord, Vaporeon, Milotic, Chinchou/Omanyte
 
-@ remmansion1 | figure | https://www.toy-people.com/jp/?p=76751 | Re-Ment Midnight Mansion
+@ remmansion1 | figure | https://www.toy-people.com/?p=76751 | Re-Ment Midnight Mansion
 = maker Re-Ment; product Midnight Mansion; set_name Midnight Mansion; year 2022
 list order
 1: Pikachu/Duskull, Espurr, Gengar, Banette
@@ -8817,7 +8817,7 @@ list order
 list order
 1: Pikachu/Spinda, Wooloo, Gulpin, Pyukumuku/Pincurchin, Skitty, Snorlax
 
-@ remterragalar2 | figure | https://www.toy-people.com/jp/?p=67564 | Re-Ment Terrarium Collection EX Galar 2
+@ remterragalar2 | figure | https://www.toy-people.com/?p=67564 | Re-Ment Terrarium Collection EX Galar 2
 = maker Re-Ment; product Terrarium Collection EX Galar 2; set_name Terrarium Collection EX Galar 2; year 2022
 list order
 1: Pikachu/Cramorant, Raboot, Toxel, Morpeko, Corviknight, Snom
@@ -8855,7 +8855,7 @@ list order
 list order
 1: Pikachu/Ludicolo, Piplup, Snubbull, Pidove/Yamper, Eevee/Smeargle, Cubone/Lucario
 
-@ remnakayoshi2 | figure | https://www.toy-people.com/jp/?p=72933 | Re-Ment Nakayoshi Tree 2
+@ remnakayoshi2 | figure | https://www.toy-people.com/?p=72933 | Re-Ment Nakayoshi Tree 2
 = maker Re-Ment; product Nakayoshi Tree 2; set_name Nakayoshi Tree 2; year 2022
 list order
 1: Pikachu/Togepi, Pachirisu, Torchic, Taillow/Pidgey/Pidove, Jigglypuff/Igglybuff, Hoppip/Skiploom/Jumpluff
@@ -8872,7 +8872,7 @@ list order
 list order
 1: Pikachu/Altaria, Bronzong/Unown, Rayquaza, Piplup/Oshawott, Sylveon, Dragapult
 
-@ remforest7 | figure | https://www.toy-people.com/jp/?p=72868 | Re-Ment Pokémon Forest 7
+@ remforest7 | figure | https://www.toy-people.com/?p=72868 | Re-Ment Pokémon Forest 7
 = maker Re-Ment; product Pokémon Forest 7; set_name Pokémon Forest 7; year 2022
 list order
 1: Sobble, Pikachu/Goomy, Raichu, Castform/Psyduck, Snivy, Latias
@@ -9097,7 +9097,7 @@ list order
 list order
 1: Dragonite, Eevee, Quagsire, Sableye, Gholdengo
 
-@ gachagc6 | capsule | https://www.toy-people.com/jp/?p=109005 | Bandai capsule toy, Gashatto Collect 06,
+@ gachagc6 | capsule | https://www.toy-people.com/?p=109005 | Bandai capsule toy, Gashatto Collect 06,
 = product Bandai capsule toy; set_name Gashatto Collect 06; year 2026; language Japanese; maker Bandai
 list order
 1: Mewtwo, Bulbasaur, Charmander, Squirtle, Ditto
@@ -9113,7 +9113,7 @@ list order
 list order
 1: Pikachu, Eevee, Mew, Bulbasaur, Charmander, Squirtle
 
-@ gachabatlight | capsule | https://www.toy-people.com/jp/?p=107977 | Bandai capsule toy, Battle Collection Light,
+@ gachabatlight | capsule | https://www.toy-people.com/?p=107977 | Bandai capsule toy, Battle Collection Light,
 = product Bandai capsule toy; set_name Battle Collection Light; year 2026; language Japanese; maker Bandai
 list order
 1: Charizard/Venusaur, Mew/Mewtwo, Lucario/Pikachu
@@ -9136,12 +9136,13 @@ list order
 list order
 1: Bulbasaur/Charmander/Squirtle, Chikorita/Cyndaquil/Totodile, Treecko/Torchic/Mudkip, Turtwig/Chimchar/Piplup, Snivy/Tepig/Oshawott, Chespin/Fennekin/Froakie, Rowlet/Litten/Popplio, Grookey/Scorbunny/Sobble, Sprigatito/Fuecoco/Quaxly
 
-@ gachasuwaru2 | capsule | https://www.toy-people.com/jp/?p=78115 | Bandai capsule toy, Sitting Pokémon 2,
+@ gachasuwaru2 | capsule | https://www.toy-people.com/?p=78115 | Bandai capsule toy, Sitting Pokémon 2,
 = product Bandai capsule toy; set_name Sitting Pokémon 2; year 2023; language Japanese; maker Bandai
+& https://www.inside-games.jp/article/2023/02/15/143951.html | name; set_name; year
 list order
 1: Psyduck, Natu, Kirlia, Piplup, Croagunk, Calyrex
 
-@ gachashabon | capsule | https://www.toy-people.com/jp/?p=113880 | Takara Tomy Arts capsule toy, Soap Bubble Time Mascot,
+@ gachashabon | capsule | https://www.toy-people.com/?p=113880 | Takara Tomy Arts capsule toy, Soap Bubble Time Mascot,
 = product Takara Tomy Arts capsule toy; set_name Soap Bubble Time Mascot; year 2026; language Japanese; maker Takara Tomy Arts
 list order
 1: Pikachu, Marill, Piplup, Mew
@@ -9162,7 +9163,7 @@ list order
 list order
 1: Piplup (normal), Piplup (in a good mood), Piplup (smug), Piplup (Berry)
 
-@ gachagiragira5 | capsule | https://www.toy-people.com/jp/?p=110339 | Takara Tomy Arts capsule toy, Giragira Sunshine 5,
+@ gachagiragira5 | capsule | https://www.toy-people.com/?p=110339 | Takara Tomy Arts capsule toy, Giragira Sunshine 5,
 = product Takara Tomy Arts capsule toy; set_name Giragira Sunshine 5; year 2026; language Japanese; maker Takara Tomy Arts
 list order
 1: Alolan Raichu, Wooper, Manaphy, Mudkip
@@ -9174,22 +9175,22 @@ list order
 list order
 1: Bulbasaur, Charmander, Squirtle, Venusaur, Charizard, Blastoise, Pikachu
 
-@ gachahikaru | capsule | https://www.toy-people.com/jp/?p=69598 | Bandai capsule toy, Hikaru! Pokémon Collection,
+@ gachahikaru | capsule | https://www.toy-people.com/en/?p=69598 | Bandai capsule toy, Hikaru! Pokémon Collection,
 = product Bandai capsule toy; set_name Hikaru! Pokémon Collection; year 2022; language Japanese; maker Bandai
 list order
 1: Charizard, Pikachu, Gengar
 
-@ gachadioffairy | capsule | https://www.toy-people.com/jp/?p=90843 | Takara Tomy Arts capsule toy, Diorama Collect, Fairy & Rock,
+@ gachadioffairy | capsule | https://www.toy-people.com/?p=90843 | Takara Tomy Arts capsule toy, Diorama Collect, Fairy & Rock,
 = product Takara Tomy Arts capsule toy; set_name Diorama Collect, Fairy & Rock; year 2024; language Japanese; maker Takara Tomy Arts
 list order
 1: Sylveon, Tinkatink, Lycanroc (Midnight Form), Larvitar
 
-@ gachadiowater | capsule | https://www.toy-people.com/jp/?p=98886 | Takara Tomy Arts capsule toy, Diorama Collect, Water & Grass,
+@ gachadiowater | capsule | https://www.toy-people.com/?p=98886 | Takara Tomy Arts capsule toy, Diorama Collect, Water & Grass,
 = product Takara Tomy Arts capsule toy; set_name Diorama Collect, Water & Grass; year 2025; language Japanese; maker Takara Tomy Arts
 list order
 1: Wartortle, Leafeon, Chikorita, Vaporeon
 
-@ gachadioghost | capsule | https://www.toy-people.com/jp/?p=96165 | Takara Tomy Arts capsule toy, Diorama Collect, Ghost & Electric,
+@ gachadioghost | capsule | https://www.toy-people.com/?p=96165 | Takara Tomy Arts capsule toy, Diorama Collect, Ghost & Electric,
 = product Takara Tomy Arts capsule toy; set_name Diorama Collect, Ghost & Electric; year 2025; language Japanese; maker Takara Tomy Arts
 list order
 1: Gengar, Greavard, Pawmi, Jolteon
@@ -9200,17 +9201,17 @@ list order
 list order
 1: Mega Absol, Umbreon, Dragonite, Axew
 
-@ gachakata7 | capsule | https://www.toy-people.com/jp/?p=97625 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 7,
+@ gachakata7 | capsule | https://www.toy-people.com/?p=97625 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 7,
 = product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 7; year 2025; language Japanese; maker Takara Tomy Arts
 list order
 1: Tatsugiri (Curly Form), Quaxly, Scream Tail, Tandemaus
 
-@ gachakata6 | capsule | https://www.toy-people.com/jp/?p=93199 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 6,
+@ gachakata6 | capsule | https://www.toy-people.com/?p=93199 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 6,
 = product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 6; year 2024; language Japanese; maker Takara Tomy Arts
 list order
 1: Azumarill, Eevee, Sylveon, Ralts
 
-@ gachamitsuke1 | capsule | https://www.toy-people.com/jp/?p=97612 | Takara Tomy Arts capsule toy, Pokémon Mitsuketa! Mascot,
+@ gachamitsuke1 | capsule | https://www.toy-people.com/?p=97612 | Takara Tomy Arts capsule toy, Pokémon Mitsuketa! Mascot,
 = product Takara Tomy Arts capsule toy; set_name Pokémon Mitsuketa! Mascot; year 2025; language Japanese; maker Takara Tomy Arts
 list order
 1: Pikachu, Sprigatito, Fidough, Hatenna
@@ -9295,7 +9296,7 @@ list order
 list order
 1: Cleffa, Togepi, Psyduck, Slowpoke, Quagsire
 
-@ gachakata4 | capsule | https://www.toy-people.com/jp/?p=83446 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 4,
+@ gachakata4 | capsule | https://www.toy-people.com/?p=83446 | Takara Tomy Arts capsule toy, Katazun Fig. Pokémon 4,
 = product Takara Tomy Arts capsule toy; set_name Katazun Fig. Pokémon 4; year 2023; language Japanese; maker Takara Tomy Arts
 list order
 1: Fuecoco, Spheal, Mew, Pikachu (female), Oshawott
@@ -9312,12 +9313,12 @@ list order
 list order
 1: Sprigatito (washing its face), Sprigatito (surprised), Sprigatito (poking), Sprigatito (sleepy)
 
-@ gachasweets1 | capsule | https://www.toy-people.com/jp/?p=96946 | Takara Tomy Arts capsule toy, Poképeace sweets shop Mascot Figure part 1,
+@ gachasweets1 | capsule | https://www.toy-people.com/?p=96946 | Takara Tomy Arts capsule toy, Poképeace sweets shop Mascot Figure part 1,
 = product Takara Tomy Arts capsule toy; set_name Poképeace sweets shop Mascot Figure part 1; year 2025; language Japanese; maker Takara Tomy Arts
 list order
 1: Pikachu (ice cream), Scorbunny (donut), Espurr (lollipop), Pichu (cotton candy)
 
-@ gachadiopaldea | capsule | https://www.toy-people.com/jp/?p=79732 | Takara Tomy Arts capsule toy, Diorama Collect, Paldea,
+@ gachadiopaldea | capsule | https://www.toy-people.com/?p=79732 | Takara Tomy Arts capsule toy, Diorama Collect, Paldea,
 = product Takara Tomy Arts capsule toy; set_name Diorama Collect, Paldea; year 2023; language Japanese; maker Takara Tomy Arts
 list order
 1: Sprigatito, Fuecoco, Quaxly, Pikachu
@@ -9638,7 +9639,7 @@ list order
 list order
 1: Charizard, Metapod, Pikachu, Raichu, Jigglypuff, Magnemite, Gengar, Lapras, Eevee, Mewtwo, Mew
 
-@ bkids25mewtwo | figure | https://www.toy-people.com/jp/?p=102929 | Bandai food toy, Pokémon Kids, Mega Mewtwo X & Mega Mewtwo Y,
+@ bkids25mewtwo | figure | https://www.toy-people.com/?p=102929 | Bandai food toy, Pokémon Kids, Mega Mewtwo X & Mega Mewtwo Y,
 = product Bandai food toy; set_name Pokémon Kids, Mega Mewtwo X & Mega Mewtwo Y; year 2025; language Japanese; maker Bandai
 list order
 1: Mega Mewtwo X, Mega Mewtwo Y, Mega Ampharos, Mega Tyranitar, Mega Sableye, Lucario (Shiny), Zygarde (50% Forme), Growlithe, Arcanine, Gastrodon, Raging Bolt

@@ -324,6 +324,17 @@ def test_a_second_copy_stops_before_it_opens_the_collection():
     text = (ROOT / "app.py").read_text(encoding="utf-8").split("__main__")[1]; assert text.index("Server((") < text.index("Service()")
 
 
+def test_many_pictures_asked_for_at_once_are_not_turned_away():
+    """A collection of 39 photos showed 35 on Windows: the others were refused while the app was busy."""
+    import app, socket
+    srv = app.Server(("127.0.0.1", 0), app.H); waiting = []          # it isn't answering yet, so all of them have to wait in line
+    try:
+        for _ in range(60): waiting.append(socket.create_connection(("127.0.0.1", srv.server_port), timeout=3))
+    finally:
+        for s in waiting: s.close()
+        srv.server_close()
+
+
 def test_the_page_is_told_when_a_backup_lacks_photos(tmp_path, made):
     import app, threading, urllib.request, urllib.error
     srv = app.Server(("127.0.0.1", 0), app.H); was = app.S if hasattr(app, "S") else None, app.PORT; app.S, app.PORT = SimpleNamespace(profiles=Profiles(tmp_path / "web", ITEMS)), srv.server_port; threading.Thread(target=srv.serve_forever, daemon=True).start(); made["photos"] = {}
@@ -336,3 +347,22 @@ def test_the_page_is_told_when_a_backup_lacks_photos(tmp_path, made):
         code, d = post("/api/restore"); assert code == 400 and d["code"] == "missing-photos" and "incomplete" in d["error"]; assert post("/api/restore/without-photos")["lost"] == 1
         icon = urllib.request.urlopen(f"http://127.0.0.1:{srv.server_port}/favicon.ico"); assert icon.headers["Content-Type"] == "image/x-icon" and icon.read(4) == b"\0\0\1\0"
     finally: srv.shutdown(); srv.server_close(); app.S, app.PORT = was
+
+
+# ---- photos of wishes ----
+def test_a_wish_keeps_its_photo_takes_it_along_and_can_lose_it(pr, monkeypatch):
+    pid = pr.all()[0]["id"]; d = dict(profile=pid, item=A); plain = pr.mark(d | dict(wanted={}))["wanted"][A]; assert "photo" not in plain          # as it was saved before wishes could have one
+    n = pr.photo(d, [RED])["wanted"][A]["photo"]; assert tint(pr.photos / n) == "R" and pr.mark(d | dict(wanted=dict(note="blue back", photo=n)))["wanted"][A]["photo"] == n
+    blue = pr.photo(d, [BLUE])["wanted"][A]["photo"]; assert pr.earlier(d) == dict(photo=n) and pr.photo(d | dict(back=True), [])["wanted"][A]["photo"] == n; pr.photo(d | dict(back=True), [])
+    p = pr.mark(d | dict(owned=dict(photo=blue))); assert p["owned"][A]["photo"] == blue and A not in p["wanted"]; pr.mark(d | dict(wanted=dict(photo=blue))); pr = later(pr, monkeypatch); assert (pr.photos / blue).is_file()
+    assert "photo" not in pr.photo(d, [])["wanted"][A] and not (pr.photos / blue).exists() and blue not in pr._path(pid).with_suffix(".bak").read_text(encoding="utf-8")
+    assert pr.mark(d | dict(wanted=dict(photo="../x.jpg")))["wanted"][A].get("photo") is None
+    with pytest.raises(ValueError, match="collection or wishlist first"): pr.photo(dict(profile=pid, item=B), [RED])
+
+
+def test_a_backup_holds_the_photos_of_wishes(pr, tmp_path):
+    pid = pr.all()[0]["id"]; d = dict(profile=pid, item=A, wanted={}); pr.mark(d); n = pr.photo(d, [RED])["wanted"][A]["photo"]; made = json.loads(backup.make(pr)); assert list(made["photos"]) == [n] and not backup.restore(pr, made)["add"]
+    there = Profiles(tmp_path / "there", ITEMS); [a] = backup.restore(there, made)["add"]; assert tint(there.photos / there.get(a["id"])["wanted"][A]["photo"]) == "R"
+    made["photos"] = {}
+    with pytest.raises(ValueError, match="incomplete"): backup.restore(Profiles(tmp_path / "third", ITEMS), made)
+    fourth = Profiles(tmp_path / "fourth", ITEMS); [a] = backup.restore(fourth, made, without_missing=True)["add"]; assert "photo" not in fourth.get(a["id"])["wanted"][A]

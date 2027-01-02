@@ -127,7 +127,7 @@ def test_official_cards():
     assert claims.parse("Pokemon TCG Pikachu")["family"] == "tcg"
     v = by["tcg-ja-vs1-001-holo"]; assert v.title.startswith("Falkner's Pidgeot 001/141") and v.get("character") == "Pidgeot"          # the source's Japanese name is a machine translation
     assert not any(re.search("[ぁ-ヿ一-鿿]", x.title.split(",")[0]) for x in c if x.id.startswith(("tcg-ja-neo", "tcg-ja-pcg1-", "tcg-ja-vs1-")) and x.get("character"))
-    assert any("machine translated" in x.notes for x in c if x.id.startswith("tcg-ja-pcg2-")) and by["tcg-en-dpp-dp09-holo"].title.startswith("Torterra LV.X")
+    assert by["tcg-ja-pcg2-076-normal-unlimited"].title.startswith("Professor Cozmo's Discovery (ソライシはかせの発見) 076/82") and by["tcg-en-dpp-dp09-holo"].title.startswith("Torterra LV.X")
     assert by["tcg-en-base1-4-holo-unlimited"].facts["card_number"].also and not any(f.also for f in v.facts.values())
 
 
@@ -147,6 +147,40 @@ def test_official_cards_from_other_lists():
     assert by["tcg-en-smp-sm30a"].get("card_number") == "SM30a" and by["tcg-en-sm2-121a"].title.startswith("Choice Band 121a")
     assert by["tcg-ja-adv3-047"].get("card_number") == "047/54" and not by["tcg-ja-dp1a-001"].get("card_number") and "isn't printed" in by["tcg-ja-dp1a-001"].notes       # Japanese DP cards have no number of their own
     assert "MIT License" in (root / "data/tcg-LICENSE.txt").read_text(encoding="utf-8")
+
+
+def test_japanese_cards_checked_against_cardcorpus():
+    """Wrong names are corrected under their old ids, gaps are filled, and no Japanese card is named by a machine translation."""
+    cards = {c.id: c for c in load_all(ROOT / "data")}; ja = [c for c in cards.values() if c.id.startswith("tcg-ja-")]
+    for iid, title in (("tcg-ja-xy2-005", "Seedot 005/80"), ("tcg-ja-xy2-006", "Nuzleaf 006/80"), ("tcg-ja-xy5a-037", "Trapinch 037/70"), ("tcg-ja-xy11b-030", "Spiritomb 030/54"), ("tcg-ja-s1a-045", "Barbaracle 045/70"), 
+                       ("tcg-ja-vs1-142", "Rocket's Tyranitar (R団のバンギラス) 142/141"), ("tcg-ja-pcg1-081-normal-unlimited", "EXP.ALL (学習装置) 081/82"), ("tcg-ja-sv7a-011-holo", "Black Kyurem ex (ブラックキュレムex) 011/64")): assert cards[iid].title.startswith(title), iid
+    assert cards["tcg-ja-sv7a-011-holo"].get("character") == "Kyurem" and not [c.id for c in ja if "machine translated" in c.notes]
+
+
+def test_japanese_decks_from_cardcorpus():
+    """Every deck or box whose cards print a total has all its numbers, and a 1st edition never leaves its other printing unnamed."""
+    import re
+    from finder.tcg import cardcorpus
+    sets: dict[str, list] = {}; c = cardcorpus(ROOT / "data/cardcorpus.txt")
+    for x in c: sets.setdefault(x.facts["set_name"].value, []).append(x)
+    decks = {k: v for k, v in sets.items() if re.search(r"Deck|Starter|Box|Kit|Aura Seeker", k) and "Promo" not in k and "25th Anniversary Creatures" not in k}; assert len(decks) > 150
+    for name, cards in decks.items():
+        printed = [m for x in cards if (m := re.match(r"(\d+)/(\d+)$", x.facts["card_number"].value if "card_number" in x.facts else ""))]
+        for total in {m[2] for m in printed}: assert {int(m[1]) for m in printed if m[2] == total} >= set(range(1, int(total) + 1)), name
+        both = {(x.title.split(", ")[0]) for x in cards if "1st edition" in x.title}
+        assert all("1st edition" in x.title or "unlimited" in x.title for x in cards if x.title.split(", ")[0] in both), name
+    assert next(x for x in c if x.id == "tcg-ja-aura-seeker-057").facts["card_number"].value == "057/078"
+
+
+def test_japanese_promos_from_cardcorpus():
+    """cardcorpus.txt: whole number runs, places in a list are never given as card numbers, and no two titles are the same."""
+    from finder.tcg import cardcorpus
+    c = cardcorpus(ROOT / "data/cardcorpus.txt"); by = {x.id: x for x in c}; assert len(by) == len(c) == len({x.title for x in c}) > 2300 and all(x.id.startswith("tcg-ja-") and "CardCorpus (CC BY 4.0)" in x.notes for x in c)
+    for code, last in (("dpt-p", 51), ("l-p", 79), ("bw-p", 236), ("xy-p", 298), ("sm-p", 408), ("p", 47)): assert all(f"tcg-ja-{code}-{n:03}" in by for n in range(1, last + 1)), code
+    assert not [x.id for x in c if (x.get("card_number") or "").startswith("No.")]
+    a = by["tcg-ja-xy-p-215"]; assert (a.get("character"), a.get("card_number"), len(a.facts["character"].also)) == ("Rayquaza", "215/XY-P", 1) and not by["tcg-ja-xy-p-290"].facts["card_number"].also and "finish" in a.unknown_fields()
+    a = by["tcg-ja-miscellaneous-promos-pokemon-illustrator"]; assert (a.get("year"), a.get("card_number")) == ("1998", "none printed") and "card_number" in by["tcg-ja-vending-sheet-1-no-150"].unknown_fields()
+    assert by["tcg-ja-bw-p-025"].notes.count("never handed out") == 1 and by["tcg-ja-pikachu-world-collection-pikachu-de"].get("language") == "German" and "boy's version" in by["tcg-ja-miscellaneous-promos-no-1-trainer-331a8d"].title
 
 
 def test_sealdass_part_1_follows_its_printed_list_card():
@@ -181,7 +215,7 @@ def test_names_corrected_from_the_makers_pictures_and_other_lists():
                           ("frienda33-3-3-059-star-slowpoke", "Slowpoke", "Galarian Slowpoke"), ("ga-ole02-02-042", "Greninja", "Ash-Greninja"), ("zukandp12-3", "Piplup / Pikachu / Pichu", None), ("zukandp10-4", "Misdreavus / Mismagius / Shuckle", None),
                           ("zukanbw3-2", "Pansage / Simisage", None)):
         assert cards[iid].get("character") == who and (art is None or cards[iid].get("artwork") == art), iid
-    assert [cards[f"tcg-ja-s8-{n}-holo"].title.split(" ")[0] for n in range(126, 130)] == ["パワータブレット", "トレーニングコート", "基本草エネルギー", "基本炎エネルギー"] and cards["tcg-ja-dp6-086"].title.startswith("Energy Link") and cards["tcg-ja-sm7a-069-holo"].get("card_number") == "069/60"
+    assert [cards[f"tcg-ja-s8-{n}-holo"].title.split("(")[1].split(")")[0] for n in range(126, 130)] == ["パワータブレット", "トレーニングコート", "基本草エネルギー", "基本炎エネルギー"] and cards["tcg-ja-dp6-086"].title.startswith("Energy Link") and cards["tcg-ja-sm7a-069-holo"].get("card_number") == "069/60"
     assert sum(i.startswith("ga-olegr2-") for i in cards) == 64 and sum(i.startswith("mcms-") for i in cards) == 60 and sum(i.startswith("mezastar") for i in cards) == 1361
 
 

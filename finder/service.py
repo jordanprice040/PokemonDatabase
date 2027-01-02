@@ -1,6 +1,6 @@
 """Everything the page can ask for. Kept apart from HTTP so tests and the demo builder can call it."""
 from __future__ import annotations
-import base64, json, sys, threading, uuid
+import base64, csv, json, sys, threading, time, uuid
 from datetime import date
 from functools import cached_property
 from pathlib import Path
@@ -11,6 +11,7 @@ from .corrections import Corrections, fingerprint
 from .merged import load as load_merged
 from .engine import Engine, EXACT, PROBABLE, INSUFFICIENT
 from .library import Library
+from .looks import Looks
 from .display import DisplayImages
 from .profiles import Profiles
 from .schema import Listing, load_all
@@ -18,6 +19,7 @@ from .vision import decode
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_IMAGES, MAX_BYTES = 6, 15_000_000
+STILL = 5       # seconds without a change before a list of pictures counts as finished
 
 
 def unpack(urls) -> list[bytes]:
@@ -27,16 +29,39 @@ def unpack(urls) -> list[bytes]:
 
 
 class Service:
+    looks = _next = _seen = None
     moved: dict = {}          # entries merged into another, see merged.py
     def __init__(self, private: Path | None = None):
         self.dir = private or ROOT / "private"; items = load_all(ROOT / "data"); ids = {c.id for c in items}; self.moved = load_merged(ROOT / "data", ids); self.library = Library(self.dir / "reference-images", ids, self.moved); self.engine = Engine(items, ROOT, self.library)
         if len(self.library): threading.Thread(target=self.library.prepare, daemon=True).start()        # the first start works out every picture's points
         self.corrections = Corrections(self.dir / "corrections.jsonl", self.moved); self.book = self.dir / "listings.json"; self.profiles = Profiles(self.dir, self.engine.items, self.moved)
+        self.corrections.spare(); files.spare(self.book, self._parse)
         self.contributions = Contributions(self.dir, self.engine.items, self.library, self.profiles, self.moved)
 
     @cached_property
     def display(self):
         return DisplayImages(self.dir / "display", self.engine.items, self.moved)
+
+    def _listed(self):
+        """What the list of display pictures looked like when it was last read."""
+        try: s = (self.dir / "display/index.csv").stat(); return s.st_mtime_ns, s.st_size
+        except OSError: return None
+
+    def looks_state(self) -> dict:
+        """Starts reading the pictures. Others may add pictures while the app is open: a list that changed is read again once it has
+        been still for a few seconds, and the earlier pictures keep answering until the new ones are ready."""
+        now = self._listed()
+        if self.looks is None: self._seen = now; self.looks = Looks(self.display, self.library)
+        elif now and now != self._seen and not self._next and time.time() - now[0] / 1e9 > STILL:
+            try: self.display = DisplayImages(self.dir / "display", self.engine.items, self.moved); self._next = Looks(self.display, self.library); self._seen = now
+            except (OSError, ValueError, csv.Error) as e: print("The list of pictures could not be read just now. The earlier one is used.", e, file=sys.stderr)
+        if self._next and (self._next.state()["ready"] or not self.looks.ready): self.looks, self._next = self._next, None
+        return self.looks.state()
+
+    def look(self, images: list[bytes]) -> list[dict]:
+        """Pictures like the photo, for the Scan page. Suggestions only, see looks.py."""
+        if len(images) != 1: raise ValueError("Use one photo.")
+        return self.looks.find(images[0]) if self.looks else []
 
     def catalog(self) -> dict:
         """Short rows to search and sort by, see browse.py. The full facts of one entry come from item()."""
@@ -57,10 +82,16 @@ class Service:
         return r
 
     # ---- listings the person has saved -------------------------------------------------
-    def _rows(self): return json.loads(self.book.read_text(encoding="utf-8")) if self.book.exists() else []
+    @staticmethod
+    def _parse(text: str) -> list[dict]:
+        rows = json.loads(text)
+        if not isinstance(rows, list) or not all(isinstance(r, dict) and {"id", "title", "images"} <= r.keys() and isinstance(r["images"], list) for r in rows): raise ValueError("not a list of listings")
+        return rows
+
+    def _rows(self): return files.read_twice(self.book, self._parse) or []
 
     def _write(self, rows):
-        files.write(self.book, json.dumps(rows, ensure_ascii=False, indent=1))
+        files.write_twice(self.book, json.dumps(rows, ensure_ascii=False, indent=1))
 
     def add_listing(self, d: dict, images: list[bytes]) -> dict:
         url = (d.get("url") or "").strip()
@@ -71,10 +102,11 @@ class Service:
                     observed_at=date.today().isoformat(), evidence=(d.get("evidence") or "")[:300])
         if not l.title: raise ValueError("Add the listing title.")
         for b in images: decode(b)          # refuse an unreadable photo before anything is saved
+        rows = self._rows()                 # and a damaged list, before its photos are
         (self.dir / "photos").mkdir(parents=True, exist_ok=True)
         for i, b in enumerate(images):
             p = self.dir / "photos" / f"{l.id}-{i}.img"; p.write_bytes(b); l.images.append(p.name)
-        self._write(self._rows() + [l.__dict__]); return l.__dict__
+        self._write(rows + [l.__dict__]); return l.__dict__
 
     def remove_listing(self, lid: str):
         """The list is saved first. The other way round, a save that fails would leave a listing without its photos."""

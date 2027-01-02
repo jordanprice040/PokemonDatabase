@@ -2089,6 +2089,11 @@ D: Gary
 suffix /PCG-P
 140: Pelipper, Lugia, Meditite, Samiya's Chatot, Sharpedo, Zangoose
 
+@ pcgp | promo | https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/japanese/pcg-promos.json | Japanese promo
+= product Pokémon Card Game promo; set_name PCG-P promo; language Japanese; year 2006
+suffix /PCG-P
+146: Sea's Manaphy, Sea's Manaphy, Mew, δ Rainbow Energy, Sea's Manaphy, Samiya's Buizel, Samiya's Chatot, Pikachu, Sea's Manaphy
+
 # Bandai Sealdass, the sticker line beside Carddass.
 
 # Part 1 is read from the maker's own list card, printed "BANDAI 1997 MADE IN JAPAN" (seen in a photo on 2026-12-29).
@@ -2162,7 +2167,8 @@ list order
 
 @ poker96g | playingcard | https://www.psacard.com/psasetregistry/tcg/company-sets/1996-pokemon-green-version-playing-cards/composition/24111 | Pokémon playing card, Green deck,
 = product Pokémon playing cards (トランプ); set_name Green deck; year 1996; language Japanese; maker Nintendo; back Venusaur on green
-? Nearly every number card from 2 to 10 exists with four pictures (the 8 of spades has three on file). Where one Pokémon has two, the source doesn't say how they differ.
+& https://bulbapedia.bulbagarden.net/wiki/User:RainbowRichards/jpn_1996_red_deck_draft | name; card_number; product; set_name; year; back
+? Nearly every number card from 2 to 10 exists with four pictures. Where one Pokémon has two, the source doesn't say how they differ.
 ace of diamonds: Bulbasaur
 4 of diamonds: Ivysaur
 4 of diamonds: Venusaur
@@ -2191,8 +2197,6 @@ ace of hearts: Squirtle
 8 of clubs: Fearow
 3 of diamonds: Pikachu
 3 of diamonds: Raichu
-queen of hearts: Sandshrew
-king of hearts: Sandslash
 9 of spades: Nidoran♀
 2 of hearts: Nidorina
 3 of hearts: Nidoqueen
@@ -2202,8 +2206,6 @@ king of hearts: Sandslash
 9 of hearts: Clefairy
 9 of hearts: Clefairy (other version)
 9 of hearts: Clefable
-queen of clubs: Vulpix
-king of clubs: Ninetales
 6 of clubs: Jigglypuff
 6 of clubs: Wigglytuff
 6 of clubs: Wigglytuff (other version)
@@ -2216,8 +2218,6 @@ king of clubs: Ninetales
 9 of diamonds: Venomoth (other version)
 8 of hearts: Diglett
 8 of hearts: Dugtrio
-queen of spades: Meowth
-king of spades: Persian
 9 of clubs: Psyduck
 9 of clubs: Golduck
 9 of clubs: Golduck (other version)
@@ -2230,10 +2230,6 @@ king of spades: Persian
 3 of clubs: Machop
 7 of clubs: Machoke
 7 of clubs: Machamp
-jack of diamonds: Bellsprout
-queen of diamonds: Weepinbell
-king of diamonds: Victreebel
-4 of spades: Tentacool
 4 of spades: Tentacruel
 2 of clubs: Geodude
 2 of clubs: Graveler
@@ -2290,8 +2286,6 @@ king of diamonds: Victreebel
 10 of diamonds: Starmie
 7 of clubs: Mr. Mime
 10 of hearts: Jynx
-jack of clubs: Magmar
-jack of hearts: Pinsir
 10 of diamonds: Tauros
 2 of hearts: Magikarp
 2 of hearts: Magikarp (other version)
@@ -2322,12 +2316,33 @@ jack of hearts: Pinsir
 10 of spades: Dragonite
 ace of spades: Mewtwo
 jack of spades: Red (trainer)
+
+@ poker96g | playingcard | https://bulbapedia.bulbagarden.net/wiki/User:RainbowRichards/jpn_1996_red_deck_draft | Pokémon playing card, Green deck,
+= product Pokémon playing cards (トランプ); set_name Green deck; year 1996; language Japanese; maker Nintendo; back Venusaur on green
+? One list gives this card two pictures; it doesn't say how they differ.
+8 of spades: Abra (other version)
+
+@ poker96g | playingcard | https://www.psacard.com/psasetregistry/tcg/company-sets/1996-pokemon-green-version-playing-cards/composition/24111 | Pokémon playing card, Green deck,
+= product Pokémon playing cards (トランプ); set_name Green deck; year 1996; language Japanese; maker Nintendo; back Venusaur on green
+? Only one list gives this card. For the jacks, queens and kings of this deck, another list repeats the Red deck's Pokémon.
+queen of hearts: Sandshrew
+king of hearts: Sandslash
+queen of clubs: Vulpix
+king of clubs: Ninetales
+queen of spades: Meowth
+king of spades: Persian
+jack of diamonds: Bellsprout
+queen of diamonds: Weepinbell
+king of diamonds: Victreebel
+4 of spades: Tentacool
+jack of clubs: Magmar
+jack of hearts: Pinsir
 joker 1: Gym Leaders
 joker 2: Professor Oak
 
 @ poker96r | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Red deck,
 = product Pokémon playing cards (トランプ); set_name Red deck; year 1996; language Japanese; maker Nintendo; back Charizard on red
-? Nearly every number card from 2 to 10 exists with four pictures (the 8 of spades has three on file). Where one Pokémon has two, the source doesn't say how they differ.
+? Nearly every number card from 2 to 10 exists with four pictures. Where one Pokémon has two, the source doesn't say how they differ.
 ace of diamonds: Bulbasaur
 4 of diamonds: Ivysaur
 4 of diamonds: Venusaur
@@ -2488,9 +2503,15 @@ king of clubs: Arcanine
 king of diamonds: Vileplume
 king of hearts: Primeape
 
+@ poker96r | playingcard | https://bulbapedia.bulbagarden.net/wiki/User:RainbowRichards/jpn_1996_red_deck_draft | Pokémon playing card, Red deck,
+= product Pokémon playing cards (トランプ); set_name Red deck; year 1996; language Japanese; maker Nintendo; back Charizard on red
+? One list gives this card two pictures; it doesn't say how they differ.
+8 of spades: Abra (other version)
+
 @ poker00g | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Gold deck,
-= product Pokémon playing cards (トランプ); set_name Gold deck; language Japanese
-? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace. The year is about 2000.
+= product Pokémon playing cards (トランプ); set_name Gold deck; year 2000; language Japanese
+& https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500 | year
+? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace.
 jack of spades: Heracross
 jack of clubs: Quagsire
 jack of diamonds: Spinarak
@@ -2509,8 +2530,9 @@ ace of diamonds: Totodile
 ace of hearts: Cyndaquil
 
 @ poker00s | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Silver deck,
-= product Pokémon playing cards (トランプ); set_name Silver deck; language Japanese
-? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace. The year is about 2000.
+= product Pokémon playing cards (トランプ); set_name Silver deck; year 2000; language Japanese
+& https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500 | year
+? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace.
 jack of spades: Sentret
 jack of clubs: Ledyba
 jack of diamonds: Aipom
@@ -2529,8 +2551,9 @@ ace of diamonds: Totodile
 ace of hearts: Cyndaquil
 
 @ poker00 | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Gold and Silver decks,
-= product Pokémon playing cards (トランプ); set_name Gold and Silver decks; language Japanese
-? The source has one table for both decks and doesn't say if these cards differ between them. The year is about 2000.
+= product Pokémon playing cards (トランプ); set_name Gold and Silver decks; year 2000; language Japanese
+& https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500 | year
+? The source has one table for both decks and doesn't say if these cards differ between them.
 2 of spades: Croconaw
 2 of spades: Croconaw (other version)
 2 of spades: Sudowoodo
@@ -2954,7 +2977,9 @@ December card 4: Pikachu
 
 @ scratch97 | scratch | https://www.psacard.com/psasetregistry/tcg/company-sets/1997-tomy-pokemon-scratch-cards-unscratched/composition/21831 | Tomy scratch card
 = product Tomy Pokémon scratch cards; year 1997; language Japanese; maker Tomy
-? Graders list scratched and unscratched copies apart. The number is the Pokédex number. PSA prints Dugtrio for 85, which is Dodrio's number.
+& https://www.yamwax.com/tomy-scratch/setlist/ | name; card_number; product; year; maker; set_name Series 1 | 1-9, 12-12, 18-20, 25-25, 31-31, 34-35, 67-67, 76-76, 78-78, 82-82, 93-93, 98-98, 105-107, 112-112, 115-115, 119-119, 122-122, 128-128, 130-130, 139-139, 143-143, 146-146, 150-150
+& https://www.yamwax.com/tomy-scratch/setlist/ | finish holo | 3-3, 6-6, 9-9, 25-25, 146-146, 150-150
+? Two series came out in 1997. Series 1 has a grey bottom border and Series 2 a black one. Graders list scratched and unscratched copies apart. The number is the Pokédex number. PSA prints Dugtrio for 85, which is Dodrio's number.
 1-9=1-9; 12=12; 15=15; 18-20=18-20; 22=22; 24-26=24-26; 28=28; 31=31; 34-36=34-36; 38-39=38-39; 45=45; 52=52; 54=54; 57=57; 59=59; 61=61; 65-67=65-67; 73=73; 76=76; 78=78; 80=80; 82=82; 85=85; 87=87; 89=89; 91=91; 93=93; 97-99=97-99; 101=101; 105-108=105-108; 112-113=112-113; 115=115; 119=119; 122-123=122-123; 128=128; 130-131=130-131; 134=134; 136-137=136-137; 139=139; 143-146=143-146; 149-151=149-151
 
 # PokéPark Edy cards, read on 2026-12-29.

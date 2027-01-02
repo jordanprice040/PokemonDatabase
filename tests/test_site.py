@@ -26,7 +26,7 @@ def dist(tmp_path_factory): d = tmp_path_factory.mktemp("site") / "dist"; site.b
 STEPS = [
     ("mark", dict(item=A, owned={})), ("mark", dict(item=A, owned=dict(qty="3", condition="  Near mint ", paid="1500.5", currency="USD", acquired="2024-02-29", note="n" * 1200))), ("mark", dict(item=B, wanted=dict(priority="high", most=5000))),
     *[("mark", dict(item=A, owned=x)) for x in (dict(qty=0), dict(qty="x"), dict(paid="-1"), dict(paid="lots"), dict(currency="XXX"), dict(acquired="2999-01-01"), dict(acquired="soon"), dict(acquired="2023-02-29"), dict(photo="../x.jpg"), dict(added="2020-01-02"))],
-    ("mark", dict(item="nope", owned={})), ("mark", dict(item="nope")), ("mark", dict(item=B, owned=dict(note="moved"), wanted=None)),
+    ("mark", dict(item=B, wanted=dict(photo="a" * 32 + ".jpg", note="no such photo"))), ("mark", dict(item="nope", owned={})), ("mark", dict(item="nope")), ("mark", dict(item=B, owned=dict(note="moved"), wanted=None)),
     ("marks", dict(custom={OWN: dict(title="Shop display Pikachu", dex=[25], kind="Other items", year="1999")}, marks=[dict(item=OWN, owned=dict(qty=2)), dict(item=A, wanted={})])),
     *[("marks", dict(marks=[dict(item=B)], custom=x)) for x in ({OWN: dict(title="")}, {"../x": dict(title="x")}, {OWN: dict(title="x", dex=[9999])}, {OWN: dict(title="x", kind="Boats")}, {OWN: dict(title="x", year=1901)})],
     ("binder", dict(binder=dict(id="00000000aa", name="One", slots=[A, None, B, None, None]))), ("binder", dict(binder=dict(id="00000000aa", name="Two", pockets=4, sort="year", desc=True, rule=dict(kind="Cards", dex="25", year_from="1997")))),
@@ -130,6 +130,7 @@ def test_sources_are_kept_apart(dist, tmp_path):
     assert not any(i[0].startswith("tcg-") for f in ("bulbapedia", "stickerpedia", "daiichi", "others") for i in json.loads((dist / f"data/{f}.json").read_text(encoding="utf-8"))["items"]) and "facts-tcgdex-0" not in sw and "facts-bulbapediatcg-0" not in sw and "data/tcgdex.json" in sw
     for f in ("bulbapedia", "bulbapediatcg"): assert json.loads((dist / f"data/{f}.json").read_text(encoding="utf-8"))["licence_name"].startswith("CC BY-NC-SA")
     p = json.loads((dist / "data/pokewikitcg.json").read_text(encoding="utf-8")); assert p["licence_name"].startswith("CC BY-SA") and p["late"] and len(p["items"]) == 353
+    p = json.loads((dist / "data/cardcorpus.json").read_text(encoding="utf-8")); assert p["licence_name"] == "CC BY 4.0" and p["late"] and len(p["items"]) > 2300
     r = site.build(tmp_path / "d", without=["bulbapedia"]); assert "bulbapedia" not in r["sources"] and not list((tmp_path / "d/data").glob("*bulbapedia*")) and r["entries"] > 5000
     with pytest.raises(SystemExit): site.build(tmp_path / "d", without=["typo"])
 
@@ -137,13 +138,29 @@ def test_sources_are_kept_apart(dist, tmp_path):
 def test_nothing_private_or_borrowed_is_published(dist):
     names = {p.relative_to(dist).as_posix() for p in dist.rglob("*") if p.is_file()}; assert not [n for n in names if n.endswith((".jpg", ".jpeg", ".webp", ".zip", ".csv", ".pdf"))] and {n for n in names if n.endswith(".png")} == {"icon-180.png", "icon-192.png", "icon-512.png"}
     assert "noindex" in (dist / "index.html").read_text(encoding="utf-8") and "{{" not in (dist / "index.html").read_text(encoding="utf-8") + (dist / "sw.js").read_text(encoding="utf-8")
-    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-", "data/facts-bulbapediatcg-", "data/facts-pokewikitcg-"))} - {"index.html", "sw.js", "_headers"} | {"./"}
+    listed = set(json.loads((dist / "sw.js").read_text(encoding="utf-8").split("FILES = ")[1].split("\n")[0])); assert listed == {n for n in names if not n.startswith(("data/facts-tcgdex-", "data/facts-moretcg-", "data/facts-bulbapediatcg-", "data/facts-pokewikitcg-", "data/facts-cardcorpus-", "reader/"))} - {"index.html", "sw.js", "_headers"} | {"./"}
 
 
 def test_a_folder_with_other_things_in_it_is_left_alone(tmp_path):
     (tmp_path / "mine.txt").write_text("x")
     with pytest.raises(SystemExit): site.build(tmp_path)
     assert (tmp_path / "mine.txt").exists()
+
+
+@node
+def test_what_a_photo_says(): r = subprocess.run(["node", str(ROOT / "tests/clues_test.js")], capture_output=True, text=True, encoding="utf-8"); assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_the_pc_app_serves_every_part_of_the_photo_reader():
+    import app
+    assert {"/" + f for f in ("clues.js", "scan.js", "reader.js", *(f"reader/{n}" for n in site.READER if not n.startswith("LICENSE")))} <= set(app.WEB) and all((ROOT / "web" / p[1:]).is_file() for p in app.WEB)
+    assert "wasm-unsafe-eval" in app.POLICY and "wasm-unsafe-eval" in (ROOT / "web/site.html").read_text(encoding="utf-8")
+
+
+def printed(turn=0):      # a drawn card with a name and a number in Japanese print
+    from PIL import ImageDraw, ImageFont
+    im = Image.new("RGB", (900, 1260), "#e8d9a0"); d = ImageDraw.Draw(im); f = lambda s: ImageFont.truetype(str(ROOT / "assets/ipag.ttf"), s); d.rectangle((60, 200, 840, 900), fill="#8fb7d8"); d.ellipse((250, 350, 650, 750), fill="#f2d33a")
+    d.text((80, 70), "ピカチュウ", "#111", f(90)); d.text((620, 95), "No.025", "#111", f(56)); d.text((80, 960), "ねずみポケモン", "#111", f(50)); b = io.BytesIO(); im.rotate(turn).save(b, "JPEG", quality=90); return b.getvalue()
 
 
 def has_browser(): return shutil.which("node") and not subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, cwd=ROOT).returncode
@@ -154,7 +171,7 @@ def test_in_a_real_browser(dist, tmp_path):
     """Saving, item addresses, offline use, Excel lists, backups, two open tabs, phone width and updates."""
     import zipfile
     pr = Profiles(tmp_path, ITEMS); pid = pr.all()[0]["id"]; pr.save(dict(id=pid, name="PC collection", colour="green")); ids = [i for i in ITEMS if i.startswith("topsun97-")][:60]; b = io.BytesIO(); Image.new("RGB", (600, 860), "#c33").save(b, "JPEG")
-    pr.marks(dict(profile=pid, marks=[dict(item=i, owned={}) for i in ids])); pr.photo(dict(profile=pid, item=ids[0]), [b.getvalue()]); (tmp_path / "b.json").write_bytes(backup.make(pr)); (tmp_path / "p.jpg").write_bytes(b.getvalue())
+    pr.marks(dict(profile=pid, marks=[dict(item=i, owned={}) for i in ids])); pr.photo(dict(profile=pid, item=ids[0]), [b.getvalue()]); (tmp_path / "b.json").write_bytes(backup.make(pr)); (tmp_path / "p.jpg").write_bytes(b.getvalue()); (tmp_path / "scan.jpg").write_bytes(printed()); (tmp_path / "scan-turned.jpg").write_bytes(printed(180))
     ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
     with zipfile.ZipFile(tmp_path / "l.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("xl/workbook.xml", f'<workbook {ns} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Cards" r:id="r1"/></sheets></workbook>')

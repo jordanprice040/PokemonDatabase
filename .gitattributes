@@ -1,1 +1,3 @@
 *.bat text eol=crlf
+# The text reader: letters.txt must keep its line endings, and the models are binary
+web/reader/** -text

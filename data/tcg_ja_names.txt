@@ -1,0 +1,3069 @@
+# English names for Japanese cards that TCGdex (tcg.txt) names only in Japanese, or by a machine translation. From the CardCorpus dataset (https://github.com/cardcorpus/pokemon-card-dataset, CC BY 4.0), matched by set and number on 2027-01-01.
+# In sets without printed numbers the name on the card decided, and for neo1 to neo4 each name was matched by hand.
+# @ set, as in tcg.txt      number | English name | Japanese name, where tcg.txt has a translated one ("none": not known) | Pokédex numbers
+
+@ ADV1
+052 | PokéNav
+053 | Lady Outing
+054 | Professor Birch
+055 | Oran Berry
+
+@ BW8a
+047 | Superior Energy Retrieval
+048 | Ghetsis
+049 | Frozen City
+050 | Rock Guard
+051 | Plasma Energy
+055 | Ghetsis
+058 | Ultra Ball
+
+@ M-P
+005 | Hole-Digging Shovel
+006 | Counter Gain
+007 | Lillie's Determination
+008 | Mega Signal
+009 | Basic Grass Energy
+010 | Basic Fire Energy
+011 | Basic Water Energy
+012 | Basic Lightning Energy
+013 | Basic Psychic Energy
+014 | Basic Fighting Energy
+015 | Basic Darkness Energy
+016 | Basic Metal Energy
+023 | Basic Grass Energy
+024 | Basic Fire Energy
+025 | Basic Water Energy
+026 | Basic Lightning Energy
+027 | Basic Psychic Energy
+028 | Basic Fighting Energy
+029 | Basic Darkness Energy
+030 | Basic Metal Energy
+031 | Night Stretcher
+033 | Celebratory Fanfare
+035 | Basic Grass Energy
+036 | Basic Fire Energy
+037 | Basic Water Energy
+038 | Basic Lightning Energy
+039 | Basic Psychic Energy
+040 | Basic Fighting Energy
+041 | Basic Darkness Energy
+042 | Basic Metal Energy
+044 | Brave Bangle
+049 | Struggle Policy
+050 | Air Balloon
+051 | Hilda
+053 | Arven
+057 | Special Charge
+058 | Trainers' Mail
+059 | Battle Compressor
+060 | VS Seeker
+061 | Field Blower
+062 | Float Stone
+063 | Plumeria
+064 | Parallel City
+065 | Double Dragon Energy
+069 | Premium Power Pro
+074 | Brave Bangle
+075 | Jett
+076 | Wally's Compassion
+085 | Poké Pad
+087 | Basic Grass Energy
+088 | Basic Fire Energy
+089 | Basic Water Energy
+090 | Basic Lightning Energy
+091 | Basic Psychic Energy
+092 | Basic Fighting Energy
+093 | Basic Darkness Energy
+094 | Basic Metal Energy
+099 | Grisham
+100 | Dawn
+142 | Special Red Card
+143 | Lida
+144 | Boss's Orders
+
+@ M1L
+057 | Iron Defender
+058 | Premium Power Pro
+059 | Fighting Gong
+060 | Repel
+061 | Lt. Surge's Bargain
+062 | Lillie's Determination
+063 | Risky Ruins
+081 | Premium Power Pro
+082 | Fighting Gong
+083 | Night Stretcher
+084 | Air Balloon
+085 | Lt. Surge's Bargain
+086 | Lillie's Determination
+090 | Lt. Surge's Bargain
+091 | Lillie's Determination
+
+@ M1S
+057 | Strange Timepiece
+058 | Mega Signal
+059 | Acerola's Mischief
+060 | Wally's Compassion
+061 | Forest of Vitality
+062 | Surfing Beach
+063 | Mystery Garden
+081 | Buddy-Buddy Poffin
+082 | Rare Candy
+083 | Mega Signal
+084 | Acerola's Mischief
+085 | Wally's Compassion
+086 | Mystery Garden
+090 | Acerola's Mischief
+091 | Wally's Compassion
+
+@ M2
+073 | Jumbo Ice Cream
+074 | Blowtorch
+075 | Sacred Charm
+076 | Grimsley's Move
+077 | Dawn
+078 | Firebreather
+079 | Battle Cage
+080 | Dizzying Valley
+101 | Blowtorch
+102 | Switch
+103 | Sacred Charm
+104 | Punk Helmet
+105 | Grimsley's Move
+106 | Dawn
+107 | Firebreather
+108 | Battle Cage
+109 | Ignition Energy
+115 | Dawn
+
+@ M2a
+146 | N's PP Up
+147 | Energy Recycler
+148 | Enhanced Hammer
+149 | Glass Trumpet
+150 | Sacred Ash
+151 | Tool Scrapper
+152 | Tera Orb
+153 | Buddy-Buddy Poffin
+154 | Premium Power Pro
+155 | Fighting Gong
+156 | Hop's Bag
+157 | Bug Catching Set
+158 | Mega Signal
+159 | Night Stretcher
+160 | Team Rocket's Transceiver
+161 | Counter Gain
+162 | Cynthia's Power Weight
+163 | Light Ball
+164 | Thick Scale
+165 | Air Balloon
+166 | Brave Bangle
+167 | Hop's Choice Band
+168 | Iris's Fighting Spirit
+169 | Acerola's Mischief
+170 | Canari
+171 | Surfer
+172 | Hilda
+173 | Anthea & Concordia
+174 | Ethan's Adventure
+175 | Lillie's Determination
+176 | Team Rocket's Ariana
+177 | Team Rocket's Archer
+178 | Team Rocket's Giovanni
+179 | Team Rocket's Petrel
+180 | Team Rocket's Proton
+181 | N's Castle
+182 | Forest of Vitality
+183 | Gravity Mountain
+184 | Area Zero Underdepths
+185 | Levincia
+186 | Postwick
+187 | Mystery Garden
+188 | Nighttime Mine
+189 | Team Rocket's Watchtower
+190 | Team Rocket's Factory
+191 | Ignition Energy
+192 | Prism Energy
+193 | Team Rocket's Energy
+214 | N's PP Up
+215 | Glass Trumpet
+216 | Ultra Ball
+217 | Team Rocket's Transceiver
+218 | Counter Gain
+219 | Canari
+220 | Black Belt's Training
+221 | Anthea & Concordia
+222 | Jamming Tower
+247 | Iris's Fighting Spirit
+248 | Canari
+249 | Surfer
+
+@ M3
+067 | Energy Swatter
+068 | Antique Jaw Fossil
+069 | Antique Sail Fossil
+070 | Poké Pad
+071 | Lumiose Galette
+072 | Core Memory
+073 | Tarragon
+074 | Naveen
+075 | Rosa's Encouragement
+076 | Jacinthe
+077 | Lumiose City
+078 | Growing Grass Energy
+079 | Telepathic Psychic Energy
+080 | Rocky Fighting Energy
+101 | Energy Recycler
+102 | Sacred Ash
+103 | Poké Pad
+104 | Wondrous Patch
+105 | Tarragon
+106 | Naveen
+107 | Rosa's Encouragement
+108 | Jacinthe
+109 | Forest of Vitality
+110 | Lumiose City
+115 | Rosa's Encouragement
+116 | Jacinthe
+
+@ M4
+072 | Special Red Card
+073 | Big Haul Net
+074 | Book of Transformation
+075 | AZ's Tranquility
+076 | Philippe
+077 | Roxie's Performance
+078 | Emma
+080 | Prism Tower
+081 | Nitro R Energy
+082 | Bubbly W Energy
+083 | Magnetic M Energy
+104 | Energy Retrieval
+105 | Jumbo Ice Cream
+106 | Special Red Card
+107 | Tool Scrapper
+108 | AZ's Tranquility
+109 | Philippe
+110 | Roxie's Performance
+111 | Emma
+112 | Surfing Beach
+113 | Prism Tower
+118 | AZ's Tranquility
+119 | Roxie's Performance
+
+@ M5
+070 | Dark Bell
+071 | Antique Skull Fossil
+072 | Antique Armor Fossil
+073 | Terrific Bomb
+074 | Retry Badge
+075 | Misty's Spirit
+076 | Gladion's Showdown
+077 | Rust Syndicate Grunt
+078 | Gwynn
+079 | Fossil Excavation Site
+080 | Voltaic Lightning Energy
+081 | Shadowy Darkness Energy
+102 | Iron Defender
+103 | Energy Switch
+104 | Crushing Hammer
+105 | Dark Bell
+106 | Terrific Bomb
+107 | Brave Bangle
+108 | Misty's Spirit
+109 | Gladion's Showdown
+110 | Rust Syndicate Grunt
+111 | Gwynn
+116 | Gladion's Showdown
+117 | Gwynn
+
+@ M6
+063 | Delicious Rice Balls
+064 | Adventuring Lantern
+065 | Custom Vest
+067 | Emcee's Hype
+068 | Aarune
+069 | Zinnia's Trust
+070 | Tate & Liza's Training
+071 | Legendary Ocean Trench
+072 | Legendary Ocean Trench
+073 | Legendary Summit
+074 | Legendary Summit
+075 | Legendary Lava Lake
+076 | Legendary Lava Lake
+097 | Adventuring Lantern
+098 | Pokémon Catcher
+099 | Custom Vest
+100 | Emcee's Hype
+101 | Aarune
+102 | Zinnia's Trust
+103 | Tate & Liza's Training
+104 | Growing Grass Energy
+105 | Nitro R Energy
+106 | Bubbly W Energy
+111 | Aarune
+112 | Zinnia's Trust
+
+@ M6a
+101 | Ultra Ball
+102 | Poké Pad
+103 | Switch
+138 | Misty
+153 | N
+DAR | Basic Darkness Energy
+FIG | Basic Fighting Energy
+FIR | Basic Fire Energy
+GRA | Basic Grass Energy
+LIG | Basic Lightning Energy
+MET | Basic Metal Energy
+PSY | Basic Psychic Energy
+WAT | Basic Water Energy
+
+@ MBG
+010 | Buddy-Buddy Poffin
+011 | Ultra Ball
+012 | Rare Candy
+013 | Prime Catcher
+014 | Switch
+015 | Mega Signal
+016 | Night Stretcher
+017 | Punk Helmet
+018 | Air Balloon
+019 | Iris's Fighting Spirit
+020 | Boss's Orders
+021 | Lillie's Determination
+
+@ MC
+631 | Iron Defender
+632 | Strange Timepiece
+633 | Unfair Stamp
+634 | Super Potion
+635 | N's PP Up
+636 | Energy Retrieval
+637 | Energy Coin
+638 | Energy Switch
+639 | Energy Search
+640 | Energy Recycler
+641 | Ogre's Mask
+642 | Awakening Drum
+643 | Potion
+644 | Crushing Hammer
+645 | Deduction Kit
+646 | Scramble Switch
+647 | Dangerous Laser
+648 | Buddy-Buddy Poffin
+649 | Chill Teaser Toy
+650 | Hyper Aroma
+651 | Ultra Ball
+652 | Premium Power Pro
+653 | Hand Trimmer
+654 | Fighting Gong
+655 | Rare Candy
+656 | Prime Catcher
+657 | Antique Plume Fossil
+658 | Precious Trolley
+659 | Arven's Sandwich
+660 | Pokégear 3.0
+661 | Poké Vital A
+662 | Poké Pad
+663 | Switch
+664 | Scoop Up Cyclone
+665 | Pokémon Catcher
+666 | Hop's Bag
+667 | Bug Catching Set
+668 | Repel
+669 | Poké Ball
+670 | Night Stretcher
+671 | Reboot Pod
+672 | Dragon Elixir
+673 | Team Rocket's Great Ball
+674 | Team Rocket's Venture Bomb
+675 | Team Rocket's Transceiver
+676 | Passho Berry
+677 | Payapa Berry
+678 | Occa Berry
+679 | Counter Gain
+680 | Sparkling Crystal
+681 | Binding Mochi
+682 | Cynthia's Power Weight
+683 | Powerglass
+684 | Deluxe Bomb
+685 | Colbur Berry
+686 | Haban Berry
+687 | Hero's Cape
+688 | Air Balloon
+689 | Brave Bangle
+690 | Hop's Choice Band
+691 | Maximum Belt
+692 | Lillie's Pearl
+693 | Babiri Berry
+694 | Iris's Fighting Spirit
+695 | Larry's Skill
+696 | Crispin
+697 | Acerola's Mischief
+698 | Ciphermaniac's Codebreaking
+699 | Janine's Secret Art
+700 | Waitress
+701 | N's Plan
+702 | Urbain
+703 | Drayton
+704 | Black Belt's Training
+705 | Xerosic's Machinations
+706 | Cook
+707 | Lucian
+708 | Surfer
+709 | Perrin
+710 | Clemont's Quick Wit
+711 | Judge
+712 | Lana's Aid
+713 | Kieran
+714 | Salvatore
+715 | Carmine
+716 | Lacey
+717 | Explorer's Guidance
+718 | Hilda
+719 | Drasna
+720 | Kofu
+721 | Hassel
+722 | Briar
+723 | Bianca's Devotion
+724 | Boss's Orders
+725 | Fennel
+726 | Lt. Surge's Bargain
+727 | Morty's Conviction
+728 | Jasmine's Gaze
+729 | Lillie's Determination
+730 | Lisia's Appeal
+731 | Team Rocket's Ariana
+732 | Team Rocket's Archer
+733 | Team Rocket's Giovanni
+734 | Team Rocket's Petrel
+735 | Team Rocket's Proton
+736 | Ignition Energy
+737 | Spiky Energy
+738 | Boomerang Energy
+739 | Prism Energy
+740 | Enriching Energy
+741 | Legacy Energy
+742 | Team Rocket's Energy
+760 | Boss's Orders
+DAR | Basic Darkness Energy
+FIG | Basic Fighting Energy
+FIR | Basic Fire Energy
+GRA | Basic Grass Energy
+LIG | Basic Lightning Energy
+MET | Basic Metal Energy
+PSY | Basic Psychic Energy
+WAT | Basic Water Energy
+
+@ MF
+028 | Potion
+029 | Crushing Hammer
+030 | Ultra Ball
+031 | Poké Pad
+032 | Switch
+033 | Pokémon Catcher
+034 | Iris's Fighting Spirit
+035 | Waitress
+036 | Urbain
+037 | Judge
+038 | Brock's Scouting
+039 | Boss's Orders
+040 | Lillie's Determination
+DAR | Basic Darkness Energy
+FIR | Basic Fire Energy
+GRA | Basic Grass Energy
+LIG | Basic Lightning Energy
+PSY | Basic Psychic Energy
+
+@ PCG1
+075 | Great Ball | スーパーボール
+076 | VS Seeker | バトルサーチャー
+077 | PokéDex HANDY909 | ポケモン図鑑
+078 | Professor Oak's Research | none
+079 | Celio's Network | ニシキのネットワーク
+080 | Bill's Maintenance | マサキのメンテナンス
+081 | EXP.ALL | 学習装置
+082 | Mt. Moon | おつきみ山
+
+@ PCG2
+076 | Professor Cozmo's Discovery | ソライシはかせの発見
+077 | Crystal Shard | 水晶のかけら
+078 | Space Center
+079 | Meteor Falls | 流星の滝
+080 | Scramble Energy
+081 | Heal Energy | ヒーリングエネルギー
+082 | Boost Energy | ブーストエネルギー
+
+@ PCG3
+073 | Pow! Hand Extension | 逆転！ マジックハンド
+074 | Swoop! Teleporter | そっくり！ テレポーター
+075 | Surprise! Time Machine | どっきり！ タイムマシーン
+076 | Venture Bomb | びっくりボム！
+077 | Pokémon Retriever | ポケモン回収装置
+078 | Copycat | モノマネむすめ
+079 | Rocket's Admin. | ロケット団の幹部
+080 | Rocket's Mission | ロケット団のミッション
+081 | Rocket's Hideout | ロケット団のアジト
+082 | Rocket's Tricky Gym | ロケット団のトリックジム
+083 | R Energy
+084 | Dark Metal Energy
+085 | Here Comes Team Rocket! | ロケット団参上！
+
+@ PCG4
+097 | Professor Elm's Training Method | ウツギはかせの育てかた
+098 | Mary's Request | クルミのリクエスト
+099 | Solid Rage | いかりの結晶
+100 | Sitrus Berry | オボンのみ
+101 | Energy Root | ちからのねっこ
+102 | Curse Powder | のろいのこな
+103 | Fluffy Berry | ふわふわのみ
+104 | Protective Orb | まもりのたま
+105 | Cyclone Energy
+106 | Warp Energy
+
+@ PCG5
+077 | Claw Fossil | ツメの化石
+078 | Mysterious Fossil | なにかの化石
+079 | Root Fossil | ねっこの化石
+080 | Fieldworker
+081 | Strange Cave | 妖しい洞窟
+082 | Full Flame | 消えない炎
+083 | Giant Stump | 巨大な切りかぶ
+084 | Cursed Stone | 呪われたほこら
+085 | Power Tree | 不思議な大樹
+086 | React Energy | リアクトエネルギー
+
+@ PCG6
+076 | Holon Transceiver | ホロンのトランシーバー
+077 | Holon Scientist | ホロンの科学者
+078 | Holon Researcher | ホロンの研究員
+079 | Holon Mentor | ホロンの導師
+080 | Holon Farmer | ホロンの農夫
+081 | Holon Lass | ホロンの娘
+082 | Holon Research Tower | ホロンの研究塔
+083 | Holon Ruins | ホロンの廃墟
+084 | Holon Energy GL | none
+085 | Holon Energy FF | none
+086 | Holon Energy WP | none
+
+@ PCG7
+048 | Rare Candy | ふしぎなアメ
+049 | Holon Fossil | ホロンの化石
+050 | Holon Adventurer | ホロンの冒険家
+051 | Holon Lake | ホロンの湖
+052 | δ Rainbow Energy | δレインボーエネルギー
+
+@ PCG8
+067 | Windstorm
+068 | Castaway | 漂流者
+069 | Memory Berry | 思い出のみ
+070 | Mysterious Shard | 神秘のかけら
+071 | Crystal Shard | 水晶のかけら
+072 | Cessation Crystal | 封印の結晶
+073 | Crystal Beach
+074 | Holon Circle
+075 | Double Rainbow Energy | Wレインボーエネルギー
+
+@ PCG9
+064 | Old Rod | ボロのつりざお
+065 | Island Hermit | 孤島の隠者
+066 | Strength Charm | ちからのかけら
+067 | Holon Legacy | ホロンの聖跡
+068 | Scramble Energy
+
+@ PMCG1
+070 | Energy Removal
+071 | Potion
+072 | Gust of Wind
+073 | Switch
+074 | Bill
+075 | Super Potion
+076 | Energy Retrieval
+077 | Professor Oak
+078 | Revive
+079 | Defender
+080 | Full Heal
+081 | PlusPower
+082 | Pokédex
+083 | Pokémon Center
+084 | Pokémon Flute
+085 | Maintenance
+086 | Devolution Spray
+087 | Item Finder
+088 | Super Energy Removal
+089 | Impostor Professor Oak | にせオーキドはかせ
+090 | Computer Search
+092 | Scoop Up
+093 | Pokémon Trader
+094 | Pokémon Breeder
+095 | Lass
+096 | Double Colorless Energy
+097 | Grass Energy
+098 | Fire Energy
+099 | Water Energy
+100 | Lightning Energy
+101 | Psychic Energy
+102 | Fighting Energy
+
+@ PMCG2
+048 | Poké Ball
+
+@ PMCG3
+044 | Energy Search
+045 | Gambler
+046 | Mysterious Fossil
+047 | Recycle
+048 | Mr. Fuji
+
+@ PMCG4
+054 | Sleep!
+055 | Digger
+056 | Goop Gas Attack
+057 | Nightly Garbage Run
+058 | Challenge!
+059 | Imposter Oak's Revenge
+060 | The Boss's Way
+061 | Rocket's Sneak Attack
+062 | Here Comes Team Rocket!
+063 | Potion Energy
+064 | Full Heal Energy
+065 | Rainbow Energy
+
+@ PMCG5
+067 | Energy Flow
+068 | Misty's Duel
+069 | Misty's Tears
+070 | Narrow Gym
+071 | Recall
+072 | Erika's Maids
+073 | Erika's Perfume
+074 | Charity
+075 | Misty's Wrath
+076 | Vermilion City Gym
+077 | Brock's Training Method
+078 | Celadon City Gym
+079 | Pewter City Gym
+080 | Cerulean City Gym
+081 | Lt. Surge's Treaty
+082 | Good Manners
+083 | Erika
+084 | Erika's Kindness
+085 | Misty
+086 | Misty's Wish
+087 | Chaos Gym
+088 | Secret Mission
+089 | Brock
+090 | Brock's Protection
+091 | Resistance Gym
+092 | Lt. Surge
+093 | Lt. Surge's Secret Plan
+094 | No Removal Gym
+095 | The Rocket's Training Gym
+096 | The Rocket's Trap
+
+@ PMCG6
+076 | Blaine's Gamble
+077 | Trash Exchange
+078 | Sabrina's Gaze
+079 | Transparent Walls
+080 | Warp Point
+081 | Blaine's Last Resort
+082 | Blaine's Quiz #3
+083 | Koga's Ninja Trick
+084 | Tickling Machine
+085 | Cinnabar City Gym
+086 | Fuchsia City Gym
+087 | Sabrina's ESP
+088 | Sabrina's Psychic Control
+089 | Minion of Team Rocket
+090 | Saffron City Gym
+091 | Rocket's Secret Experiment
+092 | Rocket's Minefield Gym
+093 | Blaine
+094 | Koga
+095 | Giovanni
+096 | Giovanni's Last Resort
+097 | Viridian City Gym
+098 | Sabrina
+
+@ S-P
+005 | Hop
+009 | Grass Energy
+010 | Fire Energy
+011 | Water Energy
+012 | Lightning Energy
+013 | Psychic Energy
+014 | Fighting Energy
+015 | Darkness Energy
+016 | Metal Energy
+017 | Potion
+018 | Full Heal
+019 | Poké Ball
+027 | Bede
+031 | Pal Pad
+045 | Struggle Gloves
+046 | Sonia
+049 | Speed Lightning Energy
+051 | Potion
+052 | Rare Candy
+053 | Switch
+054 | Poké Ball
+055 | Vitality Band
+056 | Bede
+057 | Poké Kid
+058 | Hop
+069 | Pokémon Center Lady
+077 | Cara Liss
+078 | Milo
+083 | Darkness Energy
+085 | Team Yell Grunt
+086 | Marnie
+087 | Guzma & Hala
+088 | Cynthia & Caitlin
+089 | Mallow & Lana
+090 | Grass Energy
+091 | Fire Energy
+092 | Water Energy
+093 | Lightning Energy
+094 | Psychic Energy
+095 | Fighting Energy
+096 | Darkness Energy
+097 | Metal Energy
+098 | Fairy Energy
+102 | Gym Trainer
+106 | Koko
+118 | Sordward & Shielbert
+119 | Plump Musician
+120 | Rose
+127 | Player's Ceremony
+128 | Professor's Research
+133 | Water Energy
+136 | Vitality Band
+138 | Bede
+139 | Hop
+140 | Marnie
+142 | Sabrina & Brycen
+153 | Darkness Energy
+154 | Hiding Darkness Energy
+155 | Cynthia
+157 | Honey
+164 | Honey
+167 | Cherish Ball
+182 | Cram-o-matic
+183 | Cheryl
+221 | Blunder Policy
+223 | Klara
+224 | Professor's Research
+228 | Raihan
+229 | Bea
+230 | Leon
+231 | Nessa
+240 | Spicy Seasoned Curry
+241 | Peony
+245 | Escape Rope
+246 | Grass Energy
+247 | Fire Energy
+248 | Water Energy
+249 | Lightning Energy
+250 | Psychic Energy
+251 | Fighting Energy
+252 | Darkness Energy
+253 | Metal Energy
+254 | Celebration Fanfare
+256 | Mallow & Lana
+263 | Riley
+264 | Raihan
+284 | Professor Laventon
+285 | Roseanne's Backup
+300 | Digging Duo
+301 | Cyllene
+316 | Peaceful Park
+317 | Thorton
+328 | Double Turbo Energy
+
+@ S10D
+060 | Switch Cart
+061 | Trekking Shoes
+062 | Unidentified Fossil
+063 | Feather Ball
+064 | Adaman
+065 | Gardenia's Vigor
+066 | Zisu
+067 | Gapejaw Bog
+077 | Adaman
+078 | Gardenia's Vigor
+079 | Zisu
+083 | Adaman
+084 | Gardenia's Vigor
+085 | Zisu
+087 | Trekking Shoes
+088 | Path to the Peak
+
+@ S10P
+060 | Energy Loto
+061 | Unidentified Fossil
+062 | Hisuian Heavy Ball
+063 | Supereffective Glasses
+064 | Irida
+065 | Grant
+066 | Choy
+067 | Temple of Sinnoh
+077 | Irida
+078 | Grant
+079 | Choy
+083 | Irida
+084 | Grant
+085 | Choy
+087 | Temple of Sinnoh
+088 | Double Turbo Energy
+
+@ S10a
+064 | Damage Pump
+065 | Windup Arm
+066 | Box of Disaster
+067 | Volo
+068 | Iscan
+069 | Arezu
+070 | Miss Fortune Sisters
+071 | Lake Acuity
+084 | Volo
+085 | Iscan
+086 | Arezu
+087 | Miss Fortune Sisters
+093 | Volo
+094 | Iscan
+095 | Arezu
+096 | Miss Fortune Sisters
+098 | Dark Patch
+099 | Box of Disaster
+
+@ S11
+091 | Tool Box
+092 | Mirage Gate
+093 | Lost Vacuum
+094 | Panic Mask
+095 | Colress's Experiment
+096 | Lady
+097 | Thorton
+098 | Fantina
+099 | Lost City
+100 | Gift Energy
+113 | Colress's Experiment
+114 | Lady
+115 | Thorton
+116 | Fantina
+121 | Colress's Experiment
+122 | Lady
+123 | Thorton
+124 | Fantina
+126 | Lost Vacuum
+127 | Collapsed Stadium
+
+@ S11a
+059 | Energy Switch
+060 | Capturing Aroma
+061 | Switch
+062 | Emergency Jelly
+063 | Judge
+064 | Serena
+065 | Furisode Girl
+066 | Wallace
+067 | Double Turbo Energy
+068 | V Guard Energy
+081 | Serena
+082 | Furisode Girl
+083 | Wallace
+089 | Serena
+090 | Furisode Girl
+091 | Wallace
+093 | Energy Switch
+094 | V Guard Energy
+
+@ S12
+089 | Quad Stone
+090 | Unidentified Fossil
+091 | Earthen Seal Stone
+092 | Forest Seal Stone
+093 | Worker
+094 | Brandon
+095 | Candice
+096 | Lance
+097 | Primordial Altar
+098 | Regenerative Energy
+111 | Worker
+112 | Brandon
+113 | Candice
+114 | Lance
+119 | Worker
+120 | Brandon
+121 | Candice
+122 | Lance
+124 | Leafy Camo Poncho
+125 | Gapejaw Bog
+
+@ S12a
+132 | Fan of Waves
+133 | Gutsy Pickaxe
+134 | Fog Crystal
+135 | Dark Patch
+136 | Damage Pump
+137 | Trekking Shoes
+138 | Ultra Ball
+139 | Power Tablet
+140 | Hisuian Heavy Ball
+141 | Mirage Gate
+142 | Rescue Carrier
+143 | Level Ball
+144 | Lost Vacuum
+145 | Choice Belt
+146 | Sky Seal Stone
+147 | Leafy Camo Poncho
+148 | Colress's Experiment
+149 | Irida
+150 | Elesa's Sparkle
+151 | Raihan
+152 | Grant
+153 | Cynthia's Ambition
+154 | Friends in Sinnoh
+155 | Adaman
+156 | Cheren's Care
+157 | Roxanne
+158 | Gardenia's Vigor
+159 | Professor's Research
+160 | Friends in Hisui
+161 | Boss's Orders
+162 | Melony
+163 | Cheryl
+164 | Stormy Mountains
+165 | Path to the Peak
+166 | Gapejaw Bog
+167 | Collapsed Stadium
+168 | Jubilife Village
+169 | Temple of Sinnoh
+170 | Magma Basin
+171 | Double Turbo Energy
+172 | Fusion Strike Energy
+235 | Colress's Experiment
+236 | Irida
+237 | Raihan
+238 | Grant
+239 | Cynthia's Ambition
+240 | Adaman
+241 | Cheren's Care
+242 | Roxanne
+243 | Gardenia's Vigor
+244 | Melony
+245 | Volo
+246 | Elesa's Sparkle
+247 | Friends in Sinnoh
+248 | Professor's Research
+249 | Friends in Hisui
+250 | Boss's Orders
+255 | Psychic Energy
+256 | Fighting Energy
+257 | Darkness Energy
+258 | Metal Energy
+
+@ S4a
+156 | Team Yell Towel
+157 | Scoop Up Net
+158 | Quick Ball
+159 | Evolution Incense
+160 | Hyper Potion
+161 | Turbo Patch
+162 | Capacious Bucket
+163 | Tool Scrapper
+164 | Ordinary Rod
+165 | Rare Fossil
+166 | Metal Saucer
+168 | Rusted Sword
+169 | Rusted Shield
+170 | Cape of Toughness
+171 | Air Balloon
+172 | Bird Keeper
+173 | Piers
+174 | Professor's Research
+175 | Ball Guy
+176 | Boss's Orders
+177 | Marnie
+178 | Rose
+179 | Turffield Stadium
+180 | Training Court
+181 | Glimwood Tangle
+182 | Rose Tower
+183 | Heat Fire Energy
+184 | Speed Lightning Energy
+185 | Horror Psychic Energy
+186 | Hiding Darkness Energy
+187 | Aurora Energy
+188 | Capture Energy
+189 | Twin Energy
+190 | Powerful Colorless Energy
+191 | Cara Liss
+192 | Gym Trainer
+193 | Bird Keeper
+194 | Piers
+195 | Skyla
+196 | Ball Guy
+197 | Poké Kid
+198 | Marnie
+199 | Rose
+
+@ S5I
+061 | Escape Rope
+062 | Urn of Vitality
+063 | Camping Gear
+064 | Single Strike Scroll of Scorn
+065 | Exp. Share
+066 | Bruno
+067 | Phoebe
+068 | Single Strike Style Mustard
+069 | Tower of Darkness
+070 | Single Strike Energy
+079 | Bruno
+080 | Phoebe
+081 | Single Strike Style Mustard
+086 | Bruno
+087 | Phoebe
+088 | Single Strike Style Mustard
+090 | Exp. Share
+091 | Single Strike Energy
+
+@ S5R
+061 | Fan of Waves
+062 | Energy Recycler
+063 | Level Ball
+064 | Tool Jammer
+065 | Rapid Strike Scroll of Swirls
+066 | Korrina's Focus
+067 | Rapid Strike Style Mustard
+068 | Cheryl
+069 | Tower of Waters
+070 | Rapid Strike Energy
+079 | Korrina's Focus
+080 | Rapid Strike Style Mustard
+081 | Cheryl
+086 | Korrina's Focus
+087 | Rapid Strike Style Mustard
+088 | Cheryl
+090 | Level Ball
+091 | Rapid Strike Energy
+
+@ S6H
+060 | Expedition Uniform
+061 | Rugged Helmet
+062 | Single Strike Scroll of Piercing
+063 | Fire-Resistant Gloves
+064 | Crushing Gloves
+065 | Flannery
+066 | Doctor
+067 | Peony
+068 | Melony
+069 | Path to the Peak
+070 | Impact Energy
+080 | Flannery
+081 | Doctor
+082 | Peony
+083 | Melony
+088 | Flannery
+089 | Doctor
+090 | Peony
+091 | Melony
+093 | Welcoming Lantern
+094 | Rugged Helmet
+095 | Water Energy
+
+@ S6K
+060 | Fog Crystal
+061 | Weeding Gloves
+062 | Justified Gloves
+063 | Rapid Strike Scroll of Skies
+064 | Caitlin
+065 | Agatha
+066 | Peonia
+067 | Siebold
+068 | Old Cemetery
+069 | Spiral Energy
+070 | Lucky Energy
+080 | Caitlin
+081 | Agatha
+082 | Peonia
+083 | Siebold
+088 | Caitlin
+089 | Agatha
+090 | Peonia
+091 | Siebold
+093 | Fog Crystal
+094 | Echoing Horn
+095 | Psychic Energy
+
+@ S7D
+056 | Escape Rope
+057 | Evolution Incense
+058 | Switching Cups
+059 | Rescue Carrier
+060 | Digging Gloves
+061 | Single Strike Scroll of the Fanged Dragon
+062 | Full Face Guard
+063 | Raihan
+064 | Schoolgirl
+065 | Copycat
+066 | Crystal Cave
+067 | Twin Energy
+077 | Raihan
+078 | Schoolgirl
+079 | Copycat
+084 | Raihan
+085 | Schoolgirl
+086 | Copycat
+088 | Full Face Guard
+089 | Crystal Cave
+090 | Metal Energy
+
+@ S8
+089 | Crossceiver
+090 | Cross Switcher
+091 | Battle VIP Pass
+092 | Power Tablet
+093 | Spongy Gloves
+094 | Farewell Bell
+095 | Sidney
+096 | Elesa's Sparkle
+097 | Dancer
+098 | Chili & Cilan & Cress
+099 | Skaters' Park
+100 | Fusion Strike Energy
+112 | Sidney
+113 | Elesa's Sparkle
+114 | Dancer
+115 | Chili & Cilan & Cress
+121 | Sidney
+122 | Elesa's Sparkle
+123 | Dancer
+124 | Chili & Cilan & Cress
+126 | Power Tablet
+127 | Training Court
+128 | Grass Energy
+129 | Fire Energy
+
+@ S8a
+003 | Professor's Research
+029 | Professor's Research
+DAR | Darkness Energy
+FIG | Fighting Energy
+FIR | Fire Energy
+GRA | Grass Energy
+LIG | Lightning Energy
+MET | Metal Energy
+PSY | Psychic Energy
+WAT | Water Energy
+
+@ S8b
+130 | Escape Rope
+131 | Fan of Waves
+132 | Welcoming Lantern
+133 | Scoop Up Net
+134 | Urn of Vitality
+135 | Fog Crystal
+136 | Turbo Patch
+137 | Capacious Bucket
+138 | Tool Scrapper
+139 | Ordinary Rod
+140 | Echoing Horn
+141 | Level Ball
+142 | Cleansing Gloves
+143 | Cape of Toughness
+144 | Hunting Gloves
+145 | Air Balloon
+146 | Telescopic Sight
+147 | Memory Capsule
+148 | Acerola's Premonition
+149 | Friends in Galar
+150 | Raihan
+151 | Klara
+152 | Korrina's Focus
+153 | Bruno
+154 | Leon
+155 | Bird Keeper
+156 | Peony
+157 | Adventurer's Discovery
+158 | Boss's Orders
+159 | Café Master
+160 | Marnie
+161 | Melony
+162 | Cheryl
+163 | Gloria
+164 | Nessa
+165 | Rose
+166 | Tower of Darkness
+167 | Path to the Peak
+168 | Old Cemetery
+169 | Turffield Stadium
+170 | Tower of Waters
+171 | Aromatic Grass Energy
+172 | Heat Fire Energy
+173 | Wash Water Energy
+174 | Speed Lightning Energy
+175 | Horror Psychic Energy
+176 | Stone Fighting Energy
+177 | Hiding Darkness Energy
+178 | Coating Metal Energy
+179 | Powerful Colorless Energy
+180 | Single Strike Energy
+181 | Aurora Energy
+182 | Capture Energy
+183 | Twin Energy
+184 | Rapid Strike Energy
+255 | Acerola's Premonition
+256 | Allister
+257 | Kabu
+258 | Friends in Galar
+259 | Raihan
+260 | Cook
+261 | Bea
+262 | Judge
+263 | Sordward & Shielbert
+264 | Piers
+265 | Professor Burnet
+266 | Professor's Research
+267 | Adventurer's Discovery
+268 | Boss's Orders
+269 | Opal
+270 | Gordie
+271 | Café Master
+272 | Single Strike Style Mustard
+273 | Rapid Strike Style Mustard
+274 | Melony
+275 | Milo
+276 | Gloria
+277 | Nessa
+
+@ S9
+088 | Fresh Water Set
+089 | Ultra Ball
+090 | Choice Belt
+091 | Pot Helmet
+093 | Cynthia's Ambition
+094 | Cheren's Care
+095 | Professor's Research
+096 | Roseanne's Backup
+097 | Boss's Orders
+098 | Collapsed Stadium
+099 | Magma Basin
+100 | Double Turbo Energy
+114 | Cynthia's Ambition
+115 | Cheren's Care
+116 | Roseanne's Backup
+122 | Cynthia's Ambition
+123 | Cheren's Care
+124 | Roseanne's Backup
+126 | Ultra Ball
+127 | Magma Basin
+
+@ S9a
+061 | Wait and See Turbo
+062 | Sweet Honey
+063 | Canceling Cologne
+064 | Cyllene
+065 | Roxanne
+066 | Kamado
+067 | Jubilife Village
+080 | Cyllene
+081 | Roxanne
+082 | Kamado
+088 | Cyllene
+089 | Roxanne
+090 | Kamado
+092 | Choice Belt
+093 | Jubilife Village
+
+@ SK
+011 | Fog Crystal
+012 | Quick Ball
+013 | Evolution Incense
+014 | Tool Scrapper
+015 | Ultra Ball
+016 | Rare Candy
+017 | Ordinary Rod
+018 | Switch
+019 | Level Ball
+020 | Big Charm
+021 | Air Balloon
+022 | Raihan
+023 | Korrina's Focus
+024 | Professor's Research
+025 | Boss's Orders
+026 | Marnie
+027 | Path to the Peak
+028 | Training Court
+029 | Powerful Colorless Energy
+030 | Heat Fire Energy
+
+@ SLD
+011 | Quick Ball
+012 | Dark Patch
+013 | Ultra Ball
+014 | Pokégear 3.0
+015 | Switch
+016 | Shauna
+017 | Barry
+018 | Cynthia's Ambition
+019 | Professor's Research
+020 | Boss's Orders
+DAR | Darkness Energy
+
+@ SLL
+011 | Gutsy Pickaxe
+012 | Quick Ball
+013 | Ultra Ball
+014 | Switch
+015 | Choice Belt
+016 | Shauna
+017 | Barry
+018 | Cynthia's Ambition
+019 | Professor's Research
+020 | Boss's Orders
+021 | Double Turbo Energy
+FIG | Fighting Energy
+
+@ SN
+013 | Energy Search
+014 | Potion
+015 | Great Ball
+016 | Ultra Ball
+017 | Switch
+018 | Pokémon Catcher
+019 | Poké Ball
+020 | Shauna
+021 | Judge
+022 | Barry
+023 | Professor's Research
+024 | Boss's Orders
+
+@ SPD
+009 | Fog Crystal
+010 | Ultra Ball
+011 | Switch
+012 | Choice Belt
+013 | Leafy Camo Poncho
+014 | Klara
+015 | Shauna
+016 | Barry
+017 | Cynthia's Ambition
+018 | Professor's Research
+019 | Adventurer's Discovery
+020 | Boss's Orders
+PSY | Psychic Energy
+
+@ SPZ
+009 | Ultra Ball
+010 | Switch
+011 | Level Ball
+012 | Choice Belt
+013 | Leafy Camo Poncho
+014 | Klara
+015 | Shauna
+016 | Barry
+017 | Cynthia's Ambition
+018 | Professor's Research
+019 | Adventurer's Discovery
+020 | Boss's Orders
+LIG | Lightning Energy
+
+@ SM10
+079 | Escape Rope
+080 | Chip-Chip Ice Axe
+081 | Ultra Ball
+082 | Rare Candy
+083 | Fire Crystal
+084 | Dusk Stone
+085 | Giovanni's Exile
+087 | Welder
+088 | Red's Challenge
+089 | Martial Arts Dojo
+090 | Dust Island
+091 | Triple Acceleration Energy
+092 | Fiery Flint
+093 | Rescue Stretcher
+094 | Kiawe
+095 | Cynthia
+105 | Giovanni's Exile
+106 | Welder
+107 | Red's Challenge
+114 | Fire Crystal
+115 | Shrine of Punishment
+116 | Triple Acceleration Energy
+
+@ SM10a
+045 | Tag Switch
+046 | Reset Stamp
+047 | Karate Belt
+048 | Grimsley
+049 | Coach Trainer
+050 | Giant Hearth
+051 | Escape Rope
+052 | Nest Ball
+054 | Tate & Liza
+061 | Grimsley
+062 | Coach Trainer
+067 | Tag Switch
+068 | Reset Stamp
+069 | Karate Belt
+
+@ SM10b
+044 | Normalium Z: Tackle
+045 | Flyinium Z: Air Slash
+046 | U-Turn Board
+047 | Poké Maniac
+048 | Jessie & James
+049 | Blizzard Town
+050 | Recycle Energy
+051 | Net Ball
+052 | Gladion
+053 | Lillie
+054 | Lusamine
+061 | Poké Maniac
+062 | Jessie & James
+067 | U-Turn Board
+068 | Viridian Forest
+069 | Recycle Energy
+
+@ SM11
+081 | Great Potion
+082 | Stadium Nav
+083 | Unidentified Fossil
+084 | Giant Bomb
+085 | Misty's Favor
+086 | Channeler
+087 | Blue's Tactics
+088 | Slumbering Forest
+089 | Pokémon Research Lab
+090 | Weakness Guard Energy
+091 | Pal Pad
+092 | Pokégear 3.0
+093 | Mysterious Treasure
+094 | Sightseer
+104 | Misty's Favor
+105 | Channeler
+106 | Blue's Tactics
+113 | Cherish Ball
+114 | Giant Bomb
+115 | Weakness Guard Energy
+
+@ SM11a
+050 | Energy Retrieval
+051 | Energy Switch
+052 | Great Catcher
+053 | Switch
+054 | Pokémon Communication
+055 | Janine
+056 | Professor Oak's Setup
+057 | Judge
+058 | Roller Skater
+059 | Weakness Guard Energy
+060 | Draw Energy
+061 | Acro Bike
+062 | Escape Board
+063 | Lady
+064 | Welder
+072 | Professor Oak's Setup
+073 | Roller Skater
+078 | Great Catcher
+079 | Martial Arts Dojo
+080 | Draw Energy
+
+@ SM11b
+042 | Lana's Fishing Rod
+044 | Will
+045 | N's Resolve
+046 | Roxie
+047 | Rosa
+048 | Clay
+049 | Lillie's Full Force
+066 | N's Resolve
+067 | Rosa
+068 | Lillie's Full Force
+073 | Lana's Fishing Rod
+075 | Power Plant
+
+@ SM12
+083 | Tag Call
+084 | Unidentified Fossil
+085 | Island Challenge Amulet
+086 | Beastite
+087 | Guzma & Hala
+088 | Cynthia & Caitlin
+089 | Mallow & Lana
+090 | Red & Blue
+091 | Chaotic Swell
+092 | Cherish Ball
+093 | Adventure Bag
+094 | Pokémon Communication
+095 | Professor Elm's Lecture
+105 | Guzma & Hala
+106 | Cynthia & Caitlin
+107 | Mallow & Lana
+108 | Red & Blue
+115 | Tag Call
+116 | Island Challenge Amulet
+117 | Giant Hearth
+
+@ SM12a
+118 | Electropower
+119 | Electropower
+120 | Custom Catcher
+121 | Acro Bike
+122 | Acro Bike
+123 | Electromagnetic Radar
+124 | Electromagnetic Radar
+125 | Net Ball
+126 | Beast Ring
+127 | Cherish Ball
+128 | Adventure Bag
+129 | Pokégear 3.0
+130 | Pokégear 3.0
+131 | Pokémon Communication
+132 | Pokémon Communication
+133 | Fire Crystal
+134 | Mysterious Treasure
+135 | Mysterious Treasure
+136 | Reset Stamp
+137 | Reset Stamp
+138 | Lost Blender
+139 | Counter Gain
+140 | Karate Belt
+141 | Spell Tag
+142 | Metal Core Barrier
+143 | U-Turn Board
+144 | Cyrus ◇
+145 | Professor Elm's Lecture
+146 | Erika's Hospitality
+147 | Misty & Lorelei
+148 | Diantha
+149 | Sightseer
+150 | Faba
+151 | Giovanni's Exile
+152 | Bellelba & Brycen-Man
+153 | Volkner
+155 | Morty
+156 | Mina
+157 | Welder
+158 | Lisia
+159 | Red's Challenge
+160 | Shrine of Punishment
+161 | Martial Arts Dojo
+162 | Giant Hearth
+163 | Thunder Mountain ◇
+164 | Mt. Coronet
+165 | Viridian Forest
+166 | Heat Factory ◇
+167 | Black Market ◇
+168 | Life Forest ◇
+169 | Wondrous Labyrinth ◇
+170 | Super Boost Energy ◇
+171 | Triple Acceleration Energy
+172 | Beast Energy ◇
+173 | Recycle Energy
+189 | Will
+190 | Erika's Hospitality
+191 | Misty & Lorelei
+192 | Sightseer
+193 | Blue's Tactics
+194 | Bellelba & Brycen-Man
+195 | Hapu
+198 | Mina
+199 | Clay
+200 | Welder
+201 | Red's Challenge
+202 | Grass Energy
+203 | Fire Energy
+204 | Water Energy
+205 | Lightning Energy
+206 | Psychic Energy
+207 | Fighting Energy
+208 | Darkness Energy
+209 | Metal Energy
+210 | Fairy Energy
+
+@ SM1M
+053 | Energy Retrieval
+054 | Big Malasada
+055 | Nest Ball
+056 | Switch
+057 | Poison Barb
+058 | Team Skull Grunt
+059 | Lillie
+060 | Rainbow Energy
+065 | Team Skull Grunt
+066 | Lillie
+071 | Nest Ball
+072 | Switch
+073 | Psychic Energy
+
+@ SM1S
+053 | Crushing Hammer
+054 | Timer Ball
+055 | Repel
+057 | Exp. Share
+058 | Ilima
+059 | Professor Kukui
+060 | Double Colorless Energy
+065 | Ilima
+066 | Professor Kukui
+071 | Ultra Ball
+073 | Metal Energy
+
+@ SM1p
+043 | Energy Recycler
+044 | Enhanced Hammer
+045 | Ultra Ball
+046 | Rare Candy
+047 | Multi Switch
+048 | Max Potion
+049 | Choice Band
+050 | Altar of the Moone
+051 | Altar of the Sunne
+066 | Rare Candy
+067 | Double Colorless Energy
+068 | Grass Energy
+
+@ SM2K
+047 | Energy Loto
+048 | Field Blower
+049 | Hala
+050 | Aether Paradise Conservation Area
+055 | Hala
+060 | Field Blower
+061 | Max Potion
+
+@ SM2L
+047 | Aqua Patch
+048 | Rescue Stretcher
+049 | Mallow
+050 | Brooklet Hill
+055 | Mallow
+060 | Aqua Patch
+061 | Enhanced Hammer
+062 | Fighting Energy
+
+@ SM2p
+044 | Escape Rope
+045 | Weakness Policy
+046 | Wishful Baton
+047 | Acerola
+048 | Sophocles
+049 | Olivia
+056 | Acerola
+057 | Sophocles
+064 | Choice Band
+065 | Multi Switch
+
+@ SM3H
+048 | Bodybuilding Dumbbells
+049 | Kiawe
+050 | Plumeria
+051 | Mount Lanakila
+056 | Kiawe
+057 | Plumeria
+062 | Escape Rope
+063 | Bodybuilding Dumbbells
+064 | Fire Energy
+
+@ SM3N
+047 | Tormenting Spray
+048 | Super Scoop Up
+049 | Guzma
+050 | Wicke
+051 | Po Town
+056 | Guzma
+057 | Wicke
+062 | Super Scoop Up
+063 | Rescue Stretcher
+064 | Fairy Energy
+
+@ SM3p
+060 | Energy Retrieval
+061 | Great Ball
+062 | Super Scoop Up
+063 | Damage Mover
+064 | Ultra Ball
+065 | Switch
+066 | Pokémon Catcher
+067 | Hau
+068 | Pokémon Breeder
+069 | Sophocles
+070 | Lillie
+071 | Double Colorless Energy
+072 | Warp Energy
+077 | Pokémon Breeder
+
+@ SM4A
+046 | Dashing Pouch
+047 | Lusamine
+048 | Sea of Nothingness
+049 | Devoured Field
+050 | Counter Energy
+055 | Lusamine
+060 | Wishful Baton
+061 | Counter Energy
+
+@ SM4S
+046 | Counter Catcher
+047 | Peeking Red Card
+048 | Psychic Memory
+049 | Fighting Memory
+050 | Gladion
+055 | Gladion
+060 | Counter Catcher
+061 | Warp Energy
+062 | Metal Energy
+
+@ SM4p
+088 | Aqua Patch
+089 | Escape Rope
+090 | Enhanced Hammer
+091 | Timer Ball
+092 | Nest Ball
+093 | Field Blower
+094 | Rare Candy
+095 | Multi Switch
+096 | Max Potion
+097 | Rescue Stretcher
+099 | Electric Memory
+100 | Ancient Crystal
+101 | Choice Band
+103 | Acerola
+104 | Kiawe
+105 | Guzma
+106 | Lana
+107 | Mallow
+108 | Lillie
+109 | Lusamine
+110 | Aether Paradise Conservation Area
+111 | Altar of the Moone
+112 | Brooklet Hill
+113 | Altar of the Sunne
+114 | Double Colorless Energy
+118 | Lana
+119 | Lillie
+120 | Lusamine
+
+@ SM5M
+053 | Order Pad
+054 | Crushing Hammer
+055 | Unidentified Fossil
+056 | Ultra Ball
+057 | Looker Whistle
+058 | Rare Candy
+059 | Rescue Stretcher
+060 | Escape Board
+061 | Cynthia
+062 | Volkner
+063 | Looker
+064 | Sophocles
+065 | Super Boost Energy ◇
+066 | Unit Energy LPM
+070 | Cynthia
+071 | Volkner
+072 | Looker
+076 | Crushing Hammer
+077 | Escape Board
+078 | Unit Energy LPM
+
+@ SM5S
+053 | Potion
+054 | Pal Pad
+055 | Unidentified Fossil
+056 | Nest Ball
+057 | Pokémon Catcher
+058 | Missing Clover
+059 | Cyrus ◇
+060 | Gardenia
+062 | Mars
+063 | Lillie
+064 | Mt. Coronet
+065 | Double Colorless Energy
+066 | Unit Energy GRW
+070 | Gardenia
+072 | Mars
+076 | Peeking Red Card
+077 | Missing Clover
+078 | Unit Energy GRW
+
+@ SM5p
+038 | Aqua Patch
+039 | Enhanced Hammer
+040 | Super Scoop Up
+041 | Beast Ring
+042 | Metal Frying Pan
+043 | Choice Band
+044 | Ultra Recon Squad
+045 | Looker
+046 | Crasher Wake
+047 | Ultra Space
+048 | Beast Energy ◇
+049 | Unit Energy GRW
+050 | Unit Energy LPM
+055 | Ultra Recon Squad
+056 | Crasher Wake
+061 | Energy Recycler
+062 | Beast Ring
+063 | Metal Frying Pan
+
+@ SM6
+076 | Eneporter
+077 | Fossil Excavation Map
+078 | Unidentified Fossil
+079 | Ultra Ball
+080 | Rare Candy
+081 | Switch
+082 | Pokémon Catcher
+083 | Mysterious Treasure
+084 | Choice Band
+085 | Lady
+086 | Diantha
+087 | Judge
+088 | Hau
+089 | Lysandre ◇
+090 | Bonnie
+091 | Lillie
+092 | Lysandre Labs
+093 | Double Colorless Energy
+094 | Unit Energy FDY
+100 | Lady
+101 | Diantha
+102 | Bonnie
+108 | Eneporter
+109 | Mysterious Treasure
+110 | Unit Energy FDY
+
+@ SM6a
+043 | Aqua Patch
+044 | Switch Raft
+045 | Fiery Flint
+046 | Dragon Talon
+047 | Kiawe
+048 | Blaine's Last Stand
+049 | Zinnia
+050 | Lance ◇
+051 | Wela Volcano Park
+052 | Devoured Field
+053 | Brooklet Hill
+058 | Blaine's Last Stand
+059 | Zinnia
+064 | Switch Raft
+065 | Fiery Flint
+066 | Dragon Talon
+
+@ SM6b
+052 | Energy Recycle System
+053 | Energy Switch
+054 | Super Scoop Up
+055 | Rare Candy
+056 | Life Herb
+057 | Friend Ball
+058 | PokéNav
+059 | Switch
+060 | Lure Ball
+061 | Underground Expedition
+062 | TV Reporter
+063 | Apricorn Maker
+064 | Bill's Maintenance
+065 | Copycat
+066 | Rainbow Energy
+073 | Underground Expedition
+074 | TV Reporter
+075 | Apricorn Maker
+076 | Bill's Maintenance
+077 | Copycat
+084 | Life Herb
+085 | PokéNav
+086 | Rainbow Energy
+
+@ SM7
+079 | Last Chance Potion
+080 | Acro Bike
+081 | Ultra Ball
+082 | Rare Candy
+083 | Switch
+084 | Pokémon Catcher
+085 | Rainbow Brush
+086 | Choice Band
+087 | Hustle Belt
+088 | Steven's Resolve
+089 | Fisherman
+090 | Hau
+091 | Tate & Liza
+092 | Lillie
+093 | Lisia
+094 | Shrine of Punishment
+095 | Sky Pillar
+096 | Double Colorless Energy
+102 | Steven's Resolve
+103 | Tate & Liza
+104 | Lisia
+110 | Acro Bike
+111 | Rainbow Brush
+112 | Hustle Belt
+
+@ SM7a
+045 | Energy Switch
+046 | Electropower
+047 | Custom Catcher
+048 | Super Scoop Up
+049 | Ultra Ball
+050 | Switch
+051 | Pokémon Catcher
+052 | Mixed Herbs
+053 | Counter Gain
+054 | Choice Band
+055 | Kahili
+056 | Sightseer
+057 | Judge
+058 | Thunder Mountain ◇
+059 | Double Colorless Energy
+060 | Unit Energy GRW
+065 | Kahili
+066 | Judge
+071 | Electropower
+072 | Custom Catcher
+073 | Counter Gain
+
+@ SM7b
+042 | Net Ball
+043 | Adventure Bag
+044 | Spell Tag
+045 | Fairy Charm Psychic
+046 | Fairy Charm Fighting
+047 | Fairy Charm Dragon
+048 | Morty
+049 | Mina
+050 | Life Forest ◇
+055 | Morty
+056 | Mina
+061 | Net Ball
+062 | Adventure Bag
+063 | Spell Tag
+
+@ SM8
+077 | Wait and See Hammer
+078 | Ultra Ball
+079 | Rare Candy
+080 | Switch
+081 | Pokémon Catcher
+082 | Moomoo Milk
+083 | Lost Blender
+084 | Choice Band
+085 | Choice Helmet
+086 | Fairy Charm Grass
+087 | Whitney
+088 | Professor Elm's Lecture
+089 | Faba
+090 | Hau
+091 | Lillie
+092 | Lusamine ◇
+093 | Heat Factory ◇
+094 | Double Colorless Energy
+095 | Memory Energy
+101 | Whitney
+102 | Professor Elm's Lecture
+103 | Faba
+109 | Wait and See Hammer
+110 | Lost Blender
+111 | Choice Helmet
+
+@ SM8a
+046 | Electrocharger
+047 | Electropower
+048 | Dangerous Drill
+049 | Metal Goggles
+050 | Nanu
+051 | Jasmine
+052 | Black Market ◇
+057 | Nanu
+058 | Jasmine
+063 | Electrocharger
+064 | Dangerous Drill
+065 | Metal Goggles
+
+@ SM8b
+112 | Energy Loto
+113 | Energy Recycler
+114 | Counter Catcher
+115 | Beast Ring
+116 | Fiery Flint
+117 | Field Blower
+118 | Max Potion
+119 | Mysterious Treasure
+120 | Rescue Stretcher
+121 | Water Memory
+122 | Escape Board
+123 | Grass Memory
+124 | Metal Frying Pan
+125 | Wishful Baton
+126 | Fairy Charm UB
+127 | Bodybuilding Dumbbells
+128 | Acerola
+129 | Diantha
+130 | Guzma
+131 | Gladion
+132 | Cynthia
+133 | Volkner
+134 | Ingo & Emmet
+135 | Copycat
+136 | Lusamine
+137 | Morgan
+138 | Dana
+139 | Evelyn
+140 | Nita
+141 | Shrine of Punishment
+142 | Wela Volcano Park
+143 | Ultra Space
+144 | Mt. Coronet
+145 | Wondrous Labyrinth ◇
+146 | Counter Energy
+147 | Beast Energy ◇
+148 | Unit Energy GRW
+149 | Unit Energy LPM
+150 | Unit Energy FDY
+151 | Aether Foundation Employee
+152 | Guzma
+153 | Cynthia
+154 | Fisherman
+155 | Ingo & Emmet
+156 | Hiker
+157 | Morgan
+158 | Dana
+159 | Evelyn
+160 | Nita
+
+@ SM9
+077 | Escape Rope
+078 | Judge Whistle
+079 | Unidentified Fossil
+080 | Ultra Ball
+081 | Rare Candy
+082 | Pokémon Communication
+083 | Buff Padding
+084 | Erika's Hospitality
+085 | Judge
+086 | Cynthia
+087 | Brock's Grit
+088 | Sabrina's Suggestion
+089 | Bill's Analysis
+090 | Lavender Town
+091 | Viridian Forest
+092 | Aqua Patch
+093 | Field Blower
+094 | Choice Band
+095 | Volkner
+107 | Erika's Hospitality
+108 | Brock's Grit
+109 | Sabrina's Suggestion
+116 | Pokémon Communication
+117 | Judge Whistle
+118 | Brooklet Hill
+
+@ SM9a
+043 | Electromagnetic Radar
+044 | Surprise Box
+045 | Pokégear 3.0
+046 | Stealthy Hood
+047 | Fairy Charm Lightning
+048 | Fairy Charm Ability
+049 | Janine
+050 | Koga's Trap
+051 | Lt. Surge's Strategy
+052 | Electropower
+053 | Enhanced Hammer
+054 | Max Potion
+055 | Guzma
+062 | Janine
+063 | Koga's Trap
+068 | Electromagnetic Radar
+069 | Pokégear 3.0
+070 | Aether Paradise Conservation Area
+
+@ SM9b
+044 | Devolution Spray Z
+045 | Beast Bringer
+046 | Metal Core Barrier
+047 | Ultra Forest Kartenvoy
+049 | Molayne
+050 | Power Plant
+051 | Ultra Ball
+052 | Beast Ring
+053 | Metal Frying Pan
+054 | Acerola
+062 | Molayne
+067 | Beast Bringer
+068 | Metal Core Barrier
+069 | Mt. Coronet
+
+@ SV-P
+010 | Poké Ball
+011 | Switch
+012 | Nemona
+014 | Crushing Hammer
+015 | Nest Ball
+016 | Rare Candy
+017 | Switch
+018 | Exp. Share
+019 | Vitality Band
+020 | Jacq
+021 | Professor's Research
+022 | Professor's Research
+029 | Brassius
+030 | Arven
+037 | Basic Grass Energy
+038 | Basic Fire Energy
+039 | Basic Water Energy
+040 | Basic Lightning Energy
+041 | Basic Psychic Energy
+042 | Basic Fighting Energy
+043 | Basic Darkness Energy
+044 | Basic Metal Energy
+045 | Rare Candy
+046 | Nemona
+047 | Nemona
+056 | Atticus
+057 | Penny
+079 | Basic Grass Energy
+080 | Basic Fire Energy
+081 | Basic Water Energy
+082 | Basic Lightning Energy
+083 | Basic Psychic Energy
+084 | Basic Fighting Energy
+085 | Basic Darkness Energy
+086 | Basic Metal Energy
+095 | Moonlit Hill
+096 | Grusha
+100 | Basic Grass Energy
+101 | Basic Fire Energy
+102 | Basic Water Energy
+103 | Basic Lightning Energy
+104 | Basic Psychic Energy
+105 | Basic Fighting Energy
+106 | Basic Darkness Energy
+107 | Basic Metal Energy
+109 | Defiance Band
+110 | Celebration Fanfare
+117 | Raifort
+118 | Poppy
+125 | Nest Ball
+126 | Switch
+127 | Tyme
+128 | Rika
+130 | Raihan
+135 | Trainers' Mail
+136 | Battle Compressor
+137 | VS Seeker
+138 | Float Stone
+139 | Wally
+140 | Silent Lab
+141 | Sky Field
+142 | Double Dragon Energy
+143 | Energy Sticker
+144 | Grabber
+145 | Bravery Charm
+146 | Technical Machine: Evolution
+149 | Ogre's Mask
+150 | Buddy-Buddy Poffin
+153 | Nemona
+159 | Rare Candy
+160 | Roto-Stick
+161 | Iono
+167 | Super Rod
+168 | Professor's Research
+169 | Professor's Research
+170 | Billy & O'Nare
+171 | Carmine
+174 | Celebration Fanfare
+175 | Basic Grass Energy
+176 | Basic Fire Energy
+177 | Basic Water Energy
+178 | Basic Lightning Energy
+179 | Basic Psychic Energy
+180 | Basic Fighting Energy
+181 | Basic Darkness Energy
+182 | Basic Metal Energy
+188 | Boss's Orders
+189 | TM Machine
+190 | Jet Energy
+191 | Crispin
+202 | Basic Grass Energy
+203 | Basic Fire Energy
+204 | Basic Water Energy
+205 | Basic Lightning Energy
+206 | Basic Psychic Energy
+207 | Basic Fighting Energy
+208 | Basic Darkness Energy
+209 | Basic Metal Energy
+211 | Enhanced Hammer
+219 | Irida
+223 | Trainers' Mail
+224 | Computer Search
+225 | Battle Compressor
+226 | VS Seeker
+227 | Float Stone
+228 | Muscle Band
+229 | Pokémon Ranger
+230 | Silent Lab
+231 | Double Dragon Energy
+237 | Buddy-Buddy Poffin
+238 | Arven
+239 | Pokémon Center Lady
+240 | Drayton
+244 | Buddy-Buddy Poffin
+245 | Ultra Ball
+246 | Rare Candy
+247 | Pokégear 3.0
+248 | Switch
+249 | Black Belt's Training
+250 | Pokémon Center Lady
+251 | Lively Stadium
+252 | Nemona
+253 | Nemona
+266 | Night Stretcher
+267 | Team Rocket's Hypnotizer
+268 | Kieran
+269 | Iris's Fighting Spirit
+270 | Team Rocket's Giovanni
+272 | Energy Search
+273 | Potion
+274 | Crushing Hammer
+275 | Ultra Ball
+276 | Switch
+277 | Pokémon Catcher
+278 | Boss's Orders
+279 | Cheren
+280 | Basic Grass Energy
+281 | Basic Fire Energy
+282 | Basic Water Energy
+283 | Basic Lightning Energy
+284 | Basic Psychic Energy
+285 | Basic Fighting Energy
+286 | Basic Darkness Energy
+287 | Basic Metal Energy
+290 | Roxanne
+
+@ SV10
+087 | Team Rocket's Bother-Bot
+088 | Team Rocket's Great Ball
+089 | Team Rocket's Venture Bomb
+090 | Team Rocket's Transceiver
+091 | Team Rocket's Ariana
+092 | Team Rocket's Archer
+093 | Team Rocket's Giovanni
+094 | Team Rocket's Petrel
+095 | Team Rocket's Proton
+096 | Team Rocket's Watchtower
+097 | Team Rocket's Factory
+098 | Team Rocket's Energy
+119 | Team Rocket's Ariana
+120 | Team Rocket's Archer
+121 | Team Rocket's Giovanni
+122 | Team Rocket's Petrel
+123 | Team Rocket's Proton
+128 | Team Rocket's Ariana
+129 | Team Rocket's Giovanni
+132 | Jamming Tower
+
+@ SV11B
+079 | Energy Coin
+080 | Antique Cover Fossil
+081 | Pokégear 3.0
+082 | Air Balloon
+083 | N's Plan
+084 | Professor's Research
+085 | Fennel
+086 | Prism Energy
+165 | N's Plan
+166 | Fennel
+173 | N's Plan
+
+@ SV11W
+079 | Energy Retrieval
+080 | Tool Scrapper
+081 | Antique Plume Fossil
+082 | Brave Bangle
+083 | Harlequin
+084 | Cheren
+085 | Hilda
+086 | Ignition Energy
+165 | Harlequin
+166 | Hilda
+173 | Hilda
+
+@ SV1S
+069 | Pal Pad
+070 | Nest Ball
+071 | Rock Chestplate
+072 | Exp. Share
+073 | Defiance Band
+074 | Jacq
+075 | Team Star Grunt
+076 | Professor's Research
+077 | Penny
+078 | Beach Court
+097 | Jacq
+098 | Team Star Grunt
+099 | Professor's Research
+100 | Penny
+104 | Jacq
+105 | Penny
+107 | Nest Ball
+108 | Basic Fighting Energy
+
+@ SV1V
+069 | Electric Generator
+070 | Ultra Ball
+071 | Picnic Basket
+072 | Rare Candy
+073 | Rocky Helmet
+074 | Katy
+075 | Professor's Research
+076 | Arven
+077 | Miriam
+078 | Mesagoza
+097 | Katy
+098 | Professor's Research
+099 | Arven
+100 | Miriam
+104 | Arven
+105 | Miriam
+107 | Rare Candy
+108 | Basic Lightning Energy
+
+@ SV1a
+064 | Superior Energy Retrieval
+065 | Great Ball
+066 | Dendra
+067 | Clavell
+068 | Falkner
+069 | Boss's Orders
+070 | Artazon
+071 | Practice Studio
+072 | Jet Energy
+073 | Luminous Energy
+092 | Dendra
+093 | Clavell
+094 | Falkner
+095 | Boss's Orders
+099 | Dendra
+100 | Boss's Orders
+
+@ SV2D
+066 | Delivery Drone
+067 | Bravery Charm
+068 | Saguaro
+069 | Iono
+070 | Calamitous Wasteland
+071 | Therapeutic Energy
+090 | Saguaro
+091 | Iono
+095 | Saguaro
+096 | Iono
+098 | Superior Energy Retrieval
+099 | Basic Grass Energy
+
+@ SV2P
+066 | Super Rod
+067 | Fighting Au Lait
+068 | Grusha
+069 | Giacomo
+070 | Calamitous Snowy Mountain
+071 | Reversal Energy
+090 | Grusha
+091 | Giacomo
+095 | Grusha
+096 | Giacomo
+098 | Super Rod
+099 | Basic Water Energy
+
+@ SV2a
+152 | Energy Sticker
+153 | Grabber
+154 | Antique Helix Fossil
+155 | Antique Dome Fossil
+156 | Antique Old Amber
+157 | Protective Goggles
+158 | Big Air Balloon
+159 | Rigid Band
+160 | Leftovers
+161 | Erika's Invitation
+162 | Giovanni's Charisma
+163 | Daisy's Help
+164 | Bill's Transfer
+165 | Cycling Road
+196 | Erika's Invitation
+197 | Giovanni's Charisma
+198 | Daisy's Help
+199 | Bill's Transfer
+206 | Erika's Invitation
+207 | Giovanni's Charisma
+209 | Switch
+210 | Basic Psychic Energy
+
+@ SV3
+100 | Letter of Encouragement
+101 | Patrol Cap
+102 | Vengeful Punch
+103 | Geeta
+104 | Ortega
+105 | Poppy
+106 | Ryme
+107 | Town Store
+108 | Pokémon League Headquarters
+129 | Geeta
+130 | Ortega
+131 | Poppy
+132 | Ryme
+137 | Geeta
+138 | Poppy
+140 | Artazon
+141 | Basic Fire Energy
+
+@ SV3a
+053 | Rare Candy
+054 | Switch
+055 | Luxurious Cape
+056 | Technical Machine Turbo Energize
+057 | Technical Machine Blindside
+058 | Larry
+059 | Shauntal
+060 | Rika
+061 | Parasol Lady
+062 | Medical Energy
+081 | Larry
+082 | Shauntal
+083 | Rika
+084 | Parasol Lady
+088 | Rika
+089 | Parasol Lady
+091 | Beach Court
+092 | Reversal Energy
+
+@ SV4K
+059 | Snorlax Doll
+060 | Earthen Vessel
+061 | Ancient Booster Energy Capsule
+062 | Defiance Vest
+063 | Technical Machine: Devolution
+064 | Professor Sada's Vitality
+065 | Norman
+066 | Mela
+085 | Professor Sada's Vitality
+086 | Norman
+087 | Mela
+091 | Professor Sada's Vitality
+092 | Mela
+094 | Luxurious Cape
+095 | Basic Darkness Energy
+
+@ SV4M
+059 | Counter Catcher
+060 | Techno Radar
+061 | Cursed Duster
+062 | Future Booster Energy Capsule
+063 | Technical Machine: Evolution
+064 | Roark
+065 | Professor Turo's Scenario
+066 | Tulip
+085 | Roark
+086 | Professor Turo's Scenario
+087 | Tulip
+091 | Professor Turo's Scenario
+092 | Tulip
+094 | Counter Catcher
+095 | Basic Metal Energy
+
+@ SV4a
+156 | Electric Generator
+157 | Superior Energy Retrieval
+158 | Super Rod
+159 | Nest Ball
+160 | Nemona's Backpack
+161 | Ultra Ball
+162 | Letter of Encouragement
+163 | Rare Candy
+164 | Rock Chestplate
+165 | Big Air Balloon
+166 | Rigid Band
+167 | Leftovers
+168 | Defiance Band
+169 | Bravery Charm
+170 | Technical Machine: Crisis Punch
+171 | Geeta
+172 | Clavell
+173 | Giovanni's Charisma
+174 | Iono
+175 | Clive
+176 | Professor's Research
+177 | Professor's Research
+178 | Paldean Student
+179 | Paldean Student
+180 | Arven
+181 | Boss's Orders
+182 | Penny
+183 | Town Store
+184 | Beach Court
+185 | Artazon
+186 | Pokémon League Headquarters
+187 | Practice Studio
+188 | Therapeutic Energy
+189 | Reversal Energy
+190 | Luminous Energy
+342 | Judge
+343 | Nemona
+344 | Clive
+345 | Paldean Student
+346 | Paldean Student
+350 | Iono
+351 | Nemona
+352 | Clive
+353 | Arven
+354 | Penny
+
+@ SV5K
+061 | Boxed Order
+062 | Awakening Drum
+063 | Buddy-Buddy Poffin
+064 | Rescue Board
+065 | Ancient Booster Energy Capsule
+066 | Maximum Belt
+067 | Explorer's Guidance
+068 | Eri
+069 | Morty's Conviction
+070 | Perilous Jungle
+071 | Neo Upper Energy
+090 | Explorer's Guidance
+091 | Eri
+092 | Morty's Conviction
+096 | Eri
+097 | Morty's Conviction
+
+@ SV5M
+061 | Hand Trimmer
+062 | Prime Catcher
+063 | Reboot Pod
+064 | Hero's Cape
+065 | Future Booster Energy Capsule
+066 | Heavy Baton
+067 | Ciphermaniac's Codebreaking
+068 | Salvatore
+069 | Bianca's Devotion
+070 | Full Metal Lab
+071 | Mist Energy
+090 | Ciphermaniac's Codebreaking
+091 | Salvatore
+092 | Bianca's Devotion
+096 | Salvatore
+097 | Bianca's Devotion
+
+@ SV5a
+053 | Unfair Stamp
+054 | Enhanced Hammer
+055 | Hyper Aroma
+056 | Switch
+057 | Pokémon Catcher
+058 | Love Ball
+059 | Survival Brace
+060 | Lucky Helmet
+061 | Caretaker
+062 | Lucian
+063 | Perrin
+064 | Lana's Aid
+065 | Community Center
+066 | Boomerang Energy
+085 | Caretaker
+086 | Lucian
+087 | Perrin
+088 | Lana's Aid
+092 | Perrin
+093 | Lana's Aid
+095 | Rescue Board
+096 | Luminous Energy
+
+@ SV6
+090 | Ogre's Mask
+091 | Accompanying Flute
+092 | Secret Box
+093 | Scoop Up Cyclone
+094 | Bug Catching Set
+095 | Handheld Fan
+096 | Kieran
+097 | Carmine
+098 | Hassel
+099 | Festival Grounds
+100 | Jamming Tower
+101 | Legacy Energy
+122 | Kieran
+123 | Carmine
+124 | Hassel
+129 | Kieran
+130 | Carmine
+132 | Enhanced Hammer
+133 | Buddy-Buddy Poffin
+
+@ SV6a
+054 | Dangerous Laser
+055 | Poké Vital A
+056 | Night Stretcher
+057 | Binding Mochi
+058 | Powerglass
+059 | Colress's Tenacity
+060 | Janine's Secret Art
+061 | Cassiopeia
+062 | Xerosic's Machinations
+063 | Neutralization Zone
+064 | Academy at Night
+083 | Colress's Tenacity
+084 | Janine's Secret Art
+085 | Cassiopeia
+086 | Xerosic's Machinations
+091 | Cassiopeia
+093 | Earthen Vessel
+094 | Powerglass
+
+@ SV7
+089 | Glass Trumpet
+090 | Antique Root Fossil
+091 | Antique Cover Fossil
+092 | Payapa Berry
+093 | Occa Berry
+094 | Sparkling Crystal
+095 | Gravity Gemstone
+096 | Deluxe Bomb
+097 | Crispin
+098 | Lacey
+099 | Kofu
+100 | Briar
+101 | Grand Tree
+102 | Area Zero Underdepths
+123 | Crispin
+124 | Lacey
+125 | Kofu
+126 | Briar
+131 | Lacey
+132 | Briar
+134 | Bravery Charm
+135 | Area Zero Underdepths
+
+@ SV7a
+011 | Black Kyurem ex |  | 646
+052 | Energy Search PRO
+053 | Call Bell
+054 | Dusk Ball
+055 | Meddling Memo
+056 | Megaton Blower
+057 | Dragon Elixir
+058 | Passho Berry
+059 | Counter Gain
+060 | Drayton
+061 | Surfer
+062 | Drasna
+063 | Lisia's Appeal
+064 | Enriching Energy
+077 | Black Kyurem ex |  | 646
+083 | Drayton
+084 | Surfer
+085 | Drasna
+086 | Lisia's Appeal
+090 | Drayton
+091 | Lisia's Appeal
+093 | Counter Gain
+094 | Jet Energy
+
+@ SV8
+094 | Deduction Kit
+095 | Scramble Switch
+096 | Chill Teaser Toy
+097 | Miracle Headset
+098 | Amulet of Hope
+099 | Colbur Berry
+100 | Babiri Berry
+101 | Technical Machine: Fluorite
+102 | Cyrano
+103 | Clemont's Quick Wit
+104 | Jasmine's Gaze
+105 | Lively Stadium
+106 | Gravity Mountain
+127 | Cyrano
+128 | Clemont's Quick Wit
+129 | Jasmine's Gaze
+134 | Clemont's Quick Wit
+135 | Jasmine's Gaze
+137 | Night Stretcher
+138 | Gravity Mountain
+
+@ SV8a
+137 | Ogre's Mask
+138 | Enhanced Hammer
+139 | Counter Catcher
+140 | Glass Trumpet
+141 | Superior Energy Retrieval
+142 | Max Rod
+143 | Earthen Vessel
+144 | Techno Radar
+145 | Tera Orb
+146 | Treasure Tracker
+147 | Buddy-Buddy Poffin
+148 | Prime Catcher
+149 | Scoop Up Cyclone
+150 | Bug Catching Set
+151 | Night Stretcher
+152 | Sparkling Crystal
+153 | Rescue Board
+154 | Binding Mochi
+155 | Luxurious Cape
+156 | Haban Berry
+157 | Ancient Booster Energy Capsule
+158 | Future Booster Energy Capsule
+159 | Maximum Belt
+160 | Technical Machine: Evolution
+161 | Technical Machine: Devolution
+162 | Larry's Skill
+163 | Crispin
+164 | Colress's Tenacity
+165 | Ciphermaniac's Codebreaking
+166 | Janine's Secret Art
+167 | Professor Sada's Vitality
+168 | Lana's Aid
+169 | Kieran
+170 | Carmine
+171 | Lacey
+172 | Explorer's Guidance
+173 | Amarys
+174 | Friends in Paldea
+175 | Professor Turo's Scenario
+176 | Briar
+177 | Bianca's Devotion
+178 | Morty's Conviction
+179 | Mela
+180 | Festival Grounds
+181 | Jamming Tower
+182 | Area Zero Underdepths
+183 | Moonlit Hill
+184 | Neutralization Zone
+185 | Jet Energy
+186 | Mist Energy
+187 | Legacy Energy
+188 | Larry's Skill
+189 | Ortega
+190 | Brassius
+191 | Atticus
+192 | Atticus
+193 | Tyme
+194 | Amarys
+195 | Friends in Paldea
+196 | Giacomo
+197 | Eri
+198 | Mela
+199 | Raifort
+227 | Crispin
+228 | Janine's Secret Art
+229 | Drayton
+230 | Kieran
+231 | Lacey
+232 | Amarys
+
+@ SV9
+088 | Super Potion
+089 | N's PP Up
+090 | Redeemable Ticket
+091 | Hop's Bag
+092 | Hop's Choice Band
+093 | Lillie's Pearl
+094 | Iris's Fighting Spirit
+095 | Ruffian
+096 | Brock's Scouting
+097 | N's Castle
+098 | Levincia
+099 | Postwick
+100 | Spiky Energy
+121 | Iris's Fighting Spirit
+122 | Ruffian
+123 | Brock's Scouting
+132 | Spiky Energy
+
+@ SV9a
+056 | Sacred Ash
+057 | Arven's Sandwich
+058 | Switch
+059 | Pokémon Catcher
+060 | Cynthia's Power Weight
+061 | Emcee's Hype
+062 | Judge
+063 | Ethan's Adventure
+082 | Emcee's Hype
+083 | Judge
+084 | Ethan's Adventure
+089 | Ethan's Adventure
+092 | Levincia
+
+@ SVK
+013 | Counter Catcher
+014 | Capturing Aroma
+015 | Super Rod
+016 | Dark Patch
+017 | Earthen Vessel
+018 | Buddy-Buddy Poffin
+019 | Nest Ball
+020 | Ultra Ball
+021 | Rare Candy
+022 | Switch
+023 | Bug Catching Set
+024 | Lost Vacuum
+025 | Rescue Board
+026 | Forest Seal Stone
+027 | Bravery Charm
+028 | Technical Machine: Evolution
+029 | Technical Machine: Devolution
+030 | Crispin
+031 | Colress's Experiment
+032 | Lana's Aid
+033 | Kieran
+034 | Iono
+035 | Professor's Research
+036 | Professor's Research
+037 | Professor Turo's Scenario
+038 | Arven
+039 | Boss's Orders
+040 | Town Store
+041 | Artazon
+042 | Jet Energy
+043 | Double Turbo Energy
+044 | Luminous Energy
+
+@ SVLN
+011 | Super Rod
+012 | Tera Orb
+013 | Nest Ball
+014 | Ultra Ball
+015 | Precious Trolley
+016 | Pokégear 3.0
+017 | Switch
+018 | Crispin
+019 | Iono
+020 | Nemona
+021 | Professor's Research
+022 | Boss's Orders
+
+@ SVLS
+011 | Super Rod
+012 | Tera Orb
+013 | Nest Ball
+014 | Brilliant Blender
+015 | Ultra Ball
+016 | Pokégear 3.0
+017 | Switch
+018 | Crispin
+019 | Iono
+020 | Nemona
+021 | Professor's Research
+022 | Boss's Orders
+
+@ VS1
+103 | Falkner's Technical Machine 01 | ハヤトのワザマシン01
+104 | Falkner's Technical Machine 02 | ハヤトのワザマシン02
+105 | Bugsy's Technical Machine 01 | ツクシのワザマシン01
+106 | Bugsy's Technical Machine 02 | ツクシのワザマシン02
+107 | Whitney's Technical Machine 01 | アカネのワザマシン01
+108 | Whitney's Technical Machine 02 | アカネのワザマシン02
+109 | Morty's Technical Machine 01 | マツバのワザマシン01
+110 | Morty's Technical Machine 02 | マツバのワザマシン02
+111 | Jasmine's Technical Machine 01 | ミカンのワザマシン01
+112 | Jasmine's Technical Machine 02 | ミカンのワザマシン02
+113 | Chuck's Technical Machine 01 | シジマのワザマシン01
+114 | Chuck's Technical Machine 02 | シジマのワザマシン02
+115 | Pryce's Technical Machine 01 | ヤナギのワザマシン01
+116 | Pryce's Technical Machine 02 | ヤナギのワザマシン02
+117 | Clair's Technical Machine 01 | イブキのワザマシン01
+118 | Clair's Technical Machine 02 | イブキのワザマシン02
+119 | Janine's Technical Machine 01 | アンズのワザマシン01
+120 | Janine's Technical Machine 02 | アンズのワザマシン02
+121 | Will's Technical Machine 01 | イツキのワザマシン01
+122 | Will's Technical Machine 02 | イツキのワザマシン02
+123 | Bruno's Technical Machine 01 | シバのワザマシン01
+124 | Bruno's Technical Machine 02 | シバのワザマシン02
+125 | Karen's Technical Machine 01 | カリンのワザマシン01
+126 | Karen's Technical Machine 02 | カリンのワザマシン02
+127 | Rocket's Technical Machine 01 | R団のワザマシン01
+128 | Lance's Technical Machine 01 | ワタルのワザマシン01
+129 | Lance's Technical Machine 02 | ワタルのワザマシン02
+130 | Potion | きずぐすり
+131 | Moo-Moo Milk | モーモーミルク
+132 | Full Heal | なんでもなおし
+133 | Pokémon Reversal | ポケモンリバース
+134 | Switch | ポケモンいれかえ
+135 | Warp Point
+136 | Super Scoop Up | スーパーポケモン回収
+137 | Energy Flow | エネルギーサーキュレート
+138 | Energy Charge | エネルギーチャージ
+139 | Energy Ark
+140 | Energy Restore | エネルギー再生
+141 | Master Ball
+143 | Metal Energy | 鋼エネルギー
+144 | Darkness Energy | 悪エネルギー
+151 | Rainbow Energy
+
+@ CP1
+023 | Team Aqua's Great Ball
+024 | Team Magma's Great Ball
+025 | Aqua Diffuser
+026 | Magma Pointer
+027 | Team Aqua Admin
+028 | Team Aqua Grunt
+029 | Team Magma Admin
+030 | Team Magma Grunt
+031 | Team Aqua's Secret Base
+032 | Team Magma's Secret Base
+033 | Double Aqua Energy
+034 | Double Magma Energy
+
+@ E1
+049 | Professor Elm's Training Method | ウツギはかせの育てかた
+050 | Energy Restore | エネルギー再生
+051 | Energy Charge | エネルギーチャージ
+052 | Energy Removal | エネルギーリムーブ
+053 | Professor Oak's Research | none
+054 | Mary's Impulse | クルミのきまぐれ
+055 | Super Scoop Up | スーパーポケモン回収
+056 | Strength Charm | ちからのかけら
+057 | Dual Ball
+058 | Pokémon Nurse
+059 | Pokémon Reversal | ポケモンリバース
+060 | Bill's Maintenance | マサキのメンテナンス
+061 | Master Ball
+062 | Multi Technical Machine 01 | マルチワザマシン01
+063 | Copycat | モノマネむすめ
+064 | Warp Point
+
+@ E2
+075 | Weakness Guard | ウィークカバー
+076 | Super Energy Removal 2 | 超エネルギーリムーブ
+077 | Seer | サイキッカー
+078 | Pokémon Fan Club | ポケモン大好きクラブ
+079 | Town Volunteers
+080 | Grass Cube 01
+081 | Fire Cube 01 | ファイヤーキューブ01
+082 | Water Cube 01
+083 | Lightning Cube 01
+084 | Psychic Cube 01
+085 | Fighting Cube 01 | ファイティングキューブ01
+086 | Darkness Cube 01 | ダークネスキューブ01
+087 | Metal Cube 01 | メタルキューブ01
+088 | Pokémon Park
+089 | Power Plant | 無人変電所
+090 | Darkness Energy | 悪エネルギー
+091 | Metal Energy | 鋼エネルギー
+092 | Rainbow Energy
+
+@ E3
+076 | Energy Switch | エネルギーつけかえ
+077 | Traveling Salesman | 行商人
+078 | Juggler
+079 | Forest Guardian | 森の番人
+080 | Memory Berry | 思い出のみ
+081 | Healing Berry | かいふくのみ
+082 | Time Shard | ときのかけら
+083 | Undersea Ruins
+084 | Apricorn Forest | ぼんぐりの森
+085 | Crystal Energy
+086 | Boost Energy | ブーストエネルギー
+087 | Warp Energy
+
+@ E4
+070 | Buried Fossil | ちていのかせき
+077 | Hyper Potion | すごいきずぐすり
+078 | Desert Shaman
+079 | Oracle | 預言者
+080 | Underground Expedition | 地底探険隊
+081 | Crystal Shard | 水晶のかけら
+082 | Star Piece | ほしのかけら
+083 | Mystery Plate α | ミステリープレートα
+084 | Mystery Plate β | ミステリープレートβ
+085 | Mystery Plate γ | ミステリープレートγ
+086 | Mystery Plate δ | ミステリープレートδ
+087 | Underground Lake | 地底湖
+088 | Mirage Stadium
+
+@ E5
+075 | Fast Ball | スピードボール
+076 | Friend Ball | フレンドボール
+077 | Lure Ball
+078 | Relic Hunter | 遺跡ハンター
+079 | Fisherman | 釣り人
+080 | Apricorn Maker | ぼんぐり職人
+081 | Miracle Sphere α | ミラクルスフィアα
+082 | Miracle Sphere β | ミラクルスフィアβ
+083 | Miracle Sphere γ | ミラクルスフィアγ
+084 | Ancient Ruins | 古代遺跡
+085 | Mystery Zone
+086 | Cyclone Energy
+087 | Bounce Energy | バウンスエネルギー
+088 | Retro Energy | レトロエネルギー
+
+@ neo1
+073 | Berry | きのみ
+074 | Super Rod | すごいつりざお
+075 | Double Gust | ポケモンぎゃくしめい
+076 | Pokémon March
+077 | Moo-Moo Milk | none
+078 | Professor Elm | ウツギはかせ
+079 | Gold Berry | おうごんのみ
+080 | Card-Flip Game | none
+081 | Miracle Berry | きせきのみ
+082 | New Pokédex | 新ポケモン図鑑
+083 | Super Scoop Up | スーパーポケモン回収
+084 | Bill's Teleporter | マサキの転送装置
+085 | Sprout Tower | マダツボミのとう
+086 | Ecogym | エコロジム
+087 | Energy Charge | エネルギーチャージ
+088 | Focus Band | きあいのハチマキ
+089 | Mary | クルミ
+090 | Arcade Game | none
+091 | Time Capsule
+092 | Super Energy Retrieval | 超エネルギー回収
+093 | PokéGear | ポケモンギア
+094 | Darkness Energy | 悪エネルギー
+095 | Metal Energy | none
+096 | Recycle Energy | リサイクルエネルギー
+
+@ neo2
+053 | Energy Ark
+055 | Fossil Egg | たまごの化石
+056 | Hyper Devolution Spray | 退化スプレーHYPER
+
+@ neo3
+053 | Old Rod | ボロのつりざお
+054 | Healing Field | いやしの野原
+055 | Balloon Berry | ふうせんのみ
+056 | Pokémon Breeder Fields | none
+057 | Rocket's Hideout | ロケット団のアジト
+
+@ neo4
+099 | Heal Powder | ばんのうごな
+100 | Mail from Bill | マサキのメール
+101 | Energy Stadium
+102 | Energy Amplifier | エネルギー増幅装置
+103 | Counterattack Claws | はんげきのツメ
+104 | Magnifier | ピントレンズ
+105 | Pokémon Personality Test | ポケモン性格判定
+106 | Lucky Stadium | none
+107 | Team Rocket's Evil Deeds | ロケット団の暗躍
+108 | Thought Wave Machine | 怪電波マシーン
+109 | EXP.ALL | 学習装置
+110 | Broken Ground Gym | でこぼこジム
+111 | Impostor Professor Oak's Invention | にせオーキドの発明
+112 | Radio Tower | none
+113 | Miracle Energy | none
+
+@ web1
+015 | Bill's Teleporter | マサキの転送装置
+016 | New Pokédex | 新ポケモン図鑑
+030 | Max Revive | 元気のかたまり
+031 | Hyper Devolution Spray | 退化スプレーHYPER
+032 | Pokémon Retransfer | none
+040 | Rocket's Sneak Attack | ロケット団のおねーさん

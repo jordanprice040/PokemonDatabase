@@ -1,5 +1,5 @@
 """Reads the official cards: tcg.txt, one entry for every known version (see data/build_tcg.py), and tcg_more.txt, cards missing there.
-tcg_checked.txt says which English cards a second project lists the same way."""
+tcg_checked.txt says which English cards a second project lists the same way, tcg_ja_names.txt gives Japanese cards their English names."""
 from __future__ import annotations
 import re
 from pathlib import Path
@@ -15,6 +15,7 @@ SEREBII = "The name and number come from a list on Serebii.net, which doesn't sa
 BULBAPEDIA = "The name and place in the set come from a list on Bulbapedia, which doesn't say which versions exist. Small symbols after a name (G, GL, EX) may be missing. "
 POKEWIKI = "The name and place in the set come from a list on PokéWiki, in German, which doesn't say which versions exist. "
 MISNAMED = " The Japanese name in this list looks machine translated, so it may differ from the card."
+ENGLISH = " The English name comes from CardCorpus (CC BY 4.0)."
 SECOND = "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/{}.json"
 # TCGdex's Japanese names for these sets are machine translations (Weezing became "pee"), so a Pokémon is named from its Pokédex number and the words around it from this list.
 TRANSLATED = re.compile(r"neo\d|E\d|VS1|web1|PCG\d")
@@ -69,6 +70,11 @@ def load(path: Path) -> list[Collectible]:
         for l in second.read_text(encoding="utf-8").splitlines():
             if l[:1] == "=": k, there, nos = l[2:].split(" | "); printed[k] = (SECOND.format(there), dict(x.split() for x in nos.split(", ")))
             elif l[:1] not in ("", "#"): k, there, but = (x.strip() for x in (l + " | ").split("|")[:3]); checked[k] = (SECOND.format(there), set(but.split()))
+    english: dict[tuple[str, str], list[str]] = {}; named = path.with_name("tcg_ja_names.txt")
+    if path.name == "tcg.txt" and named.exists():
+        for l in named.read_text(encoding="utf-8").splitlines():
+            if l[:1] == "@": k = l[2:]
+            elif l[:1] not in ("", "#"): num, *rest = (x.strip() for x in (l + " | | ").split("|")[:4]); english[k, num] = rest
     for l in _lines(path):
         if l[0] == "@":
             lang, sid, name, year, count, folder = l[2:].split(" | "); src = folder if folder.startswith("https:") else REPO + folder; made = {}
@@ -80,8 +86,11 @@ def load(path: Path) -> list[Collectible]:
             note = (NOTE if src.startswith(REPO) else SEREBII if "serebii" in src else BULBAPEDIA if "bulbagarden" in src else POKEWIKI if "pokewiki" in src else "Which versions exist isn't listed. ") + ("The number in this list is a place in the set and isn't printed on the card." if plain else "The card prints the number of the older card it copies, not its place in this set." if sid in printed else "")
             continue
         num, name, dex, codes = (x.strip() for x in l.split("|")); trainer = TRAINER.get(name) if lang == "ja" else None; who = [EN[int(d) - 1] for d in dex.split(",") if d and 0 < int(d) <= len(EN)] or characters(trainer or name)
+        en, ja, species = english.get((sid, num), ("", "", "")) if lang == "ja" and not who else ("", "", "")      # finder/names.py can't read the Japanese name, so a second list gives the English one
+        if species: who = [EN[int(d) - 1] for d in species.split(",")]
         ok = bool(also) and re.sub(r"^([A-Za-z]*)0+(?=\d)", r"\1", num).upper() not in but
         shown = f"{trainer} ({name})" if trainer else _named(name, who) if odd else name if lang == "en" or not who or name.isascii() or not re.search(r"[ぁ-ヿ一-鿿]", name) else f"{' & '.join(who)} ({name})"; no = num + of if num.isdigit() else num
+        if en: shown = en if ja == "none" else f"{en} ({ja or name})"
         if sid in printed: no = printed[sid][1][num]
         facts = dict(base)
         if who: facts["character"] = fact(" & ".join(who), ok)
@@ -89,5 +98,50 @@ def load(path: Path) -> list[Collectible]:
         stem = f"tcg-{lang}-{sid}-{num}".lower()
         for code in codes.split(", "):
             f, words = _version(code) if code else ({}, ""); iid = re.sub(r"[^a-z0-9!?]+", "-", f"{stem}-{code}".lower()).strip("-")
-            out.append(Collectible(iid, f"{shown}{'' if plain else ' ' + no}, {label}" + (f" ({words})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=(note + (MISNAMED if odd and not who and shown == name else "")).replace("  ", " ").strip()))
+            out.append(Collectible(iid, f"{shown}{'' if plain else ' ' + no}, {label}" + (f" ({words})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=(note + (ENGLISH if en else MISNAMED if odd and not who and shown == name else "")).replace("  ", " ").strip()))
+    return out
+
+
+CORPUS = "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/japanese/{}.json"
+FOIL = (("first edition ", "", "1st edition"), ("no rarity ", "", "no rarity symbol"), ("unlimited ", "", "unlimited"), ("non holo", "not holo", ""), ("mirror holo", "mirror holo", ""), ("mirage holo", "mirage holo", ""), ("reverse cosmos holo", "reverse holo, cosmos pattern", ""), ("reverse holo", "reverse holo", ""),
+        ("cosmos holo", "holo, cosmos pattern", ""), ("speckle holo", "holo, speckle pattern", ""), ("holo", "holo", ""), ("glossy", "glossy", ""))
+
+ODD = {"nintedo error": '"Nintedo" error', "tane text print": "たね spelled out", "ken sugimori illustrator error": "Ken Sugimori credited by mistake"}
+
+
+def _corpus_version(code: str) -> dict[str, str]:
+    """non-holo-battle-festa-2013-stamp -> its facts. "plain" says nothing about the finish, so it stays unknown."""
+    w = code.replace("-", " "); f: dict[str, str] = {}; printing = []
+    for start, finish, print_ in FOIL:
+        if (w + " ").startswith(start + ("" if start.endswith(" ") else " ")):
+            w = w[len(start):].strip()
+            if finish and "finish" not in f: f["finish"] = finish
+            if print_: printing.append(print_)
+    if w.endswith("jumbo"): f["size"] = "jumbo"; w = w[:-5].strip()
+    if w.endswith((" stamp", " logo")): f["marks"] = re.sub(r"\d(Nd|Rd|St|Th)\b", lambda m: m[0].lower(), w[:-5].title()).replace("Pokemon", "Pokémon").replace("Pokekyun", "PokéKyun").replace("Corocoro", "CoroCoro").replace("Xy Z", "XY&Z").replace("Champion ", "Champion, ").replace(" Place ", " place, ") + w[-5:]
+    elif w and w != "plain": printing.append(ODD.get(w, w))
+    if printing: f["printing"] = ", ".join(printing)
+    return f
+
+
+def cardcorpus(path: Path) -> list[Collectible]:
+    """Japanese promos and special cards from CardCorpus (see data/build_cardcorpus.py)."""
+    out, made, seconds = [], {}, []
+    for l in path.read_text(encoding="utf-8").splitlines():
+        if not l or l[0] == "#": continue
+        if l[0] == "@":
+            sid, label, name = l[2:].split(" | "); src = CORPUS.format(name); made, seconds = {}, []
+            base = {k: Fact(v, "documented", src) for k, v in (("product", "Pokémon Trading Card Game"), ("set_name", label), ("language", "Japanese"))}; continue
+        if l[0] == "&":
+            url, nos = l[2:].split(" | "); seconds.append((url, None if nos == "all" else {i for p in nos.split(", ") for a, _, b in [p.partition("-")] for i in range(int(a), int(b or a) + 1)})); continue
+        cid, no, ja, en, dex, year, code, where, which, says, lang, dexno = [x.strip() for x in (l + "|" * 11).split("|")][:12]
+        n = int(m[0]) if (m := re.match(r"\d+", no)) else None; also = tuple(u for u, nos in seconds if nos is None or n in nos)
+        def fact(v, also=()): return made.get((v, also)) or made.setdefault((v, also), Fact(v, "documented", src, list(also)))
+        who = [EN[int(d) - 1] for d in dex.split(",") if d and 0 < int(d) <= len(EN)] or characters(en); f = _corpus_version(code); facts = dict(base) | ({"year": fact(year)} if year else {})
+        if lang: facts["language"] = fact(lang)
+        if who: facts["character"] = fact(" & ".join(dict.fromkeys(who)), also)
+        if not dexno: facts["card_number"] = fact(no or "none printed", also if no else ())
+        given = where.split("; ")[0]; words = [x for x in ("" if no else given, lang, which, "" if no else year, *f.values()) if x]
+        note = f"Card facts from CardCorpus (CC BY 4.0). {says + ' ' if says else 'Given out: ' + where + '. ' if where else ''}{'' if no else 'Its only number is the Pokédex one. ' if dexno else 'The card prints no number of its own. '}"
+        out.append(Collectible(re.sub(r"[^a-z0-9]+", "-", f"tcg-ja-{sid}-{cid}".lower()).strip("-"), f"{en}{f' ({ja})' if ja else ''}{' ' + no if no else ''}, {label}" + (f" ({', '.join(words)})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=note.strip()))
     return out
