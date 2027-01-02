@@ -62,9 +62,11 @@ class Engine:
             for face, p in c.images.items(): self.refs[c.id, face] = V.make_ref(root / p, c.layout, face)
 
     def _move(self, a, b, face):
-        """What lays b's picture on a's. Pictures of two versions are rarely cropped at the same place."""
+        """What lays b's picture on a's. Pictures of two versions are rarely cropped at the same place.
+
+        Measured from the same side every time, whichever is asked for first, so no photo or earlier search can change a later answer."""
         if a == b: return None
-        if (a, b, face) not in self._moves: T = V.onto(self.refs[a, face], self.refs[b, face]); self._moves[a, b, face] = T; self._moves[b, a, face] = None if T is None else np.linalg.inv(T)
+        if (a, b, face) not in self._moves: x, y = sorted((a, b)); T = V.onto(self.refs[x, face], self.refs[y, face]); self._moves[x, y, face] = T; self._moves[y, x, face] = None if T is None else np.linalg.inv(T)
         return self._moves[a, b, face]
 
     # ---- what each photo shows -------------------------------------------------
@@ -115,6 +117,15 @@ class Engine:
         if (a.id, b.id) not in memo: memo[a.id, b.id] = self._measure(view, a, b)
         return memo[a.id, b.id]
 
+    def _regions(self, view, a, b, foil):
+        """What each part of the photo says, on a's picture, and the fields where that is no close call."""
+        face = view["face"]; got: dict[str, set] = {}; firm = set()
+        for r, v in V.compare(view["regs"][a.id], self.refs[a.id, face], V.moved(self.refs[b.id, face], self._move(a.id, b.id, face)), a.layout, face, view["blur"], skip=("art",) if foil else ()).items():
+            if r not in REGION_FIELD: continue
+            got.setdefault(REGION_FIELD[r], set()).add(v["vote"])
+            if v["vote"] in "ab" and not FIRM < v["t"] < 1 - FIRM: firm.add(REGION_FIELD[r])
+        return {f: "unclear" if {"a", "b"} <= x else next(k for k in ("a", "b", "neither", "unclear", "not_visible") if k in x) for f, x in got.items()}, firm
+
     def _measure(self, view, a, b):
         face = view["face"]
         if (a.id, face) not in self.refs or (b.id, face) not in self.refs or a.id not in view["regs"]: return {}
@@ -125,13 +136,13 @@ class Engine:
             if out in ("a", "b"): view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set()).add("back")
             return {"back": "neither" if out not in ("a", "b", "unclear") else out}
         foil = shines(a) or shines(b)
-        res = V.compare(view["regs"][a.id], self.refs[a.id, face], V.moved(self.refs[b.id, face], self._move(a.id, b.id, face)), a.layout, face, view["blur"], skip=("art",) if foil else ())
-        got: dict[str, set] = {}; firm = view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set())
-        for r, v in res.items():
-            if r not in REGION_FIELD: continue
-            got.setdefault(REGION_FIELD[r], set()).add(v["vote"])
-            if v["vote"] in "ab" and not FIRM < v["t"] < 1 - FIRM: firm.add(REGION_FIELD[r])
-        out = {f: "unclear" if {"a", "b"} <= x else next(k for k in ("a", "b", "neither", "unclear", "not_visible") if k in x) for f, x in got.items()}
+        out, sure = self._regions(view, a, b, foil); firm = view.setdefault("firm", {}).setdefault(frozenset((a.id, b.id)), set())
+        if self._move(a.id, b.id, face) is not None and b.id in view["regs"]:       # moving a picture blurs it a little, which can tip a close call. So look from the other side too, and where the two disagree keep the more careful answer
+            back, sure_ = self._regions(view, b, a, foil); back = {f: {"a": "b", "b": "a"}.get(x, x) for f, x in back.items()}; sure &= sure_
+            for f in out.keys() | back.keys():
+                x, y = out.get(f), back.get(f)
+                if x != y: out[f] = "neither" if "neither" in (x, y) and a.get(f) == b.get(f) else "unclear" if x and y or (x or y) in ("a", "b") else x or y
+        firm |= sure
         if face == "front" and a.get("finish") and b.get("finish") and a.get("finish") != b.get("finish"):
             out["finish"] = "unclear"       # a check tuned on drawn foil called real square-prism foil cracked ice, so none is used
         f = next((f for f in ("printing", "marks") if a.get(f) and b.get(f) and a.get(f) != b.get(f) and f not in out), None) if foil and face == "front" and view["blur"] < 3 else None
