@@ -118,6 +118,6 @@ def load_all(data: str | Path) -> list[Collectible]:
     """The entries with their own page of facts, then the checklists, then the official cards."""
     from .checklists import load
     from .tcg import cardcorpus, load as cards
-    out = load_catalog(Path(data) / "catalog.json") + [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(Path(data) / f"{n}.txt")] + [c for n in ("tcg", "tcg_more") for c in cards(Path(data) / f"{n}.txt")] + cardcorpus(Path(data) / "cardcorpus.txt")
+    out = load_catalog(Path(data) / "catalog.json") + [c for n in ("checklists", "daiichi", "arcade", "toys") for c in load(Path(data) / f"{n}.txt")] + [c for n in ("tcg", "tcg_more") for c in cards(Path(data) / f"{n}.txt")] + [c for n in ("cardcorpus", "cardcorpus_en", "cardcorpus_more") for c in cardcorpus(Path(data) / f"{n}.txt")]
     if len({c.id for c in out}) != len(out): raise ValueError("duplicate catalogue ids")
     return out

@@ -37,6 +37,10 @@ def _named(name: str, who: list[str]) -> str:
     return " ".join(x for x in (owner, kind, " & ".join(who), *after) if x)
 
 
+# Players whose signature is printed on the gray bordered cards of the World Championships decks. TCGdex lists the signatures as stamps.
+SIGNED = {re.sub(r"[^a-z]+", " ", n.lower()): n for n in """Akira Miyazaki, Chase Moloney, Chris Fulop, Christopher Kan, Curran Hill, David Cohen, Dylan Lefavour, Gabriel Fernandez, Gustavo Wada, Hiroki Yano, Igor Costa, Jason Klaczynski, Jason Martinez, Jeremy Maron, Jeremy Scharff-Kim, Jesse Parker, Jimmy Ballard, Jose Cruz Galindo-Resendiz, Jun Hasebe, Kevin Nguyen, Liao Fu Guan, Michael Gonzalez, Michael Pramawat, Miska Saari, Mychael Bryan, Paul Atanassov, Reed Weichler, Ross Cawthon, Sakuya Ota, Shao Tong Yen, Shuto Itagaki, Stephen Silvestro, Takashi Yoneda, Tom Roos, Tristan Robinson, Tsubasa Nakamura, Tsuguyoshi Yamato, Yuka Furusawa, Yuta Komatsuda, Zachary Bokhari""".split(", ")}
+
+
 def _version(code: str) -> tuple[dict[str, str], str]:
     """holo+shadowless+stamp:1st-edition -> its facts, and the words for the title."""
     f: dict[str, str] = {}; printing, marks = [], []
@@ -46,7 +50,7 @@ def _version(code: str) -> tuple[dict[str, str], str]:
         elif kind == "foil": f["finish"] = f"{f['finish']}, {x} pattern"
         elif w == "jumbo": f["size"] = "jumbo"
         elif w == "stamp:1st-edition": printing.append("1st edition")
-        elif kind == "stamp": marks.append(f"{x} stamp")
+        elif kind == "stamp": marks.append(f"{SIGNED[x]}'s signature, World Championships deck" if x in SIGNED else f"{x} stamp")
         elif w in ("lenticular", "metal"): f["finish"] = w
         else: printing.append(re.sub(r"(?<!\d)-|-(?!\d)", " ", w))
     if printing: f["printing"] = ", ".join(printing)
@@ -98,15 +102,17 @@ def load(path: Path) -> list[Collectible]:
         stem = f"tcg-{lang}-{sid}-{num}".lower()
         for code in codes.split(", "):
             f, words = _version(code) if code else ({}, ""); iid = re.sub(r"[^a-z0-9!?]+", "-", f"{stem}-{code}".lower()).strip("-")
-            out.append(Collectible(iid, f"{shown}{'' if plain else ' ' + no}, {label}" + (f" ({words})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=(note + (ENGLISH if en else MISNAMED if odd and not who and shown == name else "")).replace("  ", " ").strip()))
+            out.append(Collectible(iid, f"{shown}{'' if plain else ' ' + no}, {label}" + (f" ({words})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=(note + (ENGLISH if en else MISNAMED if odd and not who and shown == name else "") + (" CardCorpus gives every card of these decks as not holo, so the finish is doubtful." if f.get("finish", "").startswith("holo") and "World Championships deck" in words else "")).replace("  ", " ").strip()))
     return out
 
 
-CORPUS = "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/japanese/{}.json"
+CORPUS = "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/{}.json"
+TONGUES = {"english": "English", "japanese": "Japanese", "korean": "Korean", "thai": "Thai", "indonesian": "Indonesian", "zh-hans": "Simplified Chinese", "zh-hant": "Traditional Chinese"}
 FOIL = (("first edition ", "", "1st edition"), ("no rarity ", "", "no rarity symbol"), ("unlimited ", "", "unlimited"), ("non holo", "not holo", ""), ("mirror holo", "mirror holo", ""), ("mirage holo", "mirage holo", ""), ("reverse cosmos holo", "reverse holo, cosmos pattern", ""), ("reverse holo", "reverse holo", ""),
-        ("cosmos holo", "holo, cosmos pattern", ""), ("speckle holo", "holo, speckle pattern", ""), ("holo", "holo", ""), ("glossy", "glossy", ""))
+        ("cosmos holo", "holo, cosmos pattern", ""), ("speckle holo", "holo, speckle pattern", ""), ("holo", "holo", ""), ("glossy", "glossy", ""),
+        ("no e reader ", "", "no e-Reader border"), ("vertical line holo", "holo, vertical line pattern", ""), ("vertical line reverse holo", "reverse holo, vertical line pattern", ""), ("crosshatch holo", "holo, crosshatch pattern", ""), ("sheen holo", "holo, sheen pattern", ""), ("tinsel holo", "holo, tinsel pattern", ""), ("water web holo", "holo, water web pattern", ""))
 
-ODD = {"nintedo error": '"Nintedo" error', "tane text print": "たね spelled out", "ken sugimori illustrator error": "Ken Sugimori credited by mistake"}
+ODD = {"energy symbol": "Energy symbol pattern", "poke ball": "Poké Ball pattern", "master ball": "Master Ball pattern", "stars": "star pattern", "rotary": "rotary pattern", "nintedo error": '"Nintedo" error', "tane text print": "たね spelled out", "ken sugimori illustrator error": "Ken Sugimori credited by mistake"}
 
 
 def _corpus_version(code: str) -> dict[str, str]:
@@ -118,30 +124,36 @@ def _corpus_version(code: str) -> dict[str, str]:
             if finish and "finish" not in f: f["finish"] = finish
             if print_: printing.append(print_)
     if w.endswith("jumbo"): f["size"] = "jumbo"; w = w[:-5].strip()
-    if w.endswith((" stamp", " logo")): f["marks"] = re.sub(r"\d(Nd|Rd|St|Th)\b", lambda m: m[0].lower(), w[:-5].title()).replace("Pokemon", "Pokémon").replace("Pokekyun", "PokéKyun").replace("Corocoro", "CoroCoro").replace("Xy Z", "XY&Z").replace("Champion ", "Champion, ").replace(" Place ", " place, ") + w[-5:]
+    if w.startswith("jumbo ") and w.endswith(" stamp"): f["size"] = "jumbo"; w = w[6:]
+    if w.endswith((" stamp", " logo")): f["marks"] = re.sub(r"\d(Nd|Rd|St|Th)\b", lambda m: m[0].lower(), w[:-5].title()).replace("Pokemon", "Pokémon").replace("Pokekyun", "PokéKyun").replace("Corocoro", "CoroCoro").replace("Play Pok", "Play! Pok").replace("Jack O Lantern", "jack-o'-lantern").replace(" Silhouette", " silhouette").replace(" Circle", " circle").replace(" Tail", " tail").replace("Xy Z", "XY&Z").replace("Champion ", "Champion, ").replace(" Place ", " place, ") + w[-5:]
     elif w and w != "plain": printing.append(ODD.get(w, w))
     if printing: f["printing"] = ", ".join(printing)
     return f
 
 
 def cardcorpus(path: Path) -> list[Collectible]:
-    """Japanese promos and special cards from CardCorpus (see data/build_cardcorpus.py)."""
+    """Promos, decks and special cards from CardCorpus (see data/build_cardcorpus.py)."""
     out, made, seconds = [], {}, []
     for l in path.read_text(encoding="utf-8").splitlines():
         if not l or l[0] == "#": continue
         if l[0] == "@":
-            sid, label, name = l[2:].split(" | "); src = CORPUS.format(name); made, seconds = {}, []
-            base = {k: Fact(v, "documented", src) for k, v in (("product", "Pokémon Trading Card Game"), ("set_name", label), ("language", "Japanese"))}; continue
+            sid, label, name = l[2:].split(" | "); name = name if "/" in name else f"japanese/{name}"; tongue = name.partition("/")[0]; src = CORPUS.format(name); made, seconds, told = {}, [], []
+            base = {k: Fact(v, "documented", src) for k, v in (("product", "Pokémon Trading Card Game"), ("set_name", label), ("language", TONGUES[tongue]))}; continue
         if l[0] == "&":
-            url, nos = l[2:].split(" | "); seconds.append((url, None if nos == "all" else {i for p in nos.split(", ") for a, _, b in [p.partition("-")] for i in range(int(a), int(b or a) + 1)})); continue
-        cid, no, ja, en, dex, year, code, where, which, says, lang, dexno = [x.strip() for x in (l + "|" * 11).split("|")][:12]
-        n = int(m[0]) if (m := re.match(r"\d+", no)) else None; also = tuple(u for u, nos in seconds if nos is None or n in nos)
+            url, nos = l[2:].split(" | "); names = nos.startswith("names"); nos = nos.removeprefix("names").strip() or "all"; seconds.append((url, names, None if nos == "all" else {i for p in nos.split(", ") for a, _, b in [p.partition("-")] for i in range(int(a), int(b or a) + 1)})); continue
+        if l[0] == "=": k, v = l[2:].split(" | "); base[k] = Fact(v, "documented", src); continue
+        if l[0] == "?": told.append(l[2:]); continue
+        cid, no, ja, en, dex, year, code, where, which, says, lang, dexno, order = [x.strip() for x in (l + "|" * 12).split("|")][:13]
+        n = int(m[0]) if (m := re.match(r"\d+", no)) else None; agree = [(u, names) for u, names, nos in seconds if nos is None or n in nos]; also = tuple(u for u, _ in agree)
         def fact(v, also=()): return made.get((v, also)) or made.setdefault((v, also), Fact(v, "documented", src, list(also)))
         who = [EN[int(d) - 1] for d in dex.split(",") if d and 0 < int(d) <= len(EN)] or characters(en); f = _corpus_version(code); facts = dict(base) | ({"year": fact(year)} if year else {})
         if lang: facts["language"] = fact(lang)
         if who: facts["character"] = fact(" & ".join(dict.fromkeys(who)), also)
-        if not dexno: facts["card_number"] = fact(no or "none printed", also if no else ())
+        if which.endswith("signature"):
+            if f.pop("marks", "") == "Gold Signature stamp": which += " in gold"
+            facts["marks"] = fact(which)
+        if not dexno: facts["card_number"] = fact(no or "none printed", tuple(u for u, names in agree if not names) if no else ())
         given = where.split("; ")[0]; words = [x for x in ("" if no else given, lang, which, "" if no else year, *f.values()) if x]
-        note = f"Card facts from CardCorpus (CC BY 4.0). {says + ' ' if says else 'Given out: ' + where + '. ' if where else ''}{'' if no else 'Its only number is the Pokédex one. ' if dexno else 'The card prints no number of its own. '}"
-        out.append(Collectible(re.sub(r"[^a-z0-9]+", "-", f"tcg-ja-{sid}-{cid}".lower()).strip("-"), f"{en}{f' ({ja})' if ja else ''}{' ' + no if no else ''}, {label}" + (f" ({', '.join(words)})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=note.strip()))
+        note = f"Card facts from CardCorpus (CC BY 4.0). {says + ' ' if says else 'Given out: ' + where + '. ' if where else ''}{'' if no else 'Its only number is the Pokédex one. ' if dexno else 'The card prints no number of its own. '}{f'Its small mark gives its place in the order of play: {order}. ' if order else ''}{' '.join(told)}"
+        out.append(Collectible(re.sub(r"[^a-z0-9]+", "-", f"tcg-{dict(english='en', japanese='ja', korean='ko', thai='th', indonesian='id').get(tongue, tongue)}-{sid}-{cid}".lower()).strip("-"), f"{en}{f' ({ja})' if ja else ''}{' ' + no if no else ''}, {label}" + (f" ({', '.join(words)})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=note.strip()))
     return out

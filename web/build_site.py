@@ -38,9 +38,9 @@ SOURCES = [
     # late: the page opens without waiting for this file, and its facts are only kept offline once someone has looked at them.
     dict(key="tcgdex", hosts=("github.com",), path="/tcgdex/cards-database", late=True, name="TCGdex", url="https://github.com/tcgdex/cards-database", licence="data/tcg-LICENSE.txt", licence_name="MIT licence",
          note="Names, numbers, sets, years and versions of official trading card game cards, from its open database. Shared under the"),
-    # Japanese promos, special cards, decks and boxes (data/cardcorpus.txt).
+    # Japanese promos, special cards, decks and boxes (data/cardcorpus.txt), English reprints, prize packs and trophy cards (data/cardcorpus_en.txt), and cards made only for other languages (data/cardcorpus_more.txt).
     dict(key="cardcorpus", hosts=("github.com",), path="/cardcorpus/pokemon-card-dataset", late=True, name="CardCorpus", url="https://github.com/cardcorpus/pokemon-card-dataset", licence="https://creativecommons.org/licenses/by/4.0/", licence_name="CC BY 4.0",
-         note="Names, numbers, years, versions and origins of Japanese promo cards, decks and boxes, from the CardCorpus dataset, rearranged into short entries. Shared under the"),
+         note="Names, numbers, years, versions and origins of Japanese promo cards, decks and boxes, of English reprints, prize packs and trophy cards, and of cards made only for other languages, from the CardCorpus dataset, rearranged into short entries. Shared under the"),
     # Official cards TCGdex doesn't list yet (data/tcg_more.txt). Kept apart from TCGdex's, whose licence doesn't cover them.
     dict(key="moretcg", hosts=("serebii.net", "github.com", "samuraiswordtokyo.com", "pokebeach.com"), paths=("/card", "/PokemonTCG/pokemon-tcg-data", "/fr/pages", "/"), late=True, name="Other card lists", url="https://www.serebii.net/card/", note="Names and numbers of official cards that TCGdex doesn't list yet. Each entry links to the page it was read on."),
     # PokéWiki shares alike under its own licence, so its cards get a file of their own.

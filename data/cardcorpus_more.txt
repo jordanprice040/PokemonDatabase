@@ -1,0 +1,372 @@
+# Made by data/build_cardcorpus.py from https://github.com/cardcorpus/pokemon-card-dataset (CC BY 4.0). Don't edit by hand.
+# Cards in other languages whose picture was printed in neither English nor Japanese, in the columns of cardcorpus.txt. The third column is the name in the card's language.
+# & names: that list gives the names, and not the numbers          ? a note for every card in the set
+
+@ gem-pack-volume-1 | Gem Pack Volume 1, Simplified Chinese (CBB1C) | zh-hans/gem-pack-volume-1
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CBB1C" mark at the bottom left.
+0109 | 0109/09 | 新叶喵 | Sprigatito | 906 | 2025 | holo |  |  | Picture by Yasuda Shuhei, made for cards outside Japan and not known from an English or Japanese card.
+0309 | 0309/09 | 呆火鳄 | Fuecoco | 909 | 2025 | holo |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0509 | 0509/09 | 润水鸭 | Quaxly | 912 | 2025 | holo |  |  | Picture by Yamazaki Rei, made for cards outside Japan and not known from an English or Japanese card.
+0701 | 0701/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | energy-symbol |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0702 | 0702/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | poke-ball |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0703 | 0703/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | stars |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0704 | 0704/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | rotary |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0705 | 0705/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | master-ball |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0707 | 0707/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | holo-gem-pack-stamp |  |  | Picture by Ito Kyoko, made for cards outside Japan and not known from an English or Japanese card.
+0709 | 0709/09 | 船长 皮卡丘 | Captain Pikachu | 25 | 2025 | holo |  |  | Picture by Yamazaki Rei, made for cards outside Japan and not known from an English or Japanese card.
+
+@ gem-pack-volume-2 | Gem Pack Volume 2, Simplified Chinese (CBB2C) | zh-hans/gem-pack-volume-2
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CBB2C" mark at the bottom left.
+0115 | 0115/15 | 伊布 | Eevee | 133 | 2025 | holo |  |  | Picture by HYOGONOSUKE, made for cards outside Japan and not known from an English or Japanese card.
+0615 | 0615/15 | 月亮伊布 | Umbreon | 197 | 2025 | holo |  |  | Picture by HYOGONOSUKE, made for cards outside Japan and not known from an English or Japanese card.
+0715 | 0715/15 | 叶伊布 | Leafeon | 470 | 2025 | holo |  |  | Picture by HYOGONOSUKE, made for cards outside Japan and not known from an English or Japanese card.
+0915 | 0915/15 | 仙子伊布 | Sylveon | 700 | 2025 | holo |  |  | Picture by HYOGONOSUKE, made for cards outside Japan and not known from an English or Japanese card.
+
+@ gem-pack-volume-3 | Gem Pack Volume 3, Simplified Chinese (CBB3C) | zh-hans/gem-pack-volume-3
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CBB3C" mark at the bottom left.
+0207 | 0207/07 | 喵喵 | Meowth | 52 | 2025 | holo |  |  | Picture by Makura Tami, made for cards outside Japan and not known from an English or Japanese card.
+0307 | 0307/07 | 耿鬼 | Gengar | 94 | 2025 | holo |  |  | Picture by aspara, made for cards outside Japan and not known from an English or Japanese card.
+0407 | 0407/07 | 卡拉卡拉 | Cubone | 104 | 2025 | holo |  |  | Picture by Katsunori Sato, made for cards outside Japan and not known from an English or Japanese card.
+1107 | 1107/07 | 水晶灯火灵 | Chandelure | 609 | 2025 | holo |  |  | Picture by satoma, made for cards outside Japan and not known from an English or Japanese card.
+1507 | 1507/07 | 苍炎刃鬼 | Ceruledge | 937 | 2025 | holo |  |  | Picture by kodama, made for cards outside Japan and not known from an English or Japanese card.
+
+@ gem-pack-volume-4 | Gem Pack Volume 4, Simplified Chinese (CBB4C) | zh-hans/gem-pack-volume-4
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CBB4C" mark at the bottom left, and a number out of 07.
+0107 | 0107/07 | 小火马 | Ponyta | 77 | 2026 | holo |  |  | Picture by MINAMINAMI Take, made for cards outside Japan and not known from an English or Japanese card.
+
+@ gem-pack-volume-6 | Gem Pack Volume 6, Simplified Chinese (CBB6C) | zh-hans/gem-pack-volume-6
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CBB6C" mark at the bottom left, and a number out of 07.
+1907 | 1907/07 | 啃果虫 | Applin | 840 | 2026 | holo |  |  | Picture by Jiro Sasumo, made for cards outside Japan and not known from an English or Japanese card.
+
+@ gem-pack-volume-7 | Gem Pack Volume 7, Simplified Chinese (CBB7C) | zh-hans/gem-pack-volume-7
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CBB7C" mark at the bottom left, and a number out of 07.
+0307 | 0307/07 | 可达鸭 | Misty's Psyduck | 54 | 2026 | plain |  |  | Picture by Cona Nitanda, made for cards outside Japan and not known from an English or Japanese card.
+
+@ brave-stars-charm | Brave Stars (Charm), Simplified Chinese (CS5aC) | zh-hans/brave-stars-charm
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS5aC" mark at the bottom left, and a number out of 127.
+001 | 001/127 | 小火龙 | Charmander | 4 | 2024 | non-holo |  |  | Picture by Naoki Saito, made for cards outside Japan and not known from an English or Japanese card.
+001+reverse-holo | 001/127 | 小火龙 | Charmander | 4 | 2024 | reverse-holo |  |  | Picture by Naoki Saito, made for cards outside Japan and not known from an English or Japanese card.
+002 | 002/127 | 火恐龙 | Charmeleon | 5 | 2024 | non-holo |  |  | Picture by Dsuke, made for cards outside Japan and not known from an English or Japanese card.
+002+reverse-holo | 002/127 | 火恐龙 | Charmeleon | 5 | 2024 | reverse-holo |  |  | Picture by Dsuke, made for cards outside Japan and not known from an English or Japanese card.
+003 | 003/127 | 喷火龙 | Charizard | 6 | 2024 | holo |  |  | Picture by LINNE, made for cards outside Japan and not known from an English or Japanese card.
+003+reverse-holo | 003/127 | 喷火龙 | Charizard | 6 | 2024 | reverse-holo |  |  | Picture by LINNE, made for cards outside Japan and not known from an English or Japanese card.
+064 | 064/127 | 阿罗拉 小拉达 | Alolan Rattata | 19 | 2024 | non-holo |  |  | Picture by Mugi Hamada, made for cards outside Japan and not known from an English or Japanese card.
+064+reverse-holo | 064/127 | 阿罗拉 小拉达 | Alolan Rattata | 19 | 2024 | reverse-holo |  |  | Picture by Mugi Hamada, made for cards outside Japan and not known from an English or Japanese card.
+065 | 065/127 | 阿罗拉 拉达 | Alolan Raticate | 20 | 2024 | non-holo |  |  | Picture by Scav, made for cards outside Japan and not known from an English or Japanese card.
+065+reverse-holo | 065/127 | 阿罗拉 拉达 | Alolan Raticate | 20 | 2024 | reverse-holo |  |  | Picture by Scav, made for cards outside Japan and not known from an English or Japanese card.
+092 | 092/127 | 光辉伊布 | Radiant Eevee | 133 | 2024 | holo |  |  | Picture by Sanosuke Sakuma, made for cards outside Japan and not known from an English or Japanese card.
+093 | 093/127 | 卡比兽 | Snorlax | 143 | 2024 | holo |  |  | Picture by Saboteri, made for cards outside Japan and not known from an English or Japanese card.
+093+reverse-holo | 093/127 | 卡比兽 | Snorlax | 143 | 2024 | reverse-holo |  |  | Picture by Saboteri, made for cards outside Japan and not known from an English or Japanese card.
+
+@ brave-stars-courage | Brave Stars (Courage), Simplified Chinese (CS5bC) | zh-hans/brave-stars-courage
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS5bC" mark at the bottom left, and a number out of 128.
+001 | 001/128 | 妙蛙种子 | Bulbasaur | 1 | 2024 | non-holo |  |  | Picture by saino misaki, made for cards outside Japan and not known from an English or Japanese card.
+001+reverse-holo | 001/128 | 妙蛙种子 | Bulbasaur | 1 | 2024 | reverse-holo |  |  | Picture by saino misaki, made for cards outside Japan and not known from an English or Japanese card.
+002 | 002/128 | 妙蛙草 | Ivysaur | 2 | 2024 | non-holo |  |  | Picture by Atsuya Uki, made for cards outside Japan and not known from an English or Japanese card.
+002+reverse-holo | 002/128 | 妙蛙草 | Ivysaur | 2 | 2024 | reverse-holo |  |  | Picture by Atsuya Uki, made for cards outside Japan and not known from an English or Japanese card.
+003 | 003/128 | 妙蛙花 | Venusaur | 3 | 2024 | holo |  |  | Picture by kawayoo, made for cards outside Japan and not known from an English or Japanese card.
+003+reverse-holo | 003/128 | 妙蛙花 | Venusaur | 3 | 2024 | reverse-holo |  |  | Picture by kawayoo, made for cards outside Japan and not known from an English or Japanese card.
+004 | 004/128 | 光辉妙蛙花 | Radiant Venusaur | 3 | 2024 | holo |  |  | Picture by Kouki Saitou, made for cards outside Japan and not known from an English or Japanese card.
+039 | 039/128 | 呆呆兽 | Slowpoke | 79 | 2024 | non-holo |  |  | Picture by Nobuhiro Imagawa, made for cards outside Japan and not known from an English or Japanese card.
+039+reverse-holo | 039/128 | 呆呆兽 | Slowpoke | 79 | 2024 | reverse-holo |  |  | Picture by Nobuhiro Imagawa, made for cards outside Japan and not known from an English or Japanese card.
+040 | 040/128 | 呆壳兽 | Slowbro | 80 | 2024 | non-holo |  |  | Picture by Mousho, made for cards outside Japan and not known from an English or Japanese card.
+040+reverse-holo | 040/128 | 呆壳兽 | Slowbro | 80 | 2024 | reverse-holo |  |  | Picture by Mousho, made for cards outside Japan and not known from an English or Japanese card.
+112 | 112/128 | 大尾狸 | Bibarel | 400 | 2024 | non-holo |  |  | Picture by sowsow, made for cards outside Japan and not known from an English or Japanese card.
+112+reverse-holo | 112/128 | 大尾狸 | Bibarel | 400 | 2024 | reverse-holo |  |  | Picture by sowsow, made for cards outside Japan and not known from an English or Japanese card.
+
+@ shadow-of-glory | Shadow Of Glory, Simplified Chinese (CS5.5C) | zh-hans/shadow-of-glory
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS5.5C" mark at the bottom left, and a number out of 066.
+008 | 008/066 | 火焰鸟 | Moltres | 146 | 2024 | holo |  |  | Picture by danciao, made for cards outside Japan and not known from an English or Japanese card.
+008+reverse-holo | 008/066 | 火焰鸟 | Moltres | 146 | 2024 | reverse-holo |  |  | Picture by danciao, made for cards outside Japan and not known from an English or Japanese card.
+012 | 012/066 | 杰尼龟 | Squirtle | 7 | 2024 | non-holo |  |  | Picture by Kurata So, made for cards outside Japan and not known from an English or Japanese card.
+012+reverse-holo | 012/066 | 杰尼龟 | Squirtle | 7 | 2024 | reverse-holo |  |  | Picture by Kurata So, made for cards outside Japan and not known from an English or Japanese card.
+013 | 013/066 | 卡咪龟 | Wartortle | 8 | 2024 | non-holo |  |  | Picture by Sumiyoshi Kizuki, made for cards outside Japan and not known from an English or Japanese card.
+013+reverse-holo | 013/066 | 卡咪龟 | Wartortle | 8 | 2024 | reverse-holo |  |  | Picture by Sumiyoshi Kizuki, made for cards outside Japan and not known from an English or Japanese card.
+014 | 014/066 | 水箭龟 | Blastoise | 9 | 2024 | holo |  |  | Picture by nagimiso, made for cards outside Japan and not known from an English or Japanese card.
+014+reverse-holo | 014/066 | 水箭龟 | Blastoise | 9 | 2024 | reverse-holo |  |  | Picture by nagimiso, made for cards outside Japan and not known from an English or Japanese card.
+015 | 015/066 | 光辉水箭龟 | Radiant Blastoise | 9 | 2024 | holo |  |  | Picture by Shin Nagasawa, made for cards outside Japan and not known from an English or Japanese card.
+
+@ victory-star-guide | Victory Star Guide, Simplified Chinese (CS6.5C) | zh-hans/victory-star-guide
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS6.5C" mark at the bottom left, and a number out of 072.
+015 | 015/072 | 急冻鸟 | Articuno | 144 | 2024 | holo |  |  | Picture by AKIRA EGAWA, made for cards outside Japan and not known from an English or Japanese card.
+015+reverse-holo | 015/072 | 急冻鸟 | Articuno | 144 | 2024 | reverse-holo |  |  | Picture by AKIRA EGAWA, made for cards outside Japan and not known from an English or Japanese card.
+
+@ shadow-of-the-blue-sea-roar | Shadow of the Blue Sea (Roar), Simplified Chinese (CS6aC) | zh-hans/shadow-of-the-blue-sea-roar
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS6aC" mark at the bottom left, and a number out of 131.
+057 | 057/131 | 闪电鸟 | Zapdos | 145 | 2024 | holo |  |  | Picture by Hasuno, made for cards outside Japan and not known from an English or Japanese card.
+057+reverse-holo | 057/131 | 闪电鸟 | Zapdos | 145 | 2024 | reverse-holo |  |  | Picture by Hasuno, made for cards outside Japan and not known from an English or Japanese card.
+
+@ primordial-arts-overgrow | Primordial Arts (Overgrow), Simplified Chinese (CS3aC) | zh-hans/primordial-arts-overgrow
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS3aC" mark at the bottom left, and a number out of 125.
+130 | 130/125 | 妙蛙花V | Venusaur V | 3 | 2023 | holo |  |  | Picture by PLANETA Igarashi, made for cards outside Japan and not known from an English or Japanese card.
+161 | 161/125 | 妙蛙花VMAX | Venusaur VMAX | 3 | 2023 | holo |  |  | Picture by aky CG Works, made for cards outside Japan and not known from an English or Japanese card.
+
+@ primordial-arts-torrent | Primordial Arts (Torrent), Simplified Chinese (CS3bC) | zh-hans/primordial-arts-torrent
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS3bC" mark at the bottom left, and a number out of 122.
+129 | 129/122 | 水箭龟V | Blastoise V | 9 | 2023 | holo |  |  | Picture by PLANETA Igarashi, made for cards outside Japan and not known from an English or Japanese card.
+160 | 160/122 | 水箭龟VMAX | Blastoise VMAX | 9 | 2023 | holo |  |  | Picture by 5ban Graphics, made for cards outside Japan and not known from an English or Japanese card.
+
+@ battle-party-dream-together | Battle Party: Dream Together, Simplified Chinese (CSVE1C) | zh-hans/battle-party-dream-together
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSVE1C" mark at the bottom left, and a number out of 177.
+014 | 014/177 | 喷火龙 | Charizard | 6 | 2025 | non-holo |  |  | Picture by LINNE, made for cards outside Japan and not known from an English or Japanese card.
+044 | 044/177 | 闪电鸟 | Zapdos | 145 | 2025 | non-holo |  |  | Picture by Hasuno, made for cards outside Japan and not known from an English or Japanese card.
+
+@ battle-party-shining-dream | Battle Party: Shining Dream, Simplified Chinese (CSVE2C) | zh-hans/battle-party-shining-dream
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSVE2C" mark at the bottom left, and a number out of 207.
+001 | 001/207 | 妙蛙种子 | Bulbasaur | 1 | 2025 | non-holo |  |  | Picture by saino misaki, made for cards outside Japan and not known from an English or Japanese card.
+002 | 002/207 | 妙蛙草 | Ivysaur | 2 | 2025 | non-holo |  |  | Picture by Atsuya Uki, made for cards outside Japan and not known from an English or Japanese card.
+003 | 003/207 | 妙蛙花 | Venusaur | 3 | 2025 | non-holo |  |  | Picture by kawayoo, made for cards outside Japan and not known from an English or Japanese card.
+023 | 023/207 | 杰尼龟 | Squirtle | 7 | 2025 | non-holo |  |  | Picture by Kurata So, made for cards outside Japan and not known from an English or Japanese card.
+024 | 024/207 | 卡咪龟 | Wartortle | 8 | 2025 | non-holo |  |  | Picture by Sumiyoshi Kizuki, made for cards outside Japan and not known from an English or Japanese card.
+025 | 025/207 | 水箭龟 | Blastoise | 9 | 2025 | non-holo |  |  | Picture by nagimiso, made for cards outside Japan and not known from an English or Japanese card.
+
+@ master-strategy-deck-building-set-miraidon-ex | Master Strategy Deck Building Set (Miraidon ex), Simplified Chinese (CSVM1cC) | zh-hans/master-strategy-deck-building-set-miraidon-ex
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSVM1cC" mark at the bottom left, and a number out of 028.
+003 | 003/028 | 闪电鸟 | Zapdos | 145 | 2026 | holo |  |  | Picture by Hasuno, made for cards outside Japan and not known from an English or Japanese card.
+
+@ collect-151 | Collect 151, Simplified Chinese (151C) | zh-hans/collect-151
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "151C" mark at the bottom left, and a number out of 151.
+170 | 170/151 | 皮卡丘 | Pikachu | 25 | 2025 | holo |  |  | Picture by Oswaldo KATO, made for cards outside Japan and not known from an English or Japanese card. This Art Rare Pikachu by Oswaldo KATO, leaping across a meadow with Mew floating behind it, came only in packs of 旅 (Journey), the first wave of Collect 151, on sale from 17 January 2025.
+171 | 171/151 | 皮卡丘 | Pikachu | 25 | 2025 | holo |  |  | Picture by Oswaldo KATO, made for cards outside Japan and not known from an English or Japanese card. This Art Rare Pikachu by Oswaldo KATO, sitting beside a dozing Psyduck with Dragonite flying overhead, came only in packs of 望 (Hope), the second wave of Collect 151, on sale from 18 April 2025, among them the packs in that wave's coin sets.
+172 | 172/151 | 皮卡丘 | Pikachu | 25 | 2025 | holo |  |  | Picture by Oswaldo KATO, made for cards outside Japan and not known from an English or Japanese card. In this Art Rare by Oswaldo KATO, Gengar hides behind a tree at Pikachu's back, as if playing hide-and-seek, while Parasect rests in the distance and Ekans close by, all under a full moon.
+173 | 173/151 | 皮卡丘 | Pikachu | 25 | 2025 | holo |  |  | Picture by Oswaldo KATO, made for cards outside Japan and not known from an English or Japanese card. This Art Rare by Oswaldo KATO shows a crowd of Pikachu playing together in a sunny forest, with Cubone and Vulpix among them.
+
+@ bonus-round | Bonus Round, Simplified Chinese (CSV4C) | zh-hans/bonus-round
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV4C" mark at the bottom left, and a number out of 129.
+158 | 158/129 | 一家鼠ex | Maushold ex | 925 | 2025 | holo |  |  | Picture by Yoshimi Miyoshi, made for cards outside Japan and not known from an English or Japanese card.
+159 | 159/129 | 辛俐 | Rika |  | 2025 | holo |  |  | Picture by kantaro, made for cards outside Japan and not known from an English or Japanese card.
+162 | 162/129 | 赛富豪ex | Gholdengo ex | 1000 | 2025 | holo |  |  | Picture by 5ban Graphics, made for cards outside Japan and not known from an English or Japanese card.
+
+@ fearless-terastal | Fearless Terastal, Simplified Chinese (CSV3C) | zh-hans/fearless-terastal
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV3C" mark at the bottom left, and a number out of 130.
+155 | 155/130 | 风速狗ex | Arcanine ex | 59 | 2025 | holo |  |  | Picture by Gemi, made for cards outside Japan and not known from an English or Japanese card.
+
+@ dark-crystal-blaze | Dark Crystal Blaze, Simplified Chinese (CSV5C) | zh-hans/dark-crystal-blaze
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV5C" mark at the bottom left, and a number out of 129.
+157 | 157/129 | 青木 | Larry |  | 2025 | holo |  |  | Picture by Kariya, made for cards outside Japan and not known from an English or Japanese card.
+164 | 164/129 | 不服输头带 | Defiance Band |  | 2025 | holo |  |  | Picture by inose yukie, made for cards outside Japan and not known from an English or Japanese card.
+
+@ true-mystery | True Mystery, Simplified Chinese (CSV6C) | zh-hans/true-mystery
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV6C" mark at the bottom left, and a number out of 128.
+152 | 152/128 | 铁臂膀ex | Iron Hands ex | 992 | 2025 | holo |  |  | Picture by Tonji Matsuno, made for cards outside Japan and not known from an English or Japanese card.
+163 | 163/128 | 朋友手册 | Pal Pad |  | 2025 | holo |  |  | Picture by Studio Bora Inc., made for cards outside Japan and not known from an English or Japanese card.
+
+@ blade-awakening | Blade Awakening, Simplified Chinese (CSV7C) | zh-hans/blade-awakening
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV7C" mark at the bottom left, and a number out of 204.
+245 | 245/204 | 暗码迷的解读 | Ciphermaniac's Codebreaking |  | 2026 | holo |  |  | Picture by Taira Akitsu, made for cards outside Japan and not known from an English or Japanese card.
+
+@ brilliant-illusions | Brilliant Illusions, Simplified Chinese (CSV8C) | zh-hans/brilliant-illusions
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV8C" mark at the bottom left, and a number out of 207.
+255 | 255/207 | 丹瑜 | Carmine |  | 2026 | holo |  |  | Picture by OKACHEKE, made for cards outside Japan and not known from an English or Japanese card.
+
+@ chasing-glory | Chasing Glory, Simplified Chinese (CSV10C) | zh-hans/chasing-glory
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV10C" mark at the bottom left, and a number out of 222.
+276 | 276/222 | 小刚的发掘 | Brock's Scouting |  | 2026 | holo |  |  | Picture by Atsushi Furusawa, made for cards outside Japan and not known from an English or Japanese card.
+
+@ black-bolt | Black Bolt, Simplified Chinese (CSV10.5C) | zh-hans/black-bolt
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV10.5C" mark at the bottom left, and a number out of 086.
+173 | 173/086 | N的构想 | N's Plan |  | 2026 | plain |  |  | Picture by Iwamoto05, made for cards outside Japan and not known from an English or Japanese card.
+
+@ white-flare | White Flare, Simplified Chinese (CSV10.6C) | zh-hans/white-flare
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CSV10.6C" mark at the bottom left, and a number out of 086.
+173 | 173/086 | 斗子 | Hilda |  | 2026 | plain |  |  | Picture by Ligton, made for cards outside Japan and not known from an English or Japanese card.
+
+@ radiant-energy-vol-2 | Radiant Energy Vol. 2, Simplified Chinese (CS5.1C) | zh-hans/radiant-energy-vol-2
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names
+? A "CS5.1C" mark at the bottom left, and a number out of 004.
+023 | 023/004 | 对战会员通行证 | Battle VIP Pass |  | 2024 | holo |  |  | Picture by Toyste Beach, made for cards outside Japan and not known from an English or Japanese card.
+
+@ gem-pack-volume-5 | Gem Pack Volume 5, Simplified Chinese (CBB5C) | zh-hans/gem-pack-volume-5
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names 2207-2407
+? A "CBB5C" mark at the bottom left, and a number out of 07.
+0101 | 0101/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | energy-symbol |  |  | Picture by Miyuki Matsumoto, made for cards outside Japan and not known from an English or Japanese card.
+0102 | 0102/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | poke-ball |  |  | Picture by Miyuki Matsumoto, made for cards outside Japan and not known from an English or Japanese card.
+0103 | 0103/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | stars |  |  | Picture by Miyuki Matsumoto, made for cards outside Japan and not known from an English or Japanese card.
+0104 | 0104/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | rotary |  |  | Picture by Miyuki Matsumoto, made for cards outside Japan and not known from an English or Japanese card.
+0105 | 0105/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | master-ball |  |  | Picture by Miyuki Matsumoto, made for cards outside Japan and not known from an English or Japanese card.
+0106 | 0106/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | holo-gem-pack-stamp |  |  | Picture by Miyuki Matsumoto, made for cards outside Japan and not known from an English or Japanese card.
+0107 | 0107/07 | 船长 皮卡丘 | Captain Pikachu | 25 | 2026 | holo |  |  | Picture by Keita Hagiwara, made for cards outside Japan and not known from an English or Japanese card.
+2207 | 2207/07 | 蒂蕾喵 | Floragato | 907 | 2026 | holo |  |  | Picture by Lyu Yifei, made for cards outside Japan and not known from an English or Japanese card.
+2307 | 2307/07 | 炙烫鳄 | Crocalor | 910 | 2026 | holo |  |  | Picture by Kouki Yanagihara, made for cards outside Japan and not known from an English or Japanese card.
+2407 | 2407/07 | 涌跃鸭 | Quaxwell | 913 | 2026 | holo |  |  | Picture by Rei Yamazaki, made for cards outside Japan and not known from an English or Japanese card.
+
+@ battle-party-dream-together-reward-pack | Battle Party: Dream Together (Reward Pack), Simplified Chinese (CSVE1pC) | zh-hans/battle-party-dream-together-reward-pack
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names 15
+? A "CSVE1pC" mark at the bottom left, and a number out of 024.
+015 | 015/024 | 闪电鸟 | Zapdos | 145 | 2025 | holo |  |  | Picture by Hasuno, made for cards outside Japan and not known from an English or Japanese card.
+017 | 017/024 | 沙奈朵ex | Gardevoir ex | 282 | 2025 | holo |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ stellar-crystal | Stellar Crystal, Simplified Chinese (CSV9C) | zh-hans/stellar-crystal
+& https://bulbapedia.bulbagarden.net/wiki/Lisia%27s_Appeal_(Surging_Sparks_179)_(TCG) | names
+? A "CSV9C" mark at the bottom left, and a number out of 208.
+257 | 257/208 | 琉琪亚的展现 | Lisia's Appeal |  | 2026 | holo |  |  | Picture by En Morikura, made for cards outside Japan and not known from an English or Japanese card.
+
+@ terastal-gathering | Terastal Gathering, Simplified Chinese (CSV9.5C) | zh-hans/terastal-gathering
+& https://bulbapedia.bulbagarden.net/wiki/Garchomp_ex_(Paradox_Rift_38)_(TCG) | names 45
+& https://bulbapedia.bulbagarden.net/wiki/Category:Cards_with_Simplified_Chinese-exclusive_artwork_(TCG) | names 234
+? A "CSV9.5C" mark at the bottom left, and a number out of 208.
+045 | 045/208 | 烈咬陆鲨ex | Garchomp ex | 445 | 2026 | holo |  |  | Picture by PLANETA Mochizuki, made for cards outside Japan and not known from an English or Japanese card.
+234 | 234/208 | 仙子伊布ex | Sylveon ex | 700 | 2026 | holo |  |  | Picture by rika, made for cards outside Japan and not known from an English or Japanese card.
+
+@ sv-chinese-promos | SV Chinese Promos, Simplified Chinese (SV-P) | zh-hans/sv-chinese-promos
+& https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(SCTCG)_(TCG) | all
+? A "PROMO" mark and "SV-P" at the bottom left.
+003 | 003/SV-P | 梦幻ex | Mew ex | 151 | 2025 | holo |  |  | Picture by satoma, made for cards outside Japan and not known from an English or Japanese card. A prize of the Collect 151 special missions in China's Pokémon Card Member mini program.
+011 | 011/SV-P | 密勒顿ex | Miraidon ex | 1008 | 2025 | holo |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card. Came in the first Scarlet & Violet mission reward pack (任务奖赏包 第一弹), earned in mainland China from 21 March 2025 by completing career missions in the Pokémon Card Member mini program.
+038 | 038/SV-P | 魔幻假面喵ex | Meowscarada ex | 908 | 2025 | holo |  |  | Picture by PLANETA Yamashita, made for cards outside Japan and not known from an English or Japanese card. Came in the second Scarlet & Violet mission reward pack (任务奖赏包 第二弹), earned in mainland China from 16 May 2025 by completing career and monthly missions in the Pokémon Card Member mini program.
+113 | 113/SV-P | 比克提尼ex | Victini ex | 494 | 2025 | holo |  |  | Picture by Saki Hayashiro, made for cards outside Japan and not known from an English or Japanese card. The winner's prize at each Victory Friday (胜利星期五), gym events held on Fridays in mainland China from 26 September to 26 December 2025.
+114 | 114/SV-P | 比克提尼ex | Victini ex | 494 | 2025 | holo |  |  | Picture by Saya Tsuruta, made for cards outside Japan and not known from an English or Japanese card. The prize for the champion of each qualifier of the 2025 Gym Star (道馆之星) tournaments in mainland China, handed out at the finals in November 2025.
+
+@ scarlet-violet-promos | Scarlet & Violet Promos, Traditional Chinese (SV-P) | zh-hant/scarlet-violet-promos
+& https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)_(TCG) | 51-57
+& https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Temporal_Forces_51)_(TCG) | names 153
+051 | 051/SV-P | 比克提尼ex | Victini ex | 494 | 2023 | plain |  |  | Picture by Saki Hayashiro, made for cards outside Japan and not known from an English or Japanese card. A prize for winning three Swiss Round games, or for the lucky draw, at the Battle for Victini in Taiwan and Hong Kong from 2 October to 5 November 2023.
+052 | 052/SV-P | 比克提尼ex | Victini ex | 494 | 2023 | plain |  |  | Picture by Saya Tsuruta, made for cards outside Japan and not known from an English or Japanese card. The winner's prize at the Battle for Victini from 2 October to 5 November 2023 in Taiwan and Hong Kong.
+057 | 057/SV-P | 臺北的皮卡丘 | Taipei's Pikachu | 25 | 2023 | plain |  |  | Picture by REOspikee, made for cards outside Japan and not known from an English or Japanese card. Given out for the opening of Pokémon Center Taipei in Taiwan, from 8 December 2023.
+153 | 153/SV-P | 皮卡丘 | Pikachu | 25 | 2024 | plain |  |  | Picture by aspara, made for cards outside Japan and not known from an English or Japanese card. Came in the Pokémon Trading Card Game Traditional Chinese Version 5th Anniversary Premium Card Set in Taiwan and Hong Kong, released on 1 November 2024.
+
+@ scarlet-violet-promos | Scarlet & Violet Promos, Korean (SVP) | korean/scarlet-violet-promos
+& https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(KTCG)_(TCG) | 52-53
+& https://bulbapedia.bulbagarden.net/wiki/Ditto_(SV-P_Promo_173)_(TCG) | 173
+? A "PROMO" mark and a number out of "SV-P" at the bottom left.
+052 | 052/SV-P | 비크티니 ex | Victini ex | 494 | 2023 | plain |  |  | Picture by Saki Hayashiro, made for cards outside Japan and not known from an English or Japanese card. A prize for winning the first round of the Raging Surf Sealed Battle in South Korea from 20 October to 31 December 2023.
+053 | 053/SV-P | 비크티니 ex | Victini ex | 494 | 2023 | plain |  |  | Picture by Saya Tsuruta, made for cards outside Japan and not known from an English or Japanese card. The winner's prize at the Raging Surf Sealed Battle from 20 October to 31 December 2023 in South Korea.
+173 | 173/SV-P | 메타몽 | Ditto | 132 | 2025 | plain |  |  | Picture by Lee Mina, made for cards outside Japan and not known from an English or Japanese card. Given out at Pokémon Town 2025 in South Korea.
+
+@ scarlet-violet-promos | Scarlet & Violet Promos, Thai (SV-P) | thai/scarlet-violet-promos
+& https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TTCG)_(TCG) | all
+057 | 057/SV-P | วิคทินีex | Victini ex | 494 | 2023 | plain |  |  | Picture by Saki Hayashiro, made for cards outside Japan and not known from an English or Japanese card. A prize for reaching the finals or winning the lucky draw at the Victini ex Sealed Battle in Thailand from 12 October to 15 December 2023.
+058 | 058/SV-P | วิคทินีex | Victini ex | 494 | 2023 | plain |  |  | Picture by Saya Tsuruta, made for cards outside Japan and not known from an English or Japanese card. The winner's prize at the Victini ex Sealed Battle from 12 October to 15 December 2023 in Thailand.
+
+@ scarlet-violet-promos | Scarlet & Violet Promos, Indonesian (SV-P) | indonesian/scarlet-violet-promos
+& https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(ITCG)_(TCG) | 77-101
+& https://bulbapedia.bulbagarden.net/wiki/Pikachu_in_a_Batik_Shirt_(SV-P_Promo_101)_(TCG) | 101-191
+077 | 077/SV-P |  | Victini ex | 494 | 2023 | plain |  |  | Picture by Saki Hayashiro, made for cards outside Japan and not known from an English or Japanese card. Given to everyone who took part in the Black Shine New Expansion Championships from 27 October to 15 December 2023 in Indonesia.
+078 | 078/SV-P |  | Victini ex | 494 | 2023 | plain |  |  | Picture by Saya Tsuruta, made for cards outside Japan and not known from an English or Japanese card. The champion's prize at the Black Shine New Expansion Championships from 27 October to 15 December 2023 in Indonesia.
+101 | 101/SV-P | Pikachu Berkemeja Batik | Pikachu Wearing a Batik Shirt | 25 | 2024 | plain |  |  | A picture made for cards outside Japan and not known from an English or Japanese card. Given out in the Pikachu's Indonesia Journey campaign.
+154 | 154/SV-P | Pikachu Berkemeja Batik | Pikachu Wearing a Batik Shirt | 25 | 2024 | plain |  |  | A picture made for cards outside Japan and not known from an English or Japanese card. Given out in the Pikachu's Indonesia Journey campaign.
+155 | 155/SV-P | Pikachu Berkemeja Batik | Pikachu Wearing a Batik Shirt | 25 | 2024 | plain |  |  | A picture made for cards outside Japan and not known from an English or Japanese card. Given out in the Pikachu's Indonesia Journey campaign.
+190 | 190/SV-P | Pikachu Berkemeja Batik | Pikachu Wearing a Batik Shirt | 25 | 2024 | plain |  |  | A picture made for cards outside Japan and not known from an English or Japanese card. Given out in the Pikachu's Indonesia Journey campaign.
+191 | 191/SV-P | Pikachu Berkemeja Batik | Pikachu Wearing a Batik Shirt | 25 | 2025 | plain |  |  | A picture made for cards outside Japan and not known from an English or Japanese card. Came in the "Pikachu Wearing a Batik Shirt" Set with a keychain in Indonesia.
+
+@ mega-evolution-promos | Mega Evolution Promos, Korean (MP) | korean/mega-evolution-promos
+& https://bulbapedia.bulbagarden.net/wiki/Magikarp_(M-P_Promo_40)_(TCG) | all
+? A "PROMO" mark and a number out of "M-P" at the bottom left.
+040 | 040/M-P | 잉어킹 | Magikarp | 129 | 2026 | plain |  |  | Picture by The Pokémon Company, made for cards outside Japan and not known from an English or Japanese card. A prize for three stamps in the Pokémon GO stamp rally at Pokémon MEGA Festa 2026 in South Korea from 1 to 31 May 2026.
+
+@ mega-evolution-promos | Mega Evolution Promos, Thai (M-P) | thai/mega-evolution-promos
+& https://bulbapedia.bulbagarden.net/wiki/Lisia%27s_Appeal_(Surging_Sparks_179)_(TCG) | names
+148 | 148/M-P | เสน่ห์ดึงดูดของลูเทีย | Lisia's Appeal |  | 2026 | plain |  |  | Picture by En Morikura, made for cards outside Japan and not known from an English or Japanese card. A reward for five participation points in the Tactics Decks 2026 Participation Point Exchange in Thailand from 17 July to 4 October 2026.
+
+@ mega-evolution-promos | Mega Evolution Promos, Indonesian (M-P) | indonesian/mega-evolution-promos
+& https://bulbapedia.bulbagarden.net/wiki/Lisia%27s_Appeal_(Surging_Sparks_179)_(TCG) | names
+172 | 172/M-P | Daya Tarik Lisia | Lisia's Appeal |  | 2026 | plain |  |  | Picture by En Morikura, made for cards outside Japan and not known from an English or Japanese card. A reward for five participation points in the Tactics Decks 2026 Participation Point Exchange in Indonesia from 31 July to 16 October 2026.
+
+@ sun-moon-promos | Sun & Moon Promos, Korean (SMP) | korean/sun-moon-promos
+& https://bulbapedia.bulbagarden.net/wiki/SM-P_Promos_(KTCG)_(TCG) | all
+& https://bulbapedia.bulbagarden.net/wiki/Pikachu_(SM-P_Promo_1)_(TCG) | 1
+& https://bulbapedia.bulbagarden.net/wiki/Zeraora_(Team_Up_52)_(TCG) | names 126
+? A "PROMO" mark and a number out of "SM-P" at the bottom left.
+001 | 001/SM-P | 피카츄 | Pikachu | 25 | 2016 | plain |  |  | Picture by Sanosuke Sakuma, made for cards outside Japan and not known from an English or Japanese card.
+126 | 126/SM-P | 제라오라 | Zeraora | 807 | 2018 | plain |  |  | Picture by kodama, made for cards outside Japan and not known from an English or Japanese card. A gift for cinemagoers who saw the film The Power of Us in South Korea from 19 December 2018.
+
+@ sun-moon-promos | Sun & Moon Promos, Thai (SM-P) | thai/sun-moon-promos
+& https://bulbapedia.bulbagarden.net/wiki/Pikachu_(SM-P_Promo_1)_(TCG) | all
+004 | 004/SM-P |  | Pikachu | 25 | 2019 | plain |  |  | Picture by Sanosuke Sakuma, made for cards outside Japan and not known from an English or Japanese card. A gift for buying a booster box of Legends Awakened at the launch event in Thailand from 1 May 2019.
+
+@ sun-moon-promos | Sun & Moon Promos, Indonesian (SM-P) | indonesian/sun-moon-promos
+& https://bulbapedia.bulbagarden.net/wiki/Pikachu_(SM-P_Promo_1)_(TCG) | all
+009 | 009/SM-P |  | Pikachu | 25 | 2019 | plain |  |  | Picture by Sanosuke Sakuma, made for cards outside Japan and not known from an English or Japanese card. A gift for buying booster packs at Indomaret from 1 August to 30 September 2019.
+
+@ ex-special-set-ver-2 | ex Special Set Ver. 2, Korean (SVP2) | korean/ex-special-set-ver-2
+& https://bulbapedia.bulbagarden.net/wiki/Meowscarada_ex_(Paldea_Evolved_15)_(TCG) | names 3
+? An "SVP2" mark at the bottom left, and a number out of 009.
+003 | 003/009 | 마스카나 ex | Meowscarada ex | 908 | 2024 | plain |  |  | Picture by PLANETA Yamashita, made for cards outside Japan and not known from an English or Japanese card.
+006 | 006/009 | 미라이돈 ex | Miraidon ex | 1008 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+009 | 009/009 | 가디안 ex | Gardevoir ex | 282 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-gardevoir-ex | Tactical Deck: Gardevoir ex, Traditional Chinese (SVTS) | zh-hant/tactical-deck-gardevoir-ex
+& https://bulbapedia.bulbagarden.net/wiki/Tactics_Decks_(ATCG)_(TCG) | names
+? An "SVTS" mark with an "F" beside it at the bottom left, and a number out of 022.
+004 | 004/022 | 沙奈朵ex | Gardevoir ex | 282 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-miraidon-ex | Tactical Deck: Miraidon ex, Traditional Chinese (SVTR) | zh-hant/tactical-deck-miraidon-ex
+& https://bulbapedia.bulbagarden.net/wiki/Tactics_Decks_(ATCG)_(TCG) | names
+? An "SVTR" mark with an "F" beside it at the bottom left, and a number out of 021.
+008 | 008/021 | 密勒頓ex | Miraidon ex | 1008 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-meowscarada-ex | Tactical Deck: Meowscarada ex, Traditional Chinese (SVTM) | zh-hant/tactical-deck-meowscarada-ex
+& https://bulbapedia.bulbagarden.net/wiki/Meowscarada_ex_(Paldea_Evolved_15)_(TCG) | names
+? An "SVTM" mark with an "F" beside it at the bottom left, and a number out of 022.
+005 | 005/022 | 魔幻假面喵ex | Meowscarada ex | 908 | 2024 | plain |  |  | Picture by PLANETA Yamashita, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-terastal-garchomp-ex | Tactical Deck: Terastal Garchomp ex, Traditional Chinese (SVTG) | zh-hant/tactical-deck-terastal-garchomp-ex
+& https://bulbapedia.bulbagarden.net/wiki/Garchomp_ex_(Paradox_Rift_38)_(TCG) | names
+? An "SVTG" mark with an "F" beside it at the bottom left, and a number out of 019.
+001 | 001/019 | 烈咬陸鯊ex | Garchomp ex | 445 | 2024 | plain |  |  | Picture by PLANETA Mochizuki, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-gardevoir-ex | Tactical Deck: Gardevoir ex, Thai (SVTS) | thai/tactical-deck-gardevoir-ex
+& https://bulbapedia.bulbagarden.net/wiki/Tactics_Decks_(ATCG)_(TCG) | names
+? An "SVTS" mark with a "T" beside it at the bottom left, and a number out of 022.
+004 | 004/022 | เซอไนท์ex | Gardevoir ex | 282 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-miraidon-ex | Tactical Deck: Miraidon ex, Thai (SVTR) | thai/tactical-deck-miraidon-ex
+& https://bulbapedia.bulbagarden.net/wiki/Tactics_Decks_(ATCG)_(TCG) | names
+? An "SVTR" mark with a "T" beside it at the bottom left, and a number out of 021.
+008 | 008/021 | มิไรดอนex | Miraidon ex | 1008 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-meowscarada-ex | Tactical Deck: Meowscarada ex, Thai (SVTM) | thai/tactical-deck-meowscarada-ex
+& https://bulbapedia.bulbagarden.net/wiki/Meowscarada_ex_(Paldea_Evolved_15)_(TCG) | names
+? An "SVTM" mark with a "T" beside it at the bottom left, and a number out of 022.
+005 | 005/022 | มาสเคอเนียex | Meowscarada ex | 908 | 2024 | plain |  |  | Picture by PLANETA Yamashita, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-terastal-garchomp-ex | Tactical Deck: Terastal Garchomp ex, Thai (SVTG) | thai/tactical-deck-terastal-garchomp-ex
+& https://bulbapedia.bulbagarden.net/wiki/Garchomp_ex_(Paradox_Rift_38)_(TCG) | names
+? An "SVTG" mark with a "T" beside it at the bottom left, and a number out of 019.
+001 | 001/019 | กาเบรียสex | Garchomp ex | 445 | 2024 | plain |  |  | Picture by PLANETA Mochizuki, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-gardevoir-ex | Tactical Deck: Gardevoir ex, Indonesian (SVTS) | indonesian/tactical-deck-gardevoir-ex
+& https://bulbapedia.bulbagarden.net/wiki/Tactics_Decks_(ATCG)_(TCG) | names
+? An "SVTS" mark with an "I" beside it at the bottom left, and a number out of 022.
+004 | 004/022 |  | Gardevoir ex | 282 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-miraidon-ex | Tactical Deck: Miraidon ex, Indonesian (SVTR) | indonesian/tactical-deck-miraidon-ex
+& https://bulbapedia.bulbagarden.net/wiki/Tactics_Decks_(ATCG)_(TCG) | names
+? An "SVTR" mark with an "I" beside it at the bottom left, and a number out of 021.
+008 | 008/021 |  | Miraidon ex | 1008 | 2024 | plain |  |  | Picture by PLANETA Tsuji, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-meowscarada-ex | Tactical Deck: Meowscarada ex, Indonesian (SVTM) | indonesian/tactical-deck-meowscarada-ex
+& https://bulbapedia.bulbagarden.net/wiki/Meowscarada_ex_(Paldea_Evolved_15)_(TCG) | names
+? An "SVTM" mark with an "I" beside it at the bottom left, and a number out of 022.
+005 | 005/022 |  | Meowscarada ex | 908 | 2024 | plain |  |  | Picture by PLANETA Yamashita, made for cards outside Japan and not known from an English or Japanese card.
+
+@ tactical-deck-terastal-garchomp-ex | Tactical Deck: Terastal Garchomp ex, Indonesian (SVTG) | indonesian/tactical-deck-terastal-garchomp-ex
+& https://bulbapedia.bulbagarden.net/wiki/Garchomp_ex_(Paradox_Rift_38)_(TCG) | names
+? An "SVTG" mark with an "I" beside it at the bottom left, and a number out of 019.
+001 | 001/019 |  | Garchomp ex | 445 | 2024 | plain |  |  | Picture by PLANETA Mochizuki, made for cards outside Japan and not known from an English or Japanese card.

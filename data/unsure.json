@@ -673,5 +673,32 @@
   "why": "The page for this set has no list.",
   "settle": "A photo of the box or its leaflet.",
   "url": "https://w.atwiki.jp/ultimatemessiah/pages/73.html"
+ },
+ {
+  "id": "thai-indonesian-eevee-gx-medallion",
+  "group": "Versions",
+  "name": "Eevee-GX, Thai 124/SM-P and Indonesian 179/SM-P",
+  "known": "Promos of the Pokémon Medallion Battle campaign.",
+  "why": "One list says the picture is on no English or Japanese card. The same artist made three other Eevee-GX cards, and Bulbapedia's page for those doesn't mention this one.",
+  "settle": "A photo beside the English SM174, SM175 and SM176.",
+  "url": "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/thai/sun-moon-promos.json"
+ },
+ {
+  "id": "taiwan-aura-seeker-value-set-promos",
+  "group": "Versions",
+  "name": "Aura Seeker Value Set promos, 243 to 245/M-P",
+  "known": "Holo Blastoise, Machamp and Mega Lucario Z ex, given out in Taiwan and Hong Kong in December 2026.",
+  "why": "They are so new that the same pictures may still come out in Japanese or English.",
+  "settle": "A later Japanese or English set list that has them, or a year without one.",
+  "url": "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/zh-hant/mega-evolution-promos.json"
+ },
+ {
+  "id": "chinese-gem-pack-energy-cards",
+  "group": "Versions",
+  "name": "Gem Pack Energy cards, Simplified Chinese",
+  "known": "Holo Energy cards in Gem Packs 1 to 3, each with and without a Gem Pack stamp.",
+  "why": "One list knows their pictures from no other set, but it leaves many Energy cards unlinked. No second list was found.",
+  "settle": "A photo of one beside a Japanese or English holo Energy card of the same years.",
+  "url": "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/zh-hans/gem-pack-volume-1.json"
  }
 ]
