@@ -107,11 +107,12 @@ def load(path: Path) -> list[Collectible]:
 
 
 CORPUS = "https://github.com/cardcorpus/pokemon-card-dataset/blob/main/v1/sets/{}.json"
+TONGUES = {"english": "English", "japanese": "Japanese", "korean": "Korean", "thai": "Thai", "indonesian": "Indonesian", "zh-hans": "Simplified Chinese", "zh-hant": "Traditional Chinese"}
 FOIL = (("first edition ", "", "1st edition"), ("no rarity ", "", "no rarity symbol"), ("unlimited ", "", "unlimited"), ("non holo", "not holo", ""), ("mirror holo", "mirror holo", ""), ("mirage holo", "mirage holo", ""), ("reverse cosmos holo", "reverse holo, cosmos pattern", ""), ("reverse holo", "reverse holo", ""),
         ("cosmos holo", "holo, cosmos pattern", ""), ("speckle holo", "holo, speckle pattern", ""), ("holo", "holo", ""), ("glossy", "glossy", ""),
         ("no e reader ", "", "no e-Reader border"), ("vertical line holo", "holo, vertical line pattern", ""), ("vertical line reverse holo", "reverse holo, vertical line pattern", ""), ("crosshatch holo", "holo, crosshatch pattern", ""), ("sheen holo", "holo, sheen pattern", ""), ("tinsel holo", "holo, tinsel pattern", ""), ("water web holo", "holo, water web pattern", ""))
 
-ODD = {"nintedo error": '"Nintedo" error', "tane text print": "たね spelled out", "ken sugimori illustrator error": "Ken Sugimori credited by mistake"}
+ODD = {"energy symbol": "Energy symbol pattern", "poke ball": "Poké Ball pattern", "master ball": "Master Ball pattern", "stars": "star pattern", "rotary": "rotary pattern", "nintedo error": '"Nintedo" error', "tane text print": "たね spelled out", "ken sugimori illustrator error": "Ken Sugimori credited by mistake"}
 
 
 def _corpus_version(code: str) -> dict[str, str]:
@@ -136,14 +137,14 @@ def cardcorpus(path: Path) -> list[Collectible]:
     for l in path.read_text(encoding="utf-8").splitlines():
         if not l or l[0] == "#": continue
         if l[0] == "@":
-            sid, label, name = l[2:].split(" | "); abroad = name.startswith("english/"); src = CORPUS.format(name if abroad else f"japanese/{name}"); made, seconds, told, names = {}, [], [], False
-            base = {k: Fact(v, "documented", src) for k, v in (("product", "Pokémon Trading Card Game"), ("set_name", label), ("language", "English" if abroad else "Japanese"))}; continue
+            sid, label, name = l[2:].split(" | "); name = name if "/" in name else f"japanese/{name}"; tongue = name.partition("/")[0]; src = CORPUS.format(name); made, seconds, told = {}, [], []
+            base = {k: Fact(v, "documented", src) for k, v in (("product", "Pokémon Trading Card Game"), ("set_name", label), ("language", TONGUES[tongue]))}; continue
         if l[0] == "&":
-            url, nos = l[2:].split(" | "); names = nos == "names"; seconds.append((url, None if nos in ("all", "names") else {i for p in nos.split(", ") for a, _, b in [p.partition("-")] for i in range(int(a), int(b or a) + 1)})); continue
+            url, nos = l[2:].split(" | "); names = nos.startswith("names"); nos = nos.removeprefix("names").strip() or "all"; seconds.append((url, names, None if nos == "all" else {i for p in nos.split(", ") for a, _, b in [p.partition("-")] for i in range(int(a), int(b or a) + 1)})); continue
         if l[0] == "=": k, v = l[2:].split(" | "); base[k] = Fact(v, "documented", src); continue
         if l[0] == "?": told.append(l[2:]); continue
         cid, no, ja, en, dex, year, code, where, which, says, lang, dexno, order = [x.strip() for x in (l + "|" * 12).split("|")][:13]
-        n = int(m[0]) if (m := re.match(r"\d+", no)) else None; also = tuple(u for u, nos in seconds if nos is None or n in nos)
+        n = int(m[0]) if (m := re.match(r"\d+", no)) else None; agree = [(u, names) for u, names, nos in seconds if nos is None or n in nos]; also = tuple(u for u, _ in agree)
         def fact(v, also=()): return made.get((v, also)) or made.setdefault((v, also), Fact(v, "documented", src, list(also)))
         who = [EN[int(d) - 1] for d in dex.split(",") if d and 0 < int(d) <= len(EN)] or characters(en); f = _corpus_version(code); facts = dict(base) | ({"year": fact(year)} if year else {})
         if lang: facts["language"] = fact(lang)
@@ -151,8 +152,8 @@ def cardcorpus(path: Path) -> list[Collectible]:
         if which.endswith("signature"):
             if f.pop("marks", "") == "Gold Signature stamp": which += " in gold"
             facts["marks"] = fact(which)
-        if not dexno: facts["card_number"] = fact(no or "none printed", also if no and not names else ())
+        if not dexno: facts["card_number"] = fact(no or "none printed", tuple(u for u, names in agree if not names) if no else ())
         given = where.split("; ")[0]; words = [x for x in ("" if no else given, lang, which, "" if no else year, *f.values()) if x]
         note = f"Card facts from CardCorpus (CC BY 4.0). {says + ' ' if says else 'Given out: ' + where + '. ' if where else ''}{'' if no else 'Its only number is the Pokédex one. ' if dexno else 'The card prints no number of its own. '}{f'Its small mark gives its place in the order of play: {order}. ' if order else ''}{' '.join(told)}"
-        out.append(Collectible(re.sub(r"[^a-z0-9]+", "-", f"tcg-{'en' if abroad else 'ja'}-{sid}-{cid}".lower()).strip("-"), f"{en}{f' ({ja})' if ja else ''}{' ' + no if no else ''}, {label}" + (f" ({', '.join(words)})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=note.strip()))
+        out.append(Collectible(re.sub(r"[^a-z0-9]+", "-", f"tcg-{dict(english='en', japanese='ja', korean='ko', thai='th', indonesian='id').get(tongue, tongue)}-{sid}-{cid}".lower()).strip("-"), f"{en}{f' ({ja})' if ja else ''}{' ' + no if no else ''}, {label}" + (f" ({', '.join(words)})" if words else ""), "tcg", facts | {k: fact(v) for k, v in f.items()}, notes=note.strip()))
     return out

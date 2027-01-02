@@ -195,6 +195,16 @@ def test_english_reprints_from_cardcorpus():
     assert by["tcg-en-miscellaneous-promos-no-1-trainer"].get("year") == "2023" and not [x for x in c if x.title.startswith("Ancient Mew")]
 
 
+def test_cards_made_only_for_other_languages():
+    """cardcorpus_more.txt: each card names its language and says that its picture isn't known from an English or Japanese card. The same card in two languages is two entries."""
+    from finder.tcg import cardcorpus
+    c = cardcorpus(ROOT / "data/cardcorpus_more.txt"); by = {x.id: x for x in c}; assert len(by) == len(c) == len({x.title for x in c}) == 150
+    assert {x.get("language") for x in c} == {"Simplified Chinese", "Traditional Chinese", "Korean", "Thai", "Indonesian"} and all(x.get("language") in x.title and "not known from an English or Japanese card" in x.notes for x in c)
+    assert {x.get("language") for x in c if x.get("character") == "Victini" and "SV-P" in x.get("card_number")} == {x.get("language") for x in c}
+    a = by["tcg-zh-hans-gem-pack-volume-1-0109"]; assert (a.get("character"), a.get("card_number")) == ("Sprigatito", "0109/09") and a.facts["character"].also and not a.facts["card_number"].also      # that second list gives no numbers
+    assert by["tcg-zh-hant-scarlet-violet-promos-057"].facts["card_number"].also and not by["tcg-zh-hant-scarlet-violet-promos-153"].facts["card_number"].also and not by["tcg-zh-hans-gem-pack-volume-5-0107"].facts["character"].also
+
+
 def test_sealdass_part_1_follows_its_printed_list_card():
     seals = [c for c in LIST if c.id.startswith("sealdass") and c.get("set_name") == "Part 1"]
     assert len(seals) == 48 and sum("mini seals" in c.get("product") for c in seals) == 5                       # 43 seals and 5 sheets

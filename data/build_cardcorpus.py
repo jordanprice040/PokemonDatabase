@@ -1,9 +1,9 @@
-"""Rebuilds data/cardcorpus.txt (Japanese) and data/cardcorpus_en.txt (English) from a copy of https://github.com/cardcorpus/pokemon-card-dataset (CC BY 4.0, credit "CardCorpus").
+"""Rebuilds data/cardcorpus.txt (Japanese), data/cardcorpus_en.txt (English) and data/cardcorpus_more.txt (pictures printed in neither) from a copy of https://github.com/cardcorpus/pokemon-card-dataset (CC BY 4.0, credit "CardCorpus").
 
     git clone --depth 1 https://github.com/cardcorpus/pokemon-card-dataset ../pokemon-card-dataset
     python data/build_cardcorpus.py ../pokemon-card-dataset
 
-Japanese promos, special cards, decks and boxes that the other lists lack, and English reprints that tcg.txt lacks: World Championships decks, Prize Packs, kits and trophy cards. Only names, numbers, sets, years, versions and where a card was given out are taken: no card text and no pictures.
+Japanese promos, special cards, decks and boxes that the other lists lack, and English reprints that tcg.txt lacks: World Championships decks, Prize Packs, kits and trophy cards. From other languages only cards whose picture was never printed in English or Japanese (ABROAD). Only names, numbers, sets, years, versions and where a card was given out are taken: no card text and no pictures.
 Collections store entry ids, so a rebuild that would lose one is refused.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from finder.tcg import cardcorpus
+from finder.tcg import TONGUES, cardcorpus
 
 # Its name for the set -> the short name in our ids (its own name where there is none).
 SETS = {"platinum-promos": "DPt-P", "legend-promos": "L-P", "black-white-promos": "BW-P", "xy-promos": "XY-P", "sun-moon-promos": "SM-P", "p-promos": "P", "t-promos": "T", "play-promos": "PLAY", "j-promos": "J", "ppp-promos": "PPP",
@@ -341,6 +341,51 @@ def sheen(code: str) -> str:
     return "cosmos" if "cosmos" in code else "reverse" if "reverse" in code else "none" if "non-holo" in code or code.startswith("normal") else "holo" if "holo" in code else ""
 
 
+# Cards whose picture came out in neither English nor Japanese (2 January 2027): set -> the cards, and second lists that say the same. Two things made a card clear: the dataset links its picture to no
+# English or Japanese card, or has none of that name by that artist, and Bulbapedia names the card or its picture as made for those markets. Where nothing is listed here, only the dataset says so.
+# Garchomp ex and Meowscarada ex are linked there to another picture by mistake: Bulbapedia, and the artist the dataset itself gives, tell them apart.
+ONLY_CHINA, ALONE = BULBAPEDIA.format("Category:Cards_with_Simplified_Chinese-exclusive_artwork"), {"korean/ex-special-set-ver-2/003": "PLANETA Yamashita"}
+ABROAD = {f"zh-hans/{k}": (ids, [(ONLY_CHINA, "names")]) for k, ids in {
+    "gem-pack-volume-1": "0109 0309 0509 0701 0702 0703 0704 0705 0707 0709", "gem-pack-volume-2": "0115 0615 0715 0915", "gem-pack-volume-3": "0207 0307 0407 1107 1507", "gem-pack-volume-4": "0107", "gem-pack-volume-6": "1907", "gem-pack-volume-7": "0307",
+    "brave-stars-charm": "001 002 003 064 065 092 093", "brave-stars-courage": "001 002 003 004 039 040 112", "shadow-of-glory": "008 012 013 014 015", "victory-star-guide": "015", "shadow-of-the-blue-sea-roar": "057",
+    "primordial-arts-overgrow": "130 161", "primordial-arts-torrent": "129 160", "battle-party-dream-together": "014 044", "battle-party-shining-dream": "001 002 003 023 024 025", "master-strategy-deck-building-set-miraidon-ex": "003",
+    "collect-151": "170 171 172 173", "bonus-round": "158 159 162", "fearless-terastal": "155", "dark-crystal-blaze": "157 164", "true-mystery": "152 163", "blade-awakening": "245", "brilliant-illusions": "255", "chasing-glory": "276",
+    "black-bolt": "173", "white-flare": "173", "radiant-energy-vol-2": "023"}.items()}
+ABROAD |= {k: (ids, [(BULBAPEDIA.format(p), n) for p, n in seconds]) for k, ids, *seconds in (
+    ("zh-hans/gem-pack-volume-5", "0101 0102 0103 0104 0105 0106 0107 2207 2307 2407", ("Category:Cards_with_Simplified_Chinese-exclusive_artwork", "names 2207-2407")),
+    ("zh-hans/battle-party-dream-together-reward-pack", "015 017", ("Category:Cards_with_Simplified_Chinese-exclusive_artwork", "names 15")),
+    ("zh-hans/stellar-crystal", "257", ("Lisia%27s_Appeal_(Surging_Sparks_179)", "names")),
+    ("zh-hans/terastal-gathering", "045 234", ("Garchomp_ex_(Paradox_Rift_38)", "names 45"), ("Category:Cards_with_Simplified_Chinese-exclusive_artwork", "names 234")),
+    ("zh-hans/sv-chinese-promos", "003 011 038 113 114", ("SV-P_Promotional_cards_(SCTCG)", "all")),
+    ("zh-hant/scarlet-violet-promos", "051 052 057 153", ("SV-P_Promotional_cards_(TCTCG)", "51-57"), ("Pikachu_(Temporal_Forces_51)", "names 153")),
+    ("korean/scarlet-violet-promos", "052 053 173", ("SV-P_Promotional_cards_(KTCG)", "52-53"), ("Ditto_(SV-P_Promo_173)", "173")),
+    ("thai/scarlet-violet-promos", "057 058", ("SV-P_Promotional_cards_(TTCG)", "all")),
+    ("indonesian/scarlet-violet-promos", "077 078 101 154 155 190 191", ("SV-P_Promotional_cards_(ITCG)", "77-101"), ("Pikachu_in_a_Batik_Shirt_(SV-P_Promo_101)", "101-191")),
+    ("korean/mega-evolution-promos", "040", ("Magikarp_(M-P_Promo_40)", "all")),
+    ("thai/mega-evolution-promos", "148", ("Lisia%27s_Appeal_(Surging_Sparks_179)", "names")), ("indonesian/mega-evolution-promos", "172", ("Lisia%27s_Appeal_(Surging_Sparks_179)", "names")),
+    ("korean/sun-moon-promos", "001 126", ("SM-P_Promos_(KTCG)", "all"), ("Pikachu_(SM-P_Promo_1)", "1"), ("Zeraora_(Team_Up_52)", "names 126")),
+    ("thai/sun-moon-promos", "004", ("Pikachu_(SM-P_Promo_1)", "all")), ("indonesian/sun-moon-promos", "009", ("Pikachu_(SM-P_Promo_1)", "all")),
+    ("korean/ex-special-set-ver-2", "003 006 009", ("Meowscarada_ex_(Paldea_Evolved_15)", "names 3")),
+    *((f"{l}/tactical-deck-{d}-ex", n, (p, "names")) for l in ("zh-hant", "thai", "indonesian") for d, n, p in (("gardevoir", "004", "Tactics_Decks_(ATCG)"), ("miraidon", "008", "Tactics_Decks_(ATCG)"), ("meowscarada", "005", "Meowscarada_ex_(Paldea_Evolved_15)"), ("terastal-garchomp", "001", "Garchomp_ex_(Paradox_Rift_38)"))))}
+
+
+def abroad(folder: Path) -> list[str]:
+    """Cards of other languages whose picture came out in neither English nor Japanese. ABROAD names them one by one, and a card the dataset no longer has is an error."""
+    out = []
+    for name, (ids, seconds) in ABROAD.items():
+        d = json.loads((folder / f"v1/sets/{name}.json").read_text(encoding="utf-8")); cards = {c["id"]: c for c in d["cards"]}
+        out += [f"@ {name.partition('/')[2]} | {d['englishName']}, {TONGUES[name.partition('/')[0]]} ({d['code']}) | {name}", *(f"& {u} | {n}" for u, n in seconds)]
+        if tell := (d.get("tell") or {}).get("text"): out.append(f"? {tell}.")
+        for cid in ids.split():
+            c = cards[cid]; title = c["englishName"]; text = (c.get("description") or {}).get("text", ""); artist = ALONE.get(f"{name}/{cid}") or c.get("credit")
+            for v in sorted(c["variants"], key=lambda v: v["id"] != c.get("defaultVariant")):
+                says = f"{f'Picture by {artist}, made' if artist else 'A picture made'} for cards outside Japan and not known from an English or Japanese card. {first(text)}".strip()
+                out.append(" | ".join(x.replace("|", "/") for x in (c["id"] + ("" if v["id"] == c.get("defaultVariant") else "+" + v["id"]), c["number"]["printed"], c["name"] if c["name"] != title else "", title, ",".join(str(s["id"]) for s in c.get("species") or []),
+                                                                       c["released"]["date"][:4], v["id"], "", "", says)).rstrip(" |"))
+        out.append("")
+    return out
+
+
 def english(folder: Path, tcg: Path) -> list[str]:
     """The English sets. A version that tcg.txt already lists under the card it copies isn't listed again, and a stamped card that came in two series of Prize Packs is listed once."""
     have, packs, out = listed(tcg), {}, []; only = {k: v[1].split() for k, v in MISSING_EN.items()}
@@ -434,6 +479,8 @@ def main(folder: Path, out: Path) -> None:
     save(out, text)
     save(out.with_name("cardcorpus_en.txt"), [text[0], "# English sets, in the columns of cardcorpus.txt and one more: the numbers on a teaching deck's cards, which give their order of play.",
                                               "# = a fact of every card in the set          ? a note for every card in the set", "", *english(folder, out.with_name("tcg.txt"))])
+    save(out.with_name("cardcorpus_more.txt"), [text[0], "# Cards in other languages whose picture was printed in neither English nor Japanese, in the columns of cardcorpus.txt. The third column is the name in the card's language.",
+                                                "# & names: that list gives the names, and not the numbers          ? a note for every card in the set", "", *abroad(folder)])
 
 
 def save(out: Path, text: list[str]) -> None:
