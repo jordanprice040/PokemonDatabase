@@ -183,6 +183,18 @@ def test_japanese_promos_from_cardcorpus():
     assert by["tcg-ja-bw-p-025"].notes.count("never handed out") == 1 and by["tcg-ja-pikachu-world-collection-pikachu-de"].get("language") == "German" and "boy's version" in by["tcg-ja-miscellaneous-promos-no-1-trainer-331a8d"].title
 
 
+def test_english_reprints_from_cardcorpus():
+    """cardcorpus_en.txt: no two titles are the same, every signed card names its player, and what tcg.txt has with the same signature isn't listed twice."""
+    from finder.tcg import cardcorpus
+    c = cardcorpus(ROOT / "data/cardcorpus_en.txt"); by = {x.id: x for x in c}; assert len(by) == len(c) == len({x.title for x in c}) > 2800 and all(x.id.startswith("tcg-en-") and "CardCorpus (CC BY 4.0)" in x.notes for x in c)
+    decks = [x for x in c if "World Championships Deck" in x.get("set_name")]; assert len({x.get("set_name") for x in decks}) > 75 and all("signature" in x.get("marks") and x.get("border") == "gray" for x in decks)
+    signed = [x for x in load_all(ROOT / "data") if "World Championships deck" in (x.get("marks") or "")]; assert len(signed) > 700 and all(("finish is doubtful" in x.notes) == ((x.get("finish") or "").startswith("holo")) for x in signed)
+    key = lambda x: (x.title.split(", ")[0], x.get("marks").split("'s signature")[0]); assert not {key(x) for x in signed} & {key(x) for x in decks if x.get("card_number") != "none printed"}
+    packs = [x for x in c if "Prize Pack" in x.get("set_name")]; assert any("Series One; Play! Pokémon Prize Pack Series Two" in x.notes for x in packs) and all("Play! Pokémon stamp" in x.get("marks") for x in packs)
+    a = by["tcg-en-battle-academy-2020-18"]; assert a.get("marks") == "Charizard silhouette stamp" and a.notes.count("order of play: ") == 1 and a.facts["card_number"].also
+    assert by["tcg-en-miscellaneous-promos-no-1-trainer"].get("year") == "2023" and not [x for x in c if x.title.startswith("Ancient Mew")]
+
+
 def test_sealdass_part_1_follows_its_printed_list_card():
     seals = [c for c in LIST if c.id.startswith("sealdass") and c.get("set_name") == "Part 1"]
     assert len(seals) == 48 and sum("mini seals" in c.get("product") for c in seals) == 5                       # 43 seals and 5 sheets
