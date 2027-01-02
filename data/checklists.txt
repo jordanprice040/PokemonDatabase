@@ -2509,8 +2509,9 @@ king of hearts: Primeape
 8 of spades: Abra (other version)
 
 @ poker00g | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Gold deck,
-= product Pokémon playing cards (トランプ); set_name Gold deck; language Japanese
-? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace. The year is about 2000.
+= product Pokémon playing cards (トランプ); set_name Gold deck; year 2000; language Japanese
+& https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500 | year
+? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace.
 jack of spades: Heracross
 jack of clubs: Quagsire
 jack of diamonds: Spinarak
@@ -2529,8 +2530,9 @@ ace of diamonds: Totodile
 ace of hearts: Cyndaquil
 
 @ poker00s | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Silver deck,
-= product Pokémon playing cards (トランプ); set_name Silver deck; language Japanese
-? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace. The year is about 2000.
+= product Pokémon playing cards (トランプ); set_name Silver deck; year 2000; language Japanese
+& https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500 | year
+? The source has one table for the Gold and Silver decks and calls it incomplete. It names a different card per deck only for the jacks, queens, kings and one ace.
 jack of spades: Sentret
 jack of clubs: Ledyba
 jack of diamonds: Aipom
@@ -2549,8 +2551,9 @@ ace of diamonds: Totodile
 ace of hearts: Cyndaquil
 
 @ poker00 | playingcard | https://bulbapedia.bulbagarden.net/wiki/Pokemon_playing_cards | Pokémon playing card, Gold and Silver decks,
-= product Pokémon playing cards (トランプ); set_name Gold and Silver decks; language Japanese
-? The source has one table for both decks and doesn't say if these cards differ between them. The year is about 2000.
+= product Pokémon playing cards (トランプ); set_name Gold and Silver decks; year 2000; language Japanese
+& https://pikachu-pcn.hatenablog.com/entry/2020/02/23/060500 | year
+? The source has one table for both decks and doesn't say if these cards differ between them.
 2 of spades: Croconaw
 2 of spades: Croconaw (other version)
 2 of spades: Sudowoodo
