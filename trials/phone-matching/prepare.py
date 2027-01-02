@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parent.parent; sys.path[:0] 
 import render as R                                                     # noqa: E402
 from finder import claims as C, engine as E, layouts as L, names as N, vision as V          # noqa: E402
 from finder.schema import Collectible, Fact, Listing, load_all                            # noqa: E402
-NOT_PORTED = {"vision": {"decode", "make_ref", "_shape", "Ref", "_reader", "read_text", "read_number"}, "engine": {"Engine._from_library", "Engine._same_front", "Engine._apart", "Engine._settles", "Engine._whole", "Engine._word_score", "Engine._by_text"}}
+NOT_PORTED = {"vision": {"decode", "make_ref", "_shape", "Ref", "_reader", "read_text", "read_number", "onto"}, "engine": {"Engine._from_library", "Engine._same_front", "Engine.__init__", "Engine._move", "Engine._apart", "Engine._settles", "Engine._whole", "Engine._word_score", "Engine._by_text"}}
 PAGE, RAW, ENG = HERE / "page", HERE / "raw", None
 
 
@@ -37,7 +37,8 @@ def rules(cat, at=ROOT):
     fields = {*E.ASK, "character", "artwork"}; item = lambda c: dict(id=c.id, title=c.title, family=c.family, who=sorted(eng.who[c.id]), facts={f: [c.get(f), c.facts[f].status] for f in sorted(fields) if c.get(f)})
     near = [s for s in eng.unpictured if any(s.family == c.family and eng.who[s.id] & eng.who[c.id] for c in eng.pictured)]
     blank = lambda c: [r for r in V.regions(c.layout, "front") if r not in ("border", "art") and V.is_blank(eng.refs[c.id, "front"], c.layout, r)] if (c.id, "front") in eng.refs else []
-    return eng, dict(vision=num(V) | dict(INK=V.INK), engine=num(E) | dict(PLAIN=E.PLAIN, ASK=E.ASK, SOFT=E.SOFT, FITS=sorted(E.FITS)), layouts=dict(FRONT=L.FRONT, BACK=L.BACK, PATTERN_BACK=sorted(L.PATTERN_BACK), RIM=L.RIM, LABEL=L.LABEL, REGION_FIELD=L.REGION_FIELD),
+    moves = {f"{x.id}|{y.id}|{f}": T.ravel().tolist() for i, a in enumerate(eng.pictured) for b in eng.pictured[i + 1:] if a.family == b.family for f in a.images if f in b.images and not (f == "back" and a.layout in L.PATTERN_BACK) for x, y in ((a, b), (b, a)) if (T := eng._move(x.id, y.id, f)) is not None}
+    return eng, dict(moves=moves, vision=num(V) | dict(INK=V.INK), engine=num(E) | dict(PLAIN=E.PLAIN, ASK=E.ASK, SOFT=E.SOFT, PRINTING=E.PRINTING, FITS=sorted(E.FITS)), layouts=dict(FRONT=L.FRONT, BACK=L.BACK, PATTERN_BACK=sorted(L.PATTERN_BACK), RIM=L.RIM, LABEL=L.LABEL, REGION_FIELD=L.REGION_FIELD),
                      claims=dict(RULES=C.RULES, FAMILY=C.FAMILY, ALSO={k: sorted(v) for k, v in C.ALSO.items()}, TRAITS=C.TRAITS, NAMES=N._TO, NAME_RX=N._RX.pattern),
                      items=[item(c) | dict(layout=c.layout, faces=list(c.images), blank=blank(c), same_front=sorted({o.id for o in eng._same_front(c)} & {s.id for s in near})) for c in eng.pictured], unpictured=[item(c) for c in near])
 
@@ -80,7 +81,14 @@ def frame():
     bare = lambda i, **f: (lambda c: Collectible(c.id, c.title, c.family, c.facts))(make(i, **f))
     plain |= {"frame-two": dict(one=[pair], two=[other], third=[T.art(63)], mixed=[pair, p(other, turn=12)], same=[pair, p(pair, .7, 40)], small=[T.swapped(pair, T.art(65), 300, 400, 100)], large=[T.swapped(other, T.art(66), 120, 200, 400)], glare=[T.spot(pair, 360, 480, 300)], finger=[p(other, over=T.finger()), p(other, .7, 40)], soft=[soft(pair, 15)], dark=[T.shade(other, .45)]),
               "frame-worn": dict(one=[pair], worn=[worn]), "frame-backs": dict(front=[a], twice=[a, p(a, .7, 40)], other=[b]), "frame-nobacks": dict(front=[a])}
-    two = {"frame-two": [make("xerneas", "one"), make("yveltal", "two", character="Yveltal", card_number="02")], "frame-worn": [make("fresh", "one"), make("used", "worn", printing="no number")],
+    import test_versions_apart as A; crops, known = {}, {c.id: c for c in load_all(ROOT / "data") if c.id in R.items()}; P = A.PIKACHU; J = ["jbase-charizard-norarity", "jbase-charizard-rarity"]          # versions cropped differently, versions not on file, and print on foil
+    for n, ids in {"frame-crop": P, "frame-crop2": P[:2], "frame-crop3": P[1:2], "frame-crop4": J[:1], "frame-crop5": J[1:], "frame-crop6": J}.items():
+        (RAW / n).mkdir(exist_ok=True); crops[n] = [Collectible(f"{n}-{c.id}", c.title, c.family, c.facts, {f: f"raw/{n}/{x}" for f, x in c.images.items()}, c.layout) for c in A.engine(known, RAW / n, ids).items.values()]
+        plain[n] = {f"{k.split('-')[-1]}{'' if b else '-front'}": A.shots(k, b) for k in (P if ids[0] in P else J) for b in ((True, False) if ids[0] in P else (False,))}
+    for k, s in (("gold", 1), ("plainname", 2)): cv2.imwrite(str(RAW / f"{k}.png"), A.sheen(A.sticker(k == "gold"), s))
+    crops["frame-name"] = [make(k, k, character="Arcanine", finish="holo", printing=f"{k[:5]} name") for k in ("gold", "plainname")]; named, bare_ = A.sheen(A.sticker(True), 3), A.sheen(A.sticker(False), 4)
+    plain["frame-name"] = dict(gold=[named], plain=[bare_], gold2=[named, p(A.sheen(A.sticker(True), 6), .7, 40)], both=[named, p(bare_, .7, 40)], blurred=[soft(named, 3)], finger=[p(named, over=T.finger())], dark=[T.shade(named, .45)])
+    two = crops | {"frame-two": [make("xerneas", "one"), make("yveltal", "two", character="Yveltal", card_number="02")], "frame-worn": [make("fresh", "one"), make("used", "worn", printing="no number")],
            "frame-backs": [make("blueback", back="blue"), bare("greenback", back="green")], "frame-nobacks": [make("blueback2", back="blue"), bare("anyback")]}
     return two | {"frame": [make("plain")], "frame-foil": [make("holo", finish="holo")], "frame-green": [make("green", "green")], "frame-violet": [make("violet", "violet")]}, [dict(id=f"{n}-{k}", rules=n, kind="identify", photos=[x if isinstance(x, bytes) else T.photo(x) for x in v], text="", truth=None, expect=None) for n, s in (("frame", shots), ("frame-foil", shots), *plain.items()) for k, v in s.items()]
 

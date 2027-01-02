@@ -29,6 +29,10 @@ export class Engine {
   get(c, f) { return c.facts[f]?.[0] ?? null; }
   shines(c) { const f = this.get(c, 'finish'); return !!f && !this.E.PLAIN.some(p => f.startsWith(p)); }
   ref(id, face) { return this.loaded.get(id + '|' + face).id; }
+  _move(a, b, face) { return this.R.moves[`${a}|${b}|${face}`] ?? null; }       // what lays b's picture on a's. Pictures of two versions are rarely cropped at the same place
+  on(a, b, face) {       // b's picture in the place of a's
+    const T = this._move(a, b, face), k = `${b}|${face}>${a}`; if (!T) return this.ref(b, face); if (!this.loaded.has(k)) this.loaded.set(k, { id: this.V.moved(this.ref(b, face), T), points: false }); return this.loaded.get(k).id;
+  }
   async need(key, points) {       // a reference picture, with its points only when a photo has to be lined up with it
     const had = this.loaded.get(key); if (had && (had.points || !points)) return had.id; if (had) this.V.drop(had.id);
     const id = this.V.load(await this.pixels(key), 2500, .02, points ? 0 : 2); this.loaded.set(key, { id, points }); return id;
@@ -54,9 +58,9 @@ export class Engine {
     regs = new Map([...regs].filter(([k, r]) => k.endsWith('|' + face) && r.inliers >= .5 * most).map(([k, r]) => [k.split('|')[0], r]));       // only references that explain the picture about as well as the best one share its artwork
     const c = this.items.get(best), flat = { ...regs.get(best) }, blur = this.V.refine(flat, this.ref(best, face)), f = face === 'front' ? 'artwork' : 'character';
     const kin = [...this.items.values()].filter(o => this.has.has(o.id + '|' + face) && o.family === c.family && (o.id === best || this.get(o, f) === this.get(c, f))).map(o => o.id);       // every catalogued version of this card must be considered
-    this.warm?.([...new Set([...kin, ...regs.keys()])].map(k => k + '|' + face).filter(k => !this.loaded.has(k))); const refs = []; for (const k of kin) refs.push(await this.need(k + '|' + face, false)); this.V.hide_glare(flat, refs, blur);
+    this.warm?.([...new Set([...kin, ...regs.keys()])].map(k => k + '|' + face).filter(k => !this.loaded.has(k))); for (const k of kin) await this.need(k + '|' + face, false); this.V.hide_glare(flat, kin.map(k => this.on(best, k, face)), blur);
     for (const k of regs.keys()) await this.need(k + '|' + face, false);
-    for (const k of kin) regs.set(k, { ...flat, inliers: regs.get(k)?.inliers ?? this.R.vision.MIN_ART_INLIERS });       // versions of one card share a layout, so they share one alignment
+    for (const k of kin) { const r = this.V.shifted(flat, this._move(k, best, face), regs.get(k)?.inliers ?? this.R.vision.MIN_ART_INLIERS); if (r.id !== flat.id) this.regs.push(r.id); regs.set(k, r); }       // versions of one card share a layout, so they share one alignment, moved by as much as their pictures are apart
     return { photo, face, regs, best, blur, layout: c.layout, number: null, shift: face === 'front' ? this.V.cut_shift(regs.get(best)) : null, soft, pairs: new Map, firm: new Map };
   }
   async _pattern_back(photo) {
@@ -74,10 +78,11 @@ export class Engine {
   _measure(v, a, b) {
     const face = v.face; if (!this.has.has(a.id + '|' + face) || !this.has.has(b.id + '|' + face) || !v.regs.has(a.id)) return {};
     if ('ink' in v) { const x = this.get(a, 'back'), y = this.get(b, 'back'); if (x === y) return {}; const o = v.ink === x ? 'a' : v.ink === y ? 'b' : v.ink; if (o === 'a' || o === 'b') this._firm(v, a, b).add('back'); return { back: ['a', 'b', 'unclear'].includes(o) ? o : 'neither' }; }
-    const foil = this.shines(a) || this.shines(b), res = this.V.compare(v.regs.get(a.id), this.ref(a.id, face), this.ref(b.id, face), a.layout, face, v.blur, foil ? ['art'] : []), got = new Map, firm = this._firm(v, a, b);
+    const foil = this.shines(a) || this.shines(b), res = this.V.compare(v.regs.get(a.id), this.ref(a.id, face), this.on(a.id, b.id, face), a.layout, face, v.blur, foil ? ['art'] : []), got = new Map, firm = this._firm(v, a, b);
     for (const [r, x] of Object.entries(res)) { const f = this.L.REGION_FIELD[r]; if (!f) continue; row(got, f, new Set).add(x.vote); if ((x.vote === 'a' || x.vote === 'b') && !(this.E.FIRM < x.t && x.t < 1 - this.E.FIRM)) firm.add(f); }
     const out = Object.fromEntries([...got].map(([f, x]) => [f, x.has('a') && x.has('b') ? 'unclear' : ['a', 'b', 'neither', 'unclear', 'not_visible'].find(k => x.has(k))]));
     if (face === 'front' && this.get(a, 'finish') && this.get(b, 'finish') && this.get(a, 'finish') !== this.get(b, 'finish')) out.finish = 'unclear';
+    const f = foil && face === 'front' && v.blur < 3 ? ['printing', 'marks'].find(f => this.get(a, f) && this.get(b, f) && this.get(a, f) !== this.get(b, f) && !(f in out)) : null, who = f && this.V.print_apart(v.regs.get(a.id), this.ref(a.id, face), this.on(a.id, b.id, face)); if (who) { out[f] = who; firm.add(f); }
     return out;
   }
 
@@ -145,7 +150,7 @@ export class Engine {
       let diff = Object.keys(ASK).filter(f => (g(f) || h(f)) && this._differs(f, g(f), h(f))); if (!diff.length) diff = ['artwork'];
       const hint = diff.filter(f => f in said.fields && g(f) === said.fields[f] && h(f));
       if (hint.length) { by_text = true; sig.push({ field: hint[0], text: `The text says ${name(hint[0])} is ${g(hint[0])}. Not confirmed by a photo.`, source: 'text' }); }
-      else { const k = [diff.filter(f => votes.has(f)), diff.filter(f => f === 'back'), diff].find(x => x.length); need.set(s.id, { item: s.title, fields: k, ask: ASK[k[0]] ?? 'another photo' }); }
+      else { const k = [diff.filter(f => votes.has(f)), diff.filter(f => f === 'back'), diff].find(x => x.length); need.set(s.id, { item: s.title, fields: k, ask: k[0] === 'printing' && !('printing' in this.V.regions(c.layout, 'front')) ? this._printing_at([c, s]) : ASK[k[0]] ?? 'another photo' }); }       // where nobody has measured where to look, go by what the versions are called
     }
     for (const f of once) flags.push(`Only one photo shows that the ${f === 'printing' ? 'rarity symbol' : name(f)} is missing, and glare or a finger can hide it. Add a second photo from another angle.`);
     for (const [f, v] of Object.entries(said.fields)) if (g(f) && this._differs(f, g(f), v)) { if (sig.some(k => k.field === f && k.source === 'photo')) flags.push(`The text says ${name(f)} is ${v}, but the photo shows ${g(f)}.`); else contra.push({ field: f, text: `The text says ${v}; this item is ${g(f)}.`, source: 'text' }); }
@@ -166,10 +171,11 @@ export class Engine {
     if (pics.length && !Object.keys(this.V.regions(c.layout, 'front')).some(r => r !== 'border' && r !== 'art')) {       // a kind of card nobody has measured
       if (this.shines(c)) { need.set('unchecked', { item: '', fields: ['printing'], ask: 'close-ups of the lettering and small print, and compare them with the reference yourself' }); flags.push('On this foil, only the outline of the picture was compared. Another version may look the same here.'); }
       else flags.push('The number and small print were not checked, because nobody has measured where they are on this kind of card.');
-    }
+    } else if (pics.length && this.shines(c)) { row(need, 'unchecked', { item: '', fields: ['finish'], ask: ASK.finish }); flags.push('The foil pattern was not checked. Another version may have the same print on another foil.'); }
     for (const f of neither) if (f !== 'border' && f !== 'back') flags.push(`The ${name(f)} matches none of the known versions.`);
     const soft = sig.filter(k => c.facts[k.field]?.[1] === 'reported' && k.rules_out?.length).map(k => k.field); if (soft.length) flags.push(`The reference for ${soft.map(name).join(', ')} comes from collector reports, not a published checklist.`);
     if (!g('card_number') && !g('printing') && !soft.length) flags.push('The catalogue entry is incomplete, with no number or printing recorded.');
+    if (this.L.PATTERN_BACK.includes(c.layout) && g('back') && !contra.length && pics.length && !seen.some(v => v.face === 'back') && !('back' in said.fields)) row(need, 'back', { item: '', fields: ['back'], ask: ASK.back });       // every card of these sets comes with more than one back, so a front alone never names the version
     const front = pics.length > 0; if (!contra.length && used.some(v => !seen.includes(v) && this.has.has(c.id + '|' + v.face))) need.set('mixed', { item: '', fields: ['artwork'], ask: 'photos of one card at a time' });
     const verdict = contra.length ? LOOKALIKE : need.size || !front ? INSUFFICIENT : flags.length || by_text ? PROBABLE : EXACT;
     if (!front && !contra.length) row(need, 'front', { item: '', fields: ['artwork'], ask: 'a photo of the front' });
@@ -183,6 +189,8 @@ export class Engine {
     const { differs, unseen, covered, cover } = this._held(c, v); if (differs > this.E.DIFFERS) return 'other'; if (v.soft) return 'soft';
     if (this.V.likeness(v.regs.get(c.id), this.ref(c.id, 'front'), v.blur) < this.E.ALIKE) return 'weak'; return unseen + cover > this.E.UNSEEN ? 'hidden' : differs > this.E.DETAIL ? 'detail' : covered > this.E.DETAIL ? 'covered' : 'same';
   }
+  _small_print(have) { const o = this.E.PRINTING.filter(([words]) => words.some(w => have.includes(w))).map(x => x[1]); return o.length ? o : ['sharp close-ups of the small print and the edges']; }
+  _printing_at(items) { return this._small_print(items.map(o => this.get(o, 'printing') ?? 'None').join(' ').toLowerCase()).join(' and '); }
   _drawn_apart(c, s, looks) {       // different Pokémon in one frame: a photo fits this picture all over, and a large part of it is not what the other one has there. Never for two versions of one Pokémon
     if (!c.who.length || !s.who.length || c.who.some(w => s.who.includes(w))) return false; const both = looks.filter(([v]) => v.regs.has(s.id)).map(([v, x]) => [x, this._looks(s, v)]);
     return both.some(([x, y]) => x === 'same' && y === 'other') && both.every(([, y]) => y === 'other');
@@ -196,6 +204,7 @@ export class Engine {
     if (offs.length && Math.min(...offs) > this.E.BORDER_OFF) { contra.push({ field: 'border', text: `The photo's border is a different colour. This item has ${this._val(c, 'border')}.`, source: 'photo' }); return; }
     for (const [r, x] of seen) {
       if (x.length > 1 && new Set(x).size === 1 && (x[0] === 'extra' || x[0] === 'differs')) need.set('part', { item: '', fields: [this.L.REGION_FIELD[r] ?? 'artwork'], ask: `a sharp close-up of the ${LABEL[r]}, which doesn't match any version on file` });       // two photos agree that this part is not as it should be
+      const f = this.L.REGION_FIELD[r]; if (['card_number', 'printing', 'marks'].includes(f) && !x.includes('ok') && !x.includes('faint') && (x.includes('extra') || !this._absent(c, f))) row(need, 'part', { item: '', fields: [f], ask: `a sharp close-up of the ${LABEL[r]}` });       // no photo shows this spot as it should be: print is missing, or there is some too much
       if (x.includes('extra')) flags.push(`There is print or a mark in the ${LABEL[r]} that this version should not have.`); else if (x.includes('differs')) flags.push(`The ${LABEL[r]} does not look like the reference.`);
       else if (!x.includes('ok')) flags.push(`The ${LABEL[r]} is ${x.includes('faint') ? 'too blurred to check' : 'not visible, or missing from the card'}.`);
     }

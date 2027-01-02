@@ -15,7 +15,7 @@ struct Pic{ Mat img; vector<KeyPoint> k; Mat d; };
 struct Reg{ int photo=0,n=0; Mat M; Mat flat; Mat seen; double zoom=0; };
 static std::map<int,Pic> P; static std::map<int,Reg> G; static int nextId=1;
 // numbers that finder/vision.py names, filled from rules.json so a change there needs no new build
-static double MIN_ART=12,WINDOW=11,PAT_POINTS=120,PAT_SHARE=.65,RIM=.045,INK[4]={185,260,90,170},TINT=36;
+static double MIN_ART=12,WINDOW=11,PAT_POINTS=120,PAT_SHARE=.65,RIM=.045,INK[4]={185,260,90,170},TINT=36,PRINT=.005;
 static Rect box(double l,double t,double r,double b){ int x=int(l*W),y=int(t*H); return Rect(x,y,int(r*W)-x,int(b*H)-y); }
 static vector<Point2f> card(){ return {{0,0},{(float)W,0},{(float)W,(float)H},{0,(float)H}}; }
 static void flatten(const Pic&p,const Mat&M,int n,double area,Reg&g){
@@ -23,7 +23,7 @@ static void flatten(const Pic&p,const Mat&M,int n,double area,Reg&g){
   warpPerspective(Mat(p.img.size(),CV_8U,Scalar(255)),s,M,Size(W,H),INTER_NEAREST); erode(s>0,g.seen,Mat::ones(5,5,CV_8U)); g.n=n; M.copyTo(g.M); g.zoom=std::sqrt(area/(W*H));
 }
 extern "C" {
-EMSCRIPTEN_KEEPALIVE void tune(double*v){ MIN_ART=v[0]; WINDOW=v[1]; PAT_POINTS=v[2]; PAT_SHARE=v[3]; RIM=v[4]; for(int i=0;i<4;i++) INK[i]=v[5+i]; TINT=v[9]; }
+EMSCRIPTEN_KEEPALIVE void tune(double*v){ MIN_ART=v[0]; WINDOW=v[1]; PAT_POINTS=v[2]; PAT_SHARE=v[3]; RIM=v[4]; for(int i=0;i<4;i++) INK[i]=v[5+i]; TINT=v[9]; PRINT=v[10]; }
 EMSCRIPTEN_KEEPALIVE uint8_t* buf(int n){ return (uint8_t*)malloc(n); }
 EMSCRIPTEN_KEEPALIVE void unbuf(uint8_t*p){ free(p); }
 // pixels as the canvas gives them (RGBA). kind 0 = SIFT, 1 = ORB, 2 = the picture only, no points. asCard resizes to the reference frame.
@@ -46,6 +46,9 @@ EMSCRIPTEN_KEEPALIVE int reg(int photo,int ref,double ratio,double l,double t,do
   int n=(int)u.size(); if(n<MIN_ART) return 0; if(std::abs(determinant(M))<1e-300) return 0;
   vector<Point2f> c; perspectiveTransform(card(),c,M.inv()); double area=contourArea(c); if(!isContourConvex(c)||area<8000||contourArea(c,true)<0) return 0;
   Reg g; g.photo=photo; flatten(p,M,n,area,g); G[nextId]=g; for(int i=0;i<9;i++) out[i]=M.at<double>(i/3,i%3); out[9]=g.zoom; out[10]=nextId++; return n; }
+// another version's picture, or the photo, laid where T puts it (see onto in finder/vision.py; prepare.py works out T ahead of time)
+EMSCRIPTEN_KEEPALIVE int moved(int ref,double*T){ Pic p; warpPerspective(P[ref].img,p.img,Mat(3,3,CV_64F,T),Size(W,H),INTER_LINEAR,BORDER_REPLICATE); P[nextId]=p; return nextId++; }
+EMSCRIPTEN_KEEPALIVE int shifted(int reg,double*T,double*out){ Reg&g=G[reg]; Reg x; x.photo=g.photo; Mat t(3,3,CV_64F,T),s; flatten(P[g.photo],Mat(t*g.M),g.n,g.zoom*g.zoom*W*H,x); warpPerspective(g.seen,s,t,Size(W,H),INTER_NEAREST); x.seen=x.seen&(s>0); for(int i=0;i<9;i++) out[i]=x.M.at<double>(i/3,i%3); G[nextId]=x; return nextId++; }
 // Shortlist: every ORB point of the photo votes for the pictures whose points are nearly as close as the nearest. des = total*32 bytes, own = picture of each. Fills best[25], score[25].
 struct Six{ int n=0,lim=79,D[6],T[6]; };
 // one block of pictures against one photo point; its own function so the browser can optimise it after a few calls
@@ -159,6 +162,18 @@ EMSCRIPTEN_KEEPALIVE double foil_against(int reg,int ref){
     double fit=v.size()>2000?median(v):0; if(!any||fit>best+.002){ best=fit; C=c; SR=sr; any=true; } }
   MB blank=MB::zeros(H,W),other=MB::zeros(H,W),near; EACH if(in(i,j)){ blank(i,j)=SR(i,j)>9&&sq(i,j)<=.25f*SR(i,j)?255:0; other(i,j)=sq(i,j)>7&&C(i,j)<.5f?255:0; } dilate(blank,near,Mat::ones(31,31,CV_8U)); other=other&~near; morphologyEx(other,other,MORPH_OPEN,Mat::ones(41,41,CV_8U));
   Mat l,st,ce; int m=connectedComponentsWithStats(other,l,st,ce),big=0; for(int i=1;i<m;i++) big=std::max(big,st.at<int>(i,CC_STAT_AREA)); return big/inside; }
+// print_apart, with _detail_match. 0 = None, 1 = a, 2 = b
+struct Fine{ M1 best,s; };
+static Fine detail_match(const M3&q_,const M3&r_){
+  Size hs(W/2,H/2); auto bx=[](const Mat&a){ Mat o; boxFilter(a,o,-1,Size(15,15)); return M1(o); }; auto even=[&](const M3&x){ Mat a; resize(grey(x),a,hs,0,0,INTER_AREA); M1 d=gauss(a,.8)-gauss(a,9),v=gauss(d.mul(d),12),o; cv::sqrt(v,v); divide(d,Mat(v+6),o); return o; };
+  auto spread=[&](const M1&a,M1&m,M1&s){ m=bx(a); s=M1(cv::max(Mat(bx(a.mul(a))-m.mul(m)),1e-6)); cv::sqrt(s,s); }; M1 q=even(q_),r=even(r_),mq,sq,mr,sr; spread(q,mq,sq); spread(r,mr,sr); int h=q.rows,w=q.cols; Fine f{M1(h,w,-1.f),sr};
+  for(int dx=-2;dx<3;dx++) for(int dy=-2;dy<3;dy++){ M1 t(h,w),mt,st; for(int i=0;i<h;i++) for(int j=0;j<w;j++) t(i,j)=r((i-dy+h)%h,(j-dx+w)%w); spread(t,mt,st); M1 x=bx(q.mul(t)); for(int i=0;i<h;i++) for(int j=0;j<w;j++) f.best(i,j)=std::max(f.best(i,j),std::abs((x(i,j)-mq(i,j)*mt(i,j))/(sq(i,j)*st(i,j)+.05f))); } return f; }
+EMSCRIPTEN_KEEPALIVE int print_apart(int reg,int a,int b){
+  Reg&g=G[reg]; M3 A=real(P[a].img),B=real(P[b].img); Fine fa=detail_match(g.flat,A),fb=detail_match(g.flat,B),same=detail_match(A,B); const int h=H/2,w=W/2; Mat on; resize(g.seen,on,Size(w,h),0,0,INTER_NEAREST); int found=0;
+  for(int who=1;who<3;who++){ Fine&mine=who==1?fa:fb,&other=who==1?fb:fa; Mat pale; resize(low(who==1?B:A),pale,Size(w,h),0,0,INTER_NEAREST); MB m=MB::zeros(h,w); for(int i=14;i<h-14;i++) for(int j=14;j<w-14;j++) m(i,j)=on.at<uchar>(i,j)&&same.best(i,j)<.35&&mine.s(i,j)>.35&&mine.best(i,j)>.6&&other.best(i,j)<.35?255:0;
+    morphologyEx(m,m,MORPH_OPEN,Mat::ones(7,7,CV_8U)); Mat la,st,ce; int n=connectedComponentsWithStats(m,la,st,ce); for(int k=1;k<n;k++){ if(st.at<int>(k,CC_STAT_AREA)<PRINT*h*w) continue; vector<float> x,y; double p=0; for(int i=0;i<h;i++) for(int j=0;j<w;j++) if(la.at<int>(i,j)==k){ x.push_back(mine.best(i,j)); y.push_back(other.best(i,j)); p+=pale.at<float>(i,j)>150; }
+      if(median(x)>.8&&median(y)<.3&&p/x.size()<.05) found|=who; } }
+  return found==3?0:found; }
 // The engine's _details. held: n ids; apart: n by n, 1 where two photos are from different angles; least: smallest share that counts.
 // out: how many parts no other photo clears, how many covers one does, how many parts that look like print one does, then the middle of each as shares of the front, largest first
 EMSCRIPTEN_KEEPALIVE void details(int*held,int*apart,int n,double least,double*out,int room){
